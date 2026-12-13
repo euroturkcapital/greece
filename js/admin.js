@@ -24,7 +24,7 @@ async function saveKV(k,v){try{KV=await DB.kvSet(k,v);toast("ذخیره شد ✓
 /* ---------- auth ---------- */
 function loginView(msg){
  root.innerHTML=`<div class="login"><form class="lbox" id="lf" method="post" action="" autocomplete="on"><img src="img/logo.jpg" alt=""><h1>ورود مدیر سایت</h1>
- <label>ایمیل ادمین<input id="u" name="username" type="email" autocomplete="username" required class="ltr" placeholder="name@company.com"></label>
+ <label>نام کاربری یا ایمیل<input id="u" name="username" type="text" autocomplete="username" autocapitalize="off" spellcheck="false" required class="ltr" placeholder="username / name@company.com"></label>
  <label>رمز عبور<input id="p" name="password" type="password" autocomplete="current-password" required class="ltr"></label>
  <div class="err" id="er">${E(msg||"")}</div><button class="btn g" type="submit" style="justify-content:center">ورود به پنل</button>
  <a class="btn" href="${HOME}" style="justify-content:center">بازگشت به سایت</a></form></div>`;
@@ -37,7 +37,7 @@ function loginView(msg){
   if(r.ok){SEC.ok("@adm");try{if(window.PasswordCredential&&navigator.credentials)navigator.credentials.store(new PasswordCredential({id:u,password:p})).catch(()=>{})}catch(x){}start();return}
   if(r.err!=="bad"&&r.err!=="notadmin"&&DB.cloud){er.textContent=r.err==="rate"?"تلاش زیاد؛ چند دقیقه بعد امتحان کنید.":r.err==="db"?"ورود انجام شد ولی جدول مدیران خوانده نشد (فایل SQL کامل اجرا نشده): "+(r.msg||""):"به سرور Supabase وصل نشد (اینترنت یا فیلترینگ؛ با VPN امتحان کنید). "+(r.msg||"");return}
   SEC.fail("@adm");
-  er.textContent=SEC.locked("@adm")?`ورود تا ${nf(Math.ceil(SEC.locked("@adm")/60))} دقیقه قفل شد.`:r.err==="notadmin"?"این حساب دسترسی ادمین ندارد.":"ایمیل یا رمز عبور درست نیست."}}
+  er.textContent=SEC.locked("@adm")?`ورود تا ${nf(Math.ceil(SEC.locked("@adm")/60))} دقیقه قفل شد.`:r.err==="notadmin"?"این حساب دسترسی ادمین ندارد.":"نام کاربری یا رمز عبور درست نیست."}}
 function authed(){return SEC.adminOn()}
 setInterval(()=>{if(VIEW&&document.getElementById("main")&&!authed()){loginView("نشست شما به‌خاطر عدم فعالیت بسته شد. دوباره وارد شوید.")}},60000);
 document.addEventListener("click",()=>{if(document.getElementById("main"))SEC.adminOn()},true);
