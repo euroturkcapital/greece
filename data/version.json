@@ -1,23 +1,39 @@
 {
- "v": "20261213.225555",
- "t": "2026-12-13T22:55:55+00:00",
+ "v": "20261213.231149",
+ "t": "2026-12-13T23:11:49+00:00",
  "fa": [
-  "سایت ساده‌تر: متن و دکمه‌های بزرگ‌تر، فیلترهای اضافه زیر «فیلترهای بیشتر»، کارت‌های خلوت‌تر، جدول ماشین‌حساب در موبایل خوانا",
-  "مقایسه: «پیشنهاد ما» (ارزان‌ترین گلدن ویزا، آمادهٔ تحویل، کنار دریا، بیشترین انتخاب)",
-  "پنل ← پروژه‌ها: دسته‌بندی، مرتب‌سازی، بررسی سلامت هر پروژه با پیشنهاد اصلاح",
-  "پنل ← عکس‌ها: عوض شدن خودکار عکس‌های صفحهٔ اول",
-  "داشبورد: منبع ورود مرتب (اینستاگرام/فیسبوک/… یکی شدند)",
-  "پیام قفل ورود بدون ساعت"
+  "قوانین کامل/کم‌اطلاعات/مشکل‌دار یکی شد (پنل و گزارش کارفرما)",
+  "۴ پروژهٔ بی‌عکس هم در پنل دیده می‌شوند",
+  "روشن/خاموش گروهی پروژه‌ها",
+  "جزئیات مشکلات قرمز و موارد درست سبز",
+  "انتخاب عکس از Google Drive یا لینک"
  ],
  "en": [
-  "Simpler site: bigger text/buttons, folded filters, calmer cards, readable mobile calculator",
-  "Compare: suggested comparisons",
-  "Panel projects: tabs, sorting, health check with fixes",
-  "Panel photos: auto-rotating hero",
-  "Dashboard: clean traffic sources",
-  "Lockout message without time"
+  "One shared health rulebook for panel and client report",
+  "4 photo-less projects now listed in panel",
+  "Bulk on/off",
+  "Red/green health detail",
+  "Drive/link photo import"
  ],
  "log": [
+  {
+   "v": "20261213.231149",
+   "t": "2026-12-13T23:11:49+00:00",
+   "fa": [
+    "قوانین کامل/کم‌اطلاعات/مشکل‌دار یکی شد (پنل و گزارش کارفرما)",
+    "۴ پروژهٔ بی‌عکس هم در پنل دیده می‌شوند",
+    "روشن/خاموش گروهی پروژه‌ها",
+    "جزئیات مشکلات قرمز و موارد درست سبز",
+    "انتخاب عکس از Google Drive یا لینک"
+   ],
+   "en": [
+    "One shared health rulebook for panel and client report",
+    "4 photo-less projects now listed in panel",
+    "Bulk on/off",
+    "Red/green health detail",
+    "Drive/link photo import"
+   ]
+  },
   {
    "v": "20261213.225555",
    "t": "2026-12-13T22:55:55+00:00",
@@ -120,16 +136,6 @@
    ],
    "en": [
     "GR-100, GR-101 and GR-102 hidden until correct photos arrive"
-   ]
-  },
-  {
-   "v": "20261213.210737",
-   "t": "2026-12-13T21:07:37+00:00",
-   "fa": [
-    "بررسی عکس‌ها: ۳۵۰ عکس با منبع همان کد مطابقت داشت؛ GR-084 و GR-085 تا تأیید موقتاً مخفی شدند"
-   ],
-   "en": [
-    "Photo audit: 350 photos match their own code's source; GR-084 and GR-085 hidden until confirmed"
    ]
   }
  ]

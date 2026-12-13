@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta name="etc-build" content="20261213.225555">
+<meta name="etc-build" content="20261213.231149">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EuroTurk Capital | اقامت و املاک یونان</title>
@@ -1050,7 +1050,7 @@ p.sub{font-size:17px;line-height:1.9}
 
 <div class="pm" id="pm" hidden><div class="pmbg" data-pmclose></div><div class="pmp" role="dialog" aria-modal="true" aria-labelledby="pmT"><button class="pmx" data-pmclose aria-label="close">✕</button><div id="pmC" style="display:contents"></div></div></div>
 <div class="ctray" id="ctray" hidden></div>
-<script src="data/projects.js?v=1797150000"></script>
+<script src="data/projects.js?v=1797152000"></script>
 <script src="js/cfg.js?v=1797150000"></script>
 <script src="js/db.js?v=1797150000"></script>
 <script src="js/sec.js?v=1797150000"></script>
@@ -1108,8 +1108,8 @@ const RG={south:["جنوب آتن","South Athens"],center:["مرکز آتن","Ce
 const UST={av:["موجود","Available"],rs:["رزرو / فروخته","Reserved / sold"],inq:["استعلام موجودی","Ask availability"],ng:["در حال مذاکره","Under offer"],sn:["به‌زودی","Coming soon"]};
 const GL=["گلدن ویزا","Golden Visa"];
 /* admin overrides (device-local until a real database is connected) */
-(function(){try{const o=KV.pov;if(!o||!window.GRD)return;const del=new Set(o.del||[]);
- window.GRD=window.GRD.filter(d=>!del.has(d.code)).map(d=>o.edit&&o.edit[d.code]?{...d,...o.edit[d.code]}:d).concat((o.add||[]).filter(d=>!del.has(d.code)))}catch(e){}})();
+(function(){try{const o=KV.pov;if(!o||!window.GRD)return;const del=new Set(o.del||[]),hide=new Set(o.hide||[]),show=new Set(o.show||[]);
+ window.GRD=window.GRD.concat((window.GRD_HIDDEN||[]).filter(d=>show.has(d.code))).filter(d=>!del.has(d.code)&&!hide.has(d.code)).map(d=>o.edit&&o.edit[d.code]?{...d,...o.edit[d.code]}:d).concat((o.add||[]).filter(d=>!del.has(d.code)&&!hide.has(d.code))).filter(d=>d.img&&d.img.length)}catch(e){}})();
 const PALL=(window.GRD||[]).map(d=>{
  const av=d.u.filter(u=>u[4]==="av"),pr=av.filter(u=>u[3]).sort((a,b)=>a[3]-b[3]),cheap=pr[0];
  const ppmL=d.u.filter(u=>u[3]&&u[2]).map(u=>u[3]/u[2]);
