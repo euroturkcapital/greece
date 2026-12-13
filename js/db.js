@@ -107,7 +107,7 @@ async function adminFeed(){if(!cloud||!sess("adm"))return null;const o={},wk=new
  await Promise.all([can("leads")&&g("ld","/rest/v1/leads?select=id,t,src,text&st=eq.new&src=neq.aiq&order=t.desc&limit=50"),
   can("rev")&&g("rv","/rest/v1/comments?select=id,t,name,text&approved=eq.false&order=t.desc&limit=50"),
   can("users")&&g("us","/rest/v1/profiles?select=id,username,created_at&created_at=gte."+encodeURIComponent(wk)+"&order=created_at.desc&limit=50")].filter(Boolean));
- const ld=o.ld||[];return {tk:ld.filter(l=>l.src==="ticket"),rq:ld.filter(l=>l.src!=="ticket"),rv:o.rv||[],us:o.us||[]}}
+ const ld=o.ld||[];return {tk:ld.filter(l=>l.src==="ticket"),cb:ld.filter(l=>l.src==="call"),rq:ld.filter(l=>l.src!=="ticket"&&l.src!=="call"),rv:o.rv||[],us:o.us||[]}}
 function can(p){if(!cloud)return true;const o=SS.get("etc_admperm",null);if(!o)return true;return !!(o.owner||(o.perms||[]).includes(p))}
 function isOwner(){if(!cloud)return true;const o=SS.get("etc_admperm",null);return !o||!!o.owner}
 async function removeAdmin(uid){return req("/rest/v1/rpc/remove_admin",{method:"POST",kind:"adm",body:{p_uid:uid}})}

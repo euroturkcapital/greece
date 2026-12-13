@@ -142,7 +142,7 @@ V.dash=m=>{const v=DATA.visits,now=new Date(),today=dayKey(now);
  <div class="g2a"><div class="box"><h3>رشد سایت <small>بازدید ۱۴ روز اخیر</small></h3>${area(days,byDay)}</div><div class="box"><h3>دستگاه بازدیدکننده‌ها</h3>${donut(cnt(v,x=>x.dev),DEV)}</div></div>
  <div class="grid2"><div class="box"><h3>مرورگر</h3>${hbars(cnt(v,x=>x.br))}</div><div class="box"><h3>سیستم‌عامل</h3>${hbars(cnt(v,x=>x.os))}</div>
  <div class="box"><h3>منبع ورود</h3>${hbars(cnt(v,x=>SRC(x.ref)))}</div><div class="box"><h3>کشور</h3>${hbars(cnt(v.filter(x=>x.country),x=>CN(x.country)))}</div></div>
- <div class="box"><h3>آخرین درخواست‌ها</h3><div class="feed">${DATA.leads.filter(l=>l.src!=="aiq").slice(0,6).map(l=>`<div><span class="ki" style="--c:#ff5a7a">${svgI("msg",18)}</span><p>${l.src==="ticket"?"🎫 ":""}${E((l.src==="ticket"?((LJ(l.text)||{}).sub||"")+" · "+((LJ(l.text)||{}).msg||""):lTxt(l.text)).slice(0,160))}<small>${dt(l.t)} · ${lsPill(l.st)}</small></p></div>`).join("")||`<div class="empty">درخواستی ثبت نشده</div>`}</div></div>`;
+ <div class="box"><h3>آخرین درخواست‌ها</h3><div class="feed">${DATA.leads.filter(l=>l.src!=="aiq").slice(0,6).map(l=>`<div><span class="ki" style="--c:#ff5a7a">${svgI("msg",18)}</span><p>${l.src==="ticket"?"🎫 ":l.src==="call"?"📞 ":""}${E((l.src==="ticket"?((LJ(l.text)||{}).sub||"")+" · "+((LJ(l.text)||{}).msg||""):l.src==="call"?(o=>"درخواست تماس · "+(o.n||"")+" · "+(o.when==="asap"||!o.when?"در اسرع وقت":o.when)+(o.code?" · "+o.code:""))(LJ(l.text)||{}):lTxt(l.text)).slice(0,160))}<small>${dt(l.t)} · ${lsPill(l.st)}</small></p></div>`).join("")||`<div class="empty">درخواستی ثبت نشده</div>`}</div></div>`;
  m.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{VIEW=b.dataset.go;render();if(b.hasAttribute("data-add"))setTimeout(()=>{const a=document.getElementById("padd");a&&a.click()},50)})};
 const lsPill=s=>`<span class="pill ${s==="new"?"new":s==="done"?"ok":"wait"}">${LST[s]||s}</span>`;
 V.visits=m=>{const f=Q.v||{r:"7",d:""};const since=f.r==="all"?0:Date.now()-(+f.r)*864e5;
@@ -178,15 +178,25 @@ const LJ=t=>{try{const o=JSON.parse(t);return o&&typeof o==="object"?o:null}catc
 const TST={new:"جدید",open:"در حال بررسی",done:"پاسخ داده شد",closed:"بسته شد"};
 const PHRE=/\n?⟦ph:([^⟧]*)⟧/,lTxt=t=>String(t||"").replace(PHRE,""),lPh=l=>{const m=String(l.text||"").match(PHRE);if(m)return m[1];const u=String(l.usr||"").toLowerCase();if(!u)return"";const p=DATA.profiles.find(x=>String(x.username||"").toLowerCase()===u);if(!p)return"";const d=p.data||{};return p.phone||(d.user&&d.user.phone)||""};
 V.leads=m=>{const f=Q.l||"",tab=Q.lt||"req";
- const AI=DATA.leads.filter(l=>l.src==="aiq"),TK=DATA.leads.filter(l=>l.src==="ticket"),RQ=DATA.leads.filter(l=>l.src!=="aiq"&&l.src!=="ticket");
+ const AI=DATA.leads.filter(l=>l.src==="aiq"),TK=DATA.leads.filter(l=>l.src==="ticket"),CB=DATA.leads.filter(l=>l.src==="call"),RQ=DATA.leads.filter(l=>l.src!=="aiq"&&l.src!=="ticket"&&l.src!=="call");
  const nNew=a=>a.filter(l=>l.st==="new").length;
- const tabs=`<div class="ltabs">${[["req","درخواست‌های کاربران",RQ],["tk","تیکت‌ها",TK],["ai","سؤال‌های دستیار AI",AI]].map(([k,t,arr])=>`<button data-lt="${k}" class="${tab===k?"on":""}">${t}<b>${nf(arr.length)}</b>${nNew(arr)&&k!=="ai"?`<em class="nw">${nf(nNew(arr))} جدید</em>`:""}</button>`).join("")}</div>`;
+ const tabs=`<div class="ltabs">${[["req","درخواست‌های کاربران",RQ],["cb","📞 درخواست تماس",CB],["tk","تیکت‌ها",TK],["ai","سؤال‌های دستیار AI",AI]].map(([k,t,arr])=>`<button data-lt="${k}" class="${tab===k?"on":""}">${t}<b>${nf(arr.length)}</b>${nNew(arr)&&k!=="ai"?`<em class="nw">${nf(nNew(arr))} جدید</em>`:""}</button>`).join("")}</div>`;
  const del=l=>`<button class="btn s r" data-lx="${l.id}">حذف</button>`;
  let body="";
  if(tab==="ai"){const rows=AI;
   body=`<p style="color:var(--mut)">هر سؤالی که بازدیدکننده‌ها از دستیار هوشمند سایت می‌پرسند، با پاسخی که گرفتند اینجا ثبت می‌شود.</p>
  <div class="scroll"><table><thead><tr><th>زمان</th><th>سؤال و پاسخ</th><th>کاربر</th><th>IP</th><th>دستگاه</th><th></th></tr></thead><tbody>
  ${rows.map(l=>{const o=LJ(l.text)||{q:l.text||""};return `<tr><td>${dt(l.t)}</td><td class="w"><div class="qa"><b>${E(o.q||"")}</b><span>${E(o.a||"")}</span></div></td><td class="ltr">${E(l.usr||"—")}</td><td class="ltr">${E(l.ip||"—")}</td><td>${E(DEV[l.dev]||l.dev||"—")}</td><td>${del(l)}</td></tr>`}).join("")||`<tr><td colspan="6" class="empty">هنوز سؤالی از دستیار پرسیده نشده</td></tr>`}</tbody></table></div>`}
+ else if(tab==="cb"){const rows=CB.filter(l=>!f||l.st===f);
+  body=`<p style="color:var(--mut)">کاربرانی که «درخواست تماس» زده‌اند. اگر زمانی انتخاب نکرده باشند یعنی «در اسرع وقت».</p>
+ <div class="row" style="margin:0 0 12px"><select id="lf2"><option value="">همه</option>${Object.entries(LST).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select></div>
+ ${rows.map(l=>{const o=LJ(l.text)||{};let ph=String(o.ph||lPh(l)||"").replace(/[^\d]/g,"");if(ph.startsWith("00"))ph=ph.slice(2);else if(ph.startsWith("0"))ph="98"+ph.slice(1);
+  const nm=String(o.n||"").trim(),sal=nm?(o.g==="m"?"جناب آقای "+nm:o.g==="f"?"سرکار خانم "+nm:nm+" گرامی"):"همراه گرامی",wm=`سلام و وقت بخیر ${sal}،\nاز EuroTurk Capital در خدمتتان هستیم؛ درخواست تماس شما${o.code?" دربارهٔ پروژهٔ "+o.code:""} را دریافت کردیم. چه زمانی برای صحبت مناسب است؟`;
+  return `<div class="tk st-${E(l.st)}"><div class="row" style="justify-content:space-between"><h4>${o.m==="tel"?"📞 تماس تلفنی":"💬 پیام واتساپ"} · ${o.when==="asap"||!o.when?"⚡ در اسرع وقت":"🕒 "+E(o.when)}</h4><select data-ls="${l.id}">${Object.entries(LST).map(([k,v])=>`<option value="${k}" ${l.st===k?"selected":""}>${v}</option>`).join("")}</select></div>
+  <div class="meta"><span>${dt(l.t)}</span><span>${E(nm||"بی‌نام")}</span><span class="ltr">${E(o.ph||lPh(l)||"—")}</span>${o.code?`<span>پروژه: <b class="ltr">${E(o.code)}</b></span>`:""}${l.usr?`<span class="ltr">@${E(l.usr)}</span>`:""}<span class="ltr">${E(l.ip||"")}</span></div>
+  ${o.note?`<div class="msg">${E(o.note)}</div>`:""}
+  <input data-ln="${l.id}" value="${E(l.note||"")}" placeholder="یادداشت (مثلاً: تماس گرفته شد، فردا دوباره)…" style="width:100%">
+  <div class="row">${ph.length>=8?`<a class="btn s g" target="_blank" rel="noopener" href="https://wa.me/${ph}?text=${encodeURIComponent(wm)}">پیام در واتساپ</a><a class="btn s" href="tel:+${ph}">تماس تلفنی</a>`:`<span style="color:var(--mut);font-size:13px">شماره ندارد</span>`}${del(l)}</div></div>`}).join("")||`<p class="empty">درخواست تماسی ثبت نشده</p>`}`}
  else if(tab==="tk"){const rows=TK.filter(l=>!f||l.st===f);
   body=`<p style="color:var(--mut)">تیکت‌هایی که بازدیدکننده‌ها از بخش «پشتیبانی و تیکت» سایت فرستاده‌اند. پاسخ را بنویسید و با دکمهٔ واتساپ برای همان شماره بفرستید.</p>
  <div class="row" style="margin:0 0 12px"><select id="tkf"><option value="">همهٔ تیکت‌ها</option>${Object.entries(TST).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select></div>
