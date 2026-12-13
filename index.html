@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta name="etc-build" content="20261213.194134">
+<meta name="etc-build" content="20261213.202406">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EuroTurk Capital | اقامت و املاک یونان</title>
@@ -275,8 +275,10 @@ nav.m a:hover{background:none;color:#fff;transform:translateY(-1px)}nav.m a:hove
 nav.m a.cur{color:#0b1f4b}nav.m a.cur svg{opacity:1}
 nav.m a::after{display:none!important}nav.m a.cur,nav.m a.cur:hover{color:#0b1f4b!important}
 .acct.guest{max-width:none;flex:none}.acct.guest #acctLbl{overflow:visible}
-@media(max-width:1279px){header .soc{display:none}}header .soc,header .soc a,.ntb,.acct,.lang,.logo{flex:none}header .soc a{width:38px;height:38px;aspect-ratio:1;border-radius:50%}@media(max-width:1500px) and (min-width:901px){nav.m a{padding:8px 9px;gap:5px;font-size:14px}header .w{gap:10px}}@media(max-width:1180px) and (min-width:901px){nav.m a svg{display:none}}@media(max-width:380px){.logo{font-size:16.5px}.logo .lgi{width:30px;height:30px}header .w{gap:6px}}
-.nind{position:absolute;z-index:0;top:4px;bottom:4px;left:0;width:0;border-radius:10px;background:linear-gradient(135deg,#f6d376,#e0a93a);box-shadow:0 6px 18px -6px rgba(243,194,79,.8),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .45s cubic-bezier(.3,1.3,.5,1),width .45s cubic-bezier(.3,1.3,.5,1),opacity .3s;pointer-events:none}
+@media(max-width:1279px){header .soc{display:none}}header .soc,header .soc a,.ntb,.acct,.lang,.logo{flex:none}header .soc a{width:38px;height:38px;aspect-ratio:1;border-radius:50%}@media(min-width:901px){nav.m a{padding:8px 8px;gap:5px;font-size:14px}nav.m a svg{width:16px;height:16px}header .w{gap:10px}}@media(max-width:1180px) and (min-width:901px){nav.m a svg{display:none}}@media(max-width:380px){.logo{font-size:16.5px}.logo .lgi{width:30px;height:30px}header .w{gap:6px}}
+nav.m a,nav.m a span,nav.m a svg{flex:none;min-width:auto}nav.m a span{white-space:nowrap}
+.nind::before{content:"";position:absolute;inset:0 0 50% 0;border-radius:11px 11px 50% 50%/11px 11px 6px 6px;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0))}
+.nind{position:absolute;z-index:0;top:4px;bottom:4px;left:0;width:0;border-radius:11px;background:linear-gradient(160deg,rgba(255,236,170,.95),rgba(240,190,80,.88) 55%,rgba(222,164,52,.92));-webkit-backdrop-filter:blur(8px) saturate(1.4);backdrop-filter:blur(8px) saturate(1.4);border:1px solid rgba(255,244,205,.7);box-shadow:0 6px 18px -6px rgba(243,194,79,.75),inset 0 1px 0 rgba(255,255,255,.75),inset 0 -6px 12px -6px rgba(160,100,10,.35);overflow:hidden;transition:transform .45s cubic-bezier(.3,1.3,.5,1),width .45s cubic-bezier(.3,1.3,.5,1),opacity .3s;pointer-events:none}
 .acct,.lang,.ntb{transition:background .25s,border-color .25s,transform .25s,box-shadow .25s}
 .acct:hover,.lang:hover{background:rgba(255,255,255,.1);transform:translateY(-1px)}
 .acct.guest{background:linear-gradient(135deg,#f6d376,#e0a93a);color:#0b1f4b;border-color:transparent;box-shadow:0 8px 20px -8px rgba(243,194,79,.9)}
@@ -977,10 +979,10 @@ body.cmp-in .ctray{opacity:0;pointer-events:none;transform:translateY(20px)}.ctr
 
 <div class="pm" id="pm" hidden><div class="pmbg" data-pmclose></div><div class="pmp" role="dialog" aria-modal="true" aria-labelledby="pmT"><button class="pmx" data-pmclose aria-label="close">✕</button><div id="pmC" style="display:contents"></div></div></div>
 <div class="ctray" id="ctray" hidden></div>
-<script src="data/projects.js?v=1797137000"></script>
-<script src="js/cfg.js?v=1797137000"></script>
-<script src="js/db.js?v=1797137000"></script>
-<script src="js/sec.js?v=1797137000"></script>
+<script src="data/projects.js?v=1797138000"></script>
+<script src="js/cfg.js?v=1797138000"></script>
+<script src="js/db.js?v=1797138000"></script>
+<script src="js/sec.js?v=1797138000"></script>
 <script>
 {
 const KV=window.ETCDB?ETCDB.kvCache():{};const SITE=KV.site||{};const ESC=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
@@ -1849,7 +1851,7 @@ const SECS=[...document.querySelectorAll("body>section[id]")];
 let CURPG=null;
 function pageOf(id){if(!id||id==="top")return"home";if(PG[id])return id;for(const k in PG)if(PG[k].includes(id))return k;return null}
 function pgNav(){document.querySelectorAll("nav.m a,.mnav a").forEach(a=>{const h=a.getAttribute("href").slice(1);a.classList.toggle("cur",pageOf(h)===CURPG&&h!=="contact")});navInd()}
-function navInd(){const n=document.querySelector("nav.m"),i=n&&n.querySelector(".nind"),a=n&&n.querySelector("a.cur");if(!i)return;if(!a){i.style.opacity=0;return}i.style.opacity=1;i.style.width=a.offsetWidth+"px";i.style.transform=`translateX(${a.offsetLeft}px)`}
+function navInd(){const n=document.querySelector("nav.m"),i=n&&n.querySelector(".nind"),a=n&&n.querySelector("a.cur");if(!i)return;if(!a){i.style.opacity=0;return}i.style.opacity=1;const nr=n.getBoundingClientRect(),ar=a.getBoundingClientRect();i.style.width=ar.width+"px";i.style.transform=`translateX(${ar.left-nr.left-n.clientLeft+n.scrollLeft}px)`}
 addEventListener("resize",()=>navInd());try{document.fonts&&document.fonts.ready.then(()=>navInd())}catch(e){}setTimeout(()=>navInd(),1200);setTimeout(()=>navInd(),3000);addEventListener("scroll",()=>document.querySelector("header").classList.toggle("scr",scrollY>8),{passive:true});
 function pgCrumb(){document.querySelectorAll(".pghead").forEach(e=>e.remove());if(CURPG==="home")return;const s=document.getElementById(PG[CURPG][0]);if(!s)return;const w=s.querySelector(".w");if(!w)return;const d=document.createElement("div");d.className="pghead";d.innerHTML=`<a href="#top">${F("خانه","Home")}</a><span>${L==="fa"?"‹":"›"}</span><span>${F(...PGN[CURPG])}</span>`;w.prepend(d)}
 function route(first){const id=decodeURIComponent(location.hash.slice(1));
@@ -1904,6 +1906,6 @@ apply();route(true);
  else if(ios)setTimeout(()=>show(fa()?"<b>نصب اپلیکیشن روی آیفون</b><small>این صفحه را در Safari باز کنید و از دکمهٔ اشتراک‌گذاری «Add to Home Screen» را بزنید.</small>":"<b>Install on iPhone</b><small>Open this page in Safari, then Share → Add to Home Screen.</small>",false),6000);
 })();
 </script>
-<script src="js/edit.js?v=1797137000"></script>
+<script src="js/edit.js?v=1797138000"></script>
 </body>
 </html>

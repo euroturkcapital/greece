@@ -1,21 +1,27 @@
 {
- "v": "20261213.194134",
- "t": "2026-12-13T19:41:34+00:00",
+ "v": "20261213.202406",
+ "t": "2026-12-13T20:24:06+00:00",
  "fa": [
-  "زنگولهٔ اعلان‌ها حالا خبر به‌روزرسانی سایت را برای مدیران نشان می‌دهد",
-  "اگر صفحه نسخهٔ قدیمی را نشان دهد، دکمهٔ «تازه‌سازی» ظاهر می‌شود",
-  "تشکر و کاغذرنگی بعد از کامل شدن پروفایل",
-  "قلب درست در بخش لایک‌ها",
-  "آیکون‌های گرد واتساپ و اینستاگرام در کامپیوتر"
+  "دکمهٔ طلایی منوی بالا حالا کل عنوان را کامل در بر می‌گیرد و حالت شیشه‌ای دارد",
+  "همهٔ گزینه‌های منو در صفحه‌های عریض کامل دیده می‌شوند"
  ],
  "en": [
-  "The bell now tells admins when the site is updated",
-  "A Refresh button appears if the page shows an old version",
-  "Thank-you and confetti when a profile is completed",
-  "Proper heart on the Likes tab",
-  "Round WhatsApp and Instagram icons on desktop"
+  "Gold top-menu highlight now fully covers the label, with a glass look",
+  "All menu items fit on wide screens"
  ],
  "log": [
+  {
+   "v": "20261213.202406",
+   "t": "2026-12-13T20:24:06+00:00",
+   "fa": [
+    "دکمهٔ طلایی منوی بالا حالا کل عنوان را کامل در بر می‌گیرد و حالت شیشه‌ای دارد",
+    "همهٔ گزینه‌های منو در صفحه‌های عریض کامل دیده می‌شوند"
+   ],
+   "en": [
+    "Gold top-menu highlight now fully covers the label, with a glass look",
+    "All menu items fit on wide screens"
+   ]
+  },
   {
    "v": "20261213.194134",
    "t": "2026-12-13T19:41:34+00:00",
