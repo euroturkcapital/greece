@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
+<meta name="etc-build" content="20261213.194134">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EuroTurk Capital | اقامت و املاک یونان</title>
@@ -334,6 +335,7 @@ nav.m a::after{display:none!important}nav.m a.cur,nav.m a.cur:hover{color:#0b1f4
 .lkt:hover .hrt{transform:scale(1.18)}.ptab2 button.on .hrt{stroke:#ff6b80}.ptab2 button.on .hrt.hf{fill:#ff6b80}
 .lkn{font-style:normal;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:rgba(229,54,79,.12);color:#e5364f;font-size:12px;font-weight:900;display:inline-grid;place-items:center}
 .ptab2 button.on .lkn{background:rgba(255,255,255,.18);color:#fff}
+.ntul{margin:6px 0 0;padding-inline-start:18px;font-size:12.8px;line-height:1.7;opacity:.85}.ntul li::marker{color:#1f8a5b}
 /* notifications bell */
 .ntb{position:relative;display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;margin-inline-end:8px;cursor:pointer;flex:none;transition:background .2s}
 .ntb:hover{background:rgba(255,255,255,.1)}.ntb.on{background:rgba(243,194,79,.2);border-color:var(--gold,#f3c24f)}
@@ -1766,13 +1768,16 @@ function profThanks(){document.querySelectorAll(".pthx").forEach(e=>e.remove());
  document.body.appendChild(d);confetti();burst&&burst();const close=()=>{if(!d.isConnected)return;d.classList.add("out");setTimeout(()=>d.remove(),350)};
  d.onclick=e=>{if(e.target===d)close()};d.querySelector("button").onclick=()=>{close();AT="sug";openAcct()};setTimeout(close,7000)}
 /* ===== notifications bell (users + admins) ===== */
-let NTMY=null,NTAD=null,NTOPEN=false;
+let NTMY=null,NTAD=null,NTOPEN=false,NTVER=null;const BUILD=(document.querySelector('meta[name="etc-build"]')||{}).content||"";
 const ntRead=()=>{try{return new Set(JSON.parse(localStorage.getItem("etc_ntread")||"[]"))}catch(e){return new Set()}};
 function ntMark(ids){const r=ntRead();ids.forEach(i=>r.add(i));try{localStorage.setItem("etc_ntread",JSON.stringify([...r].slice(-400)))}catch(e){}}
 function profPct(){if(!USER)return 0;const f=[USER.name,USER.phone,USER.g,(USER.goals||[]).length,USER.bud!=null&&USER.bud!==""];return Math.round(f.filter(Boolean).length/f.length*100)}
 function ago(t){const d=(Date.now()-new Date(t))/1000;if(!t||isNaN(d))return"";if(d<60)return F("همین حالا","just now");if(d<3600)return F(nf(Math.floor(d/60))+" دقیقه پیش",Math.floor(d/60)+" min ago");if(d<86400)return F(nf(Math.floor(d/3600))+" ساعت پیش",Math.floor(d/3600)+" h ago");return F(nf(Math.floor(d/86400))+" روز پیش",Math.floor(d/86400)+" d ago")}
 const LJ2=x=>{try{return JSON.parse(x)}catch(e){return null}};
 function ntItems(){const it=[],adm=isAdm();
+ if(adm&&NTVER&&NTVER.v){const V=NTVER,li=(L==="fa"?V.fa:(V.en&&V.en.length?V.en:V.fa))||[];
+  if(BUILD&&V.v!==BUILD)it.push({id:"upd:new:"+V.v,sec:"adm",ic:"🔄",c:"r",t:F("نسخهٔ تازهٔ سایت آماده است","A new version of the site is ready"),x:F("این صفحه هنوز نسخهٔ قبلی را نشان می‌دهد. برای دیدن تغییرها تازه‌سازی کنید.","This page still shows the previous version. Refresh to see the changes."),at:V.t,act:"reload",gl:F("تازه‌سازی صفحه","Refresh now")});
+  else it.push({id:"upd:"+V.v,sec:"adm",ic:"🚀",c:"g",t:F("سایت به‌روزرسانی شد ✓","Site updated ✓"),x:"",ul:li.slice(0,6),at:V.t});}
  if(adm&&NTAD){const a=NTAD,P=x=>window.ETCDB&&ETCDB.can?ETCDB.can(x):true;
   if(a.tk&&a.tk.length)it.push({id:"a:tk:"+a.tk[0].id,sec:"adm",ic:"🎫",c:"r",t:F(`${nf(a.tk.length)} تیکت جدید`,`${a.tk.length} new ticket${a.tk.length>1?"s":""}`),x:a.tk.slice(0,2).map(l=>{const o=LJ2(l.text)||{};return `${o.n||F("بازدیدکننده","Visitor")}: ${o.sub||""}`}).join(" · "),at:a.tk[0].t,go:"admin.html#leads",gl:F("پاسخ به تیکت‌ها","Answer tickets")});
   if(a.rq&&a.rq.length)it.push({id:"a:rq:"+a.rq[0].id,sec:"adm",ic:"💬",c:"b",t:F(`${nf(a.rq.length)} درخواست جدید`,`${a.rq.length} new request${a.rq.length>1?"s":""}`),x:String(a.rq[0].text||"").slice(0,90),at:a.rq[0].t,go:"admin.html#leads",gl:F("دیدن درخواست‌ها","View requests")});
@@ -1791,12 +1796,12 @@ function ntBadge(){const b=document.getElementById("ntB"),n=document.getElementB
  b.setAttribute("aria-label",F(`اعلان‌ها (${c} خوانده‌نشده)`,`Notifications (${c} unread)`))}
 function ntDraw(){const p=document.querySelector(".ntp");if(!p)return;const r=ntRead(),it=ntItems(),SEC={adm:F("برای مدیر","For admin"),me:F("حساب شما","Your account"),news:F("خبرها و به‌روزرسانی‌ها","News & updates")};let last="";
  p.innerHTML=`<header><b>${F("اعلان‌ها","Notifications")}</b>${it.some(i=>!r.has(i.id))?`<button type="button" id="ntAll">${F("همه خوانده شد","Mark all read")}</button>`:""}</header>
- <div class="ntl">${it.length?it.map((i,k)=>{const h=(i.sec!==last?`<div class="ntsec">${SEC[i.sec]}</div>`:"");last=i.sec;return h+`<div class="nti ${r.has(i.id)?"":"un"}" data-ni="${esc(i.id)}" style="animation-delay:${k*40}ms"><span class="ic ${i.c||""}">${i.ic}</span><div><h5>${esc(i.t)}</h5>${i.x?`<p>${esc(i.x)}</p>`:""}${i.pb!=null?`<span class="pb"><em style="width:${i.pb}%"></em></span>`:""}${i.rp?`<p class="rp">${esc(i.rp)}</p>`:""}${i.at?`<small>${ago(i.at)}</small>`:""}${i.gl?(i.go?`<a class="go" href="${esc(i.go)}" ${/^https?:/.test(i.go)?'target="_blank" rel="noopener"':""}>${esc(i.gl)}</a>`:`<button type="button" class="go" data-na="${i.act}">${esc(i.gl)}</button>`):""}</div></div>`}).join(""):`<div class="nte"><b>🔔</b>${F("اعلان تازه‌ای ندارید","You're all caught up")}</div>`}</div>
+ <div class="ntl">${it.length?it.map((i,k)=>{const h=(i.sec!==last?`<div class="ntsec">${SEC[i.sec]}</div>`:"");last=i.sec;return h+`<div class="nti ${r.has(i.id)?"":"un"}" data-ni="${esc(i.id)}" style="animation-delay:${k*40}ms"><span class="ic ${i.c||""}">${i.ic}</span><div><h5>${esc(i.t)}</h5>${i.x?`<p>${esc(i.x)}</p>`:""}${i.ul&&i.ul.length?`<ul class="ntul">${i.ul.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}${i.pb!=null?`<span class="pb"><em style="width:${i.pb}%"></em></span>`:""}${i.rp?`<p class="rp">${esc(i.rp)}</p>`:""}${i.at?`<small>${ago(i.at)}</small>`:""}${i.gl?(i.go?`<a class="go" href="${esc(i.go)}" ${/^https?:/.test(i.go)?'target="_blank" rel="noopener"':""}>${esc(i.gl)}</a>`:`<button type="button" class="go" data-na="${i.act}">${esc(i.gl)}</button>`):""}</div></div>`}).join(""):`<div class="nte"><b>🔔</b>${F("اعلان تازه‌ای ندارید","You're all caught up")}</div>`}</div>
  ${!USER&&!isAdm()?`<div class="ntf">${F("برای دریافت پاسخ تیکت‌ها و خبرهای شخصی،","Sign in to get ticket replies and personal updates —")} <button type="button" id="ntIn">${F("وارد شوید","sign in")}</button></div>`:""}`;
  const all=p.querySelector("#ntAll");if(all)all.onclick=e=>{e.stopPropagation();ntMark(it.map(i=>i.id));ntDraw();ntBadge()};
  const si=p.querySelector("#ntIn");if(si)si.onclick=()=>{ntClose();openAcct()};
  p.querySelectorAll("[data-ni]").forEach(el=>el.onclick=e=>{ntMark([el.dataset.ni]);el.classList.remove("un");ntBadge();const a=e.target.closest("[data-na]");
-  if(a){ntClose();if(a.dataset.na==="prof"){AT="edit";openAcct()}else if(a.dataset.na==="rev"){location.hash="#reviews"}}else if(e.target.closest("a.go"))ntClose()})}
+  if(a){ntClose();if(a.dataset.na==="reload"){try{navigator.serviceWorker&&navigator.serviceWorker.getRegistrations().then(r=>r.forEach(x=>x.update()))}catch(e){}location.reload()}else if(a.dataset.na==="prof"){AT="edit";openAcct()}else if(a.dataset.na==="rev"){location.hash="#reviews"}}else if(e.target.closest("a.go"))ntClose()})}
 function ntClose(){const p=document.querySelector(".ntp");NTOPEN=false;const b=document.getElementById("ntB");b&&(b.classList.remove("on"),b.setAttribute("aria-expanded","false"));if(p){p.classList.add("out");setTimeout(()=>p.remove(),200)}}
 function ntOpen(){if(document.querySelector(".ntp:not(.out)")){ntClose();return}document.querySelectorAll(".ntp").forEach(x=>x.remove());burst();const p=document.createElement("div");p.className="ntp";p.setAttribute("role","dialog");p.setAttribute("aria-label",F("اعلان‌ها","Notifications"));{const r=document.getElementById("ntB").getBoundingClientRect();p.style.top=Math.max(8,r.bottom+10)+"px";p.style.maxHeight=`calc(100vh - ${Math.round(r.bottom+30)}px)`}document.body.appendChild(p);NTOPEN=true;
  const b=document.getElementById("ntB");b.classList.add("on");b.setAttribute("aria-expanded","true");ntDraw();ntLoad()}
@@ -1804,9 +1809,9 @@ document.getElementById("ntB").onclick=e=>{e.stopPropagation();ntOpen()};
 document.addEventListener("click",e=>{if(NTOPEN&&!e.target.closest(".ntp,#ntB"))ntClose()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&NTOPEN)ntClose()});
 let ntBusy=false;
-async function ntLoad(){if(ntBusy||!window.ETCDB||!ETCDB.cloud){ntBadge();return}ntBusy=true;
+async function ntLoad(){if(!ntBusy&&isAdm()&&!(window.ETCDB&&ETCDB.cloud)){try{NTVER=await (await fetch("data/version.json?t="+Date.now(),{cache:"no-store"})).json()}catch(e){}}if(ntBusy||!window.ETCDB||!ETCDB.cloud){ntBadge();return}ntBusy=true;
  if(!USER){NTMY=null}if(!isAdm())NTAD=null;try{if(USER&&ETCDB.myTickets){const r=await ETCDB.myTickets();if(Array.isArray(r))NTMY=r}if(USER)loadMyRev(false);
-  if(isAdm()&&ETCDB.adminFeed){NTAD=await ETCDB.adminFeed()}else NTAD=null}catch(e){}
+  if(isAdm()&&ETCDB.adminFeed){NTAD=await ETCDB.adminFeed()}else NTAD=null;if(isAdm()){try{NTVER=await (await fetch("data/version.json?t="+Date.now(),{cache:"no-store"})).json()}catch(e){}}else NTVER=null}catch(e){}
  ntBusy=false;ntBadge();if(NTOPEN)ntDraw()}
 setTimeout(ntLoad,1500);setInterval(()=>{if(!document.hidden)ntLoad()},90000);setInterval(ntBadge,4000);
 /* ===== welcome card after sign-in ===== */
