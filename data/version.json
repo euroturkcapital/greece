@@ -1,13 +1,23 @@
 {
- "v": "20261213.235155",
- "t": "2026-12-13T23:51:55+00:00",
+ "v": "20261213.235358",
+ "t": "2026-12-13T23:53:58+00:00",
  "fa": [
-  "دیتابیس: همهٔ فایل‌های SQL یکی شد"
+  "راهنمای فایل‌های SQL در پنل"
  ],
  "en": [
-  "Database: all SQL merged into one file"
+  "SQL file hints in panel"
  ],
  "log": [
+  {
+   "v": "20261213.235358",
+   "t": "2026-12-13T23:53:58+00:00",
+   "fa": [
+    "راهنمای فایل‌های SQL در پنل"
+   ],
+   "en": [
+    "SQL file hints in panel"
+   ]
+  },
   {
    "v": "20261213.235155",
    "t": "2026-12-13T23:51:55+00:00",
@@ -130,16 +140,6 @@
    ],
    "en": [
     "Admin panel login now accepts a username as well as an email"
-   ]
-  },
-  {
-   "v": "20261213.222250",
-   "t": "2026-12-13T22:22:50+00:00",
-   "fa": [
-    "مرورگر (کروم/گوگل و آیفون) حالا موقع ورود و ثبت‌نام پیشنهاد ذخیرهٔ رمز می‌دهد و دفعهٔ بعد خودش پر می‌کند"
-   ],
-   "en": [
-    "Browsers (Chrome/Google, iPhone) now offer to save the password at sign-in/sign-up and fill it next time"
    ]
   }
  ]
