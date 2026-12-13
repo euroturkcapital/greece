@@ -328,7 +328,7 @@ V.security=m=>{m.innerHTML=head("امنیت")+`<div class="grid2"><div class="bo
 const pc=a=>(a||[]).filter(x=>ALLP.includes(x)).length;
 async function drawAdmins(m,L){let a;try{a=await DB.admins()||[]}catch(e){L.innerHTML=`<p class="err">فهرست مدیران خوانده نشد: ${E(e.message)}</p>`;return}
  const me=a.find(x=>x.me)||{},legacy=a.length&&a[0].owner===undefined;
- if(legacy){L.innerHTML=`<p class="mode l">برای فعال شدن فهرست کامل و تعیین دسترسی‌ها، فایل 03-admin-list-and-permissions.sql را یک بار در Supabase اجرا کنید.</p>`+a.map(x=>`<p class="ltr">${E(x.email)}</p>`).join("");return}
+ if(legacy){L.innerHTML=`<p class="mode l">برای فعال شدن فهرست کامل و تعیین دسترسی‌ها، فایل admin-list-and-permissions.sql را یک بار در Supabase اجرا کنید.</p>`+a.map(x=>`<p class="ltr">${E(x.email)}</p>`).join("");return}
  if(!me.owner){const mine=new Set(me.perms||[]);L.innerHTML=`<p style="color:var(--mut)">فقط مدیر اصلی می‌تواند مدیر اضافه یا حذف کند و دسترسی‌ها را تغییر دهد. دسترسی‌های شما:</p>
   ${PERMS.map(([g,l])=>`<h4 class="pg">${g}</h4><ul class="pmine">${l.map(([k,t])=>`<li class="${mine.has(k)?"y":"n"}">${mine.has(k)?"✓":"✕"} ${E(t)}</li>`).join("")}</ul>`).join("")}`;return}
  L.innerHTML=`<p style="color:var(--mut);margin-top:0">مدیر اصلی همیشه همهٔ دسترسی‌ها را دارد. برای هر مدیر دیگر، روی «دسترسی‌ها» بزنید و دقیقاً مشخص کنید چه کارهایی در پنل و در خود سایت می‌تواند انجام دهد. این محدودیت‌ها روی سرور هم اعمال می‌شوند، نه فقط با پنهان کردن دکمه‌ها.</p>
