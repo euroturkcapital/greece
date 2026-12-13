@@ -1,19 +1,23 @@
 {
- "v": "20261213.203745",
- "t": "2026-12-13T20:37:45+00:00",
+ "v": "20261213.204135",
+ "t": "2026-12-13T20:41:35+00:00",
  "fa": [
-  "دکمهٔ طلایی منوی بالا کل عنوان را می‌پوشاند و شیشه‌ای است",
-  "ارسال درخواست و تیکت فقط بعد از ورود یا ثبت‌نام؛ بعد از ورود به همان صفحه برمی‌گردد",
-  "شمارهٔ واتساپ در ثبت‌نام اجباری شد",
-  "شمارهٔ تماس کاربر کنار هر درخواست در پنل"
+  "نام ماه‌ها به شکل رایج نوشته شد: جولای، جون، آگوست، می"
  ],
  "en": [
-  "Gold menu highlight covers the whole label, glass look",
-  "Requests and tickets need sign-in; you return to the same page after",
-  "WhatsApp number required at sign-up",
-  "User phone shown next to each request in the panel"
+  "Persian month names use the common forms (July, June, August, May)"
  ],
  "log": [
+  {
+   "v": "20261213.204135",
+   "t": "2026-12-13T20:41:35+00:00",
+   "fa": [
+    "نام ماه‌ها به شکل رایج نوشته شد: جولای، جون، آگوست، می"
+   ],
+   "en": [
+    "Persian month names use the common forms (July, June, August, May)"
+   ]
+  },
   {
    "v": "20261213.203745",
    "t": "2026-12-13T20:37:45+00:00",
