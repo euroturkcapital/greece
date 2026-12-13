@@ -29,17 +29,16 @@ function loginView(msg){
  <div class="err" id="er">${E(msg||"")}</div><button class="btn g" type="submit" style="justify-content:center">ورود به پنل</button>
  <a class="btn" href="${HOME}" style="justify-content:center">بازگشت به سایت</a></form></div>`;
  document.getElementById("lf").onsubmit=async e=>{e.preventDefault();const u=document.getElementById("u").value,p=document.getElementById("p").value,er=document.getElementById("er"),b=e.target.querySelector("button");
-  if(SEC.locked("@adm")){er.textContent=`به‌خاطر تلاش‌های ناموفق، ورود تا ${nf(Math.ceil(SEC.locked("@adm")/60))} دقیقه قفل است.`;return}
+  const GEN="⛔ ورود ناموفق بود.";if(SEC.locked("@adm")){er.textContent="";await new Promise(r=>setTimeout(r,600));er.textContent=GEN;return}
   b.disabled=true;er.textContent="در حال بررسی…";
   if(!DB.cloud){b.disabled=false;er.textContent="پنل مدیریت فقط روی نسخهٔ آنلاین سایت (euroturkcapital.github.io/greece) کار می‌کند.";return}
   const r=await DB.adminLogin(u,p);
   b.disabled=false;
   if(r.ok){SEC.ok("@adm");try{if(window.PasswordCredential&&navigator.credentials)navigator.credentials.store(new PasswordCredential({id:u,password:p})).catch(()=>{})}catch(x){}start();return}
-  if(r.err==="blocked"){er.textContent="⛔ دسترسی غیرمجاز. به‌خاطر تلاش‌های ناموفق، ورود ادمین از این IP تا ساعت "+hm(r.until)+" مسدود است.";return}
-  if(r.err!=="bad"&&r.err!=="notadmin"&&DB.cloud){er.textContent=r.err==="rate"?"تلاش زیاد؛ چند دقیقه بعد امتحان کنید.":r.err==="db"?"ورود انجام شد ولی جدول مدیران خوانده نشد (فایل SQL کامل اجرا نشده): "+(r.msg||""):"به سرور Supabase وصل نشد (اینترنت یا فیلترینگ؛ با VPN امتحان کنید). "+(r.msg||"");return}
+  if(r.err==="blocked"||r.err==="rate"){er.textContent=GEN;return}
+  if(r.err!=="bad"&&r.err!=="notadmin"&&DB.cloud){er.textContent=r.err==="db"?"ورود انجام شد ولی جدول مدیران خوانده نشد (فایل SQL کامل اجرا نشده): "+(r.msg||""):"به سرور Supabase وصل نشد (اینترنت یا فیلترینگ؛ با VPN امتحان کنید). "+(r.msg||"");return}
   SEC.fail("@adm");
-  er.textContent=SEC.locked("@adm")?`ورود تا ${nf(Math.ceil(SEC.locked("@adm")/60))} دقیقه قفل شد.`:(r.err==="notadmin"?"⛔ دسترسی غیرمجاز. این حساب ادمین نیست.":"نام کاربری یا رمز عبور درست نیست.")+(r.left>0&&r.left<5?` (${nf(r.left)} تلاش دیگر تا مسدود شدن این IP)`:"")}}
-function hm(t){try{return new Date(t).toLocaleTimeString("fa-IR",{hour:"2-digit",minute:"2-digit"})}catch(e){return ""}}
+  er.textContent=GEN}}
 function authed(){return SEC.adminOn()}
 setInterval(()=>{if(VIEW&&document.getElementById("main")&&!authed()){loginView("نشست شما به‌خاطر عدم فعالیت بسته شد. دوباره وارد شوید.")}},60000);
 document.addEventListener("click",()=>{if(document.getElementById("main"))SEC.adminOn()},true);

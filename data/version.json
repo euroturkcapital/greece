@@ -1,15 +1,23 @@
 {
- "v": "20261213.224036",
- "t": "2026-12-13T22:40:36+00:00",
+ "v": "20261213.224257",
+ "t": "2026-12-13T22:42:57+00:00",
  "fa": [
-  "صفحهٔ مقایسه: ۴ خانهٔ انتخاب پروژه با عکس، و جستجو/انتخاب پروژه همان‌جا با فیلتر منطقه",
-  "عدد پروژه‌های مقایسه روی آیکون «مقایسه» در منو (با انیمیشن)"
+  "ورود ادمین: برای هر خطا فقط «ورود ناموفق بود» نشان داده می‌شود (بدون اشاره به تعداد تلاش یا مسدودی)"
  ],
  "en": [
-  "Compare page: 4 photo slots and in-page project picker with area filter",
-  "Animated compare count badge in the menu"
+  "Admin login: one generic failure message, no attempt or block hints"
  ],
  "log": [
+  {
+   "v": "20261213.224257",
+   "t": "2026-12-13T22:42:57+00:00",
+   "fa": [
+    "ورود ادمین: برای هر خطا فقط «ورود ناموفق بود» نشان داده می‌شود (بدون اشاره به تعداد تلاش یا مسدودی)"
+   ],
+   "en": [
+    "Admin login: one generic failure message, no attempt or block hints"
+   ]
+  },
   {
    "v": "20261213.224036",
    "t": "2026-12-13T22:40:36+00:00",
@@ -102,22 +110,6 @@
    ],
    "en": [
     "Persian month names use the common forms (July, June, August, May)"
-   ]
-  },
-  {
-   "v": "20261213.203745",
-   "t": "2026-12-13T20:37:45+00:00",
-   "fa": [
-    "دکمهٔ طلایی منوی بالا کل عنوان را می‌پوشاند و شیشه‌ای است",
-    "ارسال درخواست و تیکت فقط بعد از ورود یا ثبت‌نام؛ بعد از ورود به همان صفحه برمی‌گردد",
-    "شمارهٔ واتساپ در ثبت‌نام اجباری شد",
-    "شمارهٔ تماس کاربر کنار هر درخواست در پنل"
-   ],
-   "en": [
-    "Gold menu highlight covers the whole label, glass look",
-    "Requests and tickets need sign-in; you return to the same page after",
-    "WhatsApp number required at sign-up",
-    "User phone shown next to each request in the panel"
    ]
   }
  ]

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta name="etc-build" content="20261213.224036">
+<meta name="etc-build" content="20261213.224257">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EuroTurk Capital | اقامت و املاک یونان</title>
@@ -1010,10 +1010,10 @@ body.cmp-in .ctray{opacity:0;pointer-events:none;transform:translateY(20px)}.ctr
 
 <div class="pm" id="pm" hidden><div class="pmbg" data-pmclose></div><div class="pmp" role="dialog" aria-modal="true" aria-labelledby="pmT"><button class="pmx" data-pmclose aria-label="close">✕</button><div id="pmC" style="display:contents"></div></div></div>
 <div class="ctray" id="ctray" hidden></div>
-<script src="data/projects.js?v=1797148000"></script>
-<script src="js/cfg.js?v=1797148000"></script>
-<script src="js/db.js?v=1797148000"></script>
-<script src="js/sec.js?v=1797148000"></script>
+<script src="data/projects.js?v=1797149000"></script>
+<script src="js/cfg.js?v=1797149000"></script>
+<script src="js/db.js?v=1797149000"></script>
+<script src="js/sec.js?v=1797149000"></script>
 <script>
 {
 const KV=window.ETCDB?ETCDB.kvCache():{};const SITE=KV.site||{};const ESC=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
@@ -1674,7 +1674,7 @@ function bindForm(){
    const S=window.ETCSEC,bad=F("نام کاربری یا رمز عبور درست نیست.","Wrong username or password."),lk=sec=>aerr(F(`به‌خاطر تلاش‌های ناموفق، ورود تا ${nf(Math.ceil(sec/60))} دقیقه قفل است.`,`Too many failed attempts. Try again in ${Math.ceil(sec/60)} min.`));
    if(!un||!pw){aerr(bad);return}lS.disabled=true;
    try{
-   if(S&&S.isAdminName(un)){if(S.locked("@adm")){lk(S.locked("@adm"));return}const r=window.ETCDB?await ETCDB.adminLogin(un,pw):{err:"local"};if(!r.ok&&r.err==="local"){aerr(F("ورود مدیر فقط در نسخهٔ آنلاین سایت ممکن است.","Admin sign-in works on the online site only."));return}if(!r.ok&&(r.err==="bad"||r.err==="notadmin")){S.fail("@adm");r.sec=S.locked("@adm")}if(r.ok){credSave(un,pw);acctBtn();admBtn();closeAcct();welcome("admin");return}r.err==="net"?aerr(F("به سرور وصل نشد (اینترنت یا فیلترینگ). ","Could not reach the server. ")+(r.msg||"")):r.err==="db"?aerr(F("ورود انجام شد ولی جدول مدیران خوانده نشد: ","Signed in but the admins table could not be read: ")+(r.msg||"")):r.err==="rate"?aerr(F("تلاش زیاد؛ کمی بعد امتحان کنید.","Too many tries; wait a little.")):r.err==="blocked"?aerr(F("⛔ دسترسی غیرمجاز. ورود مدیر از این اینترنت موقتاً مسدود است.","⛔ Unauthorized. Admin sign-in from this network is blocked for now.")):r.sec?lk(r.sec):r.err==="notadmin"?aerr(F("⛔ دسترسی غیرمجاز.","⛔ Unauthorized.")):aerr(bad);return}
+   if(S&&S.isAdminName(un)){if(S.locked("@adm")){aerr(bad);return}const r=window.ETCDB?await ETCDB.adminLogin(un,pw):{err:"local"};if(!r.ok&&r.err==="local"){aerr(F("ورود مدیر فقط در نسخهٔ آنلاین سایت ممکن است.","Admin sign-in works on the online site only."));return}if(!r.ok&&(r.err==="bad"||r.err==="notadmin")){S.fail("@adm");r.sec=S.locked("@adm")}if(r.ok){credSave(un,pw);acctBtn();admBtn();closeAcct();welcome("admin");return}r.err==="net"?aerr(F("به سرور وصل نشد (اینترنت یا فیلترینگ). ","Could not reach the server. ")+(r.msg||"")):r.err==="db"?aerr(F("ورود انجام شد ولی جدول مدیران خوانده نشد: ","Signed in but the admins table could not be read: ")+(r.msg||"")):aerr(bad);return}
    if(S&&S.locked(un)){lk(S.locked(un));return}
    if(window.ETCDB&&ETCDB.cloud){const r=await ETCDB.userLogin(un,pw);
     if(!r.ok){if(r.err==="rate")aerr(F("تلاش زیاد؛ کمی بعد امتحان کنید.","Too many tries; wait a little."));else if(S&&S.fail(un))lk(S.locked(un));else aerr(bad);return}
@@ -1976,6 +1976,6 @@ apply();route(true);
  else if(ios)setTimeout(()=>show(fa()?"<b>نصب اپلیکیشن روی آیفون</b><small>این صفحه را در Safari باز کنید و از دکمهٔ اشتراک‌گذاری «Add to Home Screen» را بزنید.</small>":"<b>Install on iPhone</b><small>Open this page in Safari, then Share → Add to Home Screen.</small>",false),6000);
 })();
 </script>
-<script src="js/edit.js?v=1797148000"></script>
+<script src="js/edit.js?v=1797149000"></script>
 </body>
 </html>
