@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta name="etc-build" content="20261213.202406">
+<meta name="etc-build" content="20261213.203745">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EuroTurk Capital | اقامت و املاک یونان</title>
@@ -338,6 +338,12 @@ nav.m a,nav.m a span,nav.m a svg{flex:none;min-width:auto}nav.m a span{white-spa
 .lkn{font-style:normal;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:rgba(229,54,79,.12);color:#e5364f;font-size:12px;font-weight:900;display:inline-grid;place-items:center}
 .ptab2 button.on .lkn{background:rgba(255,255,255,.18);color:#fff}
 .ntul{margin:6px 0 0;padding-inline-start:18px;font-size:12.8px;line-height:1.7;opacity:.85}.ntul li::marker{color:#1f8a5b}
+/* sign-in gate */
+.gnote{display:flex;flex-direction:column;gap:4px;margin:0 0 14px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,rgba(246,211,118,.22),rgba(224,169,58,.12));border:1px solid rgba(224,169,58,.45)}.gnote b{font-size:15px;color:var(--ink,#0b1f4b)}.gnote span{font-size:13.5px;line-height:1.8;color:var(--mut)}
+.gres{position:fixed;z-index:120;inset-inline:12px;bottom:calc(14px + env(safe-area-inset-bottom));margin-inline:auto;max-width:520px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;border-radius:18px;background:#fff;box-shadow:0 18px 50px -12px rgba(11,31,75,.45);border:1px solid rgba(224,169,58,.5);animation:gresIn .45s cubic-bezier(.3,1.3,.5,1)}
+.gres .gi{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#1faa59;color:#fff;font-weight:800}.gres>div{flex:1;min-width:150px;display:flex;flex-direction:column}.gres b{color:#0b1f4b}.gres small{color:#5a6b88}.gres .btn{flex:none;margin:0}.gres .gx{position:absolute;top:6px;inset-inline-end:8px;border:0;background:none;font-size:20px;color:#8a97ad;cursor:pointer}
+@keyframes gresIn{from{transform:translateY(30px);opacity:0}}@media(max-width:900px){.gres{bottom:calc(78px + env(safe-area-inset-bottom))}.gres .btn{width:100%}}
+.gpulse{animation:gpul 1.4s ease 3}@keyframes gpul{50%{box-shadow:0 0 0 8px rgba(31,170,89,.25)}}
 /* notifications bell */
 .ntb{position:relative;display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;margin-inline-end:8px;cursor:pointer;flex:none;transition:background .2s}
 .ntb:hover{background:rgba(255,255,255,.1)}.ntb.on{background:rgba(243,194,79,.2);border-color:var(--gold,#f3c24f)}
@@ -979,10 +985,10 @@ body.cmp-in .ctray{opacity:0;pointer-events:none;transform:translateY(20px)}.ctr
 
 <div class="pm" id="pm" hidden><div class="pmbg" data-pmclose></div><div class="pmp" role="dialog" aria-modal="true" aria-labelledby="pmT"><button class="pmx" data-pmclose aria-label="close">✕</button><div id="pmC" style="display:contents"></div></div></div>
 <div class="ctray" id="ctray" hidden></div>
-<script src="data/projects.js?v=1797138000"></script>
-<script src="js/cfg.js?v=1797138000"></script>
-<script src="js/db.js?v=1797138000"></script>
-<script src="js/sec.js?v=1797138000"></script>
+<script src="data/projects.js?v=1797139000"></script>
+<script src="js/cfg.js?v=1797139000"></script>
+<script src="js/db.js?v=1797139000"></script>
+<script src="js/sec.js?v=1797139000"></script>
 <script>
 {
 const KV=window.ETCDB?ETCDB.kvCache():{};const SITE=KV.site||{};const ESC=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
@@ -1565,7 +1571,8 @@ function admBtn(){let b=document.getElementById("admB");b&&b.remove();b=null;con
  const usr=()=>{try{return localStorage.getItem("etc_sess")||""}catch(e){return""}};window.ETCDEV=dev;window.ETCVID=vid;window.ETCUA={br,os};
  if(window.ETCDB&&!(window.ETCSEC&&ETCSEC.adminOn())){try{if(!sessionStorage.getItem("etc_vlog")){sessionStorage.setItem("etc_vlog","1");ETCDB.logVisit({vid,dev,br,os,lang:navigator.language||"",ref:document.referrer?document.referrer.split("/")[2]||"":"",page:location.pathname,w:innerWidth,usr:usr()})}}catch(e){}}
  document.addEventListener("click",e=>{const a=e.target.closest('a[href*="wa.me"]');if(!a)return;let txt="";try{txt=decodeURIComponent((a.href.split("text=")[1]||""))}catch(er){}
-  window.ETCDB&&ETCDB.addLead({vid,dev,src:a.closest("#pm")?"project":a.closest("#assistant,.msgs")?"ai":"site",text:txt.slice(0,900),usr:usr()})},true)})();
+  let ph="";try{ph=fa2en((USER&&USER.phone)||"").trim()}catch(er){}
+  window.ETCDB&&ETCDB.addLead({vid,dev,src:a.closest("#pm")?"project":a.closest("#assistant,.msgs")?"ai":"site",text:(txt.slice(0,900)+(ph?"\n⟦ph:"+ph.slice(0,30)+"⟧":"")),usr:usr()})},true)})();
 const isAdm=()=>!!(window.ETCSEC&&ETCSEC.adminOn());
 const admName=()=>{try{return localStorage.getItem("etc_admname")||""}catch(e){return""}};
 function acctBtn(){try{profCheck()}catch(e){}setTimeout(()=>{try{ntLoad()}catch(e){}},400);const g=!isAdm()&&!USER,nm=isAdm()?(admName()||F("مدیر سایت","Admin")):USER?USER.name.split(" ")[0]:"",b=document.getElementById("acctBtn");b.classList.toggle("guest",g);
@@ -1598,7 +1605,7 @@ function logout(){syncAcct();window.ETCDB&&setTimeout(()=>ETCDB.userLogout(),900
 let AMODE="up";window.ETC={st:()=>({fav:FAV.length,user:USER&&USER.name,sess:ACC.sess()})};
 const UNRE=/^[a-zA-Z0-9_.]{3,20}$/;
 function form(u){const d=u||{name:"",phone:"",ctry:"both",goals:["res"],bud:400000};DRAFT={...d,goals:[...(d.goals||[])]};
- if(!u&&AMODE==="in")return `<h3 id="drwT">${F("ورود به حساب","Sign in")}</h3>
+ if(!u&&AMODE==="in")return `<h3 id="drwT">${F("ورود به حساب","Sign in")}</h3>${pendNote()}
  <div class="atabs"><button data-am="up">${F("ثبت‌نام","Sign up")}</button><button class="on" data-am="in">${F("ورود","Sign in")}</button></div>
  <label>${F("نام کاربری","Username")}<input id="lU" class="ltr" autocomplete="username" autocapitalize="off" spellcheck="false"></label>
  <label>${F("رمز عبور","Password")}<span class="pw"><input id="lP" type="password" class="ltr" autocomplete="current-password"><button type="button" class="eye" data-eye="lP" aria-label="show password" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eo"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g><path class="es" d="M4 4l16 16"/></svg></button></span></label>
@@ -1608,7 +1615,7 @@ function form(u){const d=u||{name:"",phone:"",ctry:"both",goals:["res"],bud:4000
  const pc=u?profPct():0,ini=esc(((d.name||"").trim()[0]||"؟").toUpperCase()),SEC=(ic,c,t)=>`<div class="efh"><span class="ic ${c}">${ic}</span><b>${t}</b></div>`;
  return `${u?`<div class="eph"><span class="eav">${ini}</span><div><h3 id="drwT">${F("ویرایش حساب","Edit account")}</h3><small class="ltr">@${esc(ACC.sess())}</small></div></div>
  <div class="epc"><div class="epct"><b>${pc<100?F("تکمیل پروفایل","Complete your profile"):F("پروفایل شما کامل است ✓","Your profile is complete ✓")}</b><span>${F(nf(pc)+"٪",pc+"%")}</span></div><span class="pb"><em style="width:${pc}%"></em></span>${pc<100?`<small>${F("با تکمیل پروفایل، پیشنهادها و پاسخ مشاوران دقیق‌تر و شخصی‌تر می‌شود.","A complete profile gives you more accurate suggestions and personal replies.")}</small>`:""}</div>`:`<h3 id="drwT">${F("ساخت حساب کاربری","Create your account")}</h3>`}
- ${u?"":`<div class="atabs"><button class="on" data-am="up">${F("ثبت‌نام","Sign up")}</button><button data-am="in">${F("ورود","Sign in")}</button></div>`}
+ ${pendNote()}${u?"":`<div class="atabs"><button class="on" data-am="up">${F("ثبت‌نام","Sign up")}</button><button data-am="in">${F("ورود","Sign in")}</button></div>`}
  ${u?"":`<p class="note">${F("با حساب کاربری، پروژه‌های لایک‌شده و مقایسه‌هایتان ذخیره می‌شود و هر بار وارد شوید دوباره آن‌ها را می‌بینید. پیشنهادها بر اساس علایق شما مرتب می‌شوند و پیام‌های واتساپ با نام خودتان ارسال می‌شوند.","With an account your liked projects and comparisons are kept and come back every time you sign in. Projects are ranked by your interests and WhatsApp messages introduce you by name.")}</p>`}
  ${u?`<div class="efs">${SEC("👤","y",F("اطلاعات شخصی","Personal details"))}`:`<label>${F("نام کاربری (انگلیسی، ۳ تا ۲۰ حرف)","Username (3–20 letters/numbers)")}<input id="uU" class="ltr" autocomplete="username" autocapitalize="off" spellcheck="false"></label>
  <label>${F("رمز عبور (حداقل ۸ کاراکتر، با حرف و عدد)","Password (8+ characters, letters and numbers)")}<span class="pw"><input id="uPw" type="password" class="ltr" autocomplete="new-password"><button type="button" class="eye" data-eye="uPw" aria-label="show password" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eo"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g><path class="es" d="M4 4l16 16"/></svg></button></span></label>`}
@@ -1644,7 +1651,7 @@ function bindForm(){
    S&&S.ok(un);}
    }finally{lS.disabled=false}
    const gf=[...FAV];ACC.setSess(un);loadAcct(un);if(gf.length){FAV=[...new Set([...FAV,...gf])];try{localStorage.setItem("etc_fav",JSON.stringify(FAV))}catch(e){}syncAcct()}
-   AT="sug";CAT="foru";apply();closeAcct();try{syncAcct()}catch(e){}welcome("user")};
+   AT="sug";CAT="foru";apply();if(PEND&&!hasPh()){resumePend();return}closeAcct();try{syncAcct()}catch(e){}if(PEND)setTimeout(resumePend,350);else welcome("user")};
   lS.onclick=go;document.getElementById("lP").onkeydown=e=>{if(e.key==="Enter")go()};return}
  const G=document.getElementById("uG");
  G.onclick=e=>{const b=e.target.closest(".chip");if(!b)return;const v=b.dataset.v;DRAFT.goals=DRAFT.goals.includes(v)?DRAFT.goals.filter(x=>x!==v):[...DRAFT.goals,v];b.classList.toggle("on")};
@@ -1658,14 +1665,16 @@ function bindForm(){
    if(window.ETCSEC?!ETCSEC.strong(pw):pw.length<8){aerr(F("رمز عبور حداقل ۸ کاراکتر و شامل حرف انگلیسی و عدد باشد.","Password needs 8+ characters with letters and numbers."));return}
    
    if(n.length<2){aerr(F("نام خود را بنویسید.","Please enter your name."));return}
+   if(fa2en(document.getElementById("uP").value).replace(/\D/g,"").length<8){aerr(F("شمارهٔ واتساپ را کامل وارد کنید (با کد کشور).","Enter your full WhatsApp number (with country code)."));return}
    if(window.ETCDB&&ETCDB.cloud){const b=document.getElementById("uS");b.disabled=true;const r=await ETCDB.userSignup(un,pw,n);b.disabled=false;
     if(!r.ok&&r.err==="taken"){AMODE="in";acct();setTimeout(()=>{const u=document.getElementById("lU"),p=document.getElementById("lP"),s=document.getElementById("lS");if(u&&p&&s){u.value=un;p.value=pw;s.click()}},60);return}
     if(!r.ok){aerr(r.err==="taken"?F("این نام کاربری قبلاً گرفته شده.","That username is taken."):r.err==="rate"?F("تلاش زیاد؛ کمی بعد امتحان کنید.","Too many tries; wait a little."):r.err==="weak"?F("رمز عبور ضعیف است.","Password is too weak."):F("ثبت‌نام انجام نشد. دوباره امتحان کنید.","Sign-up failed. Try again."));return}
     const a=ACC.all();a[un]={cloud:1,created:new Date().toISOString().slice(0,10)};ACC.put(a);ACC.setSess(un)}else{
    const s=window.ETCSEC?ETCSEC.salt():Math.random().toString(36).slice(2)+Date.now().toString(36),a=ACC.all();a[un]={s,it:310000,h:await phash(pw,s,310000),created:new Date().toISOString().slice(0,10)};ACC.put(a);ACC.setSess(un)}}
   else if(n.length<2){aerr(F("نام خود را بنویسید.","Please enter your name."));return}
+  else if(PEND&&fa2en(document.getElementById("uP").value).replace(/\D/g,"").length<8){aerr(F("شمارهٔ واتساپ را کامل وارد کنید (با کد کشور).","Enter your full WhatsApp number (with country code)."));return}
   USER={...DRAFT,name:n,g:gv||(USER&&USER.g)||"",phone:document.getElementById("uP").value.trim(),bud:+document.getElementById("uB").value,since:USER?.since||new Date().toISOString().slice(0,10)};
-  try{localStorage.setItem("etc_user",JSON.stringify(USER))}catch(e){}syncAcct();if(isNew){CAT="foru";setTimeout(()=>welcome("new"),450)}AT="sug";apply();if(isNew)closeAcct()};
+  try{localStorage.setItem("etc_user",JSON.stringify(USER))}catch(e){}syncAcct();if(isNew){CAT="foru";if(!PEND)setTimeout(()=>welcome("new"),450)}AT="sug";apply();if(isNew)closeAcct();if(PEND)setTimeout(resumePend,350)};
  {const o=document.getElementById("uO");if(o)o.onclick=logout}
  document.querySelectorAll("#uSx .chip").forEach(b=>b.onclick=e=>{e.preventDefault();document.querySelectorAll("#uSx .chip").forEach(x=>{const on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-checked",on)})});
  const x=document.getElementById("uX");if(x)x.onclick=()=>{window.ETCDB&&ETCDB.userDelete();const u=ACC.sess(),a=ACC.all();delete a[u];ACC.put(a);ACC.setSess("");USER=null;FAV=[];sel=[];try{["etc_user","etc_fav","etc_cmp"].forEach(k=>localStorage.removeItem(k))}catch(e){}CAT="all";AMODE="up";apply()}}
@@ -1677,9 +1686,9 @@ function acct(){try{profCheck()}catch(e){}const el=document.getElementById("drwC
  const goalsT=(USER.goals||[]).map(g=>GOALS.find(x=>x[0]===g)?.[1][L==="fa"?0:1]).filter(Boolean).join("، ");
  const body=AT==="fav"?(liked.length?liked.map(p=>mini(p,"fav")).join(""):`<p class="note">${F("هنوز پروژه‌ای لایک نکرده‌اید. روی ♡ کارت‌ها بزنید.","No liked projects yet. Tap ♡ on a card.")}</p>`)
     :(sug.length?sug.map(p=>`<div class="mini">${p.img?`<img src="${p.img}" alt="">`:"<span></span>"}<div><b>${esc(tx(p.name))}</b><small>${p.code} · ${money(p.min,p.cur)} · ${F("امتیاز تناسب","match")} ${nf(score(p))}/۸</small></div><a href="#greece" data-close>›</a></div>`).join(""):`<p class="note">${F("فعلاً پروژه‌ای با علایق شما جور نیست. بودجه یا کشور را تغییر دهید.","No project matches your interests yet. Try another budget or country.")}</p>`);
- const msg=F(`مشخصات من:\nهدف: ${goalsT}\nبودجه: ${BUD.find(b=>b[0]===+USER.bud)[1][0]}\nلایک‌شده‌ها: ${liked.map(p=>p.code).join("، ")||"-"}`,`My profile:\nGoals: ${goalsT}\nBudget: ${BUD.find(b=>b[0]===+USER.bud)[1][1]}\nLiked: ${liked.map(p=>p.code).join(", ")||"-"}`);
+ const msg=F(`مشخصات من:\nهدف: ${goalsT}\nبودجه: ${(BUD.find(b=>b[0]===+USER.bud)||[0,["-","-"]])[1][0]}\nلایک‌شده‌ها: ${liked.map(p=>p.code).join("، ")||"-"}`,`My profile:\nGoals: ${goalsT}\nBudget: ${(BUD.find(b=>b[0]===+USER.bud)||[0,["-","-"]])[1][1]}\nLiked: ${liked.map(p=>p.code).join(", ")||"-"}`);
  el.innerHTML=`<h3 id="drwT">${F("حساب من","My account")}</h3>
- <div class="hello"><button class="aoutT" id="aOut2" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>${F("خروج","Sign out")}</button><b>${esc(USER.name)}</b> <small class="ltr">@${esc(ACC.sess())}</small><br><small class="ltr">${esc(USER.phone||"")}</small><br><small>${esc(goalsT)} · ${BUD.find(b=>b[0]===+USER.bud)[1][L==="fa"?0:1]}</small>${profPct()<100?`<button type="button" class="gnudge" data-at="edit"><span>${F("تکمیل پروفایل","Complete your profile")} · ${F(nf(profPct())+"٪",profPct()+"%")}</span><s><em style="width:${profPct()}%"></em></s></button>`:""}</div>
+ <div class="hello"><button class="aoutT" id="aOut2" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>${F("خروج","Sign out")}</button><b>${esc(USER.name)}</b> <small class="ltr">@${esc(ACC.sess())}</small><br><small class="ltr">${esc(USER.phone||"")}</small><br><small>${esc(goalsT)} · ${(BUD.find(b=>b[0]===+USER.bud)||[0,["-","-"]])[1][L==="fa"?0:1]}</small>${profPct()<100?`<button type="button" class="gnudge" data-at="edit"><span>${F("تکمیل پروفایل","Complete your profile")} · ${F(nf(profPct())+"٪",profPct()+"%")}</span><s><em style="width:${profPct()}%"></em></s></button>`:""}</div>
  <div class="ptab2"><button data-at="sug" class="${AT==="sug"?"on":""}">${F("برای شما","For you")} (${nf(sug.length)})</button><button data-at="fav" class="lkt ${AT==="fav"?"on":""}"><svg class="hrt ${liked.length?"hf":""}" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.7 3.7 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.3 0 5.5 3.2 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg><span>${F("لایک‌ها","Likes")}</span><i class="lkn">${nf(liked.length)}</i></button><button data-at="edit">${F("ویرایش","Edit")}</button></div>
  ${body}
  ${liked.length>1?`<button class="btn" id="aCmp">${F("مقایسهٔ لایک‌شده‌ها","Compare liked projects")}</button>`:""}
@@ -1742,7 +1751,8 @@ function support(){const el=document.querySelector("#support .w");if(!el)return;
  let TM="tk";const pL=document.getElementById("tkP").closest("label"),tb=document.getElementById("tkB"),th=document.getElementById("tkH");
  const setTM=v=>{TM=v;document.querySelectorAll("[data-tm]").forEach(b=>{const on=b.dataset.tm===v;b.classList.toggle("on",on);b.setAttribute("aria-checked",on)});pL.hidden=v==="wa"||!!pL.dataset.me;tb.classList.toggle("bwa",v==="wa");tb.textContent=v==="wa"?F("ادامه در واتساپ","Continue in WhatsApp"):F("ارسال تیکت","Send ticket");th.textContent=v==="wa"?F("پیامتان آماده در واتساپ باز می‌شود؛ فقط «ارسال» را بزنید.","Your message opens ready in WhatsApp; just press Send."):F("تیکت در پنل کارشناسان ثبت می‌شود و پاسخ را در واتساپ برایتان می‌فرستند.","Your ticket goes to our advisors, who reply on WhatsApp.");document.getElementById("tkE").textContent=""};
  document.querySelectorAll("[data-tm]").forEach(b=>b.onclick=()=>setTM(b.dataset.tm));
- document.getElementById("tkF").onsubmit=async e=>{e.preventDefault();const n=document.getElementById("tkN").value.trim(),ph=document.getElementById("tkP").value.trim(),msg=document.getElementById("tkM").value.trim(),er=document.getElementById("tkE");
+ document.getElementById("tkF").onsubmit=async e=>{e.preventDefault();
+  if(needAcct({kind:"ticket",tm:TM,msg:document.getElementById("tkM").value,sub:sS.value,pc:(document.getElementById("tkC")||{}).value||""}))return;const n=document.getElementById("tkN").value.trim(),ph=document.getElementById("tkP").value.trim(),msg=document.getElementById("tkM").value.trim(),er=document.getElementById("tkE");
   if(TM==="wa"){if(msg.length<3){er.textContent=F("لطفاً متن پیام را بنویسید.","Please write your message.");return}
    const sub=TSUB.find(s=>s[0]===sS.value),pc=sS.value==="proj"?document.getElementById("tkC").value.trim():"";
    const nn=UN()?"":n;const txt=(L==="fa"?`${UN()?"":"سلام"+(nn?"، "+nn+" هستم":"")+".\n"}موضوع: ${sub[1]}${pc?" ("+pc+")":""}\n${msg}`:`${UN()?"":"Hi"+(nn?", this is "+nn:"")+".\n"}Subject: ${sub[2]}${pc?" ("+pc+")":""}\n${msg}`);
@@ -1782,7 +1792,7 @@ function ntItems(){const it=[],adm=isAdm();
   else it.push({id:"upd:"+V.v,sec:"adm",ic:"🚀",c:"g",t:F("سایت به‌روزرسانی شد ✓","Site updated ✓"),x:"",ul:li.slice(0,6),at:V.t});}
  if(adm&&NTAD){const a=NTAD,P=x=>window.ETCDB&&ETCDB.can?ETCDB.can(x):true;
   if(a.tk&&a.tk.length)it.push({id:"a:tk:"+a.tk[0].id,sec:"adm",ic:"🎫",c:"r",t:F(`${nf(a.tk.length)} تیکت جدید`,`${a.tk.length} new ticket${a.tk.length>1?"s":""}`),x:a.tk.slice(0,2).map(l=>{const o=LJ2(l.text)||{};return `${o.n||F("بازدیدکننده","Visitor")}: ${o.sub||""}`}).join(" · "),at:a.tk[0].t,go:"admin.html#leads",gl:F("پاسخ به تیکت‌ها","Answer tickets")});
-  if(a.rq&&a.rq.length)it.push({id:"a:rq:"+a.rq[0].id,sec:"adm",ic:"💬",c:"b",t:F(`${nf(a.rq.length)} درخواست جدید`,`${a.rq.length} new request${a.rq.length>1?"s":""}`),x:String(a.rq[0].text||"").slice(0,90),at:a.rq[0].t,go:"admin.html#leads",gl:F("دیدن درخواست‌ها","View requests")});
+  if(a.rq&&a.rq.length)it.push({id:"a:rq:"+a.rq[0].id,sec:"adm",ic:"💬",c:"b",t:F(`${nf(a.rq.length)} درخواست جدید`,`${a.rq.length} new request${a.rq.length>1?"s":""}`),x:String(a.rq[0].text||"").replace(/\n?⟦ph:[^⟧]*⟧/,"").slice(0,90),at:a.rq[0].t,go:"admin.html#leads",gl:F("دیدن درخواست‌ها","View requests")});
   if(a.rv&&a.rv.length)it.push({id:"a:rv:"+a.rv[0].id,sec:"adm",ic:"⭐",c:"y",t:F(`${nf(a.rv.length)} نظر منتظر تأیید`,`${a.rv.length} review${a.rv.length>1?"s":""} awaiting approval`),x:String(a.rv[0].text||"").slice(0,90),at:a.rv[0].t,go:"admin.html#comments",gl:F("بررسی نظرها","Review now")});
   if(a.us&&a.us.length)it.push({id:"a:us:"+a.us[0].id,sec:"adm",ic:"🧑",c:"g",t:F(`${nf(a.us.length)} کاربر تازه در ۷ روز اخیر`,`${a.us.length} new user${a.us.length>1?"s":""} this week`),x:a.us.slice(0,3).map(u=>"@"+u.username).join("، "),at:a.us[0].created_at,go:"admin.html#users",gl:F("دیدن کاربران","View users")});
  }
@@ -1817,6 +1827,30 @@ async function ntLoad(){if(!ntBusy&&isAdm()&&!(window.ETCDB&&ETCDB.cloud)){try{N
  ntBusy=false;ntBadge();if(NTOPEN)ntDraw()}
 setTimeout(ntLoad,1500);setInterval(()=>{if(!document.hidden)ntLoad()},90000);setInterval(ntBadge,4000);
 /* ===== welcome card after sign-in ===== */
+/* ===== sign-in gate for requests (Ayda: no request without an account + phone) ===== */
+let PEND=null;
+const hasPh=()=>!!(USER&&fa2en(USER.phone||"").replace(/\D/g,"").length>=8);
+const gateOK=()=>{try{if(window.ETCSEC&&ETCSEC.adminOn())return true}catch(e){}return !!(ACC.sess()&&USER&&hasPh())};
+function needAcct(act){if(gateOK())return false;
+ PEND={hash:location.hash||"#top",y:scrollY,...act};
+ if(ACC.sess()&&USER){AT="edit"}else AMODE="up";
+ openAcct();setTimeout(()=>{const i=document.getElementById(ACC.sess()&&USER?"uP":"uU");i&&i.focus({preventScroll:true})},450);return true}
+function pendNote(){if(!PEND)return"";const ed=!!(ACC.sess()&&USER);
+ return `<div class="gnote"><b>${ed?F("فقط یک قدم مانده","Just one step left"):F("برای ارسال درخواست، اول وارد شوید","Sign in to send your request")}</b><span>${ed?F("شمارهٔ واتساپ خود را وارد و ذخیره کنید تا کارشناس بتواند به شما پاسخ دهد. بعد مستقیم به همان صفحه برمی‌گردید.","Add and save your WhatsApp number so an advisor can reply. You'll go straight back to where you were."):F("ساخت حساب کمتر از یک دقیقه طول می‌کشد. شمارهٔ واتساپ را وارد کنید تا کارشناس به شما پاسخ دهد. بعد از ثبت‌نام، مستقیم به همان صفحه برمی‌گردید تا درخواستتان را بفرستید.","It takes under a minute. Add your WhatsApp number so an advisor can reply. After signing up you'll go straight back to send your request.")}</span></div>`}
+function resumePend(){if(!PEND||!ACC.sess())return;
+ if(!hasPh()){AT="edit";const dw=document.getElementById("drw");if(dw.hidden||dw.classList.contains("out"))openAcct();else acct();setTimeout(()=>aerr(F("لطفاً شمارهٔ واتساپ را وارد کنید تا درخواستتان ارسال شود.","Please add your WhatsApp number to send your request.")),120);return}
+ const pd=PEND;PEND=null;closeAcct();
+ if((location.hash||"#top")!==pd.hash)location.hash=pd.hash;
+ setTimeout(()=>{
+  if(pd.kind==="ticket"){const f=document.getElementById("tkF");if(f){if(pd.tm){const b=document.querySelector(`[data-tm="${pd.tm}"]`);b&&b.click()}const m=document.getElementById("tkM");if(m&&pd.msg)m.value=pd.msg;const sS=document.getElementById("tkS");if(sS&&pd.sub){sS.value=pd.sub;sS.onchange&&sS.onchange()}const c=document.getElementById("tkC");if(c&&pd.pc)c.value=pd.pc;f.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>{const b=document.getElementById("tkB");b&&(b.classList.add("gpulse"),b.focus({preventScroll:true}))},700)}return}
+  scrollTo({top:pd.y,behavior:"smooth"});
+  let txt="";try{txt=decodeURIComponent((pd.href.split("text=")[1]||"").replace(/\+/g," "))}catch(e){}
+  const href=txt?waLink(txt.replace(/^سلام،?\s*/,"").replace(/^Hi,?\s*/i,"")):pd.href;
+  document.querySelectorAll(".gres").forEach(x=>x.remove());const d=document.createElement("div");d.className="gres";d.setAttribute("role","dialog");
+  d.innerHTML=`<span class="gi">✓</span><div><b>${F("حساب شما آماده است","Your account is ready")}</b><small>${F("حالا درخواستتان را در واتساپ بفرستید.","Now send your request on WhatsApp.")}</small></div><a class="btn bwa" href="${esc(href)}" target="_blank" rel="noopener">${F("ارسال درخواست در واتساپ","Send on WhatsApp")}</a><button class="gx" aria-label="close">×</button>`;
+  document.body.appendChild(d);d.querySelector(".gx").onclick=()=>d.remove();d.querySelector("a").addEventListener("click",()=>setTimeout(()=>d.remove(),300))},450)}
+addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(!a||a.closest(".gres"))return;
+ if(!gateOK()){e.preventDefault();e.stopImmediatePropagation();needAcct({kind:"wa",href:a.href})}},true);
 function welcome(kind){document.querySelectorAll(".wlc").forEach(x=>x.remove());
  const hr=new Date().getHours(),fa=L==="fa";
  const greet=hr<5?F("شب بخیر","Good evening"):hr<12?F("صبح بخیر","Good morning"):hr<17?F("ظهر بخیر","Good afternoon"):hr<20?F("عصر بخیر","Good evening"):F("شب بخیر","Good evening");
@@ -1906,6 +1940,6 @@ apply();route(true);
  else if(ios)setTimeout(()=>show(fa()?"<b>نصب اپلیکیشن روی آیفون</b><small>این صفحه را در Safari باز کنید و از دکمهٔ اشتراک‌گذاری «Add to Home Screen» را بزنید.</small>":"<b>Install on iPhone</b><small>Open this page in Safari, then Share → Add to Home Screen.</small>",false),6000);
 })();
 </script>
-<script src="js/edit.js?v=1797138000"></script>
+<script src="js/edit.js?v=1797139000"></script>
 </body>
 </html>
