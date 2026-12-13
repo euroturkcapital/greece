@@ -168,6 +168,13 @@ tr:hover td{background:rgba(243,194,79,.05)}
 #mp:has(.perms){max-width:760px}
 .pw{display:flex;align-items:center;gap:6px}.pw input{flex:1}.eye{min-width:44px;min-height:44px;border:1px solid rgba(255,255,255,.15);border-radius:10px;background:rgba(255,255,255,.06);cursor:pointer;--mut:#9fb2d0;--ink:#fff}.eye{display:inline-grid;place-items:center;color:var(--mut,#6b7a99);transition:color .25s,background .25s,transform .2s}.eye:hover{color:var(--ink,#0b1f4b)}.eye:active{transform:scale(.92)}.eye .es{stroke-dasharray:23;stroke-dashoffset:0;transition:stroke-dashoffset .35s cubic-bezier(.4,1.4,.5,1)}.eye.on .es{stroke-dashoffset:23}.eye.on{color:#c99a2e}.eye .eo{transform-origin:12px 12px}.eye.blink .eo{animation:eblink .35s ease}@keyframes eblink{40%{transform:scaleY(.1)}}
 .rsync{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:14px;margin:0 0 10px}.rsync .ok{color:#1f8a4c;font-weight:700}.rsync .mid{color:#b06f0c;font-weight:700}.rsync details{font-size:13px}.rsync summary{cursor:pointer;color:var(--mut,#667)}.rsync details p{margin:4px 0;max-width:720px}
+.ltabs button.nw{box-shadow:0 0 0 2px #e0a93a inset}.inb .inote{color:var(--mut);max-width:820px}.icards{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));margin:12px 0}
+.icard{display:grid;grid-template-columns:auto 120px 1fr;gap:12px;align-items:start;background:var(--card,#132048);border:1px solid var(--line,#24335f);border-radius:16px;padding:12px;border-inline-start:6px solid #c47f12}
+.icard.ok{border-inline-start-color:#1f8a4c}.icard.bad{border-inline-start-color:#c4373f}.icard img,.icard .noimg{width:120px;height:90px;object-fit:cover;border-radius:10px;background:#0002;display:grid;place-items:center;font-size:13px;color:var(--mut)}
+.icard .ick input{width:20px;height:20px}.icard .it1{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.icard .pill{font-size:12px;padding:2px 8px;border-radius:99px;background:#c47f1233;color:#ffc65c}.icard .pill.ok{background:#1f8a4c33;color:#6fdc9a}.icard .pill.bad{background:#c4373f33;color:#ff8a8f}
+.icard ul{margin:8px 0;padding-inline-start:16px;font-size:13px}.icard li.bad{color:#ff8a8f}.icard li.mid{color:#ffc65c}.icard li span{display:block;color:var(--mut)}.icard .okl{color:#6fdc9a;margin:8px 0}.icard .tools{display:flex;gap:6px;flex-wrap:wrap}
+.ign{margin-top:12px}.ign .chip{display:inline-flex;gap:6px;align-items:center;margin:4px;padding:4px 8px;border:1px solid var(--line,#24335f);border-radius:99px}
+@media(max-width:600px){.icard{grid-template-columns:auto 1fr}.icard img,.icard .noimg{grid-column:2;width:100%;height:140px}.icard .ib{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -179,6 +186,6 @@ tr:hover td{background:rgba(243,194,79,.05)}
 <script src="js/db.js?v=1797150000"></script>
 <script src="js/sec.js?v=1797131000"></script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.scroll td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const t=c.closest('table');c.dataset.l=t&&t.rows[0].cells[i]?t.rows[0].cells[i].textContent:''}}).observe(document,{childList:true,subtree:true})</script>
-<script src="js/admin.js?v=1797152000"></script>
+<script src="js/admin.js?v=1797154000"></script>
 </body>
 </html>

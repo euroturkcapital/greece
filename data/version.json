@@ -1,21 +1,35 @@
 {
- "v": "20261213.231149",
- "t": "2026-12-13T23:11:49+00:00",
+ "v": "20261213.233259",
+ "t": "2026-12-13T23:32:59+00:00",
  "fa": [
-  "قوانین کامل/کم‌اطلاعات/مشکل‌دار یکی شد (پنل و گزارش کارفرما)",
-  "۴ پروژهٔ بی‌عکس هم در پنل دیده می‌شوند",
-  "روشن/خاموش گروهی پروژه‌ها",
-  "جزئیات مشکلات قرمز و موارد درست سبز",
-  "انتخاب عکس از Google Drive یا لینک"
+  "لیست «🆕 تازه‌ها»: بررسی پروژه‌های جدید و افزودن با تأیید",
+  "چک عکس تکراری پروژه‌های جدید",
+  "افزودن مستقیم پوشه از Google Drive (بعد از وارد کردن کلیدها)",
+  "فهرست IPهای مسدود برای ادمین‌های با دسترسی کامل"
  ],
  "en": [
-  "One shared health rulebook for panel and client report",
-  "4 photo-less projects now listed in panel",
-  "Bulk on/off",
-  "Red/green health detail",
-  "Drive/link photo import"
+  "New-projects inbox with approval",
+  "Duplicate photo check for new projects",
+  "Direct add from Google Drive folders (after keys)",
+  "IP block list for full-access admins"
  ],
  "log": [
+  {
+   "v": "20261213.233259",
+   "t": "2026-12-13T23:32:59+00:00",
+   "fa": [
+    "لیست «🆕 تازه‌ها»: بررسی پروژه‌های جدید و افزودن با تأیید",
+    "چک عکس تکراری پروژه‌های جدید",
+    "افزودن مستقیم پوشه از Google Drive (بعد از وارد کردن کلیدها)",
+    "فهرست IPهای مسدود برای ادمین‌های با دسترسی کامل"
+   ],
+   "en": [
+    "New-projects inbox with approval",
+    "Duplicate photo check for new projects",
+    "Direct add from Google Drive folders (after keys)",
+    "IP block list for full-access admins"
+   ]
+  },
   {
    "v": "20261213.231149",
    "t": "2026-12-13T23:11:49+00:00",
@@ -126,16 +140,6 @@
    ],
    "en": [
     "GR-100, GR-101 and GR-102 are back with their own project photos"
-   ]
-  },
-  {
-   "v": "20261213.215539",
-   "t": "2026-12-13T21:55:39+00:00",
-   "fa": [
-    "پروژه‌های GR-100، GR-101 و GR-102 تا رسیدن عکس درست از کارفرما مخفی شدند"
-   ],
-   "en": [
-    "GR-100, GR-101 and GR-102 hidden until correct photos arrive"
    ]
   }
  ]

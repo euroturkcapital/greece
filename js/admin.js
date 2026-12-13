@@ -20,7 +20,7 @@ const site=()=>KV.site||{};
 const IMG=x=>/^(https?:|data:)/.test(x)?x:"img/p/"+x;
 function projects(){const o=pov(),del=new Set(o.del||[]),hide=new Set(o.hide||[]),show=new Set(o.show||[]),HR=window.GRD_HID||{};
  const on=d=>!hide.has(d.code)&&(!HR[d.code]||show.has(d.code));
- return BASE.map(d=>({...d,...(o.edit&&o.edit[d.code]||{}),_st:del.has(d.code)?"del":o.edit&&o.edit[d.code]?"edit":"",_on:on(d),_why:HR[d.code]||""})).concat((o.add||[]).map(d=>({...d,_st:del.has(d.code)?"del":"new",_on:on(d)})))}
+ return BASE.map(d=>({...d,...(o.edit&&o.edit[d.code]||{}),_st:del.has(d.code)?"del":o.edit&&o.edit[d.code]?"edit":"",_on:on(d),_why:HR[d.code]||""})).concat((o.add||[]).map(d=>({...d,_st:del.has(d.code)?"del":"new",_on:on(d),_why:d.flag||""})))}
 async function setOn(codes,v){const o=pov(),HR=window.GRD_HID||{},hide=new Set(o.hide||[]),show=new Set(o.show||[]);
  codes.forEach(c=>{if(v){hide.delete(c);if(HR[c])show.add(c)}else{hide.add(c);show.delete(c)}});
  o.hide=[...hide];o.show=[...show];return saveKV("pov",o)}
@@ -229,7 +229,8 @@ V.projects=m=>{const f=Q.pf||(Q.pf={tab:"site",reg:"all",st:"all",sort:"code",gr
  
  const H=p=>p._h||(p._h=health(p));
  const live=all.filter(p=>p._st!=="del");
- const T=[["site","روشن (روی سایت)",live.filter(p=>p._on)],["off","خاموش (مخفی)",live.filter(p=>!p._on)],["ok","✓ کامل",live.filter(p=>H(p).k==="ok")],["mid","⚠ کم‌اطلاعات",live.filter(p=>H(p).k==="mid")],["bad","⛔ مشکل‌دار",live.filter(p=>H(p).k==="bad")],["edit","ویرایش‌شده / جدید",all.filter(p=>p._st==="edit"||p._st==="new")],["del","حذف‌شده",all.filter(p=>p._st==="del")]];
+ const INB=(pov().inbox||[]).map(d=>({...d,_why:d.flag||""}));
+ const T=[["inbox","🆕 تازه‌ها",INB],["site","روشن (روی سایت)",live.filter(p=>p._on)],["off","خاموش (مخفی)",live.filter(p=>!p._on)],["ok","✓ کامل",live.filter(p=>H(p).k==="ok")],["mid","⚠ کم‌اطلاعات",live.filter(p=>H(p).k==="mid")],["bad","⛔ مشکل‌دار",live.filter(p=>H(p).k==="bad")],["edit","ویرایش‌شده / جدید",all.filter(p=>p._st==="edit"||p._st==="new")],["del","حذف‌شده",all.filter(p=>p._st==="del")]];
  const cur=(T.find(t=>t[0]===f.tab)||T[0])[2];
  const SO={code:["کد (۰۰۱ ← ۱۱۳)",(a,b)=>a.code.localeCompare(b.code)],codeD:["کد (۱۱۳ ← ۰۰۱)",(a,b)=>b.code.localeCompare(a.code)],pa:["ارزان‌ترین",(a,b)=>(a.min||9e9)-(b.min||9e9)],pd:["گران‌ترین",(a,b)=>(b.min||0)-(a.min||0)],av:["بیشترین واحد موجود",(a,b)=>((b.u||[]).filter(u=>u[4]==="av").length)-((a.u||[]).filter(u=>u[4]==="av").length)]};
  const ISS=[...new Set(cur.flatMap(p=>[...H(p).big,...H(p).small].map(x=>x.t)))];if(f.iss&&!ISS.includes(f.iss))f.iss="";
@@ -245,11 +246,14 @@ V.projects=m=>{const f=Q.pf||(Q.pf={tab:"site",reg:"all",st:"all",sort:"code",gr
  <td>${p._st==="del"?`<span class="pill new">حذف‌شده</span>`:p._st==="new"?`<span class="pill ok">جدید</span>`:p._st==="edit"?`<span class="pill wait">ویرایش‌شده</span>`:`<button class="hbtn ${H(p).k}" data-ph="${E(p.code)}">${H(p).k==="ok"?"✓ کامل":H(p).k==="bad"?"⛔ "+nf(H(p).big.length+H(p).small.length)+" مشکل":"⚠ "+nf(H(p).small.length)+" کمبود"}</button>`}</td>
  <td>${p._st==="del"?`<button class="btn s" data-pr="${E(p.code)}">بازگرداندن</button>`:`<button class="btn s g" data-pe="${E(p.code)}">ویرایش</button> <button class="btn s r" data-px="${E(p.code)}">حذف</button>`}</td></tr>`;
  const body=f.grp?regs.concat(["_"]).map(k=>{const g=rows.filter(p=>k==="_"?!RG[p.reg]:p.reg===k);return g.length?`<tr class="grp"><td colspan="12"><b>${k==="_"?"بدون منطقه":RG[k]}</b> · ${nf(g.length)} پروژه</td></tr>`+g.map(p=>row(p)+det(p)).join(""):""}).join(""):rows.map(p=>row(p)+det(p)).join("");
- m.innerHTML=head("پروژه‌ها",`<button class="btn g" id="padd">＋ افزودن پروژه</button>`)+
+ const HB=`<button class="btn" id="pscan">🔎 بررسی پروژه‌های جدید Drive</button><button class="btn" id="pdrv">📁 افزودن مستقیم از Google Drive</button><button class="btn g" id="padd">＋ افزودن پروژه</button>`;
+ const TABS=`<div class="ltabs">${T.map(t=>`<button data-ptab="${t[0]}" class="${f.tab===t[0]?"on":""}${t[0]==="inbox"&&t[2].length?" nw":""}">${t[1]}<b>${nf(t[2].length)}</b></button>`).join("")}</div>`;
+ if(f.tab==="inbox")return INBOX(m,INB,H,HB,TABS,f);
+ m.innerHTML=head("پروژه‌ها",HB)+
  `<div class="rsync">${(()=>{const S=window.ETC_STATUS;if(!S)return "";const c={ok:0,mid:0,bad:0};live.forEach(p=>c[H(p).k]++);const df=live.filter(p=>S.k[p.code]&&S.k[p.code]!==H(p).k).map(p=>p.code).concat(live.filter(p=>!S.k[p.code]).map(p=>p.code+" (جدید)"));const same=!df.length&&c.ok===S.count.ok&&c.mid===S.count.mid&&c.bad===S.count.bad;
  return same?`<span class="ok">✓ با گزارش کارفرما یکی است (کامل ${nf(c.ok)} · کم‌اطلاعات ${nf(c.mid)} · مشکل‌دار ${nf(c.bad)})</span>`:`<span class="mid">⚠ ${nf(df.length)} پروژه با گزارش کارفرما فرق دارد، به‌خاطر ویرایش‌های پنل: ${E(df.slice(0,8).join("، "))}${df.length>8?" و …":""}. گزارش در به‌روزرسانی بعدی درست می‌شود.</span>`})()}
  <details><summary>قانون دسته‌بندی</summary>${window.ETC_RULES.DEFINE.map(d=>`<p><b>${d[1]}:</b> ${E(d[2])}</p>`).join("")}</details></div>
- <div class="ltabs">${T.map(t=>`<button data-ptab="${t[0]}" class="${f.tab===t[0]?"on":""}">${t[1]}<b>${nf(t[2].length)}</b></button>`).join("")}</div>
+ ${TABS}
  <div class="pfil"><input id="pq" placeholder="جستجو: کد (مثلاً 081)، نام یا منطقه…" value="${E(Q.p||"")}">
  <select id="pfr">${o("all","همهٔ مناطق",f.reg)}${regs.map(k=>o(k,RG[k],f.reg)).join("")}</select>
  <select id="pfs">${o("all","آماده و در حال ساخت",f.st)}${o("ready","فقط آمادهٔ تحویل",f.st)}${o("build","فقط در حال ساخت",f.st)}</select>
@@ -271,7 +275,8 @@ V.projects=m=>{const f=Q.pf||(Q.pf={tab:"site",reg:"all",st:"all",sort:"code",gr
  m.querySelectorAll("[data-ptab]").forEach(b=>b.onclick=()=>{f.tab=b.dataset.ptab;rer()});
  m.querySelector("#pfr").onchange=e=>{f.reg=e.target.value;rer()};m.querySelector("#pfs").onchange=e=>{f.st=e.target.value;rer()};m.querySelector("#pfo").onchange=e=>{f.sort=e.target.value;rer()};m.querySelector("#pfg").onchange=e=>{f.grp=e.target.checked;rer()};{const fi=m.querySelector("#pfi");if(fi)fi.onchange=e=>{f.iss=e.target.value;rer()}}
  m.querySelector("#pq").oninput=e=>{Q.p=e.target.value;clearTimeout(V._t);V._t=setTimeout(()=>{rer();const i=m.querySelector("#pq");i.focus();i.setSelectionRange(i.value.length,i.value.length)},250)};
- m.querySelector("#padd").onclick=()=>{const used=new Set(projects().map(p=>p.code));let n=114;while(used.has("GR-"+String(n).padStart(3,"0")))n++;
+ bindScan(m);
+ m.querySelector("#padd").onclick=()=>{const used=new Set(projects().map(p=>p.code).concat((pov().inbox||[]).map(p=>p.code),pov().ignore||[]));let n=114;while(used.has("GR-"+String(n).padStart(3,"0")))n++;
   editP({code:"GR-"+String(n).padStart(3,"0"),fa:"",en:"Apartments",area:"",areaEn:"",reg:"south",del:"",delEn:"",stage:"build",gv:{t:"verify",l:"گلدن ویزا: در حال بررسی",x:"",s:"",m:null},facts:[],desc:[],min:0,max:0,beds:[],nAv:0,img:[],u:[],goals:["invest"]},true)};
  m.querySelectorAll("[data-pe]").forEach(b=>b.onclick=()=>editP(projects().find(p=>p.code===b.dataset.pe),false));
  m.querySelectorAll("[data-px]").forEach(b=>b.onclick=()=>ask(`پروژهٔ ${b.dataset.px} از سایت حذف شود؟ (بعداً قابل بازگرداندن است)`,async()=>{const o=pov();o.del=[...new Set([...(o.del||[]),b.dataset.px])];await saveKV("pov",o);render()}));
@@ -325,13 +330,102 @@ function editP(p,isNew){p=JSON.parse(JSON.stringify(p));let imgs=[...(p.img||[])
   if(BASE.some(b=>b.code===code))o.edit[code]=rec;else{o.add=o.add.filter(x=>x.code!==code);o.add.push(rec)}
   if(JSON.stringify(o).length>4.5e6&&!DB.cloud){toast("حافظهٔ پیش‌نمایش پر است؛ عکس‌های کمتری اضافه کنید");return}
   if(await saveKV("pov",o)){closeM();const h=health({...rec,code});setTimeout(()=>toast(`${code} ذخیره شد · بررسی خودکار: ${h.k==="ok"?"✓ کامل است":h.k==="bad"?"⛔ "+h.big.map(x=>x.t).join("، "):"⚠ "+nf(h.small.length)+" کمبود (در فهرست پروژه‌ها جزئیات و پیشنهاد اصلاح را ببینید)"}`),900);render()}}}
+/* ---------- «تازه‌ها»: new projects found in Drive / the app, waiting for approval ---------- */
+const DRIVE_DB="10xoh1lPRNw5wVuIaE4NMkN6W6Gv46u_C";
+const APPU=()=>location.origin+"/app/";
+const REN={south:"South Athens",center:"Central Athens",riviera:"Athens Riviera",north:"North Athens",piraeus:"Piraeus",west:"West Athens",east:"East Attica",thess:"Thessaloniki",other:"Greece"};
+/* contacts must never reach the site: strip phones, emails, links */
+const clean=t=>String(t==null?"":t).replace(/https?:\/\/\S+|www\.\S+/gi,"").replace(/[\w.+-]+@[\w-]+\.[\w.]+/g,"").replace(/(\+?[\d۰-۹][\d۰-۹\s()-]{7,}[\d۰-۹])/g,"").replace(/\s{2,}/g," ").trim();
+function enName(fa){const w=[];[["ویلا","Villas"],["مزونت","Maisonettes"],["پنت‌هاوس","Penthouse"],["لافت","Lofts"],["دوبلکس","Duplexes"],["استودیو","Studios"]].forEach(([k,v])=>{if(fa.includes(k))w.push(v)});if(!w.length||/آپارتمان/.test(fa))w.push("Apartments");return (/لوکس/.test(fa)?"Luxury ":/نوساز/.test(fa)?"New ":"")+w.slice(0,2).join(" & ")}
+function fromApp(p){const gv=p.gv||{},reg=p.region||"other";
+ return {code:p.code,fa:clean(p.name)||("پروژهٔ "+p.code),en:enName(p.name||""),area:clean(p.areaFa||p.area||""),areaEn:REN[reg]||"Greece",reg,del:p.delivery||"",delEn:"",stage:p.stage||"",
+  gv:{t:gv.tier||"verify",l:gv.label||"گلدن ویزا: در حال بررسی",x:clean(gv.text),s:clean(gv.small),m:gv.min||null},
+  facts:(p.facts||[]).filter(f=>f&&f.length===2).map(f=>[clean(f[0]),clean(f[1])]),desc:(p.desc||[]).filter(d=>d&&d.length===2).map(d=>[clean(d[0]),clean(d[1])]),
+  min:p.min||0,max:p.max||0,beds:p.beds||[],nAv:p.nAv||0,img:(p.img||[]).map(x=>/^https?:/.test(x)?x:APPU()+x),
+  u:(p.units||[]).map(u=>[u.type||"",u.beds??null,u.m2??null,u.price??null,u.st||"",u.fl||""]),goals:p.goals||["invest"],_src:"app"}}
+const knownCodes=()=>{const o=pov();return new Set([...BASE.map(d=>d.code),...(o.add||[]).map(d=>d.code),...(o.del||[]),...(o.inbox||[]).map(d=>d.code),...(o.ignore||[])])};
+/* Drive: newest folder per GR code (only the code is kept, never the folder's real name) */
+async function driveFolders(){const out={};let tok="";do{const r=await gApi(`files?q=${encodeURIComponent(`'${DRIVE_DB}' in parents and mimeType='application/vnd.google-apps.folder' and trashed=false`)}&fields=nextPageToken,files(id,name,modifiedTime)&pageSize=1000${tok?"&pageToken="+tok:""}`);const j=await r.json();
+ (j.files||[]).forEach(f=>{const m=/GR-?\s*(\d{3})/i.exec(f.name||"");if(!m)return;const c="GR-"+m[1];if(!out[c]||f.modifiedTime>out[c].t)out[c]={id:f.id,t:f.modifiedTime}});tok=j.nextPageToken||""}while(tok);return out}
+async function driveImgs(folderId,max){const q=async pid=>(await (await gApi(`files?q=${encodeURIComponent(`'${pid}' in parents and trashed=false`)}&fields=files(id,name,mimeType,modifiedTime)&pageSize=200&orderBy=name`)).json()).files||[];
+ let L=await q(folderId);const ph=L.find(f=>f.mimeType==="application/vnd.google-apps.folder"&&/photo|عکس|image/i.test(f.name));if(ph)L=await q(ph.id);
+ const imgs=L.filter(f=>/^image\//.test(f.mimeType)).slice(0,max||12),out=[];
+ for(const f of imgs){try{const b=await (await gApi(`files/${f.id}?alt=media`)).blob();out.push(await DB.upload(await shrink(new File([b],f.name||"d.jpg",{type:b.type||"image/jpeg"})),"projects/inbox"))}catch(e){}}return out}
+/* photo check: 16x16 grey fingerprint; correlation >= 0.9 means the same photo (tested: same photo 0.9-1.0, different photos <= 0.87) */
+const HC={};
+function fpr(u){if(HC[u])return HC[u];return HC[u]=new Promise(res=>{const im=new Image();im.crossOrigin="anonymous";im.onload=()=>{try{const N=16,c=document.createElement("canvas");c.width=c.height=N;const x=c.getContext("2d");x.drawImage(im,0,0,N,N);const d=x.getImageData(0,0,N,N).data,g=[];for(let i=0;i<N*N;i++)g.push(d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11);const m=g.reduce((s,v)=>s+v,0)/g.length,sd=Math.sqrt(g.reduce((s,v)=>s+(v-m)**2,0)/g.length)||1;res(g.map(v=>(v-m)/sd))}catch(e){res(null)}};im.onerror=()=>res(null);im.src=u})}
+const same=(a,b)=>{let s=0;for(let i=0;i<a.length;i++)s+=a[i]*b[i];return s/a.length>=0.9};
+async function photoCheck(list){const ex=[];for(const p of projects())for(const f of (p.img||[]))ex.push([p.code,f]);
+ const exH=[];await Promise.all(ex.map(async([c,f])=>{const h=await fpr(IMG(f));if(h)exH.push([c,h])}));
+ const seen=[];for(const p of list){const mine=[];for(const f of (p.img||[]).slice(0,8)){const h=await fpr(IMG(f));if(h)mine.push(h)}
+  const hit=[...exH,...seen].find(([c,h])=>c!==p.code&&mine.some(m=>same(m,h)));if(hit)p.flag="عکس‌ها با "+hit[0]+" یکی است (عکس درست را از کارفرما بگیرید)";mine.forEach(h=>seen.push([p.code,h]))}}
+async function stage(list,how){if(!list.length)return 0;toast("بررسی عکس‌ها…");await photoCheck(list);const o=pov(),now=new Date().toISOString();o.inbox=[...(o.inbox||[]),...list.map(d=>({...d,_found:now,_how:how}))];return (await saveKV("pov",o))?list.length:0}
+async function scanNew(){const K=knownCodes(),add=[],note=[];let app=null,drive=null;
+ toast("در حال بررسی پروژه‌های جدید…");
+ try{const r=await fetch(APPU()+"data.json?t="+Date.now(),{cache:"no-store"});if(r.ok)app=await r.json()}catch(e){}
+ if(!app)note.push("دیتای اپ (app/data.json) خوانده نشد");
+ if(GD().key&&GD().client){try{drive=await driveFolders()}catch(e){note.push("Drive: "+e.message)}}else note.push("Drive هنوز وصل نیست؛ فقط دیتای اپ بررسی شد");
+ const AP={};((app&&app.projects)||[]).forEach(p=>{if(/^GR-\d{3}$/.test(p.code))AP[p.code]=p});
+ const codes=[...new Set([...Object.keys(AP),...Object.keys(drive||{})])].sort();
+ for(const c of codes){if(K.has(c))continue;let d=AP[c]?fromApp(AP[c]):{code:c,fa:"پروژهٔ جدید "+c,en:"Apartments",area:"",areaEn:"",reg:"other",del:"",delEn:"",stage:"",gv:{t:"verify",l:"گلدن ویزا: در حال بررسی",x:"",s:"",m:null},facts:[],desc:[],min:0,max:0,beds:[],nAv:0,img:[],u:[],goals:["invest"],_src:"drive",flag:"فقط پوشه در Drive هست؛ اطلاعاتش هنوز در اپ ثبت نشده"};
+  if(!d.img.length&&drive&&drive[c]){toast(`دریافت عکس‌های ${c} از Drive…`);try{d.img=await driveImgs(drive[c].id)}catch(e){}}
+  add.push(d)}
+ const n=await stage(add,"scan");
+ const o=pov();o.lastScan=new Date().toISOString();await DB.kvSet("pov",o).then(k=>KV=k).catch(()=>{});
+ Q.pf=Q.pf||{};Q.pf.tab="inbox";render();
+ openM(`<h3>🔎 نتیجهٔ بررسی</h3><p>${n?`<b>${nf(n)}</b> پروژهٔ جدید پیدا شد و به «🆕 تازه‌ها» رفت: ${E(add.map(d=>d.code).join("، "))}`:"پروژهٔ جدیدی پیدا نشد. همهٔ پروژه‌ها از قبل در پنل هستند."}</p><p style="color:var(--mut)">${nf(codes.length)} کد بررسی شد. پروژه‌های قبلی دوباره اضافه نمی‌شوند.${note.length?"<br>"+E(note.join(" · ")):""}</p><div class="tools"><button class="btn g" data-close>باشه</button></div>`)}
+/* direct add: pick one or more project folders in Drive */
+async function driveAddFolders(){let docs;try{await gTok()}catch(e){toast(e.message);return}
+ docs=await new Promise(res=>{const v=new google.picker.DocsView(google.picker.ViewId.FOLDERS).setParent(DRIVE_DB).setIncludeFolders(true).setSelectFolderEnabled(true).setMimeTypes("application/vnd.google-apps.folder");
+  new google.picker.PickerBuilder().addView(v).enableFeature(google.picker.Feature.MULTISELECT_ENABLED).setOAuthToken(GTOK).setDeveloperKey(GD().key).setAppId(GD().client.split("-")[0]).setLocale("fa").setTitle("پوشهٔ پروژه‌های جدید را انتخاب کنید")
+   .setCallback(d=>{if(d.action===google.picker.Action.PICKED)res(d.docs||[]);else if(d.action===google.picker.Action.CANCEL)res([])}).build().setVisible(true)});
+ if(!docs.length)return;const K=knownCodes(),add=[],skip=[];let app=null;try{const r=await fetch(APPU()+"data.json?t="+Date.now(),{cache:"no-store"});if(r.ok)app=await r.json()}catch(e){}
+ for(const f of docs){const m=/GR-?\s*(\d{3})/i.exec(f.name||"");if(!m){skip.push("یک پوشه بدون کد GR");continue}const c="GR-"+m[1];if(K.has(c)){skip.push(c+" (از قبل هست)");continue}
+  const ap=app&&(app.projects||[]).find(p=>p.code===c);const d=ap?fromApp(ap):{code:c,fa:"پروژهٔ جدید "+c,en:"Apartments",area:"",areaEn:"",reg:"other",del:"",delEn:"",stage:"",gv:{t:"verify",l:"گلدن ویزا: در حال بررسی",x:"",s:"",m:null},facts:[],desc:[],min:0,max:0,beds:[],nAv:0,img:[],u:[],goals:["invest"],_src:"drive",flag:"اطلاعاتش هنوز در اپ ثبت نشده"};
+  toast(`دریافت عکس‌های ${c}…`);try{const im=await driveImgs(f.id);if(im.length)d.img=im}catch(e){}add.push(d);K.add(c)}
+ const n=await stage(add,"pick");Q.pf=Q.pf||{};Q.pf.tab="inbox";render();toast(`${nf(n)} پروژه به «تازه‌ها» رفت${skip.length?" · رد شد: "+skip.join("، "):""}`)}
+function bindScan(m){const a=m.querySelector("#pscan"),b=m.querySelector("#pdrv");if(a)a.onclick=async()=>{a.disabled=true;try{await scanNew()}catch(e){toast("بررسی انجام نشد: "+e.message)}a.disabled=false};if(b)b.onclick=()=>driveAddFolders().catch(e=>toast(e.message))}
+async function approve(codes){const o=pov(),inb=o.inbox||[],go=inb.filter(d=>codes.includes(d.code));if(!go.length)return;
+ const hide=new Set(o.hide||[]),off=[];o.add=[...(o.add||[])];go.forEach(d=>{const {_found,_how,_why,_src,...x}=d;o.add.push(x);if(window.ETC_RULES.health({...x,_why:x.flag||""}).k==="bad"){hide.add(x.code);off.push(x.code)}});
+ o.hide=[...hide];o.inbox=inb.filter(d=>!codes.includes(d.code));
+ if(await saveKV("pov",o)){render();setTimeout(()=>toast(`${nf(go.length)} پروژه به لیست اصلی رفت${off.length?" · "+off.join("، ")+" چون مشکل‌دار است خاموش ماند":" و روی سایت است"}`),700)}}
+async function dropInbox(codes){const o=pov();o.inbox=(o.inbox||[]).filter(d=>!codes.includes(d.code));o.ignore=[...new Set([...(o.ignore||[]),...codes])];if(await saveKV("pov",o))render()}
+async function unIgnore(c){const o=pov();o.ignore=(o.ignore||[]).filter(x=>x!==c);if(await saveKV("pov",o))render()}
+function INBOX(m,INB,H,HB,TABS,f){const o=pov(),K={ok:"✓ کامل",mid:"⚠ کم‌اطلاعات",bad:"⛔ مشکل‌دار"},ign=o.ignore||[];
+ const L=INB.slice().sort((a,b)=>a.code.localeCompare(b.code));
+ m.innerHTML=head("پروژه‌ها",HB)+TABS+`<div class="inb">
+ <p class="inote">اینجا پروژه‌هایی می‌آیند که تازه در Drive یا اپ اضافه شده‌اند و هنوز در سایت نیستند. پروژه‌های قبلی هیچ‌وقت دوباره اضافه نمی‌شوند. تا وقتی «افزودن به لیست اصلی» را نزنید، چیزی روی سایت نمی‌رود.${o.lastScan?` <small>آخرین بررسی: ${E(new Date(o.lastScan).toLocaleString("fa-IR"))}</small>`:""}</p>
+ ${L.length?`<div class="bulk"><span id="ibs">${nf(L.length)} پروژهٔ تازه</span><button class="btn s g" data-iok="sel">✓ افزودن انتخاب‌شده‌ها به لیست اصلی</button><button class="btn s" data-iok="good">✓ افزودن همهٔ کامل‌ها</button><button class="btn s r" data-ino="sel">کنار گذاشتن انتخاب‌شده‌ها</button></div>
+ <div class="icards">${L.map(p=>{const h=H(p),pr=[...h.big.map(x=>["bad",x]),...h.small.map(x=>["mid",x])];return `<div class="icard ${h.k}"><label class="ick"><input type="checkbox" class="ick2" value="${E(p.code)}"></label>
+  ${p.img&&p.img[0]?`<img src="${E(IMG(p.img[0]))}" alt="" loading="lazy">`:`<div class="noimg">بدون عکس</div>`}
+  <div class="ib"><div class="it1"><b class="ltr">${E(p.code)}</b> <span class="pill ${h.k}">${K[h.k]}</span> <small>${p._src==="drive"?"از Drive":"از اپ"}</small></div>
+  <div>${E(p.fa||"")}</div><small style="color:var(--mut)">${E(p.area||"منطقه نامشخص")} · ${p.min?"از €"+Math.round(p.min).toLocaleString("en-US"):"بدون قیمت"} · ${nf((p.img||[]).length)} عکس · ${nf((p.u||[]).length)} واحد</small>
+  ${pr.length?`<ul>${pr.map(([k,x])=>`<li class="${k}">${k==="bad"?"⛔":"✕"} ${E(x.t)} <span>💡 ${E(x.fix)}</span></li>`).join("")}</ul>`:`<p class="okl">✓ همه‌چیز کامل است</p>`}
+  <div class="tools"><button class="btn s g" data-iok="${E(p.code)}">✓ افزودن به لیست اصلی</button><button class="btn s r" data-ino="${E(p.code)}">کنار گذاشتن</button></div></div></div>`}).join("")}</div>`
+ :`<p class="empty">فعلاً پروژهٔ تازه‌ای نیست. دکمهٔ «🔎 بررسی پروژه‌های جدید Drive» را بزنید.</p>`}
+ ${ign.length?`<details class="ign"><summary>کنارگذاشته‌ها (${nf(ign.length)})</summary>${ign.map(c=>`<span class="chip ltr">${E(c)} <button class="btn s" data-unig="${E(c)}">برگرداندن</button></span>`).join(" ")}<p style="color:var(--mut)">کنارگذاشته‌ها در بررسی بعدی دوباره نمی‌آیند، مگر برشان گردانید.</p></details>`:""}</div>`;
+ const sel=()=>[...m.querySelectorAll(".ick2:checked")].map(x=>x.value);
+ m.querySelectorAll(".ick2").forEach(x=>x.onchange=()=>{const n=sel().length,b=m.querySelector("#ibs");if(b)b.textContent=n?nf(n)+" پروژهٔ انتخاب‌شده":nf(L.length)+" پروژهٔ تازه"});
+ m.querySelectorAll("[data-iok]").forEach(b=>b.onclick=()=>{const v=b.dataset.iok,cs=v==="sel"?sel():v==="good"?L.filter(p=>H(p).k==="ok").map(p=>p.code):[v];
+  if(!cs.length){toast(v==="good"?"هیچ پروژهٔ کاملی در تازه‌ها نیست":"اول تیک پروژه‌ها را بزنید");return}
+  const bad=cs.filter(c=>H(L.find(p=>p.code===c)).k==="bad");
+  ask(`${nf(cs.length)} پروژه به لیست اصلی برود؟ (${cs.join("، ")})${bad.length?" · "+bad.join("، ")+" مشکل‌دار است و خاموش اضافه می‌شود.":""}`,()=>approve(cs))});
+ m.querySelectorAll("[data-ino]").forEach(b=>b.onclick=()=>{const cs=b.dataset.ino==="sel"?sel():[b.dataset.ino];if(!cs.length){toast("اول تیک پروژه‌ها را بزنید");return}ask(`${cs.join("، ")} کنار گذاشته شود؟ (روی سایت نمی‌رود و در بررسی بعدی هم نمی‌آید)`,()=>dropInbox(cs))});
+ m.querySelectorAll("[data-unig]").forEach(b=>b.onclick=()=>unIgnore(b.dataset.unig));
+ m.querySelectorAll("[data-ptab]").forEach(b=>b.onclick=()=>{f.tab=b.dataset.ptab;V.projects(m);bindReload(m)});
+ bindScan(m);m.querySelector("#padd").onclick=()=>{f.tab="site";V.projects(m);m.querySelector("#padd").click()};bindReload(m)}
 /* ---------- photo import: Google Drive (Picker) and image link ---------- */
 const GD=()=>{const c=(window.ETC_CFG&&window.ETC_CFG.gdrive)||{},s=site().gdrive||{};return {key:(s.key||c.key||"").trim(),client:(s.client||c.client||"").trim()}};
 function loadJS(u){return new Promise((res,rej)=>{if(document.querySelector(`script[src="${u}"]`)){const w=()=>u.includes("gsi")?(window.google&&google.accounts?res():setTimeout(w,100)):(window.gapi?res():setTimeout(w,100));return w()}const x=document.createElement("script");x.src=u;x.async=true;x.onload=()=>res();x.onerror=()=>rej(new Error("بارگذاری گوگل انجام نشد (اینترنت/فیلترینگ)"));document.head.appendChild(x)})}
 let GTOK=null,GTOKT=0;
-async function drivePick(){const g=GD();if(!g.key||!g.client){toast("اول در «عکس‌ها ← اتصال به Google Drive» دو کلید را وارد کنید");return []}
+/* one Google sign-in for everything Drive (read-only: pick photos, scan the Greece folder) */
+async function gTok(){const g=GD();if(!g.key||!g.client)throw new Error("Drive وصل نیست: در «عکس‌ها ← اتصال به Google Drive» دو کلید را وارد کنید");
  await loadJS("https://apis.google.com/js/api.js");await loadJS("https://accounts.google.com/gsi/client");await new Promise(r=>gapi.load("picker",r));
- if(!GTOK||Date.now()-GTOKT>50*60e3){GTOK=await new Promise((res,rej)=>{const tc=google.accounts.oauth2.initTokenClient({client_id:g.client,scope:"https://www.googleapis.com/auth/drive.file",callback:r=>r.error?rej(new Error(r.error)):res(r.access_token),error_callback:e=>rej(new Error(e.type||"popup"))});tc.requestAccessToken()});GTOKT=Date.now()}
+ if(!GTOK||Date.now()-GTOKT>50*60e3){GTOK=await new Promise((res,rej)=>{const tc=google.accounts.oauth2.initTokenClient({client_id:g.client,scope:"https://www.googleapis.com/auth/drive.readonly",callback:r=>r.error?rej(new Error(r.error)):res(r.access_token),error_callback:e=>rej(new Error(e.type||"popup"))});tc.requestAccessToken()});GTOKT=Date.now()}
+ return GTOK}
+const gApi=async(path)=>{const r=await fetch("https://www.googleapis.com/drive/v3/"+path,{headers:{Authorization:"Bearer "+await gTok()}});if(!r.ok)throw new Error("Drive HTTP "+r.status);return r}
+async function drivePick(){const g=GD();if(!g.key||!g.client){toast("اول در «عکس‌ها ← اتصال به Google Drive» دو کلید را وارد کنید");return []}
+ await gTok();
  const docs=await new Promise(res=>{const v=new google.picker.DocsView(google.picker.ViewId.DOCS_IMAGES).setIncludeFolders(true).setSelectFolderEnabled(false).setMode(google.picker.DocsViewMode.GRID);
   new google.picker.PickerBuilder().addView(v).enableFeature(google.picker.Feature.MULTISELECT_ENABLED).setOAuthToken(GTOK).setDeveloperKey(g.key).setAppId(g.client.split("-")[0]).setLocale("fa").setTitle("عکس‌های پروژه را انتخاب کنید")
    .setCallback(d=>{if(d.action===google.picker.Action.PICKED)res(d.docs||[]);else if(d.action===google.picker.Action.CANCEL)res([])}).build().setVisible(true)});
@@ -382,7 +476,7 @@ V.media=m=>{const st=site(),def=["img/h-GR-001.jpg","img/h-GR-113.jpg","img/h-GR
  <label class="pgrp" style="font-size:15px"><input type="checkbox" id="haOn" ${st.heroAuto&&st.heroAuto.on?"checked":""}> روشن: هر <select id="haD" style="width:auto;min-height:36px">${[1,2,3,7].map(d=>`<option value="${d}" ${(+(st.heroAuto&&st.heroAuto.days)||2)===d?"selected":""}>${nf(d)} روز</option>`).join("")}</select> یک‌بار، ۴ عکس از پروژه‌های قشنگ و کامل سایت خودکار انتخاب می‌شود</label>
  <p style="color:var(--mut);font-size:13.5px;margin:8px 0 0">فقط پروژه‌های روی سایت که قیمت و حداقل ۳ عکس دارند انتخاب می‌شوند (پروژه‌های مخفی و مشکل‌دار هرگز). همهٔ بازدیدکننده‌ها در یک روز همان عکس‌ها را می‌بینند. وقتی خاموش باشد، عکس‌های پایین (دستی) نشان داده می‌شوند.</p></div>
  <div class="box" style="margin:0 0 14px"><h3>📁 اتصال به Google Drive ${GD().key&&GD().client?`<span class="pill ok">وصل است</span>`:`<span class="pill wait">هنوز وصل نیست</span>`}</h3>
- <p style="color:var(--mut);font-size:13.5px;margin:0 0 8px">با این دو کلید، دکمهٔ «انتخاب از Google Drive» در ویرایش پروژه و همین صفحه کار می‌کند. هر دو کلید عمومی هستند (رمز نیستند).</p>
+ <p style="color:var(--mut);font-size:13.5px;margin:0 0 8px">به‌محض ذخیرهٔ این دو کلید، این‌ها فعال می‌شوند: «📁 از Drive» برای عکس‌ها، و در صفحهٔ پروژه‌ها «🔎 بررسی پروژه‌های جدید Drive» (پوشه‌های Drive هم چک می‌شوند) و «📁 افزودن مستقیم از Google Drive». هر دو کلید عمومی هستند (رمز نیستند). بدون کلید، بررسی پروژه‌های جدید فقط از دیتای اپ انجام می‌شود.</p>
  <div class="pfil"><input id="gdK" class="ltr" placeholder="API key (AIza…)" value="${E((site().gdrive||{}).key||"")}"><input id="gdC" class="ltr" placeholder="OAuth Client ID (…apps.googleusercontent.com)" value="${E((site().gdrive||{}).client||"")}"><button class="btn s g" id="gdS">ذخیره</button></div></div>
  <div class="hero4" style="${st.heroAuto&&st.heroAuto.on?"opacity:.45":""}">${def.map((d,i)=>`<figure><img src="${E(h[i]||d)}" alt=""><div class="tools"><label class="btn s g">جایگزینی<input type="file" accept="image/*" data-hi="${i}" hidden></label><button class="btn s" data-hg="${i}">📁 از Drive</button>${h[i]?`<button class="btn s r" data-hr="${i}">برگرداندن عکس اصلی</button>`:""}</div></figure>`).join("")}</div>`;
  bindReload(m);
@@ -393,7 +487,7 @@ V.media=m=>{const st=site(),def=["img/h-GR-001.jpg","img/h-GR-113.jpg","img/h-GR
  m.querySelector("#gdS").onclick=async()=>{const k=m.querySelector("#gdK").value.trim(),c=m.querySelector("#gdC").value.trim();if(k&&!/^AIza/.test(k)){toast("API key باید با AIza شروع شود");return}if(c&&!/\.apps\.googleusercontent\.com$/.test(c)){toast("Client ID باید به apps.googleusercontent.com ختم شود");return}await saveKV("site",{...site(),gdrive:{key:k,client:c}});V.media(m);bindReload(m)};
  const ha=async()=>{await saveKV("site",{...site(),heroAuto:{on:m.querySelector("#haOn").checked,days:+m.querySelector("#haD").value}});V.media(m);bindReload(m)};m.querySelector("#haOn").onchange=ha;m.querySelector("#haD").onchange=ha};
 V.security=m=>{m.innerHTML=head("امنیت")+`<div class="grid2">
- ${DB.cloud?`<div class="box wide" id="ipBox"><h3>🚫 IPهای مسدودشده (ورود ادمین)</h3>${owner()?`<div id="ipL">در حال بارگذاری…</div>`:`<p style="color:var(--mut)">این فهرست فقط برای مدیر اصلی سایت نمایش داده می‌شود.</p>`}</div>`:""}
+ ${DB.cloud?`<div class="box wide" id="ipBox"><h3>🚫 IPهای مسدودشده (ورود ادمین)</h3>${owner()||ALLP.every(can)?`<div id="ipL">در حال بارگذاری…</div>`:`<p style="color:var(--mut)">این فهرست فقط برای مدیر اصلی و ادمین‌هایی که همهٔ ${nf(ALLP.length)} دسترسی را دارند نمایش داده می‌شود.</p>`}</div>`:""}
 <div class="box"><h3>ورود ادمین</h3><ul>
  <li>رمز هرگز به‌صورت متن ذخیره نمی‌شود${DB.cloud?"؛ بررسی رمز روی سرور Supabase انجام می‌شود":"؛ فقط هش PBKDF2 با ۶۰۰ هزار تکرار"}.</li>
  <li>بعد از ۵ تلاش اشتباه، ورود قفل می‌شود و هر بار مدت قفل دو برابر می‌شود (تا ۶۰ دقیقه).</li>
@@ -408,7 +502,7 @@ V.security=m=>{m.innerHTML=head("امنیت")+`<div class="grid2">
   if(a!==c){toast("دو رمز یکی نیستند");return}if(a.length<12||!/[a-zA-Z]/.test(a)||!/\d/.test(a)){toast("رمز ضعیف است: حداقل ۱۲ کاراکتر با حرف و عدد");return}
   const r=await DB.adminPassword(a);toast(r.ok?"رمز عوض شد ✓":"تغییر نکرد: "+r.err)};
  const L=m.querySelector("#adL");if(L)drawAdmins(m,L);const I=m.querySelector("#ipL");if(I)drawIps(I)};
-async function drawIps(I){let d;try{d=await DB.ipBlocks()}catch(e){I.innerHTML=/list_ip_blocks|404|function/i.test(e.message)?`<p style="color:var(--mut)">برای فعال شدن، فایل <b class="ltr">admin-login-ip-block.sql</b> را در Supabase اجرا کنید.</p>`:`<p class="err">خوانده نشد: ${E(e.message)}</p>`;return}
+async function drawIps(I){let d;try{d=await DB.ipBlocks()}catch(e){I.innerHTML=/list_ip_blocks|404|function/i.test(e.message)?`<p style="color:var(--mut)">برای فعال شدن، فایل <b class="ltr">admin-login-ip-block.sql</b> را در Supabase اجرا کنید.</p>`:/owner only|full access/i.test(e.message)?`<p style="color:var(--mut)">برای اینکه ادمین‌های با دسترسی کامل هم این فهرست را ببینند، فایل <b class="ltr">ip-block-for-full-admins.sql</b> را در Supabase اجرا کنید.</p>`:`<p class="err">خوانده نشد: ${E(e.message)}</p>`;return}
  const fd=t=>new Date(t).toLocaleString("fa-IR",{month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}),B=d.blocks||[],F=d.fails||[];
  I.innerHTML=`<p style="color:var(--mut);font-size:13px">IP فعلی شما: <b class="ltr">${E(d.me||"-")}</b>. در ایران چند نفر ممکن است یک IP مشترک داشته باشند، برای همین مسدودی همیشه خودش تمام می‌شود.</p>
  ${B.length?`<div class="scroll"><table><thead><tr><th>IP</th><th>تا</th><th>تلاش</th><th>نام واردشده</th><th></th></tr></thead><tbody>${B.map(b=>`<tr><td class="ltr">${E(b.ip)}</td><td>${fd(b.until)}</td><td>${nf(b.hits)}</td><td class="ltr">${E(b.who||"-")}</td><td><button class="btn s" data-unb="${E(b.ip)}">رفع مسدودی</button></td></tr>`).join("")}</tbody></table></div>`:`<p>الان هیچ IPی مسدود نیست ✓</p>`}
