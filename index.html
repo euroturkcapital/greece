@@ -274,7 +274,7 @@ nav.m a:hover{background:none;color:#fff;transform:translateY(-1px)}nav.m a:hove
 nav.m a.cur{color:#0b1f4b}nav.m a.cur svg{opacity:1}
 nav.m a::after{display:none!important}nav.m a.cur,nav.m a.cur:hover{color:#0b1f4b!important}
 .acct.guest{max-width:none;flex:none}.acct.guest #acctLbl{overflow:visible}
-@media(max-width:1279px){header .soc{display:none}}@media(max-width:380px){.logo{font-size:16.5px}.logo .lgi{width:30px;height:30px}header .w{gap:6px}}
+@media(max-width:1279px){header .soc{display:none}}header .soc,header .soc a,.ntb,.acct,.lang,.logo{flex:none}header .soc a{width:38px;height:38px;aspect-ratio:1;border-radius:50%}@media(max-width:1500px) and (min-width:901px){nav.m a{padding:8px 9px;gap:5px;font-size:14px}header .w{gap:10px}}@media(max-width:1180px) and (min-width:901px){nav.m a svg{display:none}}@media(max-width:380px){.logo{font-size:16.5px}.logo .lgi{width:30px;height:30px}header .w{gap:6px}}
 .nind{position:absolute;z-index:0;top:4px;bottom:4px;left:0;width:0;border-radius:10px;background:linear-gradient(135deg,#f6d376,#e0a93a);box-shadow:0 6px 18px -6px rgba(243,194,79,.8),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .45s cubic-bezier(.3,1.3,.5,1),width .45s cubic-bezier(.3,1.3,.5,1),opacity .3s;pointer-events:none}
 .acct,.lang,.ntb{transition:background .25s,border-color .25s,transform .25s,box-shadow .25s}
 .acct:hover,.lang:hover{background:rgba(255,255,255,.1);transform:translateY(-1px)}
@@ -321,6 +321,19 @@ nav.m a::after{display:none!important}nav.m a.cur,nav.m a.cur:hover{color:#0b1f4
 .eact .btn{margin-top:10px!important;border-radius:12px}.eact .btn:first-of-type{margin-top:12px!important}
 #uS{border-radius:14px;min-height:50px;font-size:15px;box-shadow:0 10px 24px rgba(11,31,75,.25)}
 .privacy{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;line-height:1.7}
+.cnf{position:fixed;inset:0;width:100vw;height:100vh;z-index:200;pointer-events:none}
+.pthx{position:fixed;inset:0;z-index:190;display:grid;place-items:center;padding:20px;background:rgba(3,12,30,.45);backdrop-filter:blur(3px);animation:ntit .3s ease both}.pthx.out{animation:ntout .3s ease both}
+.pthc{width:min(380px,100%);text-align:center;background:var(--card,#fff);color:var(--ink);border-radius:24px;padding:26px 22px 20px;box-shadow:0 30px 70px rgba(3,12,30,.45);background-image:linear-gradient(180deg,rgba(243,194,79,.2),transparent 45%);animation:ntin .5s cubic-bezier(.2,1.4,.4,1) both}
+.pthi{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:22px;font-size:30px;background:linear-gradient(135deg,#f6d376,#e0a93a);box-shadow:0 12px 26px -8px rgba(224,169,58,.8);animation:pthb 1.2s ease .3s}
+@keyframes pthb{30%{transform:scale(1.2) rotate(-10deg)}60%{transform:scale(.95) rotate(6deg)}}
+.pthc b{display:block;font-size:21px;margin:14px 0 6px}.pthc p{margin:0;color:var(--mut);line-height:1.8;font-size:14.5px}
+.pthc .pb{display:block;height:8px;border-radius:9px;background:rgba(11,31,75,.1);margin:16px 0 4px;overflow:hidden}.pthc .pb em{display:block;height:100%;width:100%;background:linear-gradient(90deg,#f3c24f,#1f8a5b);animation:pthf 1.1s ease .2s both}
+@keyframes pthf{from{width:80%}}.pthc .btn{width:100%;margin-top:14px;background:var(--navy);color:#fff}
+.ptab2 button{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.hrt{flex:none;fill:none;stroke:#e5364f;stroke-width:2;transition:transform .3s cubic-bezier(.3,1.6,.5,1),fill .25s}.hrt.hf{fill:#e5364f}
+.lkt:hover .hrt{transform:scale(1.18)}.ptab2 button.on .hrt{stroke:#ff6b80}.ptab2 button.on .hrt.hf{fill:#ff6b80}
+.lkn{font-style:normal;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:rgba(229,54,79,.12);color:#e5364f;font-size:12px;font-weight:900;display:inline-grid;place-items:center}
+.ptab2 button.on .lkn{background:rgba(255,255,255,.18);color:#fff}
 /* notifications bell */
 .ntb{position:relative;display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;margin-inline-end:8px;cursor:pointer;flex:none;transition:background .2s}
 .ntb:hover{background:rgba(255,255,255,.1)}.ntb.on{background:rgba(243,194,79,.2);border-color:var(--gold,#f3c24f)}
@@ -962,10 +975,10 @@ body.cmp-in .ctray{opacity:0;pointer-events:none;transform:translateY(20px)}.ctr
 
 <div class="pm" id="pm" hidden><div class="pmbg" data-pmclose></div><div class="pmp" role="dialog" aria-modal="true" aria-labelledby="pmT"><button class="pmx" data-pmclose aria-label="close">✕</button><div id="pmC" style="display:contents"></div></div></div>
 <div class="ctray" id="ctray" hidden></div>
-<script src="data/projects.js?v=1797135000"></script>
-<script src="js/cfg.js?v=1797135000"></script>
-<script src="js/db.js?v=1797135000"></script>
-<script src="js/sec.js?v=1797135000"></script>
+<script src="data/projects.js?v=1797137000"></script>
+<script src="js/cfg.js?v=1797137000"></script>
+<script src="js/db.js?v=1797137000"></script>
+<script src="js/sec.js?v=1797137000"></script>
 <script>
 {
 const KV=window.ETCDB?ETCDB.kvCache():{};const SITE=KV.site||{};const ESC=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
@@ -1551,7 +1564,7 @@ function admBtn(){let b=document.getElementById("admB");b&&b.remove();b=null;con
   window.ETCDB&&ETCDB.addLead({vid,dev,src:a.closest("#pm")?"project":a.closest("#assistant,.msgs")?"ai":"site",text:txt.slice(0,900),usr:usr()})},true)})();
 const isAdm=()=>!!(window.ETCSEC&&ETCSEC.adminOn());
 const admName=()=>{try{return localStorage.getItem("etc_admname")||""}catch(e){return""}};
-function acctBtn(){setTimeout(()=>{try{ntLoad()}catch(e){}},400);const g=!isAdm()&&!USER,nm=isAdm()?(admName()||F("مدیر سایت","Admin")):USER?USER.name.split(" ")[0]:"",b=document.getElementById("acctBtn");b.classList.toggle("guest",g);
+function acctBtn(){try{profCheck()}catch(e){}setTimeout(()=>{try{ntLoad()}catch(e){}},400);const g=!isAdm()&&!USER,nm=isAdm()?(admName()||F("مدیر سایت","Admin")):USER?USER.name.split(" ")[0]:"",b=document.getElementById("acctBtn");b.classList.toggle("guest",g);
  document.getElementById("acctIc").innerHTML=g?`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>`:`<b class="avi">${esc((nm.trim()[0]||"؟").toUpperCase())}</b>`;
  document.getElementById("acctLbl").innerHTML=g?`<span class="lf">${F("ورود / ثبت‌نام","Sign in / Sign up")}</span><span class="ls">${F("ورود","Sign in")}</span>`:esc(nm);try{setTimeout(navInd,50)}catch(e){}}
 function admView(el){const nm=admName(),em=window.ETCDB?ETCDB.adminEmail():"";
@@ -1594,7 +1607,7 @@ function form(u){const d=u||{name:"",phone:"",ctry:"both",goals:["res"],bud:4000
  ${u?"":`<div class="atabs"><button class="on" data-am="up">${F("ثبت‌نام","Sign up")}</button><button data-am="in">${F("ورود","Sign in")}</button></div>`}
  ${u?"":`<p class="note">${F("با حساب کاربری، پروژه‌های لایک‌شده و مقایسه‌هایتان ذخیره می‌شود و هر بار وارد شوید دوباره آن‌ها را می‌بینید. پیشنهادها بر اساس علایق شما مرتب می‌شوند و پیام‌های واتساپ با نام خودتان ارسال می‌شوند.","With an account your liked projects and comparisons are kept and come back every time you sign in. Projects are ranked by your interests and WhatsApp messages introduce you by name.")}</p>`}
  ${u?`<div class="efs">${SEC("👤","y",F("اطلاعات شخصی","Personal details"))}`:`<label>${F("نام کاربری (انگلیسی، ۳ تا ۲۰ حرف)","Username (3–20 letters/numbers)")}<input id="uU" class="ltr" autocomplete="username" autocapitalize="off" spellcheck="false"></label>
- <label>${F("رمز عبور (حداقل ۶ کاراکتر)","Password (min 6 characters)")}<span class="pw"><input id="uPw" type="password" class="ltr" autocomplete="new-password"><button type="button" class="eye" data-eye="uPw" aria-label="show password" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eo"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g><path class="es" d="M4 4l16 16"/></svg></button></span></label>`}
+ <label>${F("رمز عبور (حداقل ۸ کاراکتر، با حرف و عدد)","Password (8+ characters, letters and numbers)")}<span class="pw"><input id="uPw" type="password" class="ltr" autocomplete="new-password"><button type="button" class="eye" data-eye="uPw" aria-label="show password" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eo"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g><path class="es" d="M4 4l16 16"/></svg></button></span></label>`}
  <label>${F("نام و نام خانوادگی","Full name")}<input id="uN" value="${esc(d.name)}" autocomplete="name" required></label>
  <label>${F("جنسیت","Gender")}${u?` <small style="color:var(--mut);font-weight:400">${F("(اختیاری)","(optional)")}</small>`:""}</label><div class="chips sx" id="uSx" role="radiogroup">${[["m","آقا","Male"],["f","خانم","Female"]].map(g=>`<button type="button" class="chip ${d.g===g[0]?"on":""}" data-v="${g[0]}" role="radio" aria-checked="${d.g===g[0]}">${L==="fa"?g[1]:g[2]}</button>`).join("")}</div>
  <label>${F("شمارهٔ واتساپ","WhatsApp number")}<input id="uP" type="tel" class="ltr" value="${esc(d.phone)}" placeholder="+98 912 …" autocomplete="tel"></label>
@@ -1653,7 +1666,7 @@ function bindForm(){
  document.querySelectorAll("#uSx .chip").forEach(b=>b.onclick=e=>{e.preventDefault();document.querySelectorAll("#uSx .chip").forEach(x=>{const on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-checked",on)})});
  const x=document.getElementById("uX");if(x)x.onclick=()=>{window.ETCDB&&ETCDB.userDelete();const u=ACC.sess(),a=ACC.all();delete a[u];ACC.put(a);ACC.setSess("");USER=null;FAV=[];sel=[];try{["etc_user","etc_fav","etc_cmp"].forEach(k=>localStorage.removeItem(k))}catch(e){}CAT="all";AMODE="up";apply()}}
 function mini(p,kind){return `<div class="mini">${p.img?`<img src="${p.img}" alt="">`:"<span></span>"}<div><b>${esc(tx(p.name))}</b><small>${p.code} · ${money(p.min,p.cur)}</small></div><button data-${kind}="${p.id}" aria-label="remove">✕</button></div>`}
-function acct(){const el=document.getElementById("drwC");
+function acct(){try{profCheck()}catch(e){}const el=document.getElementById("drwC");
  if(isAdm()&&!USER){admView(el);return}
  if(!USER||AT==="edit"){el.innerHTML=form(USER);bindForm();if(AT==="edit")AT="sug";return}
  const liked=P.filter(p=>FAV.includes(p.id)),sug=[...P].sort((a,b)=>score(b)-score(a)).filter(p=>score(p)>=5).slice(0,12);
@@ -1663,7 +1676,7 @@ function acct(){const el=document.getElementById("drwC");
  const msg=F(`مشخصات من:\nهدف: ${goalsT}\nبودجه: ${BUD.find(b=>b[0]===+USER.bud)[1][0]}\nلایک‌شده‌ها: ${liked.map(p=>p.code).join("، ")||"-"}`,`My profile:\nGoals: ${goalsT}\nBudget: ${BUD.find(b=>b[0]===+USER.bud)[1][1]}\nLiked: ${liked.map(p=>p.code).join(", ")||"-"}`);
  el.innerHTML=`<h3 id="drwT">${F("حساب من","My account")}</h3>
  <div class="hello"><button class="aoutT" id="aOut2" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>${F("خروج","Sign out")}</button><b>${esc(USER.name)}</b> <small class="ltr">@${esc(ACC.sess())}</small><br><small class="ltr">${esc(USER.phone||"")}</small><br><small>${esc(goalsT)} · ${BUD.find(b=>b[0]===+USER.bud)[1][L==="fa"?0:1]}</small>${profPct()<100?`<button type="button" class="gnudge" data-at="edit"><span>${F("تکمیل پروفایل","Complete your profile")} · ${F(nf(profPct())+"٪",profPct()+"%")}</span><s><em style="width:${profPct()}%"></em></s></button>`:""}</div>
- <div class="ptab2"><button data-at="sug" class="${AT==="sug"?"on":""}">${F("برای شما","For you")} (${nf(sug.length)})</button><button data-at="fav" class="${AT==="fav"?"on":""}">♥ ${nf(liked.length)}</button><button data-at="edit">${F("ویرایش","Edit")}</button></div>
+ <div class="ptab2"><button data-at="sug" class="${AT==="sug"?"on":""}">${F("برای شما","For you")} (${nf(sug.length)})</button><button data-at="fav" class="lkt ${AT==="fav"?"on":""}"><svg class="hrt ${liked.length?"hf":""}" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.7 3.7 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.3 0 5.5 3.2 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg><span>${F("لایک‌ها","Likes")}</span><i class="lkn">${nf(liked.length)}</i></button><button data-at="edit">${F("ویرایش","Edit")}</button></div>
  ${body}
  ${liked.length>1?`<button class="btn" id="aCmp">${F("مقایسهٔ لایک‌شده‌ها","Compare liked projects")}</button>`:""}
  <a class="btn bwa" target="_blank" rel="noopener" href="${waLink(msg)}">${F("ارسال مشخصاتم برای مشاور","Send my profile to an advisor")}</a>
@@ -1741,6 +1754,17 @@ function support(){const el=document.querySelector("#support .w");if(!el)return;
    try{mine.push({tid,sub:L==="fa"?sub[1]:sub[2],t:Date.now()});localStorage.setItem("etc_tk",JSON.stringify(mine.slice(-10)))}catch(x){}
    support();const f=document.querySelector("#support .sup");const ok=document.createElement("div");ok.className="supok";ok.innerHTML=`<span>✓</span><b>${F("تیکت شما ثبت شد","Your ticket was sent")}</b><small>${F(`شمارهٔ پیگیری: #${tid} · پاسخ را در واتساپ دریافت می‌کنید.`,`Tracking number: #${tid}. We'll reply on WhatsApp.`)}</small>`;f.prepend(ok);burst();ok.scrollIntoView({block:"center",behavior:"smooth"})}
   catch(x){b.disabled=false;b.textContent=F("ارسال تیکت","Send ticket");er.textContent=F("ارسال نشد. اتصال اینترنت را بررسی کنید یا در واتساپ پیام دهید.","Couldn't send. Check your connection or message us on WhatsApp.")}}}
+/* ===== profile complete: thank-you + confetti (once per account) ===== */
+let PPC=null;
+function profCheck(){const pc=USER?profPct():null,k="etc_pdone_"+(SU&&SU()||"");
+ if(PPC!=null&&pc===100&&PPC<100){let seen=false;try{seen=!!localStorage.getItem(k)}catch(e){}if(!seen){try{localStorage.setItem(k,"1")}catch(e){}setTimeout(profThanks,350)}}PPC=pc}
+function confetti(){if(MO())return;const c=document.createElement("canvas");c.className="cnf";document.body.appendChild(c);const x=c.getContext("2d"),W=c.width=innerWidth*devicePixelRatio,H=c.height=innerHeight*devicePixelRatio,d=devicePixelRatio;
+ const col=["#f3c24f","#e0a93a","#3b7bff","#ff3b5c","#1faa59","#ffffff","#a77bff"],P=[];for(let i=0;i<170;i++){const a=Math.random()*Math.PI*2,v=(6+Math.random()*10)*d;P.push({x:W/2,y:H*.42,vx:Math.cos(a)*v,vy:Math.sin(a)*v-8*d,w:(6+Math.random()*6)*d,h:(8+Math.random()*8)*d,r:Math.random()*6,vr:(Math.random()-.5)*.35,c:col[i%col.length],s:Math.random()<.3})}
+ const t0=performance.now();(function f(t){const e=t-t0;x.clearRect(0,0,W,H);P.forEach(p=>{p.vy+=.32*d;p.vx*=.99;p.vy*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.globalAlpha=Math.max(0,1-e/2600);x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;if(p.s){x.beginPath();x.arc(0,0,p.w/2,0,7);x.fill()}else x.fillRect(-p.w/2,-p.h/2,p.w,p.h*.6);x.restore()});if(e<2700)requestAnimationFrame(f);else c.remove()})(t0)}
+function profThanks(){document.querySelectorAll(".pthx").forEach(e=>e.remove());const nm=USER?(USER.g?TTL(USER.name,USER.g):USER.name.split(" ")[0]):"";const d=document.createElement("div");d.className="pthx";d.setAttribute("role","status");
+ d.innerHTML=`<div class="pthc"><span class="pthi">✨</span><b>${F(`ممنون ${esc(nm)}!`,`Thank you, ${esc(nm)}!`)}</b><p>${F("پروفایل شما کامل شد. از این به بعد پیشنهادها دقیقاً بر اساس هدف و بودجهٔ شما چیده می‌شوند و مشاوران ما شما را بهتر می‌شناسند.","Your profile is complete. From now on, suggestions are matched to your goals and budget, and our advisors know you better.")}</p><span class="pb"><em></em></span><button type="button" class="btn">${F("دیدن پیشنهادهای من","See my suggestions")}</button></div>`;
+ document.body.appendChild(d);confetti();burst&&burst();const close=()=>{if(!d.isConnected)return;d.classList.add("out");setTimeout(()=>d.remove(),350)};
+ d.onclick=e=>{if(e.target===d)close()};d.querySelector("button").onclick=()=>{close();AT="sug";openAcct()};setTimeout(close,7000)}
 /* ===== notifications bell (users + admins) ===== */
 let NTMY=null,NTAD=null,NTOPEN=false;
 const ntRead=()=>{try{return new Set(JSON.parse(localStorage.getItem("etc_ntread")||"[]"))}catch(e){return new Set()}};
@@ -1821,7 +1845,7 @@ let CURPG=null;
 function pageOf(id){if(!id||id==="top")return"home";if(PG[id])return id;for(const k in PG)if(PG[k].includes(id))return k;return null}
 function pgNav(){document.querySelectorAll("nav.m a,.mnav a").forEach(a=>{const h=a.getAttribute("href").slice(1);a.classList.toggle("cur",pageOf(h)===CURPG&&h!=="contact")});navInd()}
 function navInd(){const n=document.querySelector("nav.m"),i=n&&n.querySelector(".nind"),a=n&&n.querySelector("a.cur");if(!i)return;if(!a){i.style.opacity=0;return}i.style.opacity=1;i.style.width=a.offsetWidth+"px";i.style.transform=`translateX(${a.offsetLeft}px)`}
-addEventListener("resize",()=>navInd());addEventListener("scroll",()=>document.querySelector("header").classList.toggle("scr",scrollY>8),{passive:true});
+addEventListener("resize",()=>navInd());try{document.fonts&&document.fonts.ready.then(()=>navInd())}catch(e){}setTimeout(()=>navInd(),1200);setTimeout(()=>navInd(),3000);addEventListener("scroll",()=>document.querySelector("header").classList.toggle("scr",scrollY>8),{passive:true});
 function pgCrumb(){document.querySelectorAll(".pghead").forEach(e=>e.remove());if(CURPG==="home")return;const s=document.getElementById(PG[CURPG][0]);if(!s)return;const w=s.querySelector(".w");if(!w)return;const d=document.createElement("div");d.className="pghead";d.innerHTML=`<a href="#top">${F("خانه","Home")}</a><span>${L==="fa"?"‹":"›"}</span><span>${F(...PGN[CURPG])}</span>`;w.prepend(d)}
 function route(first){const id=decodeURIComponent(location.hash.slice(1));
  if(id==="contact"){document.getElementById("contact").scrollIntoView({behavior:"smooth"});return}
@@ -1875,6 +1899,6 @@ apply();route(true);
  else if(ios)setTimeout(()=>show(fa()?"<b>نصب اپلیکیشن روی آیفون</b><small>این صفحه را در Safari باز کنید و از دکمهٔ اشتراک‌گذاری «Add to Home Screen» را بزنید.</small>":"<b>Install on iPhone</b><small>Open this page in Safari, then Share → Add to Home Screen.</small>",false),6000);
 })();
 </script>
-<script src="js/edit.js?v=1797135000"></script>
+<script src="js/edit.js?v=1797137000"></script>
 </body>
 </html>
