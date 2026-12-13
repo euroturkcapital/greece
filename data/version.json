@@ -1,13 +1,27 @@
 {
- "v": "20261213.223156",
- "t": "2026-12-13T22:31:56+00:00",
+ "v": "20261213.223545",
+ "t": "2026-12-13T22:35:45+00:00",
  "fa": [
-  "ورود پنل ادمین حالا با نام کاربری هم کار می‌کند (نه فقط ایمیل)"
+  "ورود پنل ادمین: پیام «دسترسی غیرمجاز» و مسدود شدن IP بعد از ۵ تلاش ناموفق (بعد از اجرای فایل SQL)",
+  "پنل ← امنیت: فهرست IPهای مسدود با دکمهٔ رفع مسدودی"
  ],
  "en": [
-  "Admin panel login now accepts a username as well as an email"
+  "Admin login: 'Unauthorized' message and IP block after 5 failed tries (after running the SQL)",
+  "Panel → Security: blocked IP list with unblock"
  ],
  "log": [
+  {
+   "v": "20261213.223545",
+   "t": "2026-12-13T22:35:45+00:00",
+   "fa": [
+    "ورود پنل ادمین: پیام «دسترسی غیرمجاز» و مسدود شدن IP بعد از ۵ تلاش ناموفق (بعد از اجرای فایل SQL)",
+    "پنل ← امنیت: فهرست IPهای مسدود با دکمهٔ رفع مسدودی"
+   ],
+   "en": [
+    "Admin login: 'Unauthorized' message and IP block after 5 failed tries (after running the SQL)",
+    "Panel → Security: blocked IP list with unblock"
+   ]
+  },
   {
    "v": "20261213.223156",
    "t": "2026-12-13T22:31:56+00:00",
@@ -104,24 +118,6 @@
    "en": [
     "Gold top-menu highlight now fully covers the label, with a glass look",
     "All menu items fit on wide screens"
-   ]
-  },
-  {
-   "v": "20261213.194134",
-   "t": "2026-12-13T19:41:34+00:00",
-   "fa": [
-    "زنگولهٔ اعلان‌ها حالا خبر به‌روزرسانی سایت را برای مدیران نشان می‌دهد",
-    "اگر صفحه نسخهٔ قدیمی را نشان دهد، دکمهٔ «تازه‌سازی» ظاهر می‌شود",
-    "تشکر و کاغذرنگی بعد از کامل شدن پروفایل",
-    "قلب درست در بخش لایک‌ها",
-    "آیکون‌های گرد واتساپ و اینستاگرام در کامپیوتر"
-   ],
-   "en": [
-    "The bell now tells admins when the site is updated",
-    "A Refresh button appears if the page shows an old version",
-    "Thank-you and confetti when a profile is completed",
-    "Proper heart on the Likes tab",
-    "Round WhatsApp and Instagram icons on desktop"
    ]
   }
  ]

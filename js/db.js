@@ -42,10 +42,14 @@ async function approvedComments(){if(cloud){try{return await req("/rest/v1/comme
 const LOC={visits:"etc_log",leads:"etc_leads",comments:"etc_comments"};
 async function adminLogin(user,pw){
  if(!cloud)return {err:"local"};
+ /* server-side IP block (admin-login-ip-block.sql); if that SQL is not run yet these calls just fail quietly */
+ const fail=async kind=>{try{const f=await rpc("admin_fail",{kind,who:String(user||"").slice(0,80)});return f||{}}catch(e){return {}}};
+ try{const g=await rpc("admin_gate",{});if(g&&g.blocked)return {err:"blocked",until:g.until}}catch(e){}
  try{const r=await fetch(C.url+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:C.key,"Content-Type":"application/json"},body:JSON.stringify({email:mail(user),password:pw})});
-  const j=await r.json();if(!r.ok)return {err:r.status===429?"rate":"bad"};
+  const j=await r.json();if(!r.ok){if(r.status===429)return {err:"rate"};const f=await fail("bad");return f.blocked?{err:"blocked",until:f.until}:{err:"bad",left:f.left}}
   setSess("adm",j);let a;try{a=await req("/rest/v1/admins?select=uid",{kind:"adm"})}catch(e){setSess("adm",null);return {err:"db",msg:e.message}}
-  if(!a||!a.length){setSess("adm",null);return {err:"notadmin"}}
+  if(!a||!a.length){try{await req("/auth/v1/logout",{method:"POST",kind:"adm"})}catch(e){}setSess("adm",null);const f=await fail("notadmin");return f.blocked?{err:"blocked",until:f.until}:{err:"notadmin",left:f.left}}
+  try{await rpc("admin_ok",{},"adm")}catch(e){}
   const now=Date.now();SS.set("etc_adm",{tok:"sb",start:now,last:now});SS.set("etc_admmail",mail(user));await myPerms();return {ok:true}}catch(e){return {err:"net",msg:String(e&&e.message||e)}}}
 function adminLogout(){setSess("adm",null);SS.del("etc_admmail");SS.del("etc_admperm");window.ETCSEC&&ETCSEC.adminOut()}
 async function list(table,{limit=1000,order="t.desc",since}={}){
@@ -87,6 +91,8 @@ async function userTouch(dev){if(cloud&&sess("usr")){try{await rpc("touch_profil
 async function userDelete(){const s=sess("usr");if(!cloud||!s)return;try{await req("/rest/v1/profiles?id=eq."+s.uid,{method:"PATCH",kind:"usr",headers:{Prefer:"return=minimal"},body:{data:{},name:null,phone:null}})}catch(e){}setSess("usr",null)}
 function userLogout(){setSess("usr",null)}
 
+async function ipBlocks(){return rpc("list_ip_blocks",{},"adm")}
+async function unblockIp(ip){return rpc("unblock_ip",{ip},"adm")}
 async function admins(){return req("/rest/v1/rpc/list_admins",{method:"POST",kind:"adm",body:{}})}
 async function addAdmin(email,perms){return req("/rest/v1/rpc/add_admin",{method:"POST",kind:"adm",body:{p_email:email.trim().toLowerCase(),...(perms?{p_perms:perms}:{})}})}
 async function setAdminPerms(uid,perms){return req("/rest/v1/rpc/set_admin_perms",{method:"POST",kind:"adm",body:{p_uid:uid,p_perms:perms}})}
@@ -106,6 +112,6 @@ function can(p){if(!cloud)return true;const o=SS.get("etc_admperm",null);if(!o)r
 function isOwner(){if(!cloud)return true;const o=SS.get("etc_admperm",null);return !o||!!o.owner}
 async function removeAdmin(uid){return req("/rest/v1/rpc/remove_admin",{method:"POST",kind:"adm",body:{p_uid:uid}})}
 async function adminPassword(pw){if(!cloud)return {err:"local"};try{await req("/auth/v1/user",{method:"PUT",kind:"adm",body:{password:pw}});return {ok:true}}catch(e){return {err:e.message}}}
-window.ETCDB={myTickets,adminFeed,myPerms,can,isOwner,setAdminPerms,adminEmail:()=>SS.get("etc_admmail",""),cloud,adminPassword,admins,addAdmin,removeAdmin,inClaude,kvCache,kvRefresh,kvSet,logVisit,addLead,addComment,approvedComments,myComments,deleteMyComment,adminLogin,adminLogout,list,update,remove,clear,upload,delMedia,
+window.ETCDB={ipBlocks,unblockIp,myTickets,adminFeed,myPerms,can,isOwner,setAdminPerms,adminEmail:()=>SS.get("etc_admmail",""),cloud,adminPassword,admins,addAdmin,removeAdmin,inClaude,kvCache,kvRefresh,kvSet,logVisit,addLead,addComment,approvedComments,myComments,deleteMyComment,adminLogin,adminLogout,list,update,remove,clear,upload,delMedia,
  userSignup,userLogin,userSave,userTouch,userDelete,userLogout,hasUserSess:()=>!!sess("usr")};
 })();

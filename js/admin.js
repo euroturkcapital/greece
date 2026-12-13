@@ -35,9 +35,11 @@ function loginView(msg){
   const r=await DB.adminLogin(u,p);
   b.disabled=false;
   if(r.ok){SEC.ok("@adm");try{if(window.PasswordCredential&&navigator.credentials)navigator.credentials.store(new PasswordCredential({id:u,password:p})).catch(()=>{})}catch(x){}start();return}
+  if(r.err==="blocked"){er.textContent="⛔ دسترسی غیرمجاز. به‌خاطر تلاش‌های ناموفق، ورود ادمین از این IP تا ساعت "+hm(r.until)+" مسدود است.";return}
   if(r.err!=="bad"&&r.err!=="notadmin"&&DB.cloud){er.textContent=r.err==="rate"?"تلاش زیاد؛ چند دقیقه بعد امتحان کنید.":r.err==="db"?"ورود انجام شد ولی جدول مدیران خوانده نشد (فایل SQL کامل اجرا نشده): "+(r.msg||""):"به سرور Supabase وصل نشد (اینترنت یا فیلترینگ؛ با VPN امتحان کنید). "+(r.msg||"");return}
   SEC.fail("@adm");
-  er.textContent=SEC.locked("@adm")?`ورود تا ${nf(Math.ceil(SEC.locked("@adm")/60))} دقیقه قفل شد.`:r.err==="notadmin"?"این حساب دسترسی ادمین ندارد.":"نام کاربری یا رمز عبور درست نیست."}}
+  er.textContent=SEC.locked("@adm")?`ورود تا ${nf(Math.ceil(SEC.locked("@adm")/60))} دقیقه قفل شد.`:(r.err==="notadmin"?"⛔ دسترسی غیرمجاز. این حساب ادمین نیست.":"نام کاربری یا رمز عبور درست نیست.")+(r.left>0&&r.left<5?` (${nf(r.left)} تلاش دیگر تا مسدود شدن این IP)`:"")}}
+function hm(t){try{return new Date(t).toLocaleTimeString("fa-IR",{hour:"2-digit",minute:"2-digit"})}catch(e){return ""}}
 function authed(){return SEC.adminOn()}
 setInterval(()=>{if(VIEW&&document.getElementById("main")&&!authed()){loginView("نشست شما به‌خاطر عدم فعالیت بسته شد. دوباره وارد شوید.")}},60000);
 document.addEventListener("click",()=>{if(document.getElementById("main"))SEC.adminOn()},true);
@@ -316,16 +318,24 @@ V.media=m=>{const st=site(),def=["img/h-GR-001.jpg","img/h-GR-113.jpg","img/h-GR
 V.security=m=>{m.innerHTML=head("امنیت")+`<div class="grid2"><div class="box"><h3>ورود ادمین</h3><ul>
  <li>رمز هرگز به‌صورت متن ذخیره نمی‌شود${DB.cloud?"؛ بررسی رمز روی سرور Supabase انجام می‌شود":"؛ فقط هش PBKDF2 با ۶۰۰ هزار تکرار"}.</li>
  <li>بعد از ۵ تلاش اشتباه، ورود قفل می‌شود و هر بار مدت قفل دو برابر می‌شود (تا ۶۰ دقیقه).</li>
+ ${DB.cloud?"<li>روی سرور: ۵ ورود ناموفق یا ورود با حساب غیرادمین در ۱۵ دقیقه، آن IP را ۱ ساعت مسدود می‌کند (تکرار در یک هفته: ۲۴ ساعت). از IP مسدود، حتی با رمز درست هم دسترسی ادمین کار نمی‌کند.</li>":""}
  <li>نشست ادمین بعد از ۳۰ دقیقه بی‌فعالیتی یا ۸ ساعت، و با بستن تب، بسته می‌شود.</li>
  <li>دکمهٔ پنل فقط بعد از ورود ادمین در سایت دیده می‌شود و این صفحه برای موتورهای جستجو مخفی است.</li>
  ${DB.cloud?"<li>دسترسی به داده‌ها با قوانین RLS دیتابیس محدود شده: هر مدیر فقط کارهایی را می‌تواند انجام دهد که مدیر اصلی به او اجازه داده است.</li>":""}</ul></div>
  <div class="box"><h3>تغییر رمز ادمین</h3>${DB.cloud?`<div class="fg"><label>رمز جدید<input id="np" type="password" class="ltr" autocomplete="new-password"></label><label>تکرار رمز<input id="np2" type="password" class="ltr" autocomplete="new-password"></label></div><p></p><button class="btn g" id="npS">تغییر رمز</button><p style="color:var(--mut)">حداقل ۱۲ کاراکتر، شامل حرف و عدد.</p>`:`<p>در حالت پیش‌نمایش رمز قابل تغییر نیست. در نسخهٔ آنلاین از همین‌جا عوض می‌شود.</p>`}</div>
+ ${DB.cloud&&owner()?`<div class="box wide" id="ipBox"><h3>IPهای مسدودشده (ورود ادمین)</h3><div id="ipL">در حال بارگذاری…</div></div>`:""}
  <div class="box wide" id="adBox"><h3>مدیران سایت و دسترسی‌ها</h3>${DB.cloud?`<div id="adL">در حال بارگذاری…</div>`:"<p>فقط در نسخهٔ آنلاین.</p>"}</div>
  <div class="box"><h3>کاربران سایت</h3><ul><li>رمز کاربران حداقل ۸ کاراکتر با حرف و عدد است و با قفل ۵ تلاش محافظت می‌شود.</li><li>${DB.cloud?"حساب کاربران روی Supabase Auth ذخیره می‌شود و روی هر دستگاهی کار می‌کند.":"در پیش‌نمایش، حساب کاربران فقط روی همان دستگاه است."}</li></ul></div></div>`;
  bindReload(m);const b=m.querySelector("#npS");if(b)b.onclick=async()=>{const a=m.querySelector("#np").value,c=m.querySelector("#np2").value;
   if(a!==c){toast("دو رمز یکی نیستند");return}if(a.length<12||!/[a-zA-Z]/.test(a)||!/\d/.test(a)){toast("رمز ضعیف است: حداقل ۱۲ کاراکتر با حرف و عدد");return}
   const r=await DB.adminPassword(a);toast(r.ok?"رمز عوض شد ✓":"تغییر نکرد: "+r.err)};
- const L=m.querySelector("#adL");if(L)drawAdmins(m,L)};
+ const L=m.querySelector("#adL");if(L)drawAdmins(m,L);const I=m.querySelector("#ipL");if(I)drawIps(I)};
+async function drawIps(I){let d;try{d=await DB.ipBlocks()}catch(e){I.innerHTML=/list_ip_blocks|404|function/i.test(e.message)?`<p style="color:var(--mut)">برای فعال شدن، فایل <b class="ltr">admin-login-ip-block.sql</b> را در Supabase اجرا کنید.</p>`:`<p class="err">خوانده نشد: ${E(e.message)}</p>`;return}
+ const fd=t=>new Date(t).toLocaleString("fa-IR",{month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}),B=d.blocks||[],F=d.fails||[];
+ I.innerHTML=`<p style="color:var(--mut);font-size:13px">IP فعلی شما: <b class="ltr">${E(d.me||"-")}</b>. در ایران چند نفر ممکن است یک IP مشترک داشته باشند، برای همین مسدودی همیشه خودش تمام می‌شود.</p>
+ ${B.length?`<div class="scroll"><table><thead><tr><th>IP</th><th>تا</th><th>تلاش</th><th>نام واردشده</th><th></th></tr></thead><tbody>${B.map(b=>`<tr><td class="ltr">${E(b.ip)}</td><td>${fd(b.until)}</td><td>${nf(b.hits)}</td><td class="ltr">${E(b.who||"-")}</td><td><button class="btn s" data-unb="${E(b.ip)}">رفع مسدودی</button></td></tr>`).join("")}</tbody></table></div>`:`<p>الان هیچ IPی مسدود نیست ✓</p>`}
+ <details style="margin-top:10px"><summary>تلاش‌های ناموفق اخیر (${nf(F.length)})</summary>${F.length?`<div class="scroll"><table><thead><tr><th>زمان</th><th>IP</th><th>نوع</th><th>نام واردشده</th></tr></thead><tbody>${F.map(f=>`<tr><td>${fd(f.at)}</td><td class="ltr">${E(f.ip)}</td><td>${f.kind==="notadmin"?"حساب غیرادمین":"رمز اشتباه"}</td><td class="ltr">${E(f.who||"-")}</td></tr>`).join("")}</tbody></table></div>`:"<p>موردی نیست.</p>"}</details>`;
+ I.querySelectorAll("[data-unb]").forEach(b=>b.onclick=async()=>{b.disabled=true;try{await DB.unblockIp(b.dataset.unb);toast("مسدودی برداشته شد ✓")}catch(e){toast("انجام نشد: "+e.message)}drawIps(I)})}
 const pc=a=>(a||[]).filter(x=>ALLP.includes(x)).length;
 async function drawAdmins(m,L){let a;try{a=await DB.admins()||[]}catch(e){L.innerHTML=`<p class="err">فهرست مدیران خوانده نشد: ${E(e.message)}</p>`;return}
  const me=a.find(x=>x.me)||{},legacy=a.length&&a[0].owner===undefined;
