@@ -1,19 +1,23 @@
 {
- "v": "20261213.233919",
- "t": "2026-12-13T23:39:19+00:00",
+ "v": "20261213.235155",
+ "t": "2026-12-13T23:51:55+00:00",
  "fa": [
-  "لینک اختصاصی هر پروژه با عکس در واتساپ و تلگرام",
-  "دکمهٔ کپی لینک و اشتراک‌گذاری پروژه",
-  "درخواست تماس (در اسرع وقت یا زمان دلخواه)",
-  "بخش «درخواست تماس» در پنل و زنگوله"
+  "دیتابیس: همهٔ فایل‌های SQL یکی شد"
  ],
  "en": [
-  "Per-project share link with WhatsApp/Telegram preview",
-  "Copy link & share buttons",
-  "Call-back request (ASAP or chosen time)",
-  "Call requests tab in panel + bell"
+  "Database: all SQL merged into one file"
  ],
  "log": [
+  {
+   "v": "20261213.235155",
+   "t": "2026-12-13T23:51:55+00:00",
+   "fa": [
+    "دیتابیس: همهٔ فایل‌های SQL یکی شد"
+   ],
+   "en": [
+    "Database: all SQL merged into one file"
+   ]
+  },
   {
    "v": "20261213.233919",
    "t": "2026-12-13T23:39:19+00:00",
@@ -136,16 +140,6 @@
    ],
    "en": [
     "Browsers (Chrome/Google, iPhone) now offer to save the password at sign-in/sign-up and fill it next time"
-   ]
-  },
-  {
-   "v": "20261213.221528",
-   "t": "2026-12-13T22:15:28+00:00",
-   "fa": [
-    "پروژه‌های بدون قیمت (GR-094 تا GR-099) تا رسیدن قیمت از سایت مخفی شدند"
-   ],
-   "en": [
-    "Projects without a price (GR-094 to GR-099) hidden until prices arrive"
    ]
   }
  ]

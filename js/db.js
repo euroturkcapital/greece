@@ -42,7 +42,7 @@ async function approvedComments(){if(cloud){try{return await req("/rest/v1/comme
 const LOC={visits:"etc_log",leads:"etc_leads",comments:"etc_comments"};
 async function adminLogin(user,pw){
  if(!cloud)return {err:"local"};
- /* server-side IP block (admin-login-ip-block.sql); if that SQL is not run yet these calls just fail quietly */
+ /* server-side IP block (site-database-setup.sql); if that SQL is not run yet these calls just fail quietly */
  const fail=async kind=>{try{const f=await rpc("admin_fail",{kind,who:String(user||"").slice(0,80)});return f||{}}catch(e){return {}}};
  try{const g=await rpc("admin_gate",{});if(g&&g.blocked)return {err:"blocked",until:g.until}}catch(e){}
  try{const r=await fetch(C.url+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:C.key,"Content-Type":"application/json"},body:JSON.stringify({email:mail(user),password:pw})});
