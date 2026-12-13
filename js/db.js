@@ -32,7 +32,7 @@ async function kvSet(k,v){const o=kvCache();o[k]=v;if(cloud){await req("/rest/v1
 const push=(k,row,cap)=>{const a=LS.get(k,[]);a.push(row);LS.set(k,a.slice(-cap))};
 let nid=Date.now();
 async function logVisit(p){if(cloud){try{await rpc("log_visit",p)}catch(e){}}else push("etc_log",{id:++nid,t:new Date().toISOString(),...p,ip:""},2000)}
-async function addLead(p){if(cloud){try{await rpc("add_lead",p)}catch(e){}}else push("etc_leads",{id:++nid,t:new Date().toISOString(),...p,st:"new",ip:""},1000)}
+async function addLead(p){if(cloud){try{await rpc("add_lead",p,sess("usr")?"usr":undefined)}catch(e){try{await rpc("add_lead",p)}catch(e2){}}}else push("etc_leads",{id:++nid,t:new Date().toISOString(),...p,st:"new",ip:""},1000)}
 async function addComment(p){if(cloud){await rpc("add_comment",p,sess("usr")?"usr":undefined)}else push("etc_comments",{id:++nid,t:new Date().toISOString(),...p,approved:false,ip:""},500)}
 async function myComments(){if(!cloud)return null;if(!sess("usr"))return {err:"nosess"};try{const r=await rpc("my_comments",{},"usr");return Array.isArray(r)?r:{err:"bad"}}catch(e){console.warn("my_comments",e);return {err:e.status===401||e.status===403?"auth":"rpc",msg:e.message}}}
 async function deleteMyComment(id){if(!cloud||!sess("usr"))return false;try{return !!(await rpc("delete_my_comment",{id},"usr"))}catch(e){return false}}
@@ -95,10 +95,17 @@ async function myPerms(){if(!cloud||!sess("adm"))return null;let o;
  try{const a=await req("/rest/v1/admins?select=owner,perms",{kind:"adm"});o=a&&a[0]?{owner:!!a[0].owner,perms:a[0].perms||[]}:{owner:false,perms:[]}}
  catch(e){if(e.status===400||/column/i.test(e.message||""))o={owner:true,perms:[],legacy:true};else return SS.get("etc_admperm",null)}
  SS.set("etc_admperm",o);return o}
+async function myTickets(){if(!cloud||!sess("usr"))return null;try{const r=await rpc("my_tickets",{},"usr");return Array.isArray(r)?r:null}catch(e){return null}}
+/* admin bell: what is new (only the parts this admin may see) */
+async function adminFeed(){if(!cloud||!sess("adm"))return null;const o={},wk=new Date(Date.now()-7*864e5).toISOString(),g=async(k,q)=>{try{o[k]=await req(q,{kind:"adm"})||[]}catch(e){o[k]=[]}};
+ await Promise.all([can("leads")&&g("ld","/rest/v1/leads?select=id,t,src,text&st=eq.new&src=neq.aiq&order=t.desc&limit=50"),
+  can("rev")&&g("rv","/rest/v1/comments?select=id,t,name,text&approved=eq.false&order=t.desc&limit=50"),
+  can("users")&&g("us","/rest/v1/profiles?select=id,username,created_at&created_at=gte."+encodeURIComponent(wk)+"&order=created_at.desc&limit=50")].filter(Boolean));
+ const ld=o.ld||[];return {tk:ld.filter(l=>l.src==="ticket"),rq:ld.filter(l=>l.src!=="ticket"),rv:o.rv||[],us:o.us||[]}}
 function can(p){if(!cloud)return true;const o=SS.get("etc_admperm",null);if(!o)return true;return !!(o.owner||(o.perms||[]).includes(p))}
 function isOwner(){if(!cloud)return true;const o=SS.get("etc_admperm",null);return !o||!!o.owner}
 async function removeAdmin(uid){return req("/rest/v1/rpc/remove_admin",{method:"POST",kind:"adm",body:{p_uid:uid}})}
 async function adminPassword(pw){if(!cloud)return {err:"local"};try{await req("/auth/v1/user",{method:"PUT",kind:"adm",body:{password:pw}});return {ok:true}}catch(e){return {err:e.message}}}
-window.ETCDB={myPerms,can,isOwner,setAdminPerms,adminEmail:()=>SS.get("etc_admmail",""),cloud,adminPassword,admins,addAdmin,removeAdmin,inClaude,kvCache,kvRefresh,kvSet,logVisit,addLead,addComment,approvedComments,myComments,deleteMyComment,adminLogin,adminLogout,list,update,remove,clear,upload,delMedia,
+window.ETCDB={myTickets,adminFeed,myPerms,can,isOwner,setAdminPerms,adminEmail:()=>SS.get("etc_admmail",""),cloud,adminPassword,admins,addAdmin,removeAdmin,inClaude,kvCache,kvRefresh,kvSet,logVisit,addLead,addComment,approvedComments,myComments,deleteMyComment,adminLogin,adminLogout,list,update,remove,clear,upload,delMedia,
  userSignup,userLogin,userSave,userTouch,userDelete,userLogout,hasUserSess:()=>!!sess("usr")};
 })();

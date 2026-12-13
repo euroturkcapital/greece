@@ -58,9 +58,9 @@ const NEED={dash:["stats"],visits:["stats"],users:["users"],projects:["proj","pr
 const okV=k=>!NEED[k]||!NEED[k].length||NEED[k].some(can);
 const NAVX=()=>NAV.filter(n=>okV(n[0]));
 const GATE=[["stats_del","#vclr"],["users_del","[data-ux]"],["leads_edit","[data-ls],[data-ln],[data-wr]"],["leads_del","[data-lx]"],["rev_ok","[data-ca]"],["rev_del","[data-cx]"],
- ["proj","#padd,[data-pe]"],["proj_del","[data-px],[data-pr]"],["settings","#sSave"],["texts","#tSave"],["media","[data-hi],[data-hr]"]];
+ ["proj","#padd,[data-pe]"],["proj_del","[data-px],[data-pr]"],["settings","#sSave,#nwS"],["texts","#tSave"],["media","[data-hi],[data-hr]"]];
 function gate(m){GATE.forEach(([p,sel])=>{if(can(p))return;m.querySelectorAll(sel).forEach(e=>{
-  if(e.id==="sSave"||e.id==="tSave"){const b=e.closest(".box");b&&b.remove();return}
+  if(e.id==="sSave"||e.id==="tSave"||e.id==="nwS"){const b=e.closest(".box");b&&b.remove();return}
   if(/^(SELECT|INPUT|TEXTAREA)$/.test(e.tagName)&&e.type!=="file"){e.disabled=true;e.title="دسترسی ندارید";return}
   (e.closest("label.btn")||e).remove()})})}
 function shell(){const nNew=DATA.leads.filter(l=>l.st==="new"&&l.src!=="aiq").length,nC=DATA.comments.filter(c=>!c.approved).length,cur=NAVX().find(n=>n[0]===VIEW)||NAVX()[0];
@@ -181,7 +181,7 @@ V.leads=m=>{const f=Q.l||"",tab=Q.lt||"req";
  ${rows.map(l=>{const o=LJ(l.text)||{msg:l.text||""};const ph=String(o.ph||"").replace(/[^\d+]/g,"");return `<div class="tk st-${E(l.st)}"><div class="row" style="justify-content:space-between"><h4>${E(o.sub||"تیکت")} ${o.tid?`<small class="ltr" style="color:var(--mut)">#${E(o.tid)}</small>`:""}</h4><select data-ls="${l.id}">${Object.entries(TST).map(([k,v])=>`<option value="${k}" ${l.st===k?"selected":""}>${v}</option>`).join("")}</select></div>
   <div class="meta"><span>${dt(l.t)}</span><span>${E(o.n||"بی‌نام")}</span><span class="ltr">${E(o.ph||"—")}</span>${o.p?`<span>پروژه: ${E(o.p)}</span>`:""}${l.usr?`<span class="ltr">@${E(l.usr)}</span>`:""}<span class="ltr">${E(l.ip||"")}</span><span>${E(DEV[l.dev]||l.dev||"")}</span></div>
   <div class="msg">${E(o.msg||"")}</div>
-  <textarea data-ln="${l.id}" placeholder="پاسخ یا یادداشت شما…">${E(l.note||"")}</textarea>
+  <textarea data-ln="${l.id}" placeholder="پاسخ شما… (وقتی وضعیت «انجام شد» یا «بسته» باشد، این متن در زنگولهٔ سایت برای همان کاربر هم نشان داده می‌شود)">${E(l.note||"")}</textarea>
   <div class="row">${ph.replace(/\D/g,"").length>=8?`<button class="btn s g" data-wr="${l.id}">پاسخ در واتساپ</button>`:`<span style="color:var(--mut);font-size:13px">شماره‌ای برای پاسخ وارد نشده</span>`}${del(l)}</div></div>`}).join("")||`<p class="empty">تیکتی ثبت نشده</p>`}`}
  else{const rows=RQ.filter(l=>!f||l.st===f);
   body=`<div class="row" style="margin:0 0 12px"><select id="lf2"><option value="">همه</option>${Object.entries(LST).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select></div>
@@ -280,9 +280,17 @@ V.content=async m=>{const st=site();
  <label>شمارهٔ واتساپ (با کد کشور)<input id="sWa" class="ltr" value="${E(st.wa||"905555256752")}"></label>
  <label>اعلان بالای سایت (فارسی)<input id="sAf" value="${E(st.ann&&st.ann.fa||"")}" placeholder="خالی = بدون اعلان"></label>
  <label>اعلان بالای سایت (انگلیسی)<input id="sAe" class="ltr" value="${E(st.ann&&st.ann.en||"")}"></label></div><p></p><button class="btn g" id="sSave">ذخیرهٔ تنظیمات</button></div>
+ <div class="box"><h3>🔔 خبر برای زنگولهٔ سایت</h3><p style="color:var(--mut);margin-top:0">هر خبری که اینجا بفرستید، در زنگولهٔ اعلان‌های سایت برای همهٔ بازدیدکننده‌ها و کاربران نشان داده می‌شود (مثلاً پروژهٔ تازه، تغییر قانون یا تخفیف). ۵ خبر آخر نمایش داده می‌شود.</p>
+ <div class="fg"><label>عنوان (فارسی)<input id="nwF" maxlength="90" placeholder="مثلاً: ۳ پروژهٔ تازه در جنوب آتن اضافه شد"></label><label>توضیح کوتاه (فارسی)<input id="nwXF" maxlength="160"></label>
+ <label>Title (English)<input id="nwE" class="ltr" maxlength="90"></label><label>Short text (English)<input id="nwXE" class="ltr" maxlength="160"></label>
+ <label>لینک (اختیاری)<input id="nwL" class="ltr" placeholder="#greece یا https://…"></label></div><p></p><button class="btn g" id="nwS">ارسال خبر</button><div id="nwList"></div></div>
  <div class="box"><h3>همهٔ نوشته‌های سایت</h3><p style="color:var(--mut);margin-top:0">هر نوشته‌ای را تغییر دهید؛ خالی گذاشتن یعنی همان متن اصلی. نوشته‌های تغییرکرده با قاب طلایی مشخص می‌شوند.</p>
  <div class="tools"><input id="tq" placeholder="جستجو در نوشته‌ها…"><select id="ts"><option value="">همهٔ بخش‌ها</option></select><button class="btn g" id="tSave">ذخیرهٔ نوشته‌ها</button></div><p></p><div class="tx" id="tl">در حال بارگذاری…</div></div>`;
  bindReload(m);
+ const nwDraw=()=>{const l=m.querySelector("#nwList");if(!l)return;const a=(site().news||[]).slice().reverse();l.innerHTML=a.length?`<h4 class="pg">خبرهای ارسال‌شده</h4>`+a.map(n=>`<p style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin:6px 0"><span><b>${E(n.fa||n.en)}</b> <small style="color:var(--mut)">${dt(n.t)}</small></span><button class="btn s r" data-nx="${E(n.id)}">حذف</button></p>`).join(""):"";
+  l.querySelectorAll("[data-nx]").forEach(b=>b.onclick=()=>ask("این خبر از زنگوله حذف شود؟",async()=>{await saveKV("site",{...site(),news:(site().news||[]).filter(n=>String(n.id)!==b.dataset.nx)});nwDraw()}))};nwDraw();
+ {const nb=m.querySelector("#nwS");if(nb)nb.onclick=async()=>{const g=id=>m.querySelector(id).value.trim(),fa=g("#nwF"),en=g("#nwE");if(!fa&&!en){toast("عنوان خبر را بنویسید");return}
+  const n={id:Date.now().toString(36),t:new Date().toISOString(),fa,en,xfa:g("#nwXF"),xen:g("#nwXE"),link:g("#nwL")};if(await saveKV("site",{...site(),news:[...(site().news||[]),n].slice(-20)})){["#nwF","#nwE","#nwXF","#nwXE","#nwL"].forEach(i=>m.querySelector(i).value="");nwDraw()}}}
  m.querySelector("#sSave").onclick=async()=>{const o={...site(),wa:m.querySelector("#sWa").value.replace(/\D/g,""),ann:{fa:m.querySelector("#sAf").value.trim(),en:m.querySelector("#sAe").value.trim()}};await saveKV("site",o)};
  if(!TXT){try{TXT=await (await fetch("data/texts.json")).json()}catch(e){TXT=[]}}
  const SEC2={header:"منوی بالا",top:"صفحهٔ اول (هیرو)",greece:"بخش یونان / گلدن ویزا",compare:"مقایسه",tools:"ماشین‌حساب‌ها",process:"مراحل خرید",assistant:"دستیار هوشمند",footer:"پایین سایت",dyn:"کارت‌ها، درباره ما، فرم‌ها و سایر متن‌ها"};

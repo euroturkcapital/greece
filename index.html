@@ -262,6 +262,31 @@ footer .disc{grid-column:1/-1;font-size:13px;border-top:1px solid rgba(255,255,2
 @keyframes slideInR{from{transform:translateX(-100%)}to{transform:none}}
 @keyframes swap{0%{opacity:0;transform:translateX(30px) scale(.98);filter:blur(5px)}100%{opacity:1;transform:none;filter:none}}
 @keyframes swapR{0%{opacity:0;transform:translateX(-30px) scale(.98);filter:blur(5px)}100%{opacity:1;transform:none;filter:none}}
+/* notifications bell */
+.ntb{position:relative;display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;margin-inline-end:8px;cursor:pointer;flex:none;transition:background .2s}
+.ntb:hover{background:rgba(255,255,255,.1)}.ntb.on{background:rgba(243,194,79,.2);border-color:var(--gold,#f3c24f)}
+.ntb i{position:absolute;top:-4px;inset-inline-end:-4px;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:#ff3b5c;color:#fff;font:800 11px/19px inherit;font-style:normal;text-align:center;box-shadow:0 0 0 2px var(--navy,#0b1f4b)}
+.ntb.ring svg{animation:ntring 1s ease 2}@keyframes ntring{0%,100%{transform:rotate(0)}15%{transform:rotate(16deg)}30%{transform:rotate(-14deg)}45%{transform:rotate(10deg)}60%{transform:rotate(-6deg)}75%{transform:rotate(3deg)}}
+@media(max-width:900px){header .ntb{margin-inline-start:auto}header .ntb+.acct{margin-inline-start:0}}@media(max-width:600px){.ntb{width:36px;height:36px;margin-inline-end:4px}.ntb svg{width:18px;height:18px}}@media(max-width:440px){header .soc a.sig{display:none}}
+.ntp{position:fixed;z-index:120;top:70px;inset-inline-end:16px;width:min(390px,calc(100vw - 24px));max-height:min(560px,calc(100vh - 100px));display:flex;flex-direction:column;background:var(--card,#fff);color:var(--ink,#0b1f4b);border-radius:18px;box-shadow:0 24px 60px rgba(4,12,32,.35);overflow:hidden;transform-origin:top right;animation:ntin .28s cubic-bezier(.2,.9,.3,1.2) both}
+[dir=ltr] .ntp{transform-origin:top left}.ntp.out{animation:ntout .2s ease both}
+@keyframes ntin{from{opacity:0;transform:translateY(-8px) scale(.94)}}@keyframes ntout{to{opacity:0;transform:translateY(-6px) scale(.96)}}
+.ntp header{all:unset;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 16px;border-bottom:1px solid rgba(11,31,75,.08);background:linear-gradient(90deg,rgba(243,194,79,.14),transparent)}
+.ntp header b{font-size:16px}.ntp header button{border:0;background:none;color:var(--gr,#1f8a5b);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.ntl{overflow:auto;padding:6px}.nti{display:flex;gap:12px;padding:12px;border-radius:14px;cursor:pointer;position:relative;transition:background .2s;animation:ntit .35s ease backwards}
+.nti:hover{background:rgba(11,31,75,.05)}.nti.un{background:rgba(243,194,79,.12)}.nti.un:after{content:"";position:absolute;top:16px;inset-inline-end:12px;width:8px;height:8px;border-radius:50%;background:#ff3b5c}
+@keyframes ntit{from{opacity:0;transform:translateY(6px)}}
+.nti .ic{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:18px;background:rgba(11,31,75,.07)}
+.nti .ic.g{background:rgba(31,138,91,.14)}.nti .ic.y{background:rgba(243,194,79,.25)}.nti .ic.r{background:rgba(255,59,92,.13)}.nti .ic.b{background:rgba(59,123,255,.13)}
+.nti h5{margin:0 0 3px;font-size:14px;padding-inline-end:14px}.nti p{margin:0;font-size:12.8px;opacity:.8;line-height:1.6}.nti small{display:block;margin-top:4px;font-size:11.5px;opacity:.55}
+.nti .rp{margin-top:8px;padding:10px 12px;border-radius:12px;background:rgba(31,138,91,.09);font-size:13px;line-height:1.7;white-space:pre-wrap;opacity:1}
+.nti .go{display:inline-block;margin-top:8px;padding:6px 12px;border-radius:99px;background:var(--navy,#0b1f4b);color:#fff;font-size:12px;font-weight:700;border:0;cursor:pointer;text-decoration:none}
+.nti .pb{display:block;height:6px;border-radius:9px;background:rgba(11,31,75,.1);margin-top:8px;overflow:hidden}.nti .pb em{display:block;height:100%;background:linear-gradient(90deg,#f3c24f,#1f8a5b)}
+.nte{padding:34px 20px;text-align:center;opacity:.7;font-size:14px}.nte b{display:block;font-size:30px;margin-bottom:6px}
+.ntf{padding:10px 14px;border-top:1px solid rgba(11,31,75,.08);font-size:12.5px;text-align:center;opacity:.85}.ntf button{border:0;background:none;color:var(--gr,#1f8a5b);font:inherit;font-weight:700;cursor:pointer}
+.ntsec{margin:8px 10px 2px;font-size:11.5px;font-weight:800;letter-spacing:.3px;opacity:.55}
+@media(max-width:600px){.ntp{inset-inline:10px;width:auto;top:64px}}
+.gnudge span{display:block}.gnudge s{display:block;height:5px;border-radius:9px;background:color-mix(in srgb,var(--gr) 18%,transparent);margin-top:5px;overflow:hidden;text-decoration:none}.gnudge em{display:block;height:100%;background:var(--gr)}
 @keyframes ripple{to{transform:scale(2.6);opacity:0}}
 /* support */
 .rvdel{margin-inline-start:auto;border:1px solid #f1b5b5;background:transparent;color:#d33;border-radius:10px;padding:5px 12px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;transition:background .2s,color .2s}
@@ -749,6 +774,7 @@ body.cmp-in .ctray{opacity:0;pointer-events:none;transform:translateY(20px)}.ctr
   <a href="#top" data-t="nHm">خانه</a><a href="#greece" data-t="nGr">پروژه‌ها</a><a href="#compare" data-t="nCmp">مقایسه</a><a href="#tools" data-t="nTl">ماشین‌حساب</a><a href="#assistant" data-t="nAi">دستیار هوشمند</a><a href="#about" data-t="nAb">درباره ما</a><a href="#contact" data-t="nCt">تماس</a>
  </nav>
  <span class="soc"><a href="https://www.instagram.com/euroturkcapital/" target="_blank" rel="noopener" aria-label="Instagram" class="sig"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a><a href="https://wa.me/905555256752" target="_blank" rel="noopener" aria-label="WhatsApp" class="swa"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg></a></span>
+ <button class="ntb" id="ntB" type="button" aria-label="notifications" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i id="ntN" hidden></i></button>
  <button class="acct" id="acctBtn" aria-label="account"><span id="acctIc">👤</span><span id="acctLbl"></span></button>
  <button class="lang" id="lang" aria-label="Language">EN</button>
 </div></header>
@@ -877,10 +903,10 @@ body.cmp-in .ctray{opacity:0;pointer-events:none;transform:translateY(20px)}.ctr
 
 <div class="pm" id="pm" hidden><div class="pmbg" data-pmclose></div><div class="pmp" role="dialog" aria-modal="true" aria-labelledby="pmT"><button class="pmx" data-pmclose aria-label="close">✕</button><div id="pmC" style="display:contents"></div></div></div>
 <div class="ctray" id="ctray" hidden></div>
-<script src="data/projects.js?v=1797128000"></script>
-<script src="js/cfg.js?v=1797128000"></script>
-<script src="js/db.js?v=1797128000"></script>
-<script src="js/sec.js?v=1797128000"></script>
+<script src="data/projects.js?v=1797129000"></script>
+<script src="js/cfg.js?v=1797129000"></script>
+<script src="js/db.js?v=1797129000"></script>
+<script src="js/sec.js?v=1797129000"></script>
 <script>
 {
 const KV=window.ETCDB?ETCDB.kvCache():{};const SITE=KV.site||{};const ESC=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
@@ -1466,13 +1492,13 @@ function admBtn(){let b=document.getElementById("admB");b&&b.remove();b=null;con
   window.ETCDB&&ETCDB.addLead({vid,dev,src:a.closest("#pm")?"project":a.closest("#assistant,.msgs")?"ai":"site",text:txt.slice(0,900),usr:usr()})},true)})();
 const isAdm=()=>!!(window.ETCSEC&&ETCSEC.adminOn());
 const admName=()=>{try{return localStorage.getItem("etc_admname")||""}catch(e){return""}};
-function acctBtn(){document.getElementById("acctLbl").textContent=isAdm()?(admName()||F("مدیر سایت","Admin")):USER?USER.name.split(" ")[0]:F("ورود / ثبت‌نام","Sign in")}
+function acctBtn(){setTimeout(()=>{try{ntLoad()}catch(e){}},400);document.getElementById("acctLbl").textContent=isAdm()?(admName()||F("مدیر سایت","Admin")):USER?USER.name.split(" ")[0]:F("ورود / ثبت‌نام","Sign in")}
 function admView(el){const nm=admName(),em=window.ETCDB?ETCDB.adminEmail():"";
  el.innerHTML=`<div class="admv"><img src="img/logo.jpg" alt=""><h3>${F("سلام","Hello")} ${esc(nm||F("مدیر عزیز","admin"))}!</h3><p>${F("مدیر EuroTurk Capital، خوش آمدید","Welcome, EuroTurk Capital admin")}</p>${em?`<small class="ltr">${esc(em)}</small>`:""}
- <a class="btn bgold" href="admin.html">${F("ورود به پنل ادمین","Open the admin panel")}</a><button class="btn" id="avEd">✎ ${F("ویرایش مستقیم سایت","Edit the site directly")}</button>
+ <a class="btn bgold" href="admin.html">${F("ورود به پنل ادمین","Open the admin panel")}</a>${!window.ETCDB||!ETCDB.can||ETCDB.can("site_edit")?`<button class="btn" id="avEd">✎ ${F("ویرایش مستقیم سایت","Edit the site directly")}</button>`:""}
  <label class="avn">${F("نام نمایشی شما","Your display name")}<span><input id="avN" value="${esc(nm)}" maxlength="30" placeholder="${F("مثلاً آیدا","e.g. Ayda")}"><button class="btn" id="avS">${F("ذخیره","Save")}</button></span></label>
  <button class="btn ghost" id="avO">${F("خروج از حساب مدیر","Sign out of admin")}</button></div>`;
- document.getElementById("avEd").onclick=()=>{closeAcct();const b=document.getElementById("edT");if(b&&!b.classList.contains("on"))b.click()};
+ const avE=document.getElementById("avEd");if(avE)avE.onclick=()=>{closeAcct();const b=document.getElementById("edT");if(b&&!b.classList.contains("on"))b.click()};
  document.getElementById("avS").onclick=()=>{try{localStorage.setItem("etc_admname",document.getElementById("avN").value.trim())}catch(e){}acctBtn();admView(el);toast(F("ذخیره شد ✓","Saved ✓"))};
  document.getElementById("avO").onclick=()=>{window.ETCDB&&ETCDB.adminLogout();window.ETCSEC&&ETCSEC.adminOut();const b=document.getElementById("edT");if(b&&b.classList.contains("on"))b.click();admBtn();acctBtn();AMODE="in";acct();toast(F("از حساب مدیر خارج شدید","Signed out of admin"))}}
 function openAcct(){const w=document.getElementById("drw");w.classList.remove("out");w.hidden=false;burst();acct();document.body.style.overflow="hidden"}
@@ -1571,7 +1597,7 @@ function acct(){const el=document.getElementById("drwC");
     :(sug.length?sug.map(p=>`<div class="mini">${p.img?`<img src="${p.img}" alt="">`:"<span></span>"}<div><b>${esc(tx(p.name))}</b><small>${p.code} · ${money(p.min,p.cur)} · ${F("امتیاز تناسب","match")} ${nf(score(p))}/۸</small></div><a href="#greece" data-close>›</a></div>`).join(""):`<p class="note">${F("فعلاً پروژه‌ای با علایق شما جور نیست. بودجه یا کشور را تغییر دهید.","No project matches your interests yet. Try another budget or country.")}</p>`);
  const msg=F(`مشخصات من:\nهدف: ${goalsT}\nبودجه: ${BUD.find(b=>b[0]===+USER.bud)[1][0]}\nلایک‌شده‌ها: ${liked.map(p=>p.code).join("، ")||"-"}`,`My profile:\nGoals: ${goalsT}\nBudget: ${BUD.find(b=>b[0]===+USER.bud)[1][1]}\nLiked: ${liked.map(p=>p.code).join(", ")||"-"}`);
  el.innerHTML=`<h3 id="drwT">${F("حساب من","My account")}</h3>
- <div class="hello"><button class="aoutT" id="aOut2" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>${F("خروج","Sign out")}</button><b>${esc(USER.name)}</b> <small class="ltr">@${esc(ACC.sess())}</small><br><small class="ltr">${esc(USER.phone||"")}</small><br><small>${esc(goalsT)} · ${BUD.find(b=>b[0]===+USER.bud)[1][L==="fa"?0:1]}</small>${USER.g?"":`<button type="button" class="gnudge" data-at="edit">${F("جنسیت خود را مشخص کنید تا پیام‌ها را محترمانه‌تر خطابتان کنیم ←","Add your gender so we can address you properly →")}</button>`}</div>
+ <div class="hello"><button class="aoutT" id="aOut2" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>${F("خروج","Sign out")}</button><b>${esc(USER.name)}</b> <small class="ltr">@${esc(ACC.sess())}</small><br><small class="ltr">${esc(USER.phone||"")}</small><br><small>${esc(goalsT)} · ${BUD.find(b=>b[0]===+USER.bud)[1][L==="fa"?0:1]}</small>${profPct()<100?`<button type="button" class="gnudge" data-at="edit"><span>${F("تکمیل پروفایل","Complete your profile")} · ${F(nf(profPct())+"٪",profPct()+"%")}</span><s><em style="width:${profPct()}%"></em></s></button>`:""}</div>
  <div class="ptab2"><button data-at="sug" class="${AT==="sug"?"on":""}">${F("برای شما","For you")} (${nf(sug.length)})</button><button data-at="fav" class="${AT==="fav"?"on":""}">♥ ${nf(liked.length)}</button><button data-at="edit">${F("ویرایش","Edit")}</button></div>
  ${body}
  ${liked.length>1?`<button class="btn" id="aCmp">${F("مقایسهٔ لایک‌شده‌ها","Compare liked projects")}</button>`:""}
@@ -1650,6 +1676,50 @@ function support(){const el=document.querySelector("#support .w");if(!el)return;
    try{mine.push({tid,sub:L==="fa"?sub[1]:sub[2],t:Date.now()});localStorage.setItem("etc_tk",JSON.stringify(mine.slice(-10)))}catch(x){}
    support();const f=document.querySelector("#support .sup");const ok=document.createElement("div");ok.className="supok";ok.innerHTML=`<span>✓</span><b>${F("تیکت شما ثبت شد","Your ticket was sent")}</b><small>${F(`شمارهٔ پیگیری: #${tid} · پاسخ را در واتساپ دریافت می‌کنید.`,`Tracking number: #${tid}. We'll reply on WhatsApp.`)}</small>`;f.prepend(ok);burst();ok.scrollIntoView({block:"center",behavior:"smooth"})}
   catch(x){b.disabled=false;b.textContent=F("ارسال تیکت","Send ticket");er.textContent=F("ارسال نشد. اتصال اینترنت را بررسی کنید یا در واتساپ پیام دهید.","Couldn't send. Check your connection or message us on WhatsApp.")}}}
+/* ===== notifications bell (users + admins) ===== */
+let NTMY=null,NTAD=null,NTOPEN=false;
+const ntRead=()=>{try{return new Set(JSON.parse(localStorage.getItem("etc_ntread")||"[]"))}catch(e){return new Set()}};
+function ntMark(ids){const r=ntRead();ids.forEach(i=>r.add(i));try{localStorage.setItem("etc_ntread",JSON.stringify([...r].slice(-400)))}catch(e){}}
+function profPct(){if(!USER)return 0;const f=[USER.name,USER.phone,USER.g,(USER.goals||[]).length,USER.bud!=null&&USER.bud!==""];return Math.round(f.filter(Boolean).length/f.length*100)}
+function ago(t){const d=(Date.now()-new Date(t))/1000;if(!t||isNaN(d))return"";if(d<60)return F("همین حالا","just now");if(d<3600)return F(nf(Math.floor(d/60))+" دقیقه پیش",Math.floor(d/60)+" min ago");if(d<86400)return F(nf(Math.floor(d/3600))+" ساعت پیش",Math.floor(d/3600)+" h ago");return F(nf(Math.floor(d/86400))+" روز پیش",Math.floor(d/86400)+" d ago")}
+const LJ2=x=>{try{return JSON.parse(x)}catch(e){return null}};
+function ntItems(){const it=[],adm=isAdm();
+ if(adm&&NTAD){const a=NTAD,P=x=>window.ETCDB&&ETCDB.can?ETCDB.can(x):true;
+  if(a.tk&&a.tk.length)it.push({id:"a:tk:"+a.tk[0].id,sec:"adm",ic:"🎫",c:"r",t:F(`${nf(a.tk.length)} تیکت جدید`,`${a.tk.length} new ticket${a.tk.length>1?"s":""}`),x:a.tk.slice(0,2).map(l=>{const o=LJ2(l.text)||{};return `${o.n||F("بازدیدکننده","Visitor")}: ${o.sub||""}`}).join(" · "),at:a.tk[0].t,go:"admin.html#leads",gl:F("پاسخ به تیکت‌ها","Answer tickets")});
+  if(a.rq&&a.rq.length)it.push({id:"a:rq:"+a.rq[0].id,sec:"adm",ic:"💬",c:"b",t:F(`${nf(a.rq.length)} درخواست جدید`,`${a.rq.length} new request${a.rq.length>1?"s":""}`),x:String(a.rq[0].text||"").slice(0,90),at:a.rq[0].t,go:"admin.html#leads",gl:F("دیدن درخواست‌ها","View requests")});
+  if(a.rv&&a.rv.length)it.push({id:"a:rv:"+a.rv[0].id,sec:"adm",ic:"⭐",c:"y",t:F(`${nf(a.rv.length)} نظر منتظر تأیید`,`${a.rv.length} review${a.rv.length>1?"s":""} awaiting approval`),x:String(a.rv[0].text||"").slice(0,90),at:a.rv[0].t,go:"admin.html#comments",gl:F("بررسی نظرها","Review now")});
+  if(a.us&&a.us.length)it.push({id:"a:us:"+a.us[0].id,sec:"adm",ic:"🧑",c:"g",t:F(`${nf(a.us.length)} کاربر تازه در ۷ روز اخیر`,`${a.us.length} new user${a.us.length>1?"s":""} this week`),x:a.us.slice(0,3).map(u=>"@"+u.username).join("، "),at:a.us[0].created_at,go:"admin.html#users",gl:F("دیدن کاربران","View users")});
+ }
+ if(USER){const pc=profPct();if(pc<100)it.push({id:"prof:"+pc,sec:"me",ic:"👤",c:"y",t:F("پروفایل خود را تکمیل کنید","Complete your profile"),x:F(`پروفایل شما ${nf(pc)}٪ کامل است. با تکمیل آن، پیشنهادها و پاسخ مشاوران دقیق‌تر و شخصی‌تر می‌شود.`,`Your profile is ${pc}% complete. Finishing it gives you more accurate suggestions and personal replies.`),pb:pc,act:"prof",gl:F("تکمیل پروفایل","Complete profile")});
+  (NTMY||[]).forEach(k=>{const o=LJ2(k.text)||{};const sub=o.sub||F("تیکت","Ticket");
+   if(k.reply)it.push({id:"tk:"+k.id+":"+k.st,sec:"me",ic:"✅",c:"g",t:F("پاسخ تیکت شما رسید","Your ticket was answered"),x:`«${sub}»${o.tid?" #"+o.tid:""}`,rp:k.reply,at:k.t});
+   else if(k.st==="open")it.push({id:"tk:"+k.id+":open",sec:"me",ic:"⏳",c:"b",t:F("تیکت شما در حال بررسی است","Your ticket is being reviewed"),x:`«${sub}»${o.tid?" #"+o.tid:""}`,at:k.t})});
+  (MYREV||[]).filter(r=>r.approved).forEach(r=>it.push({id:"rv:"+r.id,sec:"me",ic:"⭐",c:"g",t:F("نظر شما منتشر شد","Your review is live"),x:String(r.text||"").slice(0,80),at:r.t,act:"rev",gl:F("دیدن نظرها","See reviews")}))}
+ (SITE.news||[]).filter(n=>n&&(n.fa||n.en)).slice(-5).reverse().forEach(n=>it.push({id:"nw:"+n.id,sec:"news",ic:"📣",c:"b",t:L==="fa"?(n.fa||n.en):(n.en||n.fa),x:L==="fa"?(n.xfa||""):(n.xen||n.xfa||""),at:n.t,go:n.link||"",gl:n.link?F("مشاهده","Open"):""}));
+ return it}
+function ntBadge(){const b=document.getElementById("ntB"),n=document.getElementById("ntN");if(!b)return;const r=ntRead(),c=ntItems().filter(i=>!r.has(i.id)).length;
+ const was=+(n.dataset.c||0);n.hidden=!c;n.textContent=c>9?"9+":F(nf(c),String(c));n.dataset.c=c;if(c>was&&was>=0&&n.dataset.init)b.classList.remove("ring"),void b.offsetWidth,b.classList.add("ring");n.dataset.init=1;
+ b.setAttribute("aria-label",F(`اعلان‌ها (${c} خوانده‌نشده)`,`Notifications (${c} unread)`))}
+function ntDraw(){const p=document.querySelector(".ntp");if(!p)return;const r=ntRead(),it=ntItems(),SEC={adm:F("برای مدیر","For admin"),me:F("حساب شما","Your account"),news:F("خبرها و به‌روزرسانی‌ها","News & updates")};let last="";
+ p.innerHTML=`<header><b>${F("اعلان‌ها","Notifications")}</b>${it.some(i=>!r.has(i.id))?`<button type="button" id="ntAll">${F("همه خوانده شد","Mark all read")}</button>`:""}</header>
+ <div class="ntl">${it.length?it.map((i,k)=>{const h=(i.sec!==last?`<div class="ntsec">${SEC[i.sec]}</div>`:"");last=i.sec;return h+`<div class="nti ${r.has(i.id)?"":"un"}" data-ni="${esc(i.id)}" style="animation-delay:${k*40}ms"><span class="ic ${i.c||""}">${i.ic}</span><div><h5>${esc(i.t)}</h5>${i.x?`<p>${esc(i.x)}</p>`:""}${i.pb!=null?`<span class="pb"><em style="width:${i.pb}%"></em></span>`:""}${i.rp?`<p class="rp">${esc(i.rp)}</p>`:""}${i.at?`<small>${ago(i.at)}</small>`:""}${i.gl?(i.go?`<a class="go" href="${esc(i.go)}" ${/^https?:/.test(i.go)?'target="_blank" rel="noopener"':""}>${esc(i.gl)}</a>`:`<button type="button" class="go" data-na="${i.act}">${esc(i.gl)}</button>`):""}</div></div>`}).join(""):`<div class="nte"><b>🔔</b>${F("اعلان تازه‌ای ندارید","You're all caught up")}</div>`}</div>
+ ${!USER&&!isAdm()?`<div class="ntf">${F("برای دریافت پاسخ تیکت‌ها و خبرهای شخصی،","Sign in to get ticket replies and personal updates —")} <button type="button" id="ntIn">${F("وارد شوید","sign in")}</button></div>`:""}`;
+ const all=p.querySelector("#ntAll");if(all)all.onclick=e=>{e.stopPropagation();ntMark(it.map(i=>i.id));ntDraw();ntBadge()};
+ const si=p.querySelector("#ntIn");if(si)si.onclick=()=>{ntClose();openAcct()};
+ p.querySelectorAll("[data-ni]").forEach(el=>el.onclick=e=>{ntMark([el.dataset.ni]);el.classList.remove("un");ntBadge();const a=e.target.closest("[data-na]");
+  if(a){ntClose();if(a.dataset.na==="prof"){AT="edit";openAcct()}else if(a.dataset.na==="rev"){location.hash="#reviews"}}else if(e.target.closest("a.go"))ntClose()})}
+function ntClose(){const p=document.querySelector(".ntp");NTOPEN=false;const b=document.getElementById("ntB");b&&(b.classList.remove("on"),b.setAttribute("aria-expanded","false"));if(p)shut(p,200)}
+function ntOpen(){if(document.querySelector(".ntp:not(.out)")){ntClose();return}burst();const p=document.createElement("div");p.className="ntp";p.setAttribute("role","dialog");p.setAttribute("aria-label",F("اعلان‌ها","Notifications"));{const r=document.getElementById("ntB").getBoundingClientRect();p.style.top=Math.max(8,r.bottom+10)+"px";p.style.maxHeight=`calc(100vh - ${Math.round(r.bottom+30)}px)`}document.body.appendChild(p);NTOPEN=true;
+ const b=document.getElementById("ntB");b.classList.add("on");b.setAttribute("aria-expanded","true");ntDraw();ntLoad()}
+document.getElementById("ntB").onclick=e=>{e.stopPropagation();ntOpen()};
+document.addEventListener("click",e=>{if(NTOPEN&&!e.target.closest(".ntp,#ntB"))ntClose()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&NTOPEN)ntClose()});
+let ntBusy=false;
+async function ntLoad(){if(ntBusy||!window.ETCDB||!ETCDB.cloud){ntBadge();return}ntBusy=true;
+ if(!USER){NTMY=null}if(!isAdm())NTAD=null;try{if(USER&&ETCDB.myTickets){const r=await ETCDB.myTickets();if(Array.isArray(r))NTMY=r}if(USER)loadMyRev(false);
+  if(isAdm()&&ETCDB.adminFeed){NTAD=await ETCDB.adminFeed()}else NTAD=null}catch(e){}
+ ntBusy=false;ntBadge();if(NTOPEN)ntDraw()}
+setTimeout(ntLoad,1500);setInterval(()=>{if(!document.hidden)ntLoad()},90000);setInterval(ntBadge,4000);
 /* ===== welcome card after sign-in ===== */
 function welcome(kind){document.querySelectorAll(".wlc").forEach(x=>x.remove());
  const hr=new Date().getHours(),fa=L==="fa";
@@ -1738,6 +1808,6 @@ apply();route(true);
  else if(ios)setTimeout(()=>show(fa()?"<b>نصب اپلیکیشن روی آیفون</b><small>این صفحه را در Safari باز کنید و از دکمهٔ اشتراک‌گذاری «Add to Home Screen» را بزنید.</small>":"<b>Install on iPhone</b><small>Open this page in Safari, then Share → Add to Home Screen.</small>",false),6000);
 })();
 </script>
-<script src="js/edit.js?v=1797128000"></script>
+<script src="js/edit.js?v=1797129000"></script>
 </body>
 </html>
