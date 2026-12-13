@@ -356,6 +356,10 @@ function permEdit(x,done){const cur=new Set(x.perms||[]);
   if(!c.checked)boxes.forEach(z=>{if(dep[z.value]===c.value)z.checked=false})});
  mp.querySelector("#ppS").onclick=async()=>{const perms=boxes.filter(c=>c.checked).map(c=>c.value);try{await DB.setAdminPerms(x.uid,perms);closeM();toast("دسترسی‌ها ذخیره شد ✓");done&&done()}catch(e){toast("ذخیره نشد: "+e.message)}}}
 
+/* password eye */
+function eyeTog(b,i){const on=i.type==="password";i.type=on?"text":"password";b.classList.toggle("on",on);b.classList.remove("blink");void b.offsetWidth;b.classList.add("blink");b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",on?"hide password":"show password")}
+function addEyes(r){r.querySelectorAll('input[type="password"]:not([data-eyed])').forEach(i=>{i.dataset.eyed=1;const w=document.createElement("span");w.className="pw";i.parentNode.insertBefore(w,i);w.appendChild(i);const b=document.createElement("button");b.type="button";b.className="eye";b.setAttribute("aria-label","show password");b.setAttribute("aria-pressed","false");b.innerHTML=`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eo"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g><path class="es" d="M4 4l16 16"/></svg>`;b.onclick=()=>eyeTog(b,i);w.appendChild(b)})}
+new MutationObserver(()=>addEyes(document)).observe(document.getElementById("root"),{childList:true,subtree:true});
 /* modal + confirm */
 function openM(h){mp.innerHTML=h;mod.hidden=false;document.body.style.overflow="hidden";mp.querySelectorAll("[data-close]").forEach(b=>b.onclick=closeM);const f=mp.querySelector("input,select,textarea,button");f&&f.focus()}
 function closeM(){mod.hidden=true;mp.innerHTML="";document.body.style.overflow=""}

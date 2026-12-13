@@ -161,6 +161,7 @@ tr:hover td{background:rgba(243,194,79,.05)}
 .pchk span{font-size:13.5px;line-height:1.5}
 .pmine{list-style:none;padding:0;margin:0;display:grid;gap:4px}.pmine li.y{color:#7be3a8}.pmine li.n{color:var(--mut);opacity:.7}
 #mp:has(.perms){max-width:760px}
+.pw{display:flex;align-items:center;gap:6px}.pw input{flex:1}.eye{min-width:44px;min-height:44px;border:1px solid rgba(255,255,255,.15);border-radius:10px;background:rgba(255,255,255,.06);cursor:pointer;--mut:#9fb2d0;--ink:#fff}.eye{display:inline-grid;place-items:center;color:var(--mut,#6b7a99);transition:color .25s,background .25s,transform .2s}.eye:hover{color:var(--ink,#0b1f4b)}.eye:active{transform:scale(.92)}.eye .es{stroke-dasharray:23;stroke-dashoffset:0;transition:stroke-dashoffset .35s cubic-bezier(.4,1.4,.5,1)}.eye.on .es{stroke-dashoffset:23}.eye.on{color:#c99a2e}.eye .eo{transform-origin:12px 12px}.eye.blink .eo{animation:eblink .35s ease}@keyframes eblink{40%{transform:scaleY(.1)}}
 </style>
 </head>
 <body>
@@ -171,6 +172,6 @@ tr:hover td{background:rgba(243,194,79,.05)}
 <script src="js/db.js?v=1797131000"></script>
 <script src="js/sec.js?v=1797131000"></script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.scroll td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const t=c.closest('table');c.dataset.l=t&&t.rows[0].cells[i]?t.rows[0].cells[i].textContent:''}}).observe(document,{childList:true,subtree:true})</script>
-<script src="js/admin.js?v=1797132000"></script>
+<script src="js/admin.js?v=1797135000"></script>
 </body>
 </html>
