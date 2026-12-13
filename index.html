@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta name="etc-build" content="20261213.223545">
+<meta name="etc-build" content="20261213.224036">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EuroTurk Capital | اقامت و املاک یونان</title>
@@ -733,6 +733,30 @@ section.in-view .sub{animation:popIn .7s var(--ease) .08s both}
 .cpick{position:relative;margin:14px 0 6px}
 .cpick input{width:100%;min-height:52px;border:1.5px solid var(--line);border-radius:14px;padding:0 16px;font:inherit;background:var(--card);color:var(--ink)}
 .cpick input:focus{outline:2px solid var(--gr)}
+.cpick input{padding-inline-start:46px}.cqi{position:absolute;inset-inline-start:15px;top:16px;color:var(--mut);pointer-events:none}
+.cslots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0 4px}
+.cslot{position:relative;height:130px;border-radius:16px;overflow:hidden;border:1.5px solid var(--line);background:var(--card);display:grid;place-items:center;text-align:center}
+.cslot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cslot .cs-l{position:absolute;inset-inline:0;bottom:0;padding:18px 8px 6px;background:linear-gradient(transparent,rgba(5,15,40,.85));color:#fff;font-weight:800;font-size:13px;direction:ltr}
+.cslot .cs-n{position:absolute;top:6px;inset-inline-start:6px;width:24px;height:24px;border-radius:50%;background:var(--gold,#e0a93a);color:#0b1f4b;font-weight:800;font-size:13px;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.cslot .cx{position:absolute;top:6px;inset-inline-end:6px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#0b1f4b;font-weight:800;cursor:pointer}
+.cslot.empty{border-style:dashed;cursor:pointer;color:var(--mut);font:inherit;font-size:13.5px;transition:border-color .2s,background .2s,transform .2s}
+.cslot.empty:hover{border-color:var(--gr);color:var(--ink);transform:translateY(-2px)}
+.cslot.empty b{display:block;font-size:26px;line-height:1;color:var(--gr);margin-bottom:4px}
+.cslot.fill{animation:slotIn .45s cubic-bezier(.16,1,.3,1)}
+@keyframes slotIn{from{opacity:0;transform:scale(.85)}}
+@media(max-width:600px){.cslots{gap:6px}.cslot{height:auto;aspect-ratio:4/3;border-radius:12px}.cslot.empty{font-size:11.5px}.cslot .cs-l{font-size:11px;padding:14px 4px 4px}.cslot .cx{width:24px;height:24px}.cslot .cs-n{width:20px;height:20px;font-size:11px}}
+.cfl{display:flex;gap:6px;flex-wrap:wrap;padding:4px 4px 8px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.cres .cfl button{all:unset;display:inline-block;width:auto;min-height:0;background:transparent;cursor:pointer;font-size:12.5px;padding:5px 11px;border-radius:99px;border:1px solid var(--line);color:var(--ink)}
+.cres .cfl button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.cres .chd2{font-size:12px;color:var(--mut);padding:2px 8px 6px}
+a[href="#compare"]{position:relative}
+.cbdg{position:absolute;top:1px;inset-inline-end:1px;min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:linear-gradient(135deg,#ffcf5c,#e0a93a);color:#0b1f4b;font:800 11px/17px Vazirmatn,Tahoma,sans-serif;text-align:center;box-shadow:0 0 0 2px #0b1f4b,0 3px 10px rgba(224,169,58,.55);pointer-events:none}
+.mnav .cbdg{top:2px;inset-inline-end:calc(50% - 24px)}
+nav.m .cbdg{top:-4px;inset-inline-end:-4px;min-width:16px;height:16px;line-height:16px;font-size:10.5px;z-index:3}
+.cbdg[hidden]{display:none}
+.cbdg.bump{animation:cbump .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes cbump{0%{transform:scale(.4)}45%{transform:scale(1.35)}100%{transform:scale(1)}}
 .cres{position:absolute;z-index:20;inset-inline:0;top:calc(100% + 6px);background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.15);max-height:380px;overflow:auto;padding:6px}
 .cres[hidden]{display:none}
 .cres button{display:flex;gap:10px;align-items:center;width:100%;border:0;background:transparent;color:var(--ink);padding:8px;border-radius:10px;text-align:start;font:inherit;cursor:pointer;min-height:56px}
@@ -911,7 +935,8 @@ body.cmp-in .ctray{opacity:0;pointer-events:none;transform:translateY(20px)}.ctr
   <button data-p="pf" data-t="tb3">کدام مسیر برای من؟</button>
  </div>
  <div class="pane on" id="pp">
-  <div class="cpick"><input id="cq" type="search" autocomplete="off" aria-label="add project to compare"><div class="cres" id="cres" hidden></div></div>
+  <div class="cslots" id="cslots"></div>
+  <div class="cpick"><svg class="cqi" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="cq" type="search" autocomplete="off" aria-label="add project to compare"><div class="cres" id="cres" hidden></div></div>
   <div class="cbar" id="cbar"></div>
   <div class="pc" id="pc"></div>
   <p class="note" data-t="cmpN">تا ۴ پروژه را کنار هم بگذارید. خانهٔ سبز یعنی بهترین مقدار در آن ردیف. قیمت‌ها از آخرین لیست‌های دریافتی است؛ موجودی را با مشاور تأیید کنید.</p>
@@ -985,10 +1010,10 @@ body.cmp-in .ctray{opacity:0;pointer-events:none;transform:translateY(20px)}.ctr
 
 <div class="pm" id="pm" hidden><div class="pmbg" data-pmclose></div><div class="pmp" role="dialog" aria-modal="true" aria-labelledby="pmT"><button class="pmx" data-pmclose aria-label="close">✕</button><div id="pmC" style="display:contents"></div></div></div>
 <div class="ctray" id="ctray" hidden></div>
-<script src="data/projects.js?v=1797147000"></script>
-<script src="js/cfg.js?v=1797147000"></script>
-<script src="js/db.js?v=1797147000"></script>
-<script src="js/sec.js?v=1797147000"></script>
+<script src="data/projects.js?v=1797148000"></script>
+<script src="js/cfg.js?v=1797148000"></script>
+<script src="js/db.js?v=1797148000"></script>
+<script src="js/sec.js?v=1797148000"></script>
 <script>
 {
 const KV=window.ETCDB?ETCDB.kvCache():{};const SITE=KV.site||{};const ESC=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
@@ -1134,12 +1159,17 @@ function lists(){
  reveal&&setTimeout(reveal,0)}
 function saveSel(){try{localStorage.setItem("etc_cmp",JSON.stringify(sel))}catch(e){}typeof syncAcct==="function"&&syncAcct()}
 function toast(m){let t=document.getElementById("toast");if(!t){t=document.createElement("div");t.id="toast";t.className="toast";t.setAttribute("role","status");document.body.appendChild(t)}t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),2600)}
-function toggle(id){if(sel.includes(id))sel=sel.filter(x=>x!==id);else{if(sel.length>=MAXC){toast(F(`حداکثر ${nf(MAXC)} پروژه؛ قدیمی‌ترین برداشته شد.`,`Up to ${MAXC} projects; the oldest was removed.`));sel=sel.slice(1)}sel=[...sel,id];toast(F(`${id} به مقایسه اضافه شد (${nf(sel.length)} از ${nf(MAXC)})`,`${id} added to compare (${sel.length} of ${MAXC})`))}
+function toggle(id){if(sel.includes(id))sel=sel.filter(x=>x!==id);else{if(sel.length>=MAXC){toast(F(`حداکثر ${nf(MAXC)} پروژه؛ قدیمی‌ترین برداشته شد.`,`Up to ${MAXC} projects; the oldest was removed.`));sel=sel.slice(1)}sel=[...sel,id];toast(F(`${id} به مقایسه اضافه شد · ${nf(sel.length)} پروژه در مقایسه`,`${id} added · ${sel.length} in compare`))}
  saveSel();
  document.querySelectorAll(`[data-cmp="${id}"]`).forEach(b=>{const on=sel.includes(id);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);replay(b,"pop")});
  tray();compare();if(!document.getElementById("pm").hidden)pmRender()}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-cmp]");if(b){e.preventDefault();e.stopPropagation();toggle(b.dataset.cmp)}},true);
-function tray(){const el=document.getElementById("ctray");if(!el)return;const C=sel.map(id=>P.find(p=>p.id===id)).filter(Boolean);
+let CBN=-1;
+function cBadge(){const n=sel.length;document.querySelectorAll('nav a[href="#compare"]').forEach(a=>{let b=a.querySelector(".cbdg");if(!b){b=document.createElement("i");b.className="cbdg";b.setAttribute("aria-hidden","true");a.appendChild(b)}b.textContent=nf(n);b.hidden=!n;if(CBN>=0&&n>CBN)replay(b,"bump")});CBN=n}
+function cSlots(){const el=document.getElementById("cslots");if(!el)return;const C=sel.map(id=>P.find(p=>p.id===id)).filter(Boolean);
+ el.innerHTML=C.map((p,i)=>`<div class="cslot fill"><img src="${p.img}" alt=""><span class="cs-n">${nf(i+1)}</span><button class="cx" data-cmp="${p.id}" aria-label="remove">✕</button><span class="cs-l">${p.code}</span></div>`).join("")+Array.from({length:MAXC-C.length},(_,i)=>`<button type="button" class="cslot empty" data-cadd><span><b>+</b>${F(i===0&&!C.length?"انتخاب پروژه":"افزودن پروژه","Add project")}</span></button>`).join("");
+ el.querySelectorAll("[data-cadd]").forEach(b=>b.onclick=e=>{e.stopPropagation();const q=document.getElementById("cq");q.value="";q.focus({preventScroll:true});window.CSR&&CSR()})}
+function tray(){try{cBadge();cSlots();const r=document.getElementById("cres");if(window.CSR&&r&&!r.hidden)CSR()}catch(e){}const el=document.getElementById("ctray");if(!el)return;const C=sel.map(id=>P.find(p=>p.id===id)).filter(Boolean);
  document.body.classList.toggle("has-tray",C.length>0);el.hidden=!C.length;if(!C.length)return;
  el.innerHTML=`<div class="tth">${C.map(p=>`<span class="tt"><img src="${p.img}" alt=""><b>${p.code}</b><button data-cmp="${p.id}" aria-label="remove">✕</button></span>`).join("")}${Array.from({length:MAXC-C.length},()=>`<span class="tt empty">+</span>`).join("")}</div>
  <a class="btn" href="#compare" id="trGo">${SCALE} ${F("مقایسه","Compare")} (${nf(C.length)})</a>`}
@@ -1183,16 +1213,19 @@ function compare(){
  ${rows.map(r=>`<div class="crow" role="row"><div class="clab" role="rowheader">${r[0]}</div>${C.map(p=>`<div class="ccell ${C.length>1&&r[2](p)?"best":""}" role="cell">${r[1](p)}</div>`).join("")}${C.length<MAXC?`<div class="ccell add"></div>`:""}</div>`).join("")}
  <div class="crow" role="row"><div class="clab" role="rowheader"></div>${C.map(p=>`<div class="ccell" role="cell"><button class="cbtn" data-open="${p.id}">${F("جزئیات","Details")}</button><a class="cbtn wa" target="_blank" rel="noopener" href="${waP(p)}">${F("واتساپ","WhatsApp")}</a></div>`).join("")}${C.length<MAXC?`<div class="ccell add"></div>`:""}</div></div>
  ${CUR!=="EUR"?`<p class="note">${F(`تبدیل با نرخ مرجع: €۱ = $${RATES.eurusd} و حدود ${nf(RATES.eurirt)} تومان. مبالغ تقریبی‌اند.`,`Converted at reference rates: €1 = $${RATES.eurusd}, about ${RATES.eurirt.toLocaleString("en-US")} toman. Approximate.`)}</p>`:""}`;
- const ad=document.getElementById("cAdd");if(ad)ad.onclick=()=>{cq.focus();cq.scrollIntoView({behavior:"smooth",block:"center"})};
+ const ad=document.getElementById("cAdd");if(ad)ad.onclick=e=>{e.stopPropagation();cq.value="";cq.scrollIntoView({behavior:"smooth",block:"center"});cq.focus({preventScroll:true});window.CSR&&CSR()};
 }
 if("IntersectionObserver" in window)new IntersectionObserver(es=>es.forEach(e=>document.body.classList.toggle("cmp-in",e.isIntersecting)),{threshold:.15}).observe(document.getElementById("pc"));
 function cmpMsg(C){return F("سلام، می‌خواهم این پروژه‌ها را با هم مقایسه کنم:\n","Hi, I'd like to compare these projects:\n")+C.map(p=>`${p.code} · ${tx(p.name)} · ${p.min?money(p.min,"EUR"):s("ask")}`).join("\n")}
+let CREG="all";
 function csearch(){const cq=document.getElementById("cq"),r=document.getElementById("cres");if(!cq)return;
- const run=()=>{const q=cq.value.trim().toLowerCase();if(!q){r.innerHTML="";r.hidden=true;return}
-  const m=P.filter(p=>[p.code,p.name.fa,p.name.en,p.loc.fa,p.loc.en].some(v=>v.toLowerCase().includes(q))).slice(0,8);
-  r.hidden=false;r.innerHTML=m.length?m.map(p=>`<button data-cmp="${p.id}" class="${sel.includes(p.id)?"on":""}"><img src="${p.img}" alt=""><span><b>${p.code} · ${esc(tx(p.name))}</b><small>${esc(tx(p.loc))} · ${p.min?money(p.min,"EUR"):s("ask")}</small></span><i>${sel.includes(p.id)?"✓":"+"}</i></button>`).join(""):`<p class="note">${F("پیدا نشد","Nothing found")}</p>`};
- cq.placeholder=F("کد پروژه یا محله را بنویسید، مثلاً GR-081 یا گلیفادا","Type a code or area, e.g. GR-081 or Glyfada");
- cq.oninput=run;cq.onfocus=run;document.addEventListener("click",e=>{if(!e.target.closest(".cpick")){r.hidden=true}else if(e.target.closest("[data-cmp]"))setTimeout(run,0)})}
+ const run=()=>{const q=fa2en(cq.value).trim().toLowerCase();
+  const regs=[...new Set(P.map(p=>p.reg))].filter(g=>RG[g]);
+  const m=P.filter(p=>(CREG==="all"||p.reg===CREG)&&(!q||[p.code,p.name.fa,p.name.en,p.loc.fa,p.loc.en].some(v=>String(v).toLowerCase().includes(q))||(/^\d+$/.test(q)&&p.code.endsWith(q.padStart(3,"0"))))).slice(0,q?8:12);
+  r.hidden=false;r.innerHTML=`<div class="cfl">${[["all",[F("همه","All"),"All"]],...regs.map(g=>[g,RG[g]])].map(g=>`<button type="button" data-creg="${g[0]}" class="${CREG===g[0]?"on":""}">${g[0]==="all"?F("همه","All"):g[1][L==="fa"?0:1]}</button>`).join("")}</div>${q?"":`<div class="chd2">${F("روی هر پروژه بزن تا به مقایسه اضافه شود؛ یا کد و محله را بنویس","Tap a project to add it, or type a code or area")}</div>`}`+(m.length?m.map(p=>`<button data-cmp="${p.id}" class="${sel.includes(p.id)?"on":""}"><img src="${p.img}" alt=""><span><b>${p.code} · ${esc(tx(p.name))}</b><small>${esc(tx(p.loc))} · ${p.min?money(p.min,"EUR"):s("ask")}</small></span><i>${sel.includes(p.id)?"✓":"+"}</i></button>`).join(""):`<p class="note">${F("پیدا نشد","Nothing found")}</p>`);
+  r.querySelectorAll("[data-creg]").forEach(b=>b.onclick=e=>{e.stopPropagation();CREG=b.dataset.creg;run()})};
+ cq.placeholder=F("جستجوی پروژه: کد، اسم یا محله (مثلاً 081 یا گلیفادا)","Search: code, name or area (e.g. 081 or Glyfada)");
+ window.CSR=run;cq.oninput=()=>{CREG="all";run()};cq.onfocus=run;document.addEventListener("click",e=>{if(!e.target.closest(".cpick")){r.hidden=true}else if(e.target.closest("[data-cmp]"))setTimeout(run,0)})}
 /* project details sheet */
 let PM=null,PMI=0,PMF="all";
 const MO=()=>window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1943,6 +1976,6 @@ apply();route(true);
  else if(ios)setTimeout(()=>show(fa()?"<b>نصب اپلیکیشن روی آیفون</b><small>این صفحه را در Safari باز کنید و از دکمهٔ اشتراک‌گذاری «Add to Home Screen» را بزنید.</small>":"<b>Install on iPhone</b><small>Open this page in Safari, then Share → Add to Home Screen.</small>",false),6000);
 })();
 </script>
-<script src="js/edit.js?v=1797147000"></script>
+<script src="js/edit.js?v=1797148000"></script>
 </body>
 </html>
