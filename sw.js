@@ -1,5 +1,5 @@
 /* EuroTurk Capital service worker: offline shell + fast images. Only same-origin GET requests under /greece/. */
-const V="etc-v1",SHELL=["./","index.html","img/logo.jpg","img/icon64.png","img/app192.png"];
+const V="etc-v2",SHELL=["./","index.html","img/logo.jpg","img/icon64.png","img/app192.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).catch(()=>{}));self.skipWaiting()});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{const r=e.request,u=new URL(r.url);

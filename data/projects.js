@@ -2,4 +2,9 @@ window.GRD=[{"delEn":"January 2027","code":"GR-001","fa":"پروژه لوکس ر
 /* Hidden until the client sends the missing data (Ayda, 13 Dec 2026):
    GR-084/GR-085 share the same photo set in the source; GR-094..GR-099 have no price.
    (GR-100/101/102 restored 13 Dec with project-only photos from Drive, confirmed by Ayda.) */
-window.GRD=window.GRD.filter(d=>!["GR-084","GR-085","GR-094","GR-095","GR-096","GR-097","GR-098","GR-099"].includes(d.code));
+window.GRD_HID={"GR-084":"عکس‌ها با GR-085 یکی است","GR-085":"عکس‌ها با GR-084 یکی است","GR-094":"قیمت ندارد","GR-095":"قیمت ندارد","GR-096":"قیمت ندارد","GR-097":"قیمت ندارد","GR-098":"قیمت ندارد","GR-099":"قیمت ندارد"};
+window.GRD_HIDDEN=window.GRD.filter(d=>window.GRD_HID[d.code]);
+window.GRD=window.GRD.filter(d=>!window.GRD_HID[d.code]);
+
+/* hero photo pool for the auto-rotating home slider (outdoor/building shots picked by image check + manual review, 13 Dec 2026) */
+window.GRD_HERO=[["GR-006", "GR-006_0.jpg"], ["GR-015", "GR-015_1.jpg"], ["GR-090", "GR-090_3.jpg"], ["GR-077", "GR-077_1.jpg"], ["GR-092", "GR-092_1.jpg"], ["GR-081", "GR-081_2.jpg"], ["GR-026", "GR-026_0.jpg"], ["GR-068", "GR-068_0.jpg"], ["GR-069", "GR-069_3.jpg"], ["GR-113", "GR-113_1.jpg"], ["GR-030", "GR-030_3.jpg"], ["GR-064", "GR-064_0.jpg"], ["GR-001", "GR-001_1.jpg"], ["GR-009", "GR-009_0.jpg"], ["GR-039", "GR-039_0.jpg"], ["GR-057", "GR-057_0.jpg"], ["GR-003", "GR-003_2.jpg"], ["GR-002", "GR-002_0.jpg"], ["GR-028", "GR-028_0.jpg"], ["GR-110", "GR-110_0.jpg"], ["GR-055", "GR-055_0.jpg"], ["GR-047", "GR-047_2.jpg"], ["GR-007", "GR-007_2.jpg"], ["GR-048", "GR-048_2.jpg"], ["GR-042", "GR-042_2.jpg"], ["GR-008", "GR-008_1.jpg"], ["GR-035", "GR-035_2.jpg"], ["GR-005", "GR-005_1.jpg"], ["GR-106", "GR-106_2.jpg"], ["GR-052", "GR-052_1.jpg"], ["GR-045", "GR-045_0.jpg"], ["GR-063", "GR-063_0.jpg"], ["GR-051", "GR-051_0.jpg"], ["GR-046", "GR-046_0.jpg"]];

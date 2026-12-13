@@ -1,13 +1,43 @@
 {
- "v": "20261213.224257",
- "t": "2026-12-13T22:42:57+00:00",
+ "v": "20261213.225555",
+ "t": "2026-12-13T22:55:55+00:00",
  "fa": [
-  "ورود ادمین: برای هر خطا فقط «ورود ناموفق بود» نشان داده می‌شود (بدون اشاره به تعداد تلاش یا مسدودی)"
+  "سایت ساده‌تر: متن و دکمه‌های بزرگ‌تر، فیلترهای اضافه زیر «فیلترهای بیشتر»، کارت‌های خلوت‌تر، جدول ماشین‌حساب در موبایل خوانا",
+  "مقایسه: «پیشنهاد ما» (ارزان‌ترین گلدن ویزا، آمادهٔ تحویل، کنار دریا، بیشترین انتخاب)",
+  "پنل ← پروژه‌ها: دسته‌بندی، مرتب‌سازی، بررسی سلامت هر پروژه با پیشنهاد اصلاح",
+  "پنل ← عکس‌ها: عوض شدن خودکار عکس‌های صفحهٔ اول",
+  "داشبورد: منبع ورود مرتب (اینستاگرام/فیسبوک/… یکی شدند)",
+  "پیام قفل ورود بدون ساعت"
  ],
  "en": [
-  "Admin login: one generic failure message, no attempt or block hints"
+  "Simpler site: bigger text/buttons, folded filters, calmer cards, readable mobile calculator",
+  "Compare: suggested comparisons",
+  "Panel projects: tabs, sorting, health check with fixes",
+  "Panel photos: auto-rotating hero",
+  "Dashboard: clean traffic sources",
+  "Lockout message without time"
  ],
  "log": [
+  {
+   "v": "20261213.225555",
+   "t": "2026-12-13T22:55:55+00:00",
+   "fa": [
+    "سایت ساده‌تر: متن و دکمه‌های بزرگ‌تر، فیلترهای اضافه زیر «فیلترهای بیشتر»، کارت‌های خلوت‌تر، جدول ماشین‌حساب در موبایل خوانا",
+    "مقایسه: «پیشنهاد ما» (ارزان‌ترین گلدن ویزا، آمادهٔ تحویل، کنار دریا، بیشترین انتخاب)",
+    "پنل ← پروژه‌ها: دسته‌بندی، مرتب‌سازی، بررسی سلامت هر پروژه با پیشنهاد اصلاح",
+    "پنل ← عکس‌ها: عوض شدن خودکار عکس‌های صفحهٔ اول",
+    "داشبورد: منبع ورود مرتب (اینستاگرام/فیسبوک/… یکی شدند)",
+    "پیام قفل ورود بدون ساعت"
+   ],
+   "en": [
+    "Simpler site: bigger text/buttons, folded filters, calmer cards, readable mobile calculator",
+    "Compare: suggested comparisons",
+    "Panel projects: tabs, sorting, health check with fixes",
+    "Panel photos: auto-rotating hero",
+    "Dashboard: clean traffic sources",
+    "Lockout message without time"
+   ]
+  },
   {
    "v": "20261213.224257",
    "t": "2026-12-13T22:42:57+00:00",
@@ -100,16 +130,6 @@
    ],
    "en": [
     "Photo audit: 350 photos match their own code's source; GR-084 and GR-085 hidden until confirmed"
-   ]
-  },
-  {
-   "v": "20261213.204135",
-   "t": "2026-12-13T20:41:35+00:00",
-   "fa": [
-    "نام ماه‌ها به شکل رایج نوشته شد: جولای، جون، آگوست، می"
-   ],
-   "en": [
-    "Persian month names use the common forms (July, June, August, May)"
    ]
   }
  ]

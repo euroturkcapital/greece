@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta name="etc-build" content="20261213.224257">
+<meta name="etc-build" content="20261213.225555">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EuroTurk Capital | اقامت و املاک یونان</title>
@@ -868,6 +868,45 @@ body.cmp-in .ctray{opacity:0;pointer-events:none;transform:translateY(20px)}.ctr
 .pmb .gvnote{margin-top:16px;background:var(--alt);border-radius:14px;padding:14px;color:var(--ink)}.pmb .gvnote p{margin:6px 0}.pmb .gvnote small{color:var(--mut)}
 .pmd{margin-top:14px;display:grid;gap:8px}.pmd div{border-inline-start:3px solid var(--gr);padding-inline-start:10px}.pmd p{margin:2px 0 0;font-size:14px;color:var(--mut)}
 @media(max-width:820px){.pm{place-items:end center}.pmp{grid-template-columns:1fr;border-radius:22px 22px 0 0;max-height:94vh}.pmg{position:static}.pmf{grid-template-columns:1fr 1fr}}
+
+/* ===== simple & clear layer (13 Dec 2026): bigger text, fewer floating things, calmer cards ===== */
+.card{border-radius:18px;box-shadow:0 2px 10px rgba(11,31,75,.06);transition:transform .25s var(--ease),box-shadow .25s}
+@media(hover:hover){.card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(11,31,75,.14)}}
+.card h3{font-size:17.5px;line-height:1.5}
+.card .loc{font-size:14.5px}
+.card .tags .tag{font-size:13px;padding:4px 10px}
+.cacts button,.cacts a{min-height:48px;font-size:15.5px;font-weight:700}
+p.sub{font-size:17px;line-height:1.9}
+.fmore{flex-basis:100%}
+.fmore>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:15px;color:var(--ink)}
+.fmore>summary::-webkit-details-marker{display:none}
+.fmore>summary::after{content:"▾";font-size:13px;transition:transform .25s}
+.fmore[open]>summary::after{transform:rotate(180deg)}
+.fmore>div{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.fbar select,.fbar input[type=search]{min-height:50px;font-size:16px}
+.csug{margin:14px 0 8px}
+.csug h3{font-size:16px;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.csug h3::before{content:"★";color:#e0a93a}
+.csg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.csg button{all:unset;box-sizing:border-box;cursor:pointer;border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;transition:border-color .2s,transform .2s,box-shadow .2s}
+.csg button:hover{border-color:var(--gr);transform:translateY(-2px);box-shadow:0 8px 22px rgba(11,31,75,.1)}
+.csg b{font-size:15px;color:var(--ink)}.csg small{font-size:12.5px;color:var(--mut);line-height:1.6}
+.csg .thm{display:flex;gap:4px}.csg .thm img{width:38px;height:30px;object-fit:cover;border-radius:7px}
+@media(max-width:900px){
+ .clock{display:none}
+ .fab{display:none!important}
+ body{font-size:17px}
+ .csg{grid-template-columns:1fr 1fr}
+ table.ctab tr:first-child{display:none}
+ table.ctab,table.ctab tbody{display:block}
+ table.ctab tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 8px;padding:10px 0;border-bottom:1px solid var(--line)}
+ table.ctab td{border:0;padding:2px 0}
+ table.ctab td:first-child{grid-column:1/-1;font-weight:700;font-size:15px}
+ table.ctab td small{display:block;font-weight:400}
+ table.ctab td.n{text-align:start;font-size:14px;white-space:normal}
+ table.ctab tr.tot td{border:0}
+ table.ctab tr.tot{border-top:2px solid var(--ink);border-bottom:0}
+}
 </style>
 </head>
 <body>
@@ -936,6 +975,7 @@ body.cmp-in .ctray{opacity:0;pointer-events:none;transform:translateY(20px)}.ctr
  </div>
  <div class="pane on" id="pp">
   <div class="cslots" id="cslots"></div>
+  <div class="csug" id="csug"></div>
   <div class="cpick"><svg class="cqi" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="cq" type="search" autocomplete="off" aria-label="add project to compare"><div class="cres" id="cres" hidden></div></div>
   <div class="cbar" id="cbar"></div>
   <div class="pc" id="pc"></div>
@@ -1010,10 +1050,10 @@ body.cmp-in .ctray{opacity:0;pointer-events:none;transform:translateY(20px)}.ctr
 
 <div class="pm" id="pm" hidden><div class="pmbg" data-pmclose></div><div class="pmp" role="dialog" aria-modal="true" aria-labelledby="pmT"><button class="pmx" data-pmclose aria-label="close">✕</button><div id="pmC" style="display:contents"></div></div></div>
 <div class="ctray" id="ctray" hidden></div>
-<script src="data/projects.js?v=1797149000"></script>
-<script src="js/cfg.js?v=1797149000"></script>
-<script src="js/db.js?v=1797149000"></script>
-<script src="js/sec.js?v=1797149000"></script>
+<script src="data/projects.js?v=1797150000"></script>
+<script src="js/cfg.js?v=1797150000"></script>
+<script src="js/db.js?v=1797150000"></script>
+<script src="js/sec.js?v=1797150000"></script>
 <script>
 {
 const KV=window.ETCDB?ETCDB.kvCache():{};const SITE=KV.site||{};const ESC=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
@@ -1117,7 +1157,7 @@ function card(p,i=0){const on=sel.includes(p.id),fv=FAV.includes(p.id);
  ${p.imgs.length>1?`<span class="nimg">${nf(p.imgs.length)} ${F("عکس","photos")}</span>`:""}${USER&&score(p)>=5?`<span class="foru">${F("مناسب شما","For you")}</span>`:""}</div>
  <div class="cb"><h3>${esc(tx(p.name))}</h3><div class="loc">${esc(tx(p.loc))}</div>
  <div class="pr ltr" style="text-align:start">${price(p)}</div>
- <div class="tags">${resTag(p)}${stTag(p)}<span class="tag">${esc(tx(p.del))}</span>${p.nAv?`<span class="tag avt">${nf(p.nAv)} ${F("واحد موجود","available")}</span>`:""}</div>
+ <div class="tags">${resTag(p)}<span class="tag">${esc(tx(p.del))}</span>${p.nAv?`<span class="tag avt">${nf(p.nAv)} ${F("واحد موجود","available")}</span>`:""}</div>
  <div class="cacts"><button data-open="${p.id}">${F("عکس‌ها و جزئیات","Photos & details")}</button><a href="${waP(p)}" target="_blank" rel="noopener" class="cwa">${F("واتساپ","WhatsApp")}</a></div></div></article>`}
 function matchP(p){const q=FL.q.trim().toLowerCase();
  if(q&&![p.code,p.name.fa,p.name.en,p.loc.fa,p.loc.en,RG[p.reg][0],RG[p.reg][1]].some(v=>String(v).toLowerCase().includes(q)))return false;
@@ -1140,10 +1180,11 @@ function fbar(){const el=document.getElementById("fbar");if(!el)return;
  el.innerHTML=`<label class="fq"><span aria-hidden="true">⌕</span><input id="fQ" type="search" value="${esc(FL.q)}" placeholder="${F("جست‌وجو: کد، محله یا نوع ملک","Search: code, area or type")}" aria-label="search"></label>
  <select id="fR" aria-label="region">${o("all",F("همهٔ مناطق","All areas"),FL.reg)}${Object.keys(RG).filter(k=>P.some(p=>p.reg===k)).map(k=>o(k,RG[k][L==="fa"?0:1]+` (${nf(P.filter(p=>p.reg===k).length)})`,FL.reg)).join("")}</select>
  <select id="fBd" aria-label="budget">${o(0,F("هر بودجه‌ای","Any budget"),FL.bud)}${[250000,300000,400000,600000,800000,1200000].map(v=>o(v,F("تا ","Up to ")+"€"+(v/1000)+"k",FL.bud)).join("")}</select>
+ <details class="fmore" ${FL.gv!=="all"||FL.st!=="all"||FL.av||FL.sort!=="rec"?"open":""}><summary>${F("فیلترهای بیشتر","More filters")}</summary><div>
  <select id="fG" aria-label="golden visa">${o("all",F("گلدن ویزا: همه","Golden Visa: all"),FL.gv)}${o("250",F("مسیر ۲۵۰ هزار","€250k route"),FL.gv)}${o("400",F("مسیر ۴۰۰ هزار","€400k route"),FL.gv)}${o("800",F("مسیر ۸۰۰ هزار","€800k route"),FL.gv)}</select>
  <select id="fS" aria-label="stage">${o("all",F("وضعیت ساخت: همه","Stage: all"),FL.st)}${o("ready",F("آمادهٔ تحویل","Ready"),FL.st)}${o("build",F("در حال ساخت","Under construction"),FL.st)}</select>
  <select id="fO" aria-label="sort">${o("rec",F("مرتب‌سازی: پیشنهادی","Sort: recommended"),FL.sort)}${o("pa",F("ارزان‌ترین","Lowest price"),FL.sort)}${o("pd",F("گران‌ترین","Highest price"),FL.sort)}${o("ppm",F("کمترین قیمت هر متر","Lowest €/m²"),FL.sort)}${o("av",F("بیشترین واحد موجود","Most available"),FL.sort)}${o("new",F("جدیدترین","Newest"),FL.sort)}</select>
- <label class="fav2"><input type="checkbox" id="fA" ${FL.av?"checked":""}> ${F("فقط واحد موجود","Available only")}</label>`;
+ <label class="fav2"><input type="checkbox" id="fA" ${FL.av?"checked":""}> ${F("فقط واحد موجود","Available only")}</label></div></details>`;
  const up=()=>{FL={q:document.getElementById("fQ").value,reg:document.getElementById("fR").value,bud:+document.getElementById("fBd").value,gv:document.getElementById("fG").value,st:document.getElementById("fS").value,av:document.getElementById("fA").checked,sort:document.getElementById("fO").value};SHOW=12;lists()};
  el.querySelectorAll("select,input[type=checkbox]").forEach(x=>x.onchange=up);let tm;document.getElementById("fQ").oninput=()=>{clearTimeout(tm);tm=setTimeout(up,180)}}
 function lists(){
@@ -1169,7 +1210,18 @@ function cBadge(){const n=sel.length;document.querySelectorAll('nav a[href="#com
 function cSlots(){const el=document.getElementById("cslots");if(!el)return;const C=sel.map(id=>P.find(p=>p.id===id)).filter(Boolean);
  el.innerHTML=C.map((p,i)=>`<div class="cslot fill"><img src="${p.img}" alt=""><span class="cs-n">${nf(i+1)}</span><button class="cx" data-cmp="${p.id}" aria-label="remove">✕</button><span class="cs-l">${p.code}</span></div>`).join("")+Array.from({length:MAXC-C.length},(_,i)=>`<button type="button" class="cslot empty" data-cadd><span><b>+</b>${F(i===0&&!C.length?"انتخاب پروژه":"افزودن پروژه","Add project")}</span></button>`).join("");
  el.querySelectorAll("[data-cadd]").forEach(b=>b.onclick=e=>{e.stopPropagation();const q=document.getElementById("cq");q.value="";q.focus({preventScroll:true});window.CSR&&CSR()})}
-function tray(){try{cBadge();cSlots();const r=document.getElementById("cres");if(window.CSR&&r&&!r.hidden)CSR()}catch(e){}const el=document.getElementById("ctray");if(!el)return;const C=sel.map(id=>P.find(p=>p.id===id)).filter(Boolean);
+function cSug(){const el=document.getElementById("csug");if(!el)return;
+ const ok=p=>p.min&&p.imgs&&p.imgs.length,by=f=>(a,b)=>f(a)-f(b);
+ const S=[
+  [F("ارزان‌ترین‌های گلدن ویزا","Cheapest Golden Visa picks"),F("مسیر ۲۵۰ هزار یورو، با واحد موجود","€250k route, units available"),P.filter(p=>ok(p)&&p.res!=="dev"&&p.gvMin===250000&&p.nAv).sort(by(p=>p.min))],
+  [F("آمادهٔ تحویل","Ready to move in"),F("ساختمان‌های تمام‌شده","Finished buildings"),P.filter(p=>ok(p)&&p.stage==="ready").sort(by(p=>p.min))],
+  [F("کنار دریا (ریویرای آتن)","By the sea (Athens Riviera)"),F("ارزان‌ترین‌های ساحل جنوبی","Cheapest on the coast"),P.filter(p=>ok(p)&&p.reg==="riviera").sort(by(p=>p.min))],
+  [F("بیشترین حق انتخاب","Most choice"),F("بیشترین واحد موجود","Most available units"),P.filter(ok).sort(by(p=>-p.nAv))]
+ ].map(x=>[x[0],x[1],x[2].slice(0,3)]).filter(x=>x[2].length>=2);
+ if(!S.length){el.innerHTML="";return}
+ el.innerHTML=`<h3>${F("پیشنهاد ما برای مقایسه","Our suggested comparisons")}</h3><div class="csg">${S.map((x,i)=>`<button type="button" data-sug="${i}"><span class="thm">${x[2].map(p=>`<img src="${p.img}" alt="">`).join("")}</span><b>${x[0]}</b><small>${x[1]}</small></button>`).join("")}</div>`;
+ el.querySelectorAll("[data-sug]").forEach(b=>b.onclick=()=>{const ids=S[+b.dataset.sug][2].map(p=>p.id);document.querySelectorAll("[data-cmp].on").forEach(x=>{x.classList.remove("on");x.setAttribute("aria-pressed",false)});sel=ids;saveSel();ids.forEach(id=>document.querySelectorAll(`[data-cmp="${id}"]`).forEach(x=>{x.classList.add("on");x.setAttribute("aria-pressed",true)}));tray();compare();toast(F(`${nf(ids.length)} پروژه کنار هم گذاشته شد`,`${ids.length} projects side by side`));document.getElementById("pc").scrollIntoView({behavior:"smooth",block:"start"})})}
+function tray(){try{cBadge();cSlots();const sg=document.getElementById("csug");if(sg&&!sg.innerHTML)cSug();const r=document.getElementById("cres");if(window.CSR&&r&&!r.hidden)CSR()}catch(e){}const el=document.getElementById("ctray");if(!el)return;const C=sel.map(id=>P.find(p=>p.id===id)).filter(Boolean);
  document.body.classList.toggle("has-tray",C.length>0);el.hidden=!C.length;if(!C.length)return;
  el.innerHTML=`<div class="tth">${C.map(p=>`<span class="tt"><img src="${p.img}" alt=""><b>${p.code}</b><button data-cmp="${p.id}" aria-label="remove">✕</button></span>`).join("")}${Array.from({length:MAXC-C.length},()=>`<span class="tt empty">+</span>`).join("")}</div>
  <a class="btn" href="#compare" id="trGo">${SCALE} ${F("مقایسه","Compare")} (${nf(C.length)})</a>`}
@@ -1184,7 +1236,7 @@ function compare(){
  document.getElementById("cDiff").onchange=e=>{DIFF=e.target.checked;compare()};
  const sm=document.getElementById("cSim");if(sm)sm.onclick=()=>{const b=C[C.length-1];const cand=P.filter(p=>!sel.includes(p.id)&&p.min).map(p=>({p,d:(p.reg===b.reg?0:1)+Math.abs(Math.log((p.min||1)/(b.min||1)))*3+(p.nAv?0:1)})).sort((x,y)=>x.d-y.d)[0];if(cand)toggle(cand.p.id)};
  const cl=document.getElementById("cClr");if(cl)cl.onclick=()=>{const ids=[...sel];sel=[];saveSel();ids.forEach(id=>document.querySelectorAll(`[data-cmp="${id}"]`).forEach(b=>{b.classList.remove("on");b.setAttribute("aria-pressed",false)}));tray();compare()};
- if(!C.length){setTimeout(()=>{const d=document.getElementById("cDemo");if(d)d.onclick=()=>{sel=["GR-005","GR-081","GR-009"].filter(id=>P.some(p=>p.id===id));saveSel();sel.forEach(id=>document.querySelectorAll(`[data-cmp="${id}"]`).forEach(b=>{b.classList.add("on");b.setAttribute("aria-pressed",true)}));tray();compare()}},0);el.innerHTML=`<div class="cempty">${SCALE}<button class="cbtn" id="cDemo">${F("نمونه: مقایسهٔ ۳ پروژهٔ پرطرفدار","Example: compare 3 popular projects")}</button><p>${F("هنوز پروژه‌ای انتخاب نکرده‌اید. روی آیکون ترازو کنار ♡ در عکس هر پروژه بزنید، یا بالا کد و محله را جست‌وجو کنید.","Nothing selected yet. Tap the scale icon next to ♡ on any project photo, or search above.")}</p></div>`;return}
+ if(!C.length){setTimeout(()=>{const d=document.getElementById("cDemo");if(d)d.onclick=()=>{sel=["GR-005","GR-081","GR-009"].filter(id=>P.some(p=>p.id===id));saveSel();sel.forEach(id=>document.querySelectorAll(`[data-cmp="${id}"]`).forEach(b=>{b.classList.add("on");b.setAttribute("aria-pressed",true)}));tray();compare()}},0);el.innerHTML=`<div class="cempty">${SCALE}<p>${F("هنوز پروژه‌ای انتخاب نشده. یکی از «پیشنهادهای ما» را بزنید، یا با دکمهٔ «+ انتخاب پروژه» پروژه اضافه کنید.","Nothing selected yet. Pick one of our suggestions above, or tap “+ Add project”.")}</p></div>`;return}
  const mn=a=>{const v=a.filter(x=>x!=null&&x>0);return v.length>1?Math.min(...v):null},mxv=a=>{const v=a.filter(x=>x!=null);return v.length>1?Math.max(...v):null};
  const minP=mn(C.map(p=>p.min)),minR=mn(C.map(p=>p.rp)),minM=mn(C.map(p=>p.ppm)),maxA=mxv(C.map(p=>p.nAv)),maxS=mxv(C.map(p=>p.sz?p.sz[1]:null)),minG=mn(C.map(p=>p.res!=="dev"?p.gvMin:null));
  const bars=(v,m)=>v&&m?`<div class="bar"><i style="width:${Math.max(6,v/m*100)}%"></i></div>`:"";
@@ -1282,6 +1334,13 @@ document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.que
 
 /* hero slideshow */
 const SL=[...document.querySelectorAll("#slides div")],HC=[["GR-001 · پروژه لوکس ریویرای آتن","GR-001 · Athens Riviera luxury residences"],["GR-113 · مزونت باغ‌دار و آپارتمان‌های دریادید گلیفادا","GR-113 · Garden maisonettes & sea-view flats, Glyfada"],["GR-069 · مجموعهٔ لوکس وولا","GR-069 · Luxury residence, Voula"],["GR-051 · ویلاهای لوکس نئا اریتریا","GR-051 · Luxury villas, Nea Erythraia"]];
+/* auto-rotating hero photos (panel → عکس‌ها): every N days, 4 attractive visible projects, same choice for every visitor that day */
+const HAUTO=SITE.heroAuto&&SITE.heroAuto.on;
+if(HAUTO){try{const days=Math.max(1,+SITE.heroAuto.days||2),seed=Math.floor(Date.now()/864e5/days);
+ const pool=(window.GRD_HERO||[]).map(([c,f])=>{const p=P.find(q=>q.code===c);return p&&p.min?{...p,img:"img/p/"+f}:null}).filter(Boolean).sort((a,b)=>a.code.localeCompare(b.code));
+ let x=seed*2654435761%4294967296||1;const rnd=()=>(x=(x*1103515245+12345)%2147483648)/2147483648;
+ for(let i=pool.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+ pool.slice(0,SL.length).forEach((p,i)=>{SL[i].style.backgroundImage=`url("${p.img}")`;HC[i]=[`${p.code} · ${p.name.fa}`,`${p.code} · ${p.name.en}`]})}catch(e){}}
 let si=0;function slide(n){si=(n+SL.length)%SL.length;SL.forEach((d,k)=>d.classList.toggle("on",k===si));document.getElementById("hcap").textContent=HC[si][L==="fa"?0:1];
  document.getElementById("dots").innerHTML=SL.map((_,k)=>`<button class="${k===si?"on":""}" data-s="${k}" aria-label="${k+1}"></button>`).join("")}
 document.getElementById("dots").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b){slide(+b.dataset.s);clearInterval(st);st=setInterval(()=>slide(si+1),6500)}});
@@ -1597,12 +1656,12 @@ let AT="sug",DRAFT=null;
 function admBtn(){let b=document.getElementById("admB");b&&b.remove();b=null;const on=window.ETCSEC&&ETCSEC.adminOn();if(!on)return;
  {b=document.createElement("a");b.id="admB";b.className="admb";b.href="admin.html";b.innerHTML=`<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 1l9 4v6c0 5.5-3.8 10.7-9 12-5.2-1.3-9-6.5-9-12V5zm0 6a3 3 0 100 6 3 3 0 000-6zm0 8c-2.7 0-5 1.3-5 3v.4A10 10 0 0012 21a10 10 0 005-2.6V18c0-1.7-2.3-3-5-3z"/></svg><span>${F("پنل ادمین","Admin panel")}</span>`;document.body.appendChild(b)}}
 /* local activity log: visits + WhatsApp requests (this device only until a database is connected) */
-(function(){const ua=navigator.userAgent,dev=/iPad|Tablet/i.test(ua)?"tablet":/Mobi|Android|iPhone/i.test(ua)?"mobile":"desktop",
+(function(){const ua=navigator.userAgent,dev=/iPad|Tablet/i.test(ua)||(/Android/i.test(ua)&&!/Mobile/i.test(ua))||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?"tablet":/Mobi|Android|iPhone/i.test(ua)?"mobile":"desktop",
  br=/Edg\//.test(ua)?"Edge":/OPR\//.test(ua)?"Opera":/SamsungBrowser/.test(ua)?"Samsung":/Chrome\//.test(ua)?"Chrome":/Firefox\//.test(ua)?"Firefox":/Safari\//.test(ua)?"Safari":"other",
  os=/Windows/.test(ua)?"Windows":/iPhone|iPad|iOS/.test(ua)?"iOS":/Android/.test(ua)?"Android":/Mac OS/.test(ua)?"macOS":/Linux/.test(ua)?"Linux":"other";
  let vid;try{vid=localStorage.getItem("etc_vid");if(!vid){vid=Math.random().toString(36).slice(2,10);localStorage.setItem("etc_vid",vid)}}catch(e){vid="?"}
  const usr=()=>{try{return localStorage.getItem("etc_sess")||""}catch(e){return""}};window.ETCDEV=dev;window.ETCVID=vid;window.ETCUA={br,os};
- if(window.ETCDB&&!(window.ETCSEC&&ETCSEC.adminOn())){try{if(!sessionStorage.getItem("etc_vlog")){sessionStorage.setItem("etc_vlog","1");ETCDB.logVisit({vid,dev,br,os,lang:navigator.language||"",ref:document.referrer?document.referrer.split("/")[2]||"":"",page:location.pathname,w:innerWidth,usr:usr()})}}catch(e){}}
+ if(window.ETCDB&&!(window.ETCSEC&&ETCSEC.adminOn())){try{if(!sessionStorage.getItem("etc_vlog")){sessionStorage.setItem("etc_vlog","1");ETCDB.logVisit({vid,dev,br,os,lang:navigator.language||"",ref:(()=>{try{const u=new URLSearchParams(location.search).get("utm_source");if(u)return u.slice(0,40)}catch(e){}const h=document.referrer?document.referrer.split("/")[2]||"":"";if(h&&h!==location.host)return h;return /Instagram/.test(ua)?"instagram.com":/FBAN|FBAV|FB_IAB/.test(ua)?"facebook.com":/Telegram/i.test(ua)?"t.me":""})(),page:location.pathname,w:innerWidth,usr:usr()})}}catch(e){}}
  document.addEventListener("click",e=>{const a=e.target.closest('a[href*="wa.me"]');if(!a)return;let txt="";try{txt=decodeURIComponent((a.href.split("text=")[1]||""))}catch(er){}
   let ph="";try{ph=fa2en((USER&&USER.phone)||"").trim()}catch(er){}
   window.ETCDB&&ETCDB.addLead({vid,dev,src:a.closest("#pm")?"project":a.closest("#assistant,.msgs")?"ai":"site",text:(txt.slice(0,900)+(ph?"\n⟦ph:"+ph.slice(0,30)+"⟧":"")),usr:usr()})},true)})();
@@ -1671,13 +1730,13 @@ function bindForm(){
  document.querySelectorAll("#drwC [data-eye]").forEach(b=>b.onclick=()=>eyeTog(b,document.getElementById(b.dataset.eye)));
  const lS=document.getElementById("lS");
  if(lS){const go=async()=>{const un=document.getElementById("lU").value.trim().toLowerCase(),pw=document.getElementById("lP").value;
-   const S=window.ETCSEC,bad=F("نام کاربری یا رمز عبور درست نیست.","Wrong username or password."),lk=sec=>aerr(F(`به‌خاطر تلاش‌های ناموفق، ورود تا ${nf(Math.ceil(sec/60))} دقیقه قفل است.`,`Too many failed attempts. Try again in ${Math.ceil(sec/60)} min.`));
+   const S=window.ETCSEC,bad=F("نام کاربری یا رمز عبور درست نیست.","Wrong username or password."),lk=()=>aerr(F("⛔ ورود ناموفق بود. لطفاً بعداً دوباره تلاش کنید.","⛔ Sign-in failed. Please try again later."));
    if(!un||!pw){aerr(bad);return}lS.disabled=true;
    try{
    if(S&&S.isAdminName(un)){if(S.locked("@adm")){aerr(bad);return}const r=window.ETCDB?await ETCDB.adminLogin(un,pw):{err:"local"};if(!r.ok&&r.err==="local"){aerr(F("ورود مدیر فقط در نسخهٔ آنلاین سایت ممکن است.","Admin sign-in works on the online site only."));return}if(!r.ok&&(r.err==="bad"||r.err==="notadmin")){S.fail("@adm");r.sec=S.locked("@adm")}if(r.ok){credSave(un,pw);acctBtn();admBtn();closeAcct();welcome("admin");return}r.err==="net"?aerr(F("به سرور وصل نشد (اینترنت یا فیلترینگ). ","Could not reach the server. ")+(r.msg||"")):r.err==="db"?aerr(F("ورود انجام شد ولی جدول مدیران خوانده نشد: ","Signed in but the admins table could not be read: ")+(r.msg||"")):aerr(bad);return}
    if(S&&S.locked(un)){lk(S.locked(un));return}
    if(window.ETCDB&&ETCDB.cloud){const r=await ETCDB.userLogin(un,pw);
-    if(!r.ok){if(r.err==="rate")aerr(F("تلاش زیاد؛ کمی بعد امتحان کنید.","Too many tries; wait a little."));else if(S&&S.fail(un))lk(S.locked(un));else aerr(bad);return}
+    if(!r.ok){if(r.err==="rate")lk();else if(S&&S.fail(un))lk(S.locked(un));else aerr(bad);return}
     if(r.admin){S&&S.ok(un);credSave(un,pw);acctBtn();admBtn();closeAcct();welcome("admin");return}
     S&&S.ok(un);const d=(r.profile&&r.profile.data)||{},all=ACC.all();all[un]={cloud:1,user:d.user||{name:(r.profile&&r.profile.name)||un},fav:d.fav||[],cmp:d.cmp||[],created:r.profile?String(r.profile.created_at).slice(0,10):""};ACC.put(all);ETCDB.userTouch(window.ETCDEV||"")}
    else{
@@ -1758,7 +1817,7 @@ function reviews(noFetch){const el=document.querySelector("#reviews .w");if(!el)
   try{await ETCDB.addComment({name:su?(nm+" @"+su).slice(0,60):nm,text:x,project:CURP||""});document.getElementById("rvT").value="";loadMyRev(true);toast(F("نظر شما ثبت شد و پس از تأیید منتشر می‌شود ✓","Thanks! Your review will appear after approval ✓"))}catch(er){toast(F("ارسال نشد، دوباره امتحان کنید.","Couldn't send, please try again."))}}}
 function annBar(){let b=document.getElementById("ann");const a=SITE.ann&&SITE.ann[L];if(!a){b&&b.remove();return}
  if(!b){b=document.createElement("div");b.id="ann";b.className="ann";document.body.insertBefore(b,document.body.firstChild.nextSibling)}b.textContent=a}
-(function(){if(Array.isArray(SITE.hero)){const sl=document.querySelectorAll("#slides>div");SITE.hero.forEach((u,i)=>{if(u&&sl[i]&&/^(https?:|data:|img\/)/.test(u))sl[i].style.backgroundImage=`url("${u.replace(/"/g,"%22")}")`})}})();
+(function(){if(!(SITE.heroAuto&&SITE.heroAuto.on)&&Array.isArray(SITE.hero)){const sl=document.querySelectorAll("#slides>div");SITE.hero.forEach((u,i)=>{if(u&&sl[i]&&/^(https?:|data:|img\/)/.test(u))sl[i].style.backgroundImage=`url("${u.replace(/"/g,"%22")}")`})}})();
 if(window.ETCDB){ETCDB.approvedComments().then(r=>{REV=r||[];reviews()});
  if(ETCDB.cloud){ETCDB.kvRefresh().then(o=>{if(JSON.stringify(o)!==JSON.stringify(KV)){try{if(!sessionStorage.getItem("etc_kvr")){sessionStorage.setItem("etc_kvr","1");location.reload()}}catch(e){}}}).catch(()=>{});
   if(ETCDB.hasUserSess())ETCDB.userTouch(window.ETCDEV||"")}}
@@ -1976,6 +2035,6 @@ apply();route(true);
  else if(ios)setTimeout(()=>show(fa()?"<b>نصب اپلیکیشن روی آیفون</b><small>این صفحه را در Safari باز کنید و از دکمهٔ اشتراک‌گذاری «Add to Home Screen» را بزنید.</small>":"<b>Install on iPhone</b><small>Open this page in Safari, then Share → Add to Home Screen.</small>",false),6000);
 })();
 </script>
-<script src="js/edit.js?v=1797149000"></script>
+<script src="js/edit.js?v=1797150000"></script>
 </body>
 </html>
