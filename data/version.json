@@ -1,13 +1,23 @@
 {
- "v": "20261213.221528",
- "t": "2026-12-13T22:15:28+00:00",
+ "v": "20261213.222250",
+ "t": "2026-12-13T22:22:50+00:00",
  "fa": [
-  "پروژه‌های بدون قیمت (GR-094 تا GR-099) تا رسیدن قیمت از سایت مخفی شدند"
+  "مرورگر (کروم/گوگل و آیفون) حالا موقع ورود و ثبت‌نام پیشنهاد ذخیرهٔ رمز می‌دهد و دفعهٔ بعد خودش پر می‌کند"
  ],
  "en": [
-  "Projects without a price (GR-094 to GR-099) hidden until prices arrive"
+  "Browsers (Chrome/Google, iPhone) now offer to save the password at sign-in/sign-up and fill it next time"
  ],
  "log": [
+  {
+   "v": "20261213.222250",
+   "t": "2026-12-13T22:22:50+00:00",
+   "fa": [
+    "مرورگر (کروم/گوگل و آیفون) حالا موقع ورود و ثبت‌نام پیشنهاد ذخیرهٔ رمز می‌دهد و دفعهٔ بعد خودش پر می‌کند"
+   ],
+   "en": [
+    "Browsers (Chrome/Google, iPhone) now offer to save the password at sign-in/sign-up and fill it next time"
+   ]
+  },
   {
    "v": "20261213.221528",
    "t": "2026-12-13T22:15:28+00:00",
