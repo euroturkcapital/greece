@@ -1,17 +1,23 @@
 {
- "v": "20261214.202103",
- "t": "2026-12-14T20:21:03+00:00",
+ "v": "20261214.230244",
+ "t": "2026-12-14T23:02:44+00:00",
  "fa": [
-  "نوار ساعت تهران و آتن و قیمت یورو (تومان و دلار) روی موبایل برگشت",
-  "دکمهٔ AI روی موبایل برگشت",
-  "قیمت یورو از پنل ← متن‌ها و تنظیمات قابل تغییر است"
+  "صفحهٔ ورود سایت (لودینگ) در حالت انگلیسی، انگلیسی شد"
  ],
  "en": [
-  "Tehran/Athens clock and euro rate bar back on mobile",
-  "AI button back on mobile",
-  "Euro rate editable in panel settings"
+  "Loading splash follows the site language"
  ],
  "log": [
+  {
+   "v": "20261214.230244",
+   "t": "2026-12-14T23:02:44+00:00",
+   "fa": [
+    "صفحهٔ ورود سایت (لودینگ) در حالت انگلیسی، انگلیسی شد"
+   ],
+   "en": [
+    "Loading splash follows the site language"
+   ]
+  },
   {
    "v": "20261214.202103",
    "t": "2026-12-14T20:21:03+00:00",
@@ -132,26 +138,6 @@
     "Bulk on/off",
     "Red/green health detail",
     "Drive/link photo import"
-   ]
-  },
-  {
-   "v": "20261213.225555",
-   "t": "2026-12-13T22:55:55+00:00",
-   "fa": [
-    "سایت ساده‌تر: متن و دکمه‌های بزرگ‌تر، فیلترهای اضافه زیر «فیلترهای بیشتر»، کارت‌های خلوت‌تر، جدول ماشین‌حساب در موبایل خوانا",
-    "مقایسه: «پیشنهاد ما» (ارزان‌ترین گلدن ویزا، آمادهٔ تحویل، کنار دریا، بیشترین انتخاب)",
-    "پنل ← پروژه‌ها: دسته‌بندی، مرتب‌سازی، بررسی سلامت هر پروژه با پیشنهاد اصلاح",
-    "پنل ← عکس‌ها: عوض شدن خودکار عکس‌های صفحهٔ اول",
-    "داشبورد: منبع ورود مرتب (اینستاگرام/فیسبوک/… یکی شدند)",
-    "پیام قفل ورود بدون ساعت"
-   ],
-   "en": [
-    "Simpler site: bigger text/buttons, folded filters, calmer cards, readable mobile calculator",
-    "Compare: suggested comparisons",
-    "Panel projects: tabs, sorting, health check with fixes",
-    "Panel photos: auto-rotating hero",
-    "Dashboard: clean traffic sources",
-    "Lockout message without time"
    ]
   }
  ]
