@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta name="etc-build" content="20261213.235600">
+<meta name="etc-build" content="20261214.000844">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EuroTurk Capital | اقامت و املاک یونان</title>
@@ -920,7 +920,8 @@ p.sub{font-size:17px;line-height:1.9}
 .cbp{position:relative;background:var(--card);color:var(--ink);border-radius:20px;padding:20px;width:min(460px,100%);max-height:92vh;overflow:auto;display:grid;gap:10px;box-shadow:0 20px 60px #0006}
 .cbp h3{margin:0;font-size:22px}.cbx{position:absolute;inset-inline-end:10px;top:10px;width:40px;height:40px;border-radius:50%;border:0;background:var(--alt);color:var(--ink);font-size:18px;cursor:pointer}
 .cbpj{margin:0;color:var(--mut)}.cbq{margin:6px 0 0;font-weight:800}.cbseg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.cbseg button{min-height:50px;border-radius:14px;border:2px solid var(--line);background:var(--alt);color:var(--ink);font:inherit;font-weight:700;font-size:16px;cursor:pointer}.cbseg button.on{border-color:var(--gold,#e0a93a);background:color-mix(in srgb,var(--gold,#e0a93a) 18%,var(--card))}
+.cbm,.cbm *{transition:none!important;animation:none!important}.cbm .btn:hover,.cbm .btn:active{transform:none!important}.cbself{display:grid;gap:8px;background:var(--alt);border-radius:14px;padding:12px;font-size:14.5px;color:var(--mut)}.cbself[hidden],#cbTel[hidden]{display:none}.cbself .btn{justify-self:start;min-height:46px}.cbm button,.cbm select,.cbm a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.cbseg button{min-height:52px;border-radius:14px;border:2px solid var(--line);background:var(--alt);color:var(--ink);font:inherit;font-weight:700;font-size:16px;cursor:pointer;position:relative}.cbseg button.on{border-color:#e0a93a;background:#e0a93a;color:#0b1f4b}.cbseg button.on::after{content:"✓";position:absolute;top:4px;inset-inline-end:8px;font-size:13px}
 .cbh{margin:0;color:var(--mut);font-size:15px}.cbp label{display:grid;gap:4px;font-weight:700}.cbp select,.cbp textarea{font:inherit;font-size:16px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--alt);color:var(--ink)}
 #cbPick{display:grid;grid-template-columns:1fr 1fr;gap:8px}#cbPick[hidden]{display:none}.cbs{color:var(--mut)}.cbp .btn{min-height:52px;font-size:17px}
 .bcall{background:var(--card);color:var(--ink);border:1px solid var(--line)}
@@ -1894,38 +1895,43 @@ function support(){const el=document.querySelector("#support .w");if(!el)return;
    support();const f=document.querySelector("#support .sup");const ok=document.createElement("div");ok.className="supok";ok.innerHTML=`<span>✓</span><b>${F("تیکت شما ثبت شد","Your ticket was sent")}</b><small>${F(`شمارهٔ پیگیری: #${tid} · پاسخ را در واتساپ دریافت می‌کنید.`,`Tracking number: #${tid}. We'll reply on WhatsApp.`)}</small>`;f.prepend(ok);burst();ok.scrollIntoView({block:"center",behavior:"smooth"})}
   catch(x){b.disabled=false;b.textContent=F("ارسال تیکت","Send ticket");er.textContent=F("ارسال نشد. اتصال اینترنت را بررسی کنید یا در واتساپ پیام دهید.","Couldn't send. Check your connection or message us on WhatsApp.")}}}
 
-/* ===== callback request («درخواست تماس»): time is optional, default = as soon as possible ===== */
+/* ===== callback request («درخواست تماس»): phone call = ASAP or a chosen time; WhatsApp = we message you, or you message us ===== */
 function callReq(code,pre){pre=pre||{};const p=code?P.find(x=>x.code===code):null;document.querySelector(".cbm")?.remove();
  const days=[0,1,2,3].map(i=>{const d=new Date(Date.now()+i*864e5);return [i,i===0?F("امروز","Today"):i===1?F("فردا","Tomorrow"):d.toLocaleDateString(L==="fa"?"fa-IR":"en-GB",{weekday:"long",day:"numeric",month:"long"})]});
  const SL=[["9-12",F("۹ تا ۱۲ صبح","9am–12pm")],["12-15",F("۱۲ تا ۳ بعدازظهر","12–3pm")],["15-18",F("۳ تا ۶ عصر","3–6pm")],["18-21",F("۶ تا ۹ شب","6–9pm")]];
- const w=document.createElement("div");w.className="cbm";w.innerHTML=`<div class="cbbg" data-cbx></div><form class="cbp" role="dialog" aria-modal="true" aria-labelledby="cbT"><button type="button" class="cbx" data-cbx aria-label="close">✕</button>
+ const ov=document.body.style.overflow;const w=document.createElement("div");w.className="cbm";w.innerHTML=`<div class="cbbg" data-cbx></div><form class="cbp" role="dialog" aria-modal="true" aria-labelledby="cbT"><button type="button" class="cbx" data-cbx aria-label="close">✕</button>
  <h3 id="cbT">📞 ${F("درخواست تماس","Request a call")}</h3>${p?`<p class="cbpj"><span class="ltr">${p.code}</span> · ${esc(tx(p.name))}</p>`:""}
  <p class="cbq">${F("از چه راهی با شما در ارتباط باشیم؟","How should we contact you?")}</p>
- <div class="cbseg" role="radiogroup"><button type="button" data-cm="wa" class="on">💬 ${F("پیام واتساپ","WhatsApp message")}</button><button type="button" data-cm="tel">📞 ${F("تماس تلفنی","Phone call")}</button></div>
- <p class="cbq">${F("چه زمانی؟","When?")}</p>
- <div class="cbseg" role="radiogroup"><button type="button" data-cw="asap" class="on">⚡ ${F("در اسرع وقت","As soon as possible")}</button><button type="button" data-cw="pick">🕒 ${F("انتخاب زمان","Pick a time")}</button></div>
- <p class="cbh" id="cbH">${F("در اسرع وقت در واتساپ پیام می‌دهیم و با شما تماس می‌گیریم.","We'll message you on WhatsApp and call you as soon as possible.")}</p>
+ <div class="cbseg"><button type="button" data-cm="tel">📞 ${F("تماس تلفنی","Phone call")}</button><button type="button" data-cm="wa">💬 ${F("واتساپ","WhatsApp")}</button></div>
+ <div id="cbTel"><p class="cbq">${F("چه زمانی تماس بگیریم؟","When should we call?")}</p>
+ <div class="cbseg"><button type="button" data-cw="asap">⚡ ${F("در اسرع وقت","As soon as possible")}</button><button type="button" data-cw="pick">🕒 ${F("انتخاب زمان","Pick a time")}</button></div>
  <div id="cbPick" hidden><label>${F("روز","Day")}<select id="cbD">${days.map(d=>`<option value="${d[0]}">${esc(d[1])}</option>`).join("")}</select></label>
- <label>${F("ساعت (به وقت ایران)","Time (Iran time)")}<select id="cbS">${SL.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join("")}</select></label></div>
+ <label>${F("ساعت (به وقت ایران)","Time (Iran time)")}<select id="cbS">${SL.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join("")}</select></label></div></div>
+ <p class="cbh" id="cbH"></p>
  <label>${F("توضیح (اختیاری)","Note (optional)")}<textarea id="cbN" rows="2" maxlength="400" placeholder="${F("مثلاً بودجه یا سؤال‌تان…","e.g. your budget or question…")}"></textarea></label>
- <p class="aerr" id="cbE" role="alert"></p><button class="btn bwa" id="cbB">${F("ثبت درخواست تماس","Send request")}</button>
+ <p class="aerr" id="cbE" role="alert"></p><button class="btn bwa" id="cbB"></button>
+ <div id="cbSelf" class="cbself"><span>${F("یا خودتان همین حالا در واتساپ پیام بدهید (مثلاً بودجه و سؤال‌تان را بنویسید)، ما جواب می‌دهیم.","Or message us on WhatsApp yourself now (e.g. your budget and question) and we'll reply.")}</span><a class="btn" id="cbWa" target="_blank" rel="noopener" href="#">💬 ${F("باز کردن واتساپ","Open WhatsApp")}</a></div>
  <small class="cbs">${F("شمارهٔ واتساپ حساب‌تان برای کارشناس فرستاده می‌شود.","Your account's WhatsApp number is sent to the advisor.")}</small></form>`;
- document.body.appendChild(w);document.body.style.overflow="hidden";
- let M=pre.m||"wa",W=pre.w||"asap";const H=w.querySelector("#cbH"),PK=w.querySelector("#cbPick");
- const draw=()=>{w.querySelectorAll("[data-cm]").forEach(b=>b.classList.toggle("on",b.dataset.cm===M));w.querySelectorAll("[data-cw]").forEach(b=>b.classList.toggle("on",b.dataset.cw===W));PK.hidden=W!=="pick";
-  H.textContent=W==="asap"?(M==="wa"?F("در اسرع وقت در واتساپ پیام می‌دهیم و با شما تماس می‌گیریم.","We'll message you on WhatsApp and call you as soon as possible."):F("در اسرع وقت با شما تماس می‌گیریم.","We'll call you as soon as possible.")):F("در زمانی که انتخاب می‌کنید با شما در ارتباط خواهیم بود.","We'll contact you at the time you choose.")};
+ document.body.appendChild(w);document.body.style.overflow="hidden";const esc2=e=>{if(e.key==="Escape"){e.stopImmediatePropagation();close()}};document.addEventListener("keydown",esc2,true);
+ let M=pre.m||"tel",W=pre.w||"asap";const $=q=>w.querySelector(q),H=$("#cbH");
+ const waTxt=()=>{const n=$("#cbN").value.trim();return (p?F(`دربارهٔ پروژهٔ ${p.code} (${tx(p.name)}) سؤال دارم.`,`I have a question about ${p.code}.`):F("برای مشاوره پیام می‌دهم.","I'd like a consultation."))+(n?"\n"+n:"")};
+ const draw=()=>{w.querySelectorAll("[data-cm]").forEach(b=>{const on=b.dataset.cm===M;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});w.querySelectorAll("[data-cw]").forEach(b=>{const on=b.dataset.cw===W;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+  $("#cbTel").hidden=M!=="tel";$("#cbPick").hidden=!(M==="tel"&&W==="pick");$("#cbSelf").hidden=M!=="wa";
+  H.textContent=M==="wa"?F("در اولین فرصت در واتساپ به شما پیام می‌دهیم.","We'll message you on WhatsApp at the first chance."):W==="asap"?F("در اسرع وقت با شما تماس می‌گیریم.","We'll call you as soon as possible."):F("در زمانی که انتخاب می‌کنید با شما تماس می‌گیریم.","We'll call you at the time you choose.");
+  $("#cbB").textContent=M==="wa"?F("ثبت درخواست","Send request"):F("ثبت درخواست تماس","Request the call")};
  w.querySelectorAll("[data-cm]").forEach(b=>b.onclick=()=>{M=b.dataset.cm;draw()});w.querySelectorAll("[data-cw]").forEach(b=>b.onclick=()=>{W=b.dataset.cw;draw()});
- if(pre.d!=null)w.querySelector("#cbD").value=pre.d;if(pre.s)w.querySelector("#cbS").value=pre.s;if(pre.note)w.querySelector("#cbN").value=pre.note;draw();
- const close=()=>{w.remove();document.body.style.overflow=""};w.querySelectorAll("[data-cbx]").forEach(b=>b.onclick=close);
- w.querySelector("form").onsubmit=async e=>{e.preventDefault();const d=w.querySelector("#cbD").value,sl=w.querySelector("#cbS").value,note=w.querySelector("#cbN").value.trim();
+ $("#cbWa").onclick=()=>{$("#cbWa").href=waLink(waTxt())};$("#cbWa").href=waLink(waTxt());
+ if(pre.d!=null)$("#cbD").value=pre.d;if(pre.s)$("#cbS").value=pre.s;if(pre.note)$("#cbN").value=pre.note;draw();
+ const close=()=>{w.remove();document.body.style.overflow=ov;document.removeEventListener("keydown",esc2,true)};w.querySelectorAll("[data-cbx]").forEach(b=>b.onclick=close);
+ w.querySelector("form").onsubmit=async e=>{e.preventDefault();const d=$("#cbD").value,sl=$("#cbS").value,note=$("#cbN").value.trim();
   if(needAcct({kind:"call",code:code||"",m:M,w:W,d,s:sl,note})){close();return}
-  const b=w.querySelector("#cbB");b.disabled=true;b.textContent=F("در حال ثبت…","Sending…");
-  const day=days.find(x=>String(x[0])===String(d)),slot=SL.find(x=>x[0]===sl);
-  const U=USER||{},o={n:U.name||"",g:U.g||"",ph:U.phone||"",m:M,when:W==="asap"?"asap":(day?day[1]:"")+" · "+(slot?slot[1]:""),at:W==="asap"?"":new Date(Date.now()+(+d)*864e5).toISOString().slice(0,10)+" "+sl,code:code||"",note};
+  const b=$("#cbB"),bt=b.textContent;b.disabled=true;b.textContent=F("در حال ثبت…","Sending…");
+  const day=days.find(x=>String(x[0])===String(d)),slot=SL.find(x=>x[0]===sl),tel=M==="tel";
+  const U=USER||{},o={n:U.name||"",g:U.g||"",ph:U.phone||"",m:M,when:!tel?"":W==="asap"?"asap":(day?day[1]:"")+" · "+(slot?slot[1]:""),at:tel&&W==="pick"?new Date(Date.now()+(+d)*864e5).toISOString().slice(0,10)+" "+sl:"",code:code||"",note};
   let u="";try{u=localStorage.getItem("etc_sess")||""}catch(x){}
   try{await ETCDB.addLead({src:"call",vid:window.ETCVID||"",dev:window.ETCDEV||"",usr:u,text:JSON.stringify(o)});
-   w.querySelector("form").innerHTML=`<div class="supok"><span>✓</span><b>${F("درخواست تماس ثبت شد","Your request was sent")}</b><small>${esc(H.textContent)}</small></div><button type="button" class="btn" data-cbx>${F("باشه","OK")}</button>`;w.querySelectorAll("[data-cbx]").forEach(x=>x.onclick=close);burst()}
-  catch(x){b.disabled=false;b.textContent=F("ثبت درخواست تماس","Send request");w.querySelector("#cbE").textContent=F("ثبت نشد. اتصال اینترنت را بررسی کنید یا در واتساپ پیام دهید.","Couldn't send. Check your connection or message us on WhatsApp.")}}}
+   w.querySelector("form").innerHTML=`<div class="supok"><span>✓</span><b>${tel?F("درخواست تماس ثبت شد","Your call request was sent"):F("درخواست شما ثبت شد","Your request was sent")}</b><small>${esc(H.textContent)}</small></div><button type="button" class="btn" data-cbx>${F("باشه","OK")}</button>`;w.querySelectorAll("[data-cbx]").forEach(x=>x.onclick=close);burst()}
+  catch(x){b.disabled=false;b.textContent=bt;$("#cbE").textContent=F("ثبت نشد. اتصال اینترنت را بررسی کنید یا در واتساپ پیام دهید.","Couldn't send. Check your connection or message us on WhatsApp.")}}}
 document.addEventListener("click",e=>{const c=e.target.closest("[data-call]");if(c){e.preventDefault();callReq(c.dataset.call||"")}});
 /* ===== profile complete: thank-you + confetti (once per account) ===== */
 let PPC=null;
@@ -1951,7 +1957,7 @@ function ntItems(){const it=[],adm=isAdm();
   else it.push({id:"upd:"+V.v,sec:"adm",ic:"🚀",c:"g",t:F("سایت به‌روزرسانی شد ✓","Site updated ✓"),x:"",ul:li.slice(0,6),at:V.t});}
  if(adm&&NTAD){const a=NTAD,P=x=>window.ETCDB&&ETCDB.can?ETCDB.can(x):true;
   if(a.tk&&a.tk.length)it.push({id:"a:tk:"+a.tk[0].id,sec:"adm",ic:"🎫",c:"r",t:F(`${nf(a.tk.length)} تیکت جدید`,`${a.tk.length} new ticket${a.tk.length>1?"s":""}`),x:a.tk.slice(0,2).map(l=>{const o=LJ2(l.text)||{};return `${o.n||F("بازدیدکننده","Visitor")}: ${o.sub||""}`}).join(" · "),at:a.tk[0].t,go:"admin.html#leads",gl:F("پاسخ به تیکت‌ها","Answer tickets")});
-  if(a.cb&&a.cb.length)it.push({id:"a:cb:"+a.cb[0].id,sec:"adm",ic:"📞",c:"g",t:F(`${nf(a.cb.length)} درخواست تماس جدید`,`${a.cb.length} new call request${a.cb.length>1?"s":""}`),x:a.cb.slice(0,2).map(l=>{const o=LJ2(l.text)||{};return `${o.n||F("کاربر","User")}: ${o.when==="asap"?F("در اسرع وقت","ASAP"):o.when||""}`}).join(" · "),at:a.cb[0].t,go:"admin.html#leads",gl:F("دیدن درخواست‌های تماس","View call requests")});
+  if(a.cb&&a.cb.length)it.push({id:"a:cb:"+a.cb[0].id,sec:"adm",ic:"📞",c:"g",t:F(`${nf(a.cb.length)} درخواست تماس جدید`,`${a.cb.length} new call request${a.cb.length>1?"s":""}`),x:a.cb.slice(0,2).map(l=>{const o=LJ2(l.text)||{};return `${o.n||F("کاربر","User")}: ${o.m!=="tel"?F("پیام واتساپ","WhatsApp"):o.when==="asap"?F("تماس در اسرع وقت","call ASAP"):F("تماس ","call ")+(o.when||"")}`}).join(" · "),at:a.cb[0].t,go:"admin.html#leads",gl:F("دیدن درخواست‌های تماس","View call requests")});
   if(a.rq&&a.rq.length)it.push({id:"a:rq:"+a.rq[0].id,sec:"adm",ic:"💬",c:"b",t:F(`${nf(a.rq.length)} درخواست جدید`,`${a.rq.length} new request${a.rq.length>1?"s":""}`),x:String(a.rq[0].text||"").replace(/\n?⟦ph:[^⟧]*⟧/,"").slice(0,90),at:a.rq[0].t,go:"admin.html#leads",gl:F("دیدن درخواست‌ها","View requests")});
   if(a.rv&&a.rv.length)it.push({id:"a:rv:"+a.rv[0].id,sec:"adm",ic:"⭐",c:"y",t:F(`${nf(a.rv.length)} نظر منتظر تأیید`,`${a.rv.length} review${a.rv.length>1?"s":""} awaiting approval`),x:String(a.rv[0].text||"").slice(0,90),at:a.rv[0].t,go:"admin.html#comments",gl:F("بررسی نظرها","Review now")});
   if(a.us&&a.us.length)it.push({id:"a:us:"+a.us[0].id,sec:"adm",ic:"🧑",c:"g",t:F(`${nf(a.us.length)} کاربر تازه در ۷ روز اخیر`,`${a.us.length} new user${a.us.length>1?"s":""} this week`),x:a.us.slice(0,3).map(u=>"@"+u.username).join("، "),at:a.us[0].created_at,go:"admin.html#users",gl:F("دیدن کاربران","View users")});

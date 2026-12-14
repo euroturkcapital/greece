@@ -1,13 +1,31 @@
 {
- "v": "20261213.235600",
- "t": "2026-12-13T23:56:00+00:00",
+ "v": "20261214.000844",
+ "t": "2026-12-14T00:08:44+00:00",
  "fa": [
-  "راهنمای فایل‌های SQL در پنل"
+  "درخواست تماس: انتخاب زمان فقط برای تماس تلفنی",
+  "واتساپ: ثبت درخواست یا پیام مستقیم",
+  "رفع لگ دکمه‌های فرم تماس"
  ],
  "en": [
-  "SQL file hints in panel"
+  "Callback: time choice only for phone call",
+  "WhatsApp: request or message directly",
+  "Fixed lag in callback form buttons"
  ],
  "log": [
+  {
+   "v": "20261214.000844",
+   "t": "2026-12-14T00:08:44+00:00",
+   "fa": [
+    "درخواست تماس: انتخاب زمان فقط برای تماس تلفنی",
+    "واتساپ: ثبت درخواست یا پیام مستقیم",
+    "رفع لگ دکمه‌های فرم تماس"
+   ],
+   "en": [
+    "Callback: time choice only for phone call",
+    "WhatsApp: request or message directly",
+    "Fixed lag in callback form buttons"
+   ]
+  },
   {
    "v": "20261213.235600",
    "t": "2026-12-13T23:56:00+00:00",
@@ -128,18 +146,6 @@
    "en": [
     "Compare page: 4 photo slots and in-page project picker with area filter",
     "Animated compare count badge in the menu"
-   ]
-  },
-  {
-   "v": "20261213.223545",
-   "t": "2026-12-13T22:35:45+00:00",
-   "fa": [
-    "ورود پنل ادمین: پیام «دسترسی غیرمجاز» و مسدود شدن IP بعد از ۵ تلاش ناموفق (بعد از اجرای فایل SQL)",
-    "پنل ← امنیت: فهرست IPهای مسدود با دکمهٔ رفع مسدودی"
-   ],
-   "en": [
-    "Admin login: 'Unauthorized' message and IP block after 5 failed tries (after running the SQL)",
-    "Panel → Security: blocked IP list with unblock"
    ]
   }
  ]
