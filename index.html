@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta name="etc-build" content="20261214.000844">
+<meta name="etc-build" content="20261214.031350">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EuroTurk Capital | اقامت و املاک یونان</title>
@@ -1068,15 +1068,16 @@ p.sub{font-size:17px;line-height:1.9}
 
 <div class="pm" id="pm" hidden><div class="pmbg" data-pmclose></div><div class="pmp" role="dialog" aria-modal="true" aria-labelledby="pmT"><button class="pmx" data-pmclose aria-label="close">✕</button><div id="pmC" style="display:contents"></div></div></div>
 <div class="ctray" id="ctray" hidden></div>
-<script src="data/projects.js?v=1797152000"></script>
+<script src="data/projects.js?v=1797160000"></script>
 <script src="js/cfg.js?v=1797150000"></script>
 <script src="js/db.js?v=1797158000"></script>
 <script src="js/sec.js?v=1797150000"></script>
+<script src="js/en.js?v=1797160000"></script>
 <script>
 {
 const KV=window.ETCDB?ETCDB.kvCache():{};const SITE=KV.site||{};const ESC=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const WA=String(SITE.wa||"").replace(/\D/g,"")||"905555256752";
-let L=(()=>{try{return localStorage.getItem("etc_lang")||"fa"}catch(e){return"fa"}})();
+let L=(()=>{try{const q=new URLSearchParams(location.search).get("lang");if(q==="en"||q==="fa"){localStorage.setItem("etc_lang",q);return q}return localStorage.getItem("etc_lang")||"fa"}catch(e){return"fa"}})();
 const T={en:{nGr:"Projects",nHm:"Home",nCmp:"Compare",nPf:"Portfolio",nTl:"Calculators",xF:"Calculators",xH:"Real costs and real returns, no guesswork",xP:"See every purchase cost in euros, dollars and tomans, and compare rental income and price growth with keeping the same money in tomans.",xT1:"True cost of buying",xT2:"Investment return",nAi:"AI assistant",nAi2:"Assistant",nCt:"Contact",nAb:"About us",
 h1a:"A home in Athens,",h1b:"EU residency",h1c:"for",h1d:"the whole family",
 hp:"Browse 100+ Athens and Greece projects by area, budget and Golden Visa route, compare up to four, work out costs and returns, and ask our AI assistant which one fits you best.",
@@ -1128,6 +1129,7 @@ const GL=["گلدن ویزا","Golden Visa"];
 /* admin overrides (device-local until a real database is connected) */
 (function(){try{const o=KV.pov;if(!o||!window.GRD)return;const del=new Set(o.del||[]),hide=new Set(o.hide||[]),show=new Set(o.show||[]);
  window.GRD=window.GRD.concat((window.GRD_HIDDEN||[]).filter(d=>show.has(d.code))).filter(d=>!del.has(d.code)&&!hide.has(d.code)).map(d=>o.edit&&o.edit[d.code]?{...d,...o.edit[d.code]}:d).concat((o.add||[]).filter(d=>!del.has(d.code)&&!hide.has(d.code))).filter(d=>d.img&&d.img.length)}catch(e){}})();
+const TL=x=>x==null||x===""?x:L==="fa"?x:((window.ETC_EN?ETC_EN(x):"")||"");
 const PALL=(window.GRD||[]).map(d=>{
  const av=d.u.filter(u=>u[4]==="av"),pr=av.filter(u=>u[3]).sort((a,b)=>a[3]-b[3]),cheap=pr[0];
  const ppmL=d.u.filter(u=>u[3]&&u[2]).map(u=>u[3]/u[2]);
@@ -1143,9 +1145,9 @@ const PALL=(window.GRD||[]).map(d=>{
   loc:{fa:d.area.includes(reg[0])||d.area.includes("تسالونیکی")?d.area:d.area+"، "+reg[0],en:d.areaEn},
   reg:d.reg,cur:"EUR",min:d.min||0,max:d.max||d.min||0,rp:cheap?cheap[3]:(d.min||0),rs:cheap?cheap[2]:null,
   ppm:ppmL.length?Math.min(...ppmL):null,bedsA:bd,beds:bd.length?(bd[0]===bd[bd.length-1]?String(bd[0]):bd[0]+"–"+bd[bd.length-1]):"—",
-  sz,size:{fa:sz?`${sz[0]===sz[1]?nf(sz[0]):nf(sz[0])+" تا "+nf(sz[1])} م²`:(szF||"—"),en:sz?`${sz[0]===sz[1]?sz[0]:sz[0]+"–"+sz[1]} m²`:"—"},
+  sz,size:{fa:sz?`${sz[0]===sz[1]?nf(sz[0]):nf(sz[0])+" تا "+nf(sz[1])} م²`:(szF||"—"),en:sz?`${sz[0]===sz[1]?sz[0]:sz[0]+"–"+sz[1]} m²`:((szF&&window.ETC_EN&&ETC_EN(szF))||"—")},
   del:{fa:d.del||"در استعلام",en:d.delEn||"TBC"},stage:d.stage,
-  res,gvMin:gm,gvL:{fa:d.gv.l||"گلدن ویزا: در حال بررسی",en:res==="yes"?`Golden Visa €${(gm||800000)/1000}k (selected units)`:res==="claim"&&gm?`Golden Visa €${gm/1000}k (per developer)`:"Golden Visa: under review"},
+  res,gvMin:gm,gvL:{fa:d.gv.l||"گلدن ویزا: در حال بررسی",en:(d.gv.l&&window.ETC_EN&&ETC_EN(d.gv.l))||(res==="yes"?`Golden Visa €${(gm||800000)/1000}k (selected units)`:res==="claim"&&gm?`Golden Visa €${gm/1000}k (per developer)`:"Golden Visa: under review")},
   gvX:d.gv.x||"",gvS:d.gv.s||"",energy:fct("انرژی"),
   nAv:av.length,nU:d.u.length,nRs:d.u.filter(u=>u[4]==="rs").length,facts:d.facts,desc:d.desc,units:d.u,goals:d.goals,yld:null,am:[]}});
 const P=PALL;
@@ -1262,7 +1264,7 @@ function compare(){
  const R=[
   [F("قیمت شروع","Starting price"),p=>p.min?`<b class="ltr">${money(p.min,"EUR",CUR)}</b>${bars(p.min,topP)}`:s("ask"),p=>p.min===minP,p=>p.min],
   [F("بالاترین قیمت","Top price"),p=>p.max?`<span class="ltr">${money(p.max,"EUR",CUR)}</span>`:"—",()=>0,p=>p.max],
-  [F("ارزان‌ترین واحد موجود","Cheapest available unit"),p=>{const u=p.units.filter(u=>u[4]==="av"&&u[3]).sort((a,b)=>a[3]-b[3])[0];return u?`<span class="ltr">${money(u[3],"EUR",CUR)}</span><br><small>${esc(u[0])}${u[1]!=null?" · "+(u[1]?nf(u[1])+" "+s("bed"):F("استودیو","studio")):""}${u[2]?" · "+nf(u[2])+" "+s("m2"):""}</small>`:"—"},p=>p.rp&&p.nAv&&p.rp===minR,p=>p.rp],
+  [F("ارزان‌ترین واحد موجود","Cheapest available unit"),p=>{const u=p.units.filter(u=>u[4]==="av"&&u[3]).sort((a,b)=>a[3]-b[3])[0];return u?`<span class="ltr">${money(u[3],"EUR",CUR)}</span><br><small>${esc(TL(u[0])||"—")}${u[1]!=null?" · "+(u[1]?nf(u[1])+" "+s("bed"):F("استودیو","studio")):""}${u[2]?" · "+nf(u[2])+" "+s("m2"):""}</small>`:"—"},p=>p.rp&&p.nAv&&p.rp===minR,p=>p.rp],
   [F("قیمت هر متر (کمترین)","Price per m² (lowest)"),p=>p.ppm?`<b class="ltr">${money(Math.round(p.ppm),"EUR",CUR)}</b>${bars(p.ppm,topM)}`:"—",p=>p.ppm&&p.ppm===minM,p=>p.ppm&&Math.round(p.ppm)],
   [F("منطقه","Area"),p=>`${esc(tx(p.loc))}<br><small>${RG[p.reg][L==="fa"?0:1]}</small>`,()=>0,p=>p.reg+p.loc.fa],
   [F("متراژ واحدها","Unit sizes"),p=>esc(tx(p.size)),p=>p.sz&&p.sz[1]===maxS,p=>tx(p.size)],
@@ -1307,7 +1309,7 @@ function pUrl(c){try{const u=new URL(location.href);if(c)u.searchParams.set("p",
 
 /* share a project: its own link (p/GR-xxx/) shows a photo preview in WhatsApp/Telegram */
 let SHL=null;fetch("p/list.json").then(r=>r.ok?r.json():[]).then(a=>SHL=new Set(a)).catch(()=>SHL=new Set());
-const shareUrl=c=>{const b=location.origin+location.pathname.replace(/[^/]*$/,"");return SHL&&SHL.has(c)?b+"p/"+c+"/":b+"?p="+c};
+const shareUrl=c=>{const b=location.origin+location.pathname.replace(/[^/]*$/,"");return SHL&&SHL.has(c)?b+"p/"+c+"/"+(L==="en"?"en/":""):b+"?p="+c+(L==="en"?"&lang=en":"")};
 function shareP(c,btn){const p=P.find(x=>x.code===c);if(!p)return;const u=shareUrl(c),txt=`${c} · ${tx(p.name)} · ${tx(p.loc)}`;
  const old=document.querySelector(".shpop");if(old){old.remove();if(old.dataset.c===c)return}
  const d=document.createElement("div");d.className="shpop";d.dataset.c=c;d.innerHTML=`<b>${F("اشتراک‌گذاری این پروژه","Share this project")}</b><div class="shl ltr">${esc(u)}</div>
@@ -1324,10 +1326,10 @@ function pmRender(){const p=PM;if(!p)return;const fv=FAV.includes(p.id),on=sel.i
  <div class="pr ltr" style="text-align:start">${price(p)}</div>
  <div class="tags">${resTag(p)}${stTag(p)}<span class="tag">${esc(tx(p.del))}</span>${p.nAv?`<span class="tag avt">${nf(p.nAv)} ${F("واحد موجود از","available of")} ${nf(p.nU)}</span>`:""}</div>
  <div class="pmacts"><button class="heart2 ${fv?"on":""}" data-fav="${p.id}">${fv?"♥":"♡"} ${F("لایک","Like")}</button><button class="cmp2 ${on?"on":""}" data-cmp="${p.id}">${SCALE} ${on?F("در مقایسه","In comparison"):F("مقایسه","Compare")}</button><a class="btn bwa" target="_blank" rel="noopener" href="${waP(p)}">${F("درخواست اطلاعات کامل","Request full details")}</a><button class="btn askai" data-askai>✦ ${F("از دستیار بپرس","Ask the AI")}</button><button class="shr2" data-call="${p.code}">📞 ${F("درخواست تماس","Request a call")}</button><button class="shr2" data-share="${p.code}">🔗 ${F("اشتراک‌گذاری","Share")}</button></div>
- ${p.facts.length?`<div class="pmf">${p.facts.map(f=>`<div><small>${esc(f[0])}</small><b>${esc(f[1])}</b></div>`).join("")}</div>`:""}
+ ${p.facts.length?`<div class="pmf">${p.facts.filter(f=>TL(f[0])&&TL(f[1])).map(f=>`<div><small>${esc(TL(f[0]))}</small><b>${esc(TL(f[1]))}</b></div>`).join("")}</div>`:""}
  ${p.units.length?`<h4>${F("واحدها","Units")}</h4><div class="ufil">${[["all",F("همه","All"),p.nU],["av",UST.av[L==="fa"?0:1],p.nAv],["rs",UST.rs[L==="fa"?0:1],p.nRs],["inq",UST.inq[L==="fa"?0:1],p.units.filter(u=>u[4]==="inq").length]].filter(f=>f[0]==="all"||f[2]).map(f=>`<button class="${PMF===f[0]?"on":""}" data-uf="${f[0]}">${f[1]} · ${nf(f[2])}</button>`).join("")}</div>
- <div class="utab"><table><thead><tr><th>${F("نوع","Type")}</th><th>${F("خواب","Beds")}</th><th>${s("m2")}</th><th>${F("طبقه","Floor")}</th><th>${F("قیمت","Price")}</th><th>${F("وضعیت","Status")}</th></tr></thead><tbody>${us.map(u=>`<tr class="s-${u[4]}"><td>${esc(u[0])}</td><td>${u[1]==null?"—":u[1]===0?F("استودیو","Studio"):nf(u[1])}</td><td>${u[2]?nf(u[2]):"—"}</td><td>${esc(u[5]||"—")}</td><td class="ltr">${u[3]?money(u[3],"EUR"):"—"}</td><td><span class="ust ${u[4]}">${(UST[u[4]]||UST.inq)[L==="fa"?0:1]}</span></td></tr>`).join("")}</tbody></table></div>`:""}
- ${p.gvX?`<div class="gvnote"><b>${GL[L==="fa"?0:1]}</b><p>${esc(p.gvX)}</p>${p.gvS?`<small>${esc(p.gvS)}</small>`:""}</div>`:""}
+ <div class="utab"><table><thead><tr><th>${F("نوع","Type")}</th><th>${F("خواب","Beds")}</th><th>${s("m2")}</th><th>${F("طبقه","Floor")}</th><th>${F("قیمت","Price")}</th><th>${F("وضعیت","Status")}</th></tr></thead><tbody>${us.map(u=>`<tr class="s-${u[4]}"><td>${esc(TL(u[0])||"—")}</td><td>${u[1]==null?"—":u[1]===0?F("استودیو","Studio"):nf(u[1])}</td><td>${u[2]?nf(u[2]):"—"}</td><td>${esc(TL(u[5]||"—")||"—")}</td><td class="ltr">${u[3]?money(u[3],"EUR"):"—"}</td><td><span class="ust ${u[4]}">${(UST[u[4]]||UST.inq)[L==="fa"?0:1]}</span></td></tr>`).join("")}</tbody></table></div>`:""}
+ ${TL(p.gvX)?`<div class="gvnote"><b>${GL[L==="fa"?0:1]}</b><p>${esc(TL(p.gvX))}</p>${TL(p.gvS)?`<small>${esc(TL(p.gvS))}</small>`:""}</div>`:""}
  ${p.desc.length&&L==="fa"?`<div class="pmd">${p.desc.filter(d=>d[0]!=="🏡").map(d=>`<div><b>${esc(d[0])}</b><p>${esc(d[1])}</p></div>`).join("")}</div>`:""}
  <p class="note">${F("نام پروژه، سازنده و نشانی دقیق پس از مشاوره و به‌صورت خصوصی ارائه می‌شود. قیمت‌ها و موجودی را پیش از تصمیم با مشاور تأیید کنید.","The project name, developer and exact address are shared privately after a consultation. Confirm prices and availability with an advisor before deciding.")}</p></div>`;
  replay(document.querySelector(".pmm"),"swap")}
@@ -1368,7 +1370,7 @@ const SL=[...document.querySelectorAll("#slides div")],HC=[["GR-001 · پروژ�
 /* auto-rotating hero photos (panel → عکس‌ها): every N days, 4 attractive visible projects, same choice for every visitor that day */
 const HAUTO=SITE.heroAuto&&SITE.heroAuto.on;
 if(HAUTO){try{const days=Math.max(1,+SITE.heroAuto.days||2),seed=Math.floor(Date.now()/864e5/days);
- const pool=(window.GRD_HERO||[]).map(([c,f])=>{const p=P.find(q=>q.code===c);return p&&p.min?{...p,img:"img/p/"+f}:null}).filter(Boolean).sort((a,b)=>a.code.localeCompare(b.code));
+ const pool=(window.GRD_HERO||[]).map(([c,f])=>{const p=P.find(q=>q.code===c);return p&&p.min?{...p,img:"img/h/"+f}:null}).filter(Boolean).sort((a,b)=>a.code.localeCompare(b.code));
  let x=seed*2654435761%4294967296||1;const rnd=()=>(x=(x*1103515245+12345)%2147483648)/2147483648;
  for(let i=pool.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
  pool.slice(0,SL.length).forEach((p,i)=>{SL[i].style.backgroundImage=`url("${p.img}")`;HC[i]=[`${p.code} · ${p.name.fa}`,`${p.code} · ${p.name.en}`]})}catch(e){}}
@@ -1486,6 +1488,7 @@ function apply(){try{if(NTOPEN)ntDraw();ntBadge()}catch(e){}
  fbar();lists();compare();chipset("fGoal",["eu","inv"],"goal");chipset("fPar",["n","y"],"par");chipset("fSp",["y","n"],"sp");finder();fbar();csearch();clock();sugg();admBtn();slide(si);reveal();ext();acctBtn();if(!document.getElementById("drw").hidden)acct();
  if(!msgs.children.length||msgs.children.length===1){msgs.innerHTML="";add("a",s("hello"))}
 if(typeof hub==="function")hub();if(typeof support==="function")support();
+ try{cSug()}catch(e){}
 }
 
 /* ===== round 3: family finder, calculators, wall, case tracker, guide, trust, build progress, favorites, rates ===== */
@@ -1735,7 +1738,7 @@ function form(u){const d=u||{name:"",phone:"",ctry:"both",goals:["res"],bud:4000
  <p class="aerr" id="aErr" role="alert"></p>
  <button class="btn" id="lS" type="submit">${F("ورود","Sign in")}</button></form>
  <p class="note">${F("حساب ندارید؟","No account yet?")} <a href="#" data-am="up">${F("ثبت‌نام کنید","Sign up")}</a></p>`;
- const pc=u?profPct():0,ini=esc(((d.name||"").trim()[0]||"؟").toUpperCase()),SEC=(ic,c,t)=>`<div class="efh"><span class="ic ${c}">${ic}</span><b>${t}</b></div>`;
+ const pc=u?profPct():0,ini=esc(((d.name||"").trim()[0]||(L==="fa"?"؟":"?")).toUpperCase()),SEC=(ic,c,t)=>`<div class="efh"><span class="ic ${c}">${ic}</span><b>${t}</b></div>`;
  return `${u?`<div class="eph"><span class="eav">${ini}</span><div><h3 id="drwT">${F("ویرایش حساب","Edit account")}</h3><small class="ltr">@${esc(ACC.sess())}</small></div></div>
  <div class="epc"><div class="epct"><b>${pc<100?F("تکمیل پروفایل","Complete your profile"):F("پروفایل شما کامل است ✓","Your profile is complete ✓")}</b><span>${F(nf(pc)+"٪",pc+"%")}</span></div><span class="pb"><em style="width:${pc}%"></em></span>${pc<100?`<small>${F("با تکمیل پروفایل، پیشنهادها و پاسخ مشاوران دقیق‌تر و شخصی‌تر می‌شود.","A complete profile gives you more accurate suggestions and personal replies.")}</small>`:""}</div>`:`<h3 id="drwT">${F("ساخت حساب کاربری","Create your account")}</h3>`}
  ${pendNote()}${u?"":`<form id="uF" method="post" action="" autocomplete="on" novalidate><div class="atabs"><button type="button" class="on" data-am="up">${F("ثبت‌نام","Sign up")}</button><button type="button" data-am="in">${F("ورود","Sign in")}</button></div>`}
@@ -1809,9 +1812,9 @@ function acct(){try{profCheck()}catch(e){}const el=document.getElementById("drwC
  if(isAdm()&&!USER){admView(el);return}
  if(!USER||AT==="edit"){el.innerHTML=form(USER);bindForm();if(AT==="edit")AT="sug";return}
  const liked=P.filter(p=>FAV.includes(p.id)),sug=[...P].sort((a,b)=>score(b)-score(a)).filter(p=>score(p)>=5).slice(0,12);
- const goalsT=(USER.goals||[]).map(g=>GOALS.find(x=>x[0]===g)?.[1][L==="fa"?0:1]).filter(Boolean).join("، ");
+ const goalsT=(USER.goals||[]).map(g=>GOALS.find(x=>x[0]===g)?.[1][L==="fa"?0:1]).filter(Boolean).join(L==="fa"?"، ":", ");
  const body=AT==="fav"?(liked.length?liked.map(p=>mini(p,"fav")).join(""):`<p class="note">${F("هنوز پروژه‌ای لایک نکرده‌اید. روی ♡ کارت‌ها بزنید.","No liked projects yet. Tap ♡ on a card.")}</p>`)
-    :(sug.length?sug.map(p=>`<div class="mini">${p.img?`<img src="${p.img}" alt="">`:"<span></span>"}<div><b>${esc(tx(p.name))}</b><small>${p.code} · ${money(p.min,p.cur)} · ${F("امتیاز تناسب","match")} ${nf(score(p))}/۸</small></div><a href="#greece" data-close>›</a></div>`).join(""):`<p class="note">${F("فعلاً پروژه‌ای با علایق شما جور نیست. بودجه یا کشور را تغییر دهید.","No project matches your interests yet. Try another budget or country.")}</p>`);
+    :(sug.length?sug.map(p=>`<div class="mini">${p.img?`<img src="${p.img}" alt="">`:"<span></span>"}<div><b>${esc(tx(p.name))}</b><small>${p.code} · ${money(p.min,p.cur)} · ${F("امتیاز تناسب","match")} ${nf(score(p))}/${nf(8)}</small></div><a href="#greece" data-close>›</a></div>`).join(""):`<p class="note">${F("فعلاً پروژه‌ای با علایق شما جور نیست. بودجه یا کشور را تغییر دهید.","No project matches your interests yet. Try another budget or country.")}</p>`);
  const msg=F(`مشخصات من:\nهدف: ${goalsT}\nبودجه: ${(BUD.find(b=>b[0]===+USER.bud)||[0,["-","-"]])[1][0]}\nلایک‌شده‌ها: ${liked.map(p=>p.code).join("، ")||"-"}`,`My profile:\nGoals: ${goalsT}\nBudget: ${(BUD.find(b=>b[0]===+USER.bud)||[0,["-","-"]])[1][1]}\nLiked: ${liked.map(p=>p.code).join(", ")||"-"}`);
  el.innerHTML=`<h3 id="drwT">${F("حساب من","My account")}</h3>
  <div class="hello"><button class="aoutT" id="aOut2" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>${F("خروج","Sign out")}</button><b>${esc(USER.name)}</b> <small class="ltr">@${esc(ACC.sess())}</small><br><small class="ltr">${esc(USER.phone||"")}</small><br><small>${esc(goalsT)} · ${(BUD.find(b=>b[0]===+USER.bud)||[0,["-","-"]])[1][L==="fa"?0:1]}</small>${profPct()<100?`<button type="button" class="gnudge" data-at="edit"><span>${F("تکمیل پروفایل","Complete your profile")} · ${F(nf(profPct())+"٪",profPct()+"%")}</span><s><em style="width:${profPct()}%"></em></s></button>`:""}</div>
@@ -1967,7 +1970,7 @@ function ntItems(){const it=[],adm=isAdm();
    if(k.reply)it.push({id:"tk:"+k.id+":"+k.st,sec:"me",ic:"✅",c:"g",t:F("پاسخ تیکت شما رسید","Your ticket was answered"),x:`«${sub}»${o.tid?" #"+o.tid:""}`,rp:k.reply,at:k.t});
    else if(k.st==="open")it.push({id:"tk:"+k.id+":open",sec:"me",ic:"⏳",c:"b",t:F("تیکت شما در حال بررسی است","Your ticket is being reviewed"),x:`«${sub}»${o.tid?" #"+o.tid:""}`,at:k.t})});
   (MYREV||[]).filter(r=>r.approved).forEach(r=>it.push({id:"rv:"+r.id,sec:"me",ic:"⭐",c:"g",t:F("نظر شما منتشر شد","Your review is live"),x:String(r.text||"").slice(0,80),at:r.t,act:"rev",gl:F("دیدن نظرها","See reviews")}))}
- (SITE.news||[]).filter(n=>n&&(n.fa||n.en)).slice(-5).reverse().forEach(n=>it.push({id:"nw:"+n.id,sec:"news",ic:"📣",c:"b",t:L==="fa"?(n.fa||n.en):(n.en||n.fa),x:L==="fa"?(n.xfa||""):(n.xen||n.xfa||""),at:n.t,go:n.link||"",gl:n.link?F("مشاهده","Open"):""}));
+ (SITE.news||[]).filter(n=>n&&(L==="fa"?(n.fa||n.en):n.en)).slice(-5).reverse().forEach(n=>it.push({id:"nw:"+n.id,sec:"news",ic:"📣",c:"b",t:L==="fa"?(n.fa||n.en):(n.en||n.fa),x:L==="fa"?(n.xfa||""):(n.xen||""),at:n.t,go:n.link||"",gl:n.link?F("مشاهده","Open"):""}));
  return it}
 function ntBadge(){const b=document.getElementById("ntB"),n=document.getElementById("ntN");if(!b)return;const r=ntRead(),c=ntItems().filter(i=>!r.has(i.id)).length;
  const was=+(n.dataset.c||0);n.hidden=!c;n.textContent=c>9?"9+":F(nf(c),String(c));n.dataset.c=c;if(c>was&&was>=0&&n.dataset.init)b.classList.remove("ring"),void b.offsetWidth,b.classList.add("ring");n.dataset.init=1;
@@ -2108,6 +2111,6 @@ apply();route(true);
  else if(ios)setTimeout(()=>show(fa()?"<b>نصب اپلیکیشن روی آیفون</b><small>این صفحه را در Safari باز کنید و از دکمهٔ اشتراک‌گذاری «Add to Home Screen» را بزنید.</small>":"<b>Install on iPhone</b><small>Open this page in Safari, then Share → Add to Home Screen.</small>",false),6000);
 })();
 </script>
-<script src="js/edit.js?v=1797150000"></script>
+<script src="js/edit.js?v=1797160000"></script>
 </body>
 </html>
