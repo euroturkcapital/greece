@@ -1,17 +1,31 @@
 {
- "v": "20261214.031350",
- "t": "2026-12-14T03:13:50+00:00",
+ "v": "20261214.202103",
+ "t": "2026-12-14T20:21:03+00:00",
  "fa": [
-  "حالت انگلیسی کامل: مشخصات پروژه‌ها، نوع واحد، طبقه، گلدن ویزا، پیشنهادهای مقایسه و حالت ویرایش سایت",
-  "لینک اشتراک انگلیسی جدا برای هر پروژه",
-  "عکس‌های خودکار بالای صفحه: فقط ۳۲ عکس نمای بیرونی بزرگ و باکیفیت"
+  "نوار ساعت تهران و آتن و قیمت یورو (تومان و دلار) روی موبایل برگشت",
+  "دکمهٔ AI روی موبایل برگشت",
+  "قیمت یورو از پنل ← متن‌ها و تنظیمات قابل تغییر است"
  ],
  "en": [
-  "Full English mode: project facts, unit types, floors, Golden Visa notes, compare suggestions and site edit mode",
-  "Separate English share link for every project",
-  "Auto hero photos: only 32 large, high-quality exterior shots"
+  "Tehran/Athens clock and euro rate bar back on mobile",
+  "AI button back on mobile",
+  "Euro rate editable in panel settings"
  ],
  "log": [
+  {
+   "v": "20261214.202103",
+   "t": "2026-12-14T20:21:03+00:00",
+   "fa": [
+    "نوار ساعت تهران و آتن و قیمت یورو (تومان و دلار) روی موبایل برگشت",
+    "دکمهٔ AI روی موبایل برگشت",
+    "قیمت یورو از پنل ← متن‌ها و تنظیمات قابل تغییر است"
+   ],
+   "en": [
+    "Tehran/Athens clock and euro rate bar back on mobile",
+    "AI button back on mobile",
+    "Euro rate editable in panel settings"
+   ]
+  },
   {
    "v": "20261214.031350",
    "t": "2026-12-14T03:13:50+00:00",
@@ -138,16 +152,6 @@
     "Panel photos: auto-rotating hero",
     "Dashboard: clean traffic sources",
     "Lockout message without time"
-   ]
-  },
-  {
-   "v": "20261213.224257",
-   "t": "2026-12-13T22:42:57+00:00",
-   "fa": [
-    "ورود ادمین: برای هر خطا فقط «ورود ناموفق بود» نشان داده می‌شود (بدون اشاره به تعداد تلاش یا مسدودی)"
-   ],
-   "en": [
-    "Admin login: one generic failure message, no attempt or block hints"
    ]
   }
  ]

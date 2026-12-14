@@ -453,7 +453,9 @@ V.content=async m=>{const st=site();
  m.innerHTML=head("متن‌ها و تنظیمات")+`<div class="box"><h3>تنظیمات عمومی</h3><div class="fg">
  <label>شمارهٔ واتساپ (با کد کشور)<input id="sWa" class="ltr" value="${E(st.wa||"905555256752")}"></label>
  <label>اعلان بالای سایت (فارسی)<input id="sAf" value="${E(st.ann&&st.ann.fa||"")}" placeholder="خالی = بدون اعلان"></label>
- <label>اعلان بالای سایت (انگلیسی)<input id="sAe" class="ltr" value="${E(st.ann&&st.ann.en||"")}"></label></div><p></p><button class="btn g" id="sSave">ذخیرهٔ تنظیمات</button></div>
+ <label>اعلان بالای سایت (انگلیسی)<input id="sAe" class="ltr" value="${E(st.ann&&st.ann.en||"")}"></label>
+ <label>قیمت یورو (تومان)<input id="sRi" class="ltr" inputmode="numeric" value="${E((st.rates&&st.rates.eurirt)||"")}" placeholder="مثلاً 316200 · خالی = نرخ پیش‌فرض سایت"></label>
+ <label>یورو به دلار<input id="sRu" class="ltr" inputmode="decimal" value="${E((st.rates&&st.rates.eurusd)||"")}" placeholder="مثلاً 1.10"></label></div><p style="color:var(--mut);font-size:13.5px;margin:6px 0 0">قیمت یورو در نوار بالای سایت (کنار ساعت تهران و آتن)، تبدیل قیمت‌ها به تومان و ماشین‌حساب‌ها استفاده می‌شود. هر وقت نرخ عوض شد، همین‌جا عوضش کن.</p><p></p><button class="btn g" id="sSave">ذخیرهٔ تنظیمات</button></div>
  <div class="box"><h3>🔔 خبر برای زنگولهٔ سایت</h3><p style="color:var(--mut);margin-top:0">هر خبری که اینجا بفرستید، در زنگولهٔ اعلان‌های سایت برای همهٔ بازدیدکننده‌ها و کاربران نشان داده می‌شود (مثلاً پروژهٔ تازه، تغییر قانون یا تخفیف). ۵ خبر آخر نمایش داده می‌شود.</p>
  <div class="fg"><label>عنوان (فارسی)<input id="nwF" maxlength="90" placeholder="مثلاً: ۳ پروژهٔ تازه در جنوب آتن اضافه شد"></label><label>توضیح کوتاه (فارسی)<input id="nwXF" maxlength="160"></label>
  <label>Title (English)<input id="nwE" class="ltr" maxlength="90"></label><label>Short text (English)<input id="nwXE" class="ltr" maxlength="160"></label>
@@ -465,7 +467,7 @@ V.content=async m=>{const st=site();
   l.querySelectorAll("[data-nx]").forEach(b=>b.onclick=()=>ask("این خبر از زنگوله حذف شود؟",async()=>{await saveKV("site",{...site(),news:(site().news||[]).filter(n=>String(n.id)!==b.dataset.nx)});nwDraw()}))};nwDraw();
  {const nb=m.querySelector("#nwS");if(nb)nb.onclick=async()=>{const g=id=>m.querySelector(id).value.trim(),fa=g("#nwF"),en=g("#nwE");if(!fa&&!en){toast("عنوان خبر را بنویسید");return}
   const n={id:Date.now().toString(36),t:new Date().toISOString(),fa,en,xfa:g("#nwXF"),xen:g("#nwXE"),link:g("#nwL")};if(await saveKV("site",{...site(),news:[...(site().news||[]),n].slice(-20)})){["#nwF","#nwE","#nwXF","#nwXE","#nwL"].forEach(i=>m.querySelector(i).value="");nwDraw()}}}
- m.querySelector("#sSave").onclick=async()=>{const o={...site(),wa:m.querySelector("#sWa").value.replace(/\D/g,""),ann:{fa:m.querySelector("#sAf").value.trim(),en:m.querySelector("#sAe").value.trim()}};await saveKV("site",o)};
+ m.querySelector("#sSave").onclick=async()=>{const o={...site(),wa:m.querySelector("#sWa").value.replace(/\D/g,""),ann:{fa:m.querySelector("#sAf").value.trim(),en:m.querySelector("#sAe").value.trim()}};const fn=x=>+String(x).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[^\d.]/g,"")||0;const ri=fn(m.querySelector("#sRi").value),ru=fn(m.querySelector("#sRu").value);o.rates={eurirt:ri>=10000?Math.round(ri):0,eurusd:ru>0.5&&ru<3?ru:0,t:new Date().toISOString()};await saveKV("site",o)};
  if(!TXT){try{TXT=await (await fetch("data/texts.json")).json()}catch(e){TXT=[]}}
  const SEC2={header:"منوی بالا",top:"صفحهٔ اول (هیرو)",greece:"بخش یونان / گلدن ویزا",compare:"مقایسه",tools:"ماشین‌حساب‌ها",process:"مراحل خرید",assistant:"دستیار هوشمند",footer:"پایین سایت",dyn:"کارت‌ها، درباره ما، فرم‌ها و سایر متن‌ها"};
  const ts=m.querySelector("#ts");[...new Set(TXT.map(x=>x.sec))].forEach(s=>ts.insertAdjacentHTML("beforeend",`<option value="${E(s)}">${E(SEC2[s]||s)}</option>`));

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta name="etc-build" content="20261214.031350">
+<meta name="etc-build" content="20261214.202103">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EuroTurk Capital | اقامت و املاک یونان</title>
@@ -898,8 +898,7 @@ p.sub{font-size:17px;line-height:1.9}
 .csg b{font-size:15px;color:var(--ink)}.csg small{font-size:12.5px;color:var(--mut);line-height:1.6}
 .csg .thm{display:flex;gap:4px}.csg .thm img{width:38px;height:30px;object-fit:cover;border-radius:7px}
 @media(max-width:900px){
- .clock{display:none}
- .fab{display:none!important}
+ .clock{font-size:11.5px}.clock .w{gap:2px 10px;padding-block:4px}.clock .grp{gap:8px}
  body{font-size:17px}
  .csg{grid-template-columns:1fr 1fr}
  table.ctab tr:first-child{display:none}
@@ -1493,7 +1492,8 @@ if(typeof hub==="function")hub();if(typeof support==="function")support();
 
 /* ===== round 3: family finder, calculators, wall, case tracker, guide, trust, build progress, favorites, rates ===== */
 const F=(a,b)=>{const o=SITE.t&&SITE.t.F&&SITE.t.F[a];if(o&&o[L])return ESC(o[L]);return L==="fa"?a:b};
-const RATES={eurusd:1.08,eurtry:55.17,usdirt:302400,eurirt:327500};
+const RATES={eurusd:1.10,eurtry:55.17,usdirt:288000,eurirt:316200};
+try{const r=SITE.rates||{};if(+r.eurirt>=10000)RATES.eurirt=+r.eurirt;if(+r.eurusd>0.5&&+r.eurusd<3)RATES.eurusd=+r.eurusd;RATES.usdirt=Math.round(RATES.eurirt/RATES.eurusd)}catch(e){}
 const tmn=n=>{const bn=n>=1e9,v=Math.round(n/(bn?1e9:1e6)*10)/10;return L==="fa"?nf(v)+(bn?" میلیارد تومان":" میلیون تومان"):v.toLocaleString("en-US")+(bn?"bn toman":"M toman")};
 function fam(b){
  const k1=Math.max(0,+document.getElementById("fK1").value||0),k2=Math.max(0,+document.getElementById("fK2").value||0),sp=FD.sp==="y",pa=FD.par==="y";
@@ -1546,7 +1546,7 @@ function costCalc(){
   <label>${F("تعداد اعضای خانواده در پرونده","People on the application")}<input id="cN" type="number" min="1" max="12" value="${n}" inputmode="numeric"></label>
   ${gr?`<label style="display:flex;gap:10px;align-items:center"><input id="cA" type="checkbox" style="width:22px;min-height:22px" ${CS.after?"checked":""}> ${F("خرید بعد از ۱ جولای ۲۰۲۷ (مالیات ۱۵٪)","Buying after 1 July 2027 (15% tax)")}</label>`:""}
   <div class="kpis" style="grid-template-columns:1fr 1fr"><div><small>${F("هزینه‌های جانبی","Extra costs")}</small><b>€${Math.round(extra).toLocaleString("en-US")}</b></div><div><small>${F("درصد از قیمت","Share of price")}</small><b>${(extra/pe*100).toFixed(1)}%</b></div></div>
-  <p class="note">${F("نرخ‌ها","Rates")}: <span class="ltr">€1 = $${RATES.eurusd} · €1 ≈ ${nf(RATES.eurirt)} ${F("تومان","toman")}</span> ${F("(نرخ تقریبی آذر ۱۴۰۵)","(approx., Dec 2026)")}</p></div>
+  <p class="note">${F("نرخ‌ها","Rates")}: <span class="ltr">€1 = $${RATES.eurusd} · €1 ≈ ${nf(RATES.eurirt)} ${F("تومان","toman")}</span> ${F("(نرخ تقریبی)","(approx.)")}</p></div>
   <div class="box" style="overflow-x:auto"><table class="ctab"><tr><th>${F("قلم هزینه","Item")}</th><th>€</th><th>$</th><th>${F("تومان","Toman")}</th></tr>
   ${items.map(i=>`<tr><td>${i[0]}${i[2]?`<small>${i[2]}</small>`:""}</td>${fmt3(i[1])}</tr>`).join("")}
   <tr class="tot"><td>${F("جمع کل","Total")}</td>${fmt3(tot)}</tr></table>
@@ -1660,7 +1660,7 @@ function build(){}
 /* live bar: rates */
 function ext(){about();reviews();annBar();costCalc();roiCalc();caseUI();wall();guide();trust();favbar();build();
 }
-function rates(){return `<span class="rates">€1 = <b>$${RATES.eurusd}</b></span><span class="rates">€1 ≈ <b>${L==="fa"?nf(RATES.eurirt):RATES.eurirt.toLocaleString("en-US")}</b> ${L==="fa"?"تومان":"toman"}</span>`}
+function rates(){return `<span class="rates">€1 = <b>$${RATES.eurusd.toFixed(2)}</b></span><span class="rates">€1 ≈ <b>${L==="fa"?nf(RATES.eurirt):RATES.eurirt.toLocaleString("en-US")}</b> ${L==="fa"?"تومان":"toman"}</span>`}
 
 /* ===== motion helpers ===== */
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
