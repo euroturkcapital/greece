@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta name="etc-build" content="20261215.182011">
+<meta name="etc-build" content="20261215.182330">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EuroTurk Capital | اقامت و املاک یونان</title>
@@ -1760,11 +1760,11 @@ function loadAcct(u){const a=ACC.all()[u];if(!a)return false;USER=a.user||null;F
  try{localStorage.setItem("etc_user",JSON.stringify(USER));localStorage.setItem("etc_fav",JSON.stringify(FAV));localStorage.setItem("etc_cmp",JSON.stringify(sel))}catch(e){}return true}
 function logout(){syncAcct();window.ETCDB&&setTimeout(()=>ETCDB.userLogout(),900);ACC.setSess("");USER=null;FAV=[];sel=[];try{["etc_user","etc_fav","etc_cmp"].forEach(k=>localStorage.removeItem(k))}catch(e){}CAT="all";AT="sug";AMODE="in";apply();toast(F("از حساب خارج شدید. اطلاعاتتان محفوظ است.","Signed out. Your data is kept."))}
 (()=>{const u=ACC.sess();if(u&&!loadAcct(u))ACC.setSess("");if(!u){USER=null;try{localStorage.removeItem("etc_user")}catch(e){}}})();
-let AMODE="up";window.ETC={st:()=>({fav:FAV.length,user:USER&&USER.name,sess:ACC.sess()})};
+let AMODE="in";window.ETC={st:()=>({fav:FAV.length,user:USER&&USER.name,sess:ACC.sess()})};
 const UNRE=/^[a-zA-Z0-9_.]{3,20}$/;
 function form(u){const d=u||{name:"",phone:"",ctry:"both",goals:["res"],bud:400000};DRAFT={...d,goals:[...(d.goals||[])]};
  if(!u&&AMODE==="in")return `<h3 id="drwT">${F("ورود به حساب","Sign in")}</h3>${pendNote()}
- <div class="atabs"><button type="button" data-am="up">${F("ثبت‌نام","Sign up")}</button><button type="button" class="on" data-am="in">${F("ورود","Sign in")}</button></div>
+ <div class="atabs"><button type="button" class="on" data-am="in">${F("ورود","Sign in")}</button><button type="button" data-am="up">${F("ثبت‌نام","Sign up")}</button></div>
  <form id="lF" method="post" action="" autocomplete="on" novalidate><label>${F("نام کاربری","Username")}<input id="lU" name="username" class="ltr" autocomplete="username" autocapitalize="off" spellcheck="false"></label>
  <label>${F("رمز عبور","Password")}<span class="pw"><input id="lP" name="password" type="password" class="ltr" autocomplete="current-password"><button type="button" class="eye" data-eye="lP" aria-label="show password" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eo"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g><path class="es" d="M4 4l16 16"/></svg></button></span></label>
  <p class="aerr" id="aErr" role="alert"></p>
@@ -1773,7 +1773,7 @@ function form(u){const d=u||{name:"",phone:"",ctry:"both",goals:["res"],bud:4000
  const pc=u?profPct():0,ini=esc(((d.name||"").trim()[0]||(L==="fa"?"؟":"?")).toUpperCase()),SEC=(ic,c,t)=>`<div class="efh"><span class="ic ${c}">${ic}</span><b>${t}</b></div>`;
  return `${u?`<div class="eph"><span class="eav">${ini}</span><div><h3 id="drwT">${F("ویرایش حساب","Edit account")}</h3><small class="ltr">@${esc(ACC.sess())}</small></div></div>
  <div class="epc"><div class="epct"><b>${pc<100?F("تکمیل پروفایل","Complete your profile"):F("پروفایل شما کامل است ✓","Your profile is complete ✓")}</b><span>${F(nf(pc)+"٪",pc+"%")}</span></div><span class="pb"><em style="width:${pc}%"></em></span>${pc<100?`<small>${F("با تکمیل پروفایل، پیشنهادها و پاسخ مشاوران دقیق‌تر و شخصی‌تر می‌شود.","A complete profile gives you more accurate suggestions and personal replies.")}</small>`:""}</div>`:`<h3 id="drwT">${F("ساخت حساب کاربری","Create your account")}</h3>`}
- ${pendNote()}${u?"":`<form id="uF" method="post" action="" autocomplete="on" novalidate><div class="atabs"><button type="button" class="on" data-am="up">${F("ثبت‌نام","Sign up")}</button><button type="button" data-am="in">${F("ورود","Sign in")}</button></div>`}
+ ${pendNote()}${u?"":`<form id="uF" method="post" action="" autocomplete="on" novalidate><div class="atabs"><button type="button" data-am="in">${F("ورود","Sign in")}</button><button type="button" class="on" data-am="up">${F("ثبت‌نام","Sign up")}</button></div>`}
  ${u?"":`<p class="note">${F("با حساب کاربری، پروژه‌های لایک‌شده و مقایسه‌هایتان ذخیره می‌شود و هر بار وارد شوید دوباره آن‌ها را می‌بینید. پیشنهادها بر اساس علایق شما مرتب می‌شوند و پیام‌های واتساپ با نام خودتان ارسال می‌شوند.","With an account your liked projects and comparisons are kept and come back every time you sign in. Projects are ranked by your interests and WhatsApp messages introduce you by name.")}</p>`}
  ${u?`<div class="efs">${SEC("👤","y",F("اطلاعات شخصی","Personal details"))}`:`<label>${F("نام کاربری (انگلیسی، ۳ تا ۲۰ حرف)","Username (3–20 letters/numbers)")}<input id="uU" name="username" class="ltr" autocomplete="username" autocapitalize="off" spellcheck="false"></label>
  <label>${F("رمز عبور (حداقل ۸ کاراکتر، با حرف و عدد)","Password (8+ characters, letters and numbers)")}<span class="pw"><input id="uPw" name="new-password" type="password" class="ltr" autocomplete="new-password"><button type="button" class="eye" data-eye="uPw" aria-label="show password" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eo"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g><path class="es" d="M4 4l16 16"/></svg></button></span></label>`}
