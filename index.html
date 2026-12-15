@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta name="etc-build" content="20261215.180538">
+<meta name="etc-build" content="20261215.182256">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EuroTurk Capital | اقامت و املاک یونان</title>
@@ -2114,7 +2114,7 @@ function hub(){const el=document.querySelector("#hub .w");if(!el)return;const ic
  ${fe.length?`<div class="hubf"><div><span class="flag" style="color:var(--gr)">${F("پیشنهاد ویژه","Featured")}</span><h2>${F("پروژه‌های منتخب با واحد آمادهٔ فروش","Hand-picked projects with units ready to buy")}</h2></div><a class="btn b2" href="#greece" style="background:var(--navy);color:#fff">${F(`دیدن همهٔ ${nf(P.length)} پروژه`,`See all ${P.length} projects`)}</a></div><div class="grid">${fe.map(card).join("")}</div>`:""}`;
  if(CURPG)pgCrumb()}
 addEventListener("hashchange",()=>route());
-window.ETCX={apply:()=>apply(),SITE,KV,t,lang:()=>L,toast:m=>toast(m),slideIdx:()=>si};
+window.ETCX={apply:()=>apply(),SITE,KV,t,lang:()=>L,setLang:l=>{if(l==="fa"||l==="en"){L=l;apply()}},toast:m=>toast(m),slideIdx:()=>si};
 apply();route(true);
 {const qp=(new URLSearchParams(location.search).get("p")||"").toUpperCase();if(/^GR-\d+$/.test(qp)){const x=P.find(p=>p.code===qp);if(x)setTimeout(()=>openP(x.id),500)}}
 }
@@ -2136,6 +2136,6 @@ apply();route(true);
  else if(ios)setTimeout(()=>show(fa()?"<b>نصب اپلیکیشن روی آیفون</b><small>این صفحه را در Safari باز کنید و از دکمهٔ اشتراک‌گذاری «Add to Home Screen» را بزنید.</small>":"<b>Install on iPhone</b><small>Open this page in Safari, then Share → Add to Home Screen.</small>",false),6000);
 })();
 </script>
-<script src="js/edit.js?v=1797160000"></script>
+<script src="js/edit.js?v=1797170000"></script>
 </body>
 </html>

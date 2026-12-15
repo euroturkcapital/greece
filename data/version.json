@@ -1,21 +1,27 @@
 {
- "v": "20261215.180538",
- "t": "2026-12-15T18:05:38+00:00",
+ "v": "20261215.182256",
+ "t": "2026-12-15T18:22:56+00:00",
  "fa": [
-  "سئو: هر پروژه یه صفحهٔ واقعی برای گوگل داره (عنوان، توضیح، عکس با متن جایگزین)",
-  "فهرست کامل پروژه‌ها در /p/",
-  "صفحهٔ ۴۰۴ واقعی",
-  "داده ساختاریافته و canonical برای گوگل",
-  "صفحهٔ لودینگ فقط بار اول هر بازدید"
+  "ویرایش زنده متن‌ها: در پنل، صفحه را انتخاب کن و روی هر نوشته بزن",
+  "منوی پنل ادمین رنگی و با موشن شد"
  ],
  "en": [
-  "SEO: every project has a real Google-readable page",
-  "Full project list at /p/",
-  "Real 404 page",
-  "Structured data and canonical tags",
-  "Loading splash only on the first load of a visit"
+  "Live text editing in the panel: pick a page and tap any text",
+  "Admin menu now colourful and animated"
  ],
  "log": [
+  {
+   "v": "20261215.182256",
+   "t": "2026-12-15T18:22:56+00:00",
+   "fa": [
+    "ویرایش زنده متن‌ها: در پنل، صفحه را انتخاب کن و روی هر نوشته بزن",
+    "منوی پنل ادمین رنگی و با موشن شد"
+   ],
+   "en": [
+    "Live text editing in the panel: pick a page and tap any text",
+    "Admin menu now colourful and animated"
+   ]
+  },
   {
    "v": "20261215.180538",
    "t": "2026-12-15T18:05:38+00:00",
@@ -132,16 +138,6 @@
    ],
    "en": [
     "SQL file hints in panel"
-   ]
-  },
-  {
-   "v": "20261213.235155",
-   "t": "2026-12-13T23:51:55+00:00",
-   "fa": [
-    "دیتابیس: همهٔ فایل‌های SQL یکی شد"
-   ],
-   "en": [
-    "Database: all SQL merged into one file"
    ]
   }
  ]
