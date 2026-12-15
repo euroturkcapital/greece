@@ -246,6 +246,12 @@ main>*:nth-child(2){animation-delay:.05s}main>*:nth-child(3){animation-delay:.1s
 .lvbt{display:flex;flex-wrap:wrap;gap:8px}.lvbt .btn.done{background:linear-gradient(135deg,#6fe0a1,#1f8a4c);color:#04140a}
 @media(max-width:1100px){.lvwrap{grid-template-columns:1fr}.lved{position:fixed;z-index:65;left:10px;right:10px;bottom:10px;top:auto;max-height:62vh;background:linear-gradient(180deg,#12306a,#0a1b40);overflow:auto;transform:translateY(120%);transition:transform .4s cubic-bezier(.2,.9,.3,1.1);min-height:0;box-shadow:0 -10px 60px rgba(0,0,0,.6);animation:none}.lved.open{transform:none;animation:none}.lvstage{height:calc(100dvh - 230px);min-height:420px}.lved .lvo{display:none}.lved textarea{min-height:0;height:72px}.lved .lvf{gap:8px}}
 @media(max-width:860px){.ctabs{width:100%}.ctabs button{flex:1 1 auto;justify-content:center;padding:9px 10px;font-size:13.5px}.lvpg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%}.lvpg button{flex:none}.side::after{display:none}}
+/* phones/tablets: keep it light so Safari doesn't run out of memory (zoom crashed the tab) */
+@media(max-width:860px),(pointer:coarse){body::before,body::after,.side::after,.lvstage::before{display:none!important}
+ .brand>span.ring{animation:none}.hero{animation:none}.nav .n{animation:none}
+ .box,.kpi,.scroll,.lved,.mtop,.side,.lbox,.mod,.scrim{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ .box,.kpi,.scroll{background:#0f2552}.mtop{background:#081a40}
+ .lvempty .tap::before,.lvempty .tap::after,.lvempty .tap svg,.lvhint .live{animation:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .pill.gold{background:linear-gradient(90deg,#f3c24f,#d9a52c);color:#1a1405}
 .grid2>.box.wide{grid-column:1/-1}
