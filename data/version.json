@@ -1,21 +1,39 @@
 {
- "v": "20261215.180022",
- "t": "2026-12-15T18:00:22+00:00",
+ "v": "20261215.180538",
+ "t": "2026-12-15T18:05:38+00:00",
  "fa": [
-  "دستیار هوشمند خیلی قوی‌تر شد: ۴۳ موضوع جدید (خانواده، مدارک، مالیات، اجاره، مدرسه، زندگی در یونان، مناطق و...)",
-  "هر جواب به چند سبک: مثل بچه‌ها، ساده، خلاصه، کامل، قدم‌به‌قدم، با مثال، مزایا و معایب",
-  "پیدا کردن پروژه با بودجه، منطقه، تعداد خواب و آماده/در حال ساخت، و مقایسهٔ چند پروژه",
-  "حساب هزینهٔ جانبی، درآمد اجاره و تبدیل یورو به تومان در خود چت",
-  "دکمه‌های «مثل بچه‌ها بگو / کامل‌ترش کن / مثال بزن» زیر هر جواب"
+  "سئو: هر پروژه یه صفحهٔ واقعی برای گوگل داره (عنوان، توضیح، عکس با متن جایگزین)",
+  "فهرست کامل پروژه‌ها در /p/",
+  "صفحهٔ ۴۰۴ واقعی",
+  "داده ساختاریافته و canonical برای گوگل",
+  "صفحهٔ لودینگ فقط بار اول هر بازدید"
  ],
  "en": [
-  "Much stronger assistant: 43 new topics (family, documents, tax, rental, schools, life in Greece, areas...)",
-  "Every answer in several styles: like I'm 5, simple, short, full, step by step, example, pros and cons",
-  "Find projects by budget, area, bedrooms and stage, and compare projects",
-  "Side costs, rental income and euro↔toman conversion right in the chat",
-  "Quick buttons under each answer: like I'm 5 / more detail / example"
+  "SEO: every project has a real Google-readable page",
+  "Full project list at /p/",
+  "Real 404 page",
+  "Structured data and canonical tags",
+  "Loading splash only on the first load of a visit"
  ],
  "log": [
+  {
+   "v": "20261215.180538",
+   "t": "2026-12-15T18:05:38+00:00",
+   "fa": [
+    "سئو: هر پروژه یه صفحهٔ واقعی برای گوگل داره (عنوان، توضیح، عکس با متن جایگزین)",
+    "فهرست کامل پروژه‌ها در /p/",
+    "صفحهٔ ۴۰۴ واقعی",
+    "داده ساختاریافته و canonical برای گوگل",
+    "صفحهٔ لودینگ فقط بار اول هر بازدید"
+   ],
+   "en": [
+    "SEO: every project has a real Google-readable page",
+    "Full project list at /p/",
+    "Real 404 page",
+    "Structured data and canonical tags",
+    "Loading splash only on the first load of a visit"
+   ]
+  },
   {
    "v": "20261215.180022",
    "t": "2026-12-15T18:00:22+00:00",
@@ -124,22 +142,6 @@
    ],
    "en": [
     "Database: all SQL merged into one file"
-   ]
-  },
-  {
-   "v": "20261213.233919",
-   "t": "2026-12-13T23:39:19+00:00",
-   "fa": [
-    "لینک اختصاصی هر پروژه با عکس در واتساپ و تلگرام",
-    "دکمهٔ کپی لینک و اشتراک‌گذاری پروژه",
-    "درخواست تماس (در اسرع وقت یا زمان دلخواه)",
-    "بخش «درخواست تماس» در پنل و زنگوله"
-   ],
-   "en": [
-    "Per-project share link with WhatsApp/Telegram preview",
-    "Copy link & share buttons",
-    "Call-back request (ASAP or chosen time)",
-    "Call requests tab in panel + bell"
    ]
   }
  ]
