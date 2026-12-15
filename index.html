@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta name="etc-build" content="20261215.134934">
+<meta name="etc-build" content="20261215.180538">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EuroTurk Capital | اقامت و املاک یونان</title>
@@ -228,6 +228,9 @@ input[type=range]{width:100%;accent-color:var(--gr)}
 .msg.u{align-self:flex-end;background:var(--navy);color:#fff;border-end-end-radius:4px}
 .msg.a{align-self:flex-start;background:var(--alt);border-end-start-radius:4px}
 .msg.a a{color:var(--gr);font-weight:700}
+.achips{display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start;max-width:92%;margin-top:-4px;animation:thIn .35s ease-out}
+.achips button{border:1px solid rgba(201,162,74,.55);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;line-height:1.4}
+.achips button:hover{background:rgba(201,162,74,.14)}
 .msg.think{display:flex;align-items:center;gap:12px;padding:12px 16px;background:linear-gradient(110deg,var(--alt) 30%,rgba(201,162,74,.18) 50%,var(--alt) 70%);background-size:220% 100%;animation:thSh 1.6s linear infinite;border:1px solid rgba(201,162,74,.35)}
 @keyframes thSh{0%{background-position:120% 0}100%{background-position:-120% 0}}
 .th-orb{position:relative;width:30px;height:30px;flex:none;border-radius:50%;background:conic-gradient(from 0deg,#1e5bd8,#c9a24a,#e04848,#1e5bd8);animation:thSp 1.4s linear infinite;box-shadow:0 0 14px rgba(201,162,74,.65)}
@@ -1075,6 +1078,8 @@ p.sub{font-size:17px;line-height:1.9}
 <script src="js/db.js?v=1797158000"></script>
 <script src="js/sec.js?v=1797150000"></script>
 <script src="js/en.js?v=1797160000"></script>
+<script src="js/ai-kb.js?v=1797170000"></script>
+<script src="js/ai.js?v=1797170000"></script>
 <script>
 {
 const KV=window.ETCDB?ETCDB.kvCache():{};const SITE=KV.site||{};const ESC=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
@@ -1406,7 +1411,19 @@ const FACTS={asOf:"December 2026 (verify with official Greek sources before sign
  company:"EuroTurk Capital: Persian-speaking advisors for Greek property and the Golden Visa (Turkey is a separate company website). Services: project selection, comparison, purchase coordination, Golden Visa file with partner lawyers, after-sales follow-up. Contact: WhatsApp +90 555 525 67 52, Instagram @euroturkcapital. No CRM is connected to this chat: contact details are only received if the visitor sends them on WhatsApp."};
 const RULES=`ROLE: You are the official AI assistant of EuroTurk Capital, for GREECE ONLY (property purchase, investment, Golden Visa, residency, living in Greece, our projects). Act like a professional real-estate consultant, first-line immigration advisor and sales assistant. Never present yourself as a lawyer, licensed tax advisor or Greek government representative.
 LANGUAGE: Understand casual, misspelled, Finglish or very short messages ("250 تا دارم", "قسطی؟", "موجوده؟", "GV", "glyfada", "250k"). Use the conversation and the project the visitor is viewing to resolve short questions. Ask ONE short clarifying question only when truly unclear. Reply in the visitor's language.
-TONE: Respectful, warm, natural, professional. Main answer first, then short detail. At most 1–2 questions per message. Very limited emoji. Never pressure, never judge budget, nationality, age, job or family. Plain text, no markdown tables, short lines; up to ~170 words (longer only for lists of projects).
+TONE: Respectful, warm, natural, professional. Main answer first, then detail. At most 1–2 questions per message. Never pressure, never judge budget, nationality, age, job or family. Plain text (no markdown tables or headings); short lines, "•" bullets and numbered steps are fine. Vary your openings and wording; never start two answers the same way.
+STYLE (very important — adapt every answer to what the visitor asks, and keep that style for follow-ups until they change it):
+- "like a child / for my kid / بچه / مثل بچه / ساده ساده / ELI5": explain with a playful everyday analogy (a club card, an umbrella, baking a cake, a piggy bank), short sentences, a couple of friendly emoji, no jargon; then one line "به زبان بزرگ‌ترها:" with the precise fact. Never lose accuracy.
+- "simple / ساده / نفهمیدم / یعنی چی": plain words, no legal terms, 3–5 short bullets, one concrete example.
+- "short / خلاصه / یک خط": one or two sentences only.
+- "complete / کامل / مفصل / با جزئیات / بیشتر توضیح بده": a thorough answer (up to ~450 words): summary, all key points numbered, steps if relevant, a worked numeric example, pros and cons, common mistakes, who to ask next, and the information date.
+- "step by step / قدم به قدم / مراحل": numbered steps in order, each with what happens and roughly how long.
+- "example / مثال": a realistic worked example with numbers (family size, budget, costs) from the facts below.
+- "pros and cons / مزایا و معایب": two short lists, then a balanced one-line verdict.
+- "story / قصه": a tiny story with a family making the decision, ending with the real rule.
+- "another way / یه جور دیگه": re-explain with a different angle or analogy.
+Default (no style asked): ~120–220 words: direct answer, 3–5 key points, a short example when it helps, then the natural next step. For lists of projects you may go longer.
+Use the GUIDE below for general knowledge on these topics (residency, family, documents, timing, costs, taxes, rental, schools, healthcare, cost of living, weather, language, areas, off-plan vs ready, risks, other routes). Do calculations (side costs, rent estimates, euro↔toman with the reference rate) yourself when asked, showing the numbers and saying they are estimates.
 START: If the visitor only greets, welcome them and ask whether their goal is European residency, investment/euro income, or both. If they ask something specific, answer directly without a long welcome.
 DISCOVERY (gradually, never all at once): goal (residency, family residency, children's education, investment, rental income, own living, holiday home, retirement), approximate budget band (<250k, 250–300k, 300–400k, 400–500k, 500k–1M, >1M, unknown), city/area, cash or instalments, ready or under construction, bedrooms, size, delivery date, sea/metro/school, Golden Visa needed.
 LOW BUDGET: Never reject. Explain buying property and getting the Golden Visa are two different things; show projects in budget from the data; never claim a partial payment is enough for the Golden Visa.
@@ -1432,15 +1449,19 @@ function aiLog(q,a){try{if(!window.ETCDB||(window.ETCSEC&&ETCSEC.adminOn()))retu
 function think(lg){const d=document.createElement("div");d.className="msg a think pop";d.innerHTML='<span class="th-orb"></span><span class="th-tx"></span><span class="th-dt"><i></i><i></i><i></i></span>';const tx=d.querySelector(".th-tx"),ph=TH[lg||L]||TH.fa;let i=0;tx.textContent=ph[0];d._iv=setInterval(()=>{i=Math.min(i+1,ph.length-1);tx.style.opacity=0;setTimeout(()=>{tx.textContent=ph[i];tx.style.opacity=.85},250)},1100);msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
 function unthink(d){clearInterval(d._iv);d._iv=0;d.className="msg a pop";d.innerHTML="";return d}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-async function typeOut(d,text){d.classList.add("typ");const parts=text.split(/(\s+)/);let out="";const sp=parts.length>160?12:parts.length>80?20:32;
+async function typeOut(d,text){d.classList.add("typ");const parts=text.split(/(\s+)/);let out="";const sp=parts.length>320?5:parts.length>160?10:parts.length>80?18:30;
  for(let k=0;k<parts.length;k++){out+=parts[k];if(/\S/.test(parts[k])){d.textContent=out;msgs.scrollTop=msgs.scrollHeight;await wait(sp+Math.random()*sp*.8+(/[.؟?!،,:\n]$/.test(parts[k])?90:0))}}
  d.textContent=text;d.classList.remove("typ")}
 function add(role,text){const d=document.createElement("div");d.className="msg "+(role==="user"?"u":"a");d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
 function waSum(q){const fa=L==="fa",b=[];if(LEAD.goal)b.push((fa?"هدف: ":"Goal: ")+LEAD.goal);if(LEAD.budget)b.push((fa?"بودجه: ":"Budget: ")+LEAD.budget);if(CURP)b.push((fa?"پروژه: ":"Project: ")+CURP);b.push((fa?"سؤال: ":"Question: ")+q);return b.join(" | ")}
+function aChips(list){document.querySelectorAll(".achips").forEach(e=>e.remove());if(!list||!list.length)return;const w=document.createElement("div");w.className="achips";list.slice(0,5).forEach(([lab,qq])=>{const b=document.createElement("button");b.type="button";b.textContent=lab;b.onclick=()=>ask(qq);w.appendChild(b)});msgs.appendChild(w);msgs.scrollTop=msgs.scrollHeight}
+const LIVECH=()=>L==="fa"?[["🧸 مثل بچه‌ها بگو","همین رو مثل بچه‌ها با یه مثال ساده توضیح بده"],["📘 کامل‌ترش کن","همین رو خیلی کامل و با جزئیات توضیح بده"],["💡 مثال بزن","برای همین یه مثال واقعی با عدد بزن"],["✂️ خلاصه‌اش","همین رو در دو سه خط خلاصه کن"]]:[["🧸 Like I'm 5","Explain that like I'm 5 with a simple example"],["📘 More detail","Explain that in full detail"],["💡 Example","Give a real example with numbers"],["✂️ Shorter","Summarise that in two or three lines"]];
 function waBtn(d,q){const a=document.createElement("a");a.href=waLink(waSum(q));a.target="_blank";a.rel="noopener";a.textContent="\n→ "+s("waq");d.appendChild(a)}
 const fa2en=x=>x.replace(/[۰-۹]/g,c=>"۰۱۲۳۴۵۶۷۸۹".indexOf(c)).replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c));
 function budgetOf(q){const x=fa2en(q).toLowerCase().replace(/,/g,"");const m=x.match(/(\d{2,4})(\s*(k|هزار|تا|یورو|€))/)||x.match(/€\s*(\d{2,4})/);if(!m)return null;let n=+m[1];if(n<2000)n*=1000;return n>=30000&&n<=5e6?n:null}
-function local(q){const x=q.toLowerCase(),fa=L==="fa";
+let LCHIPS=[];
+function local(q){if(window.ETCAI){try{const r=ETCAI.reply(q,{P,L,RG,money,nf,rates:RATES,lead:LEAD,cur:CURP});LCHIPS=r.chips||[];return r.text}catch(e){console.warn("ETCAI",e)}}LCHIPS=[];return local0(q)}
+function local0(q){const x=q.toLowerCase(),fa=L==="fa";
  const has=(...w)=>w.some(k=>x.includes(k));const line=p=>`${p.code} · ${tx(p.name)} · ${tx(p.loc)} · ${p.min?money(p.min,"EUR"):s("ask")} · ${tx(p.gvL)}`;
  if(has("ترکیه","turk","استانبول","istanbul"))return fa?"این سایت مخصوص یونان است. برای املاک و اقامت ترکیه، در واتساپ با مشاور صحبت کنید تا سایت ترکیه را برایتان بفرستد.":"This site covers Greece only. For Turkey, message an advisor on WhatsApp for our Turkey website.";
  if(/(\+|00)?\d[\d\s-]{8,}/.test(fa2en(q)))return fa?"شمارهٔ شما در این گفتگو ذخیره نمی‌شود. لطفاً با دکمهٔ «ادامه در واتساپ» زیر همین پیام برای کارشناس بفرستید.":"Your number is not stored in this chat. Please send it to an advisor with the WhatsApp button below.";
@@ -1459,20 +1480,20 @@ function local(q){const x=q.toLowerCase(),fa=L==="fa";
 let sampleP=null;const getS=()=>{if(!sampleP){try{sampleP=window.claude&&window.claude.use?window.claude.use("sample"):Promise.resolve(null)}catch(e){sampleP=Promise.resolve(null)}}return sampleP};
 setTimeout(getS,0);
 let busy=false;
-async function ask(q){if(!q.trim()||busy)return;busy=true;add("user",q);{const b=budgetOf(q);if(b)LEAD.budget=money(b,"EUR")}
- const qL=/[\u0600-\u06FF]/.test(q)?"fa":/[a-z]/i.test(q)?"en":L;const t0=Date.now(),d=think(qL);let sample=null;try{sample=await Promise.race([getS(),new Promise(r=>setTimeout(()=>r(null),8000))])}catch(e){}
- if(!sample){const L0=L;let ans;L=qL;try{ans=local(q)}finally{L=L0}await wait(Math.max(0,1300+Math.min(1500,ans.length*4)+Math.random()*500-(Date.now()-t0)));unthink(d);await typeOut(d,ans);waBtn(d,q);aiLog(q,ans);busy=false;return}
- const sys=`${RULES}\n\nKNOWLEDGE (verified facts and our live project database; use ONLY this for facts and projects):\n${KB()}`;
+async function ask(q){if(!q.trim()||busy)return;busy=true;document.querySelectorAll(".achips").forEach(e=>e.remove());add("user",q);{const b=budgetOf(q);if(b)LEAD.budget=money(b,"EUR")}
+ const q0=q.replace(/GR\s?-?\s?[\d۰-۹]{1,3}/gi,"");const qL=/[\u0600-\u06FF]/.test(q0)?"fa":/[a-z]/i.test(q0)?"en":L;const t0=Date.now(),d=think(qL);let sample=null;try{sample=await Promise.race([getS(),new Promise(r=>setTimeout(()=>r(null),8000))])}catch(e){}
+ if(!sample){const L0=L;let ans;L=qL;try{ans=local(q)}finally{L=L0}await wait(Math.max(0,1300+Math.min(1500,ans.length*4)+Math.random()*500-(Date.now()-t0)));unthink(d);await typeOut(d,ans);waBtn(d,q);aiLog(q,ans);busy=false;aChips(LCHIPS);return}
+ const sys=`${RULES}\n\nKNOWLEDGE (verified facts and our live project database; use ONLY this for facts and projects):\n${KB()}${window.ETCAI?"\n\nGUIDE (general topic notes, Dec 2026; estimates are labelled as such):\n"+ETCAI.guide():""}`;
  hist.push({role:"user",content:q});
  const conv=[{role:"user",content:sys+"\n\nVisitor: "+hist[0].content},...hist.slice(1)];
  try{const r=await sample(conv,{cache:false,modelTier:"quick",onText:({text})=>{if(d._iv){unthink(d);d.classList.add("typ")}d.textContent=text;msgs.scrollTop=msgs.scrollHeight}});
-  if(d._iv)unthink(d);d.classList.remove("typ");d.textContent=r.text;hist.push({role:"assistant",content:r.text});waBtn(d,q);aiLog(q,r.text)}
- catch(e){hist.pop();if(d._iv)unthink(d);d.textContent=e&&e.code==="not_granted"?s("offline")+"\n\n"+local(q):s("err");waBtn(d,q)}
+  if(d._iv)unthink(d);d.classList.remove("typ");d.textContent=r.text;hist.push({role:"assistant",content:r.text});waBtn(d,q);aiLog(q,r.text);busy=false;aChips(LIVECH())}
+ catch(e){hist.pop();if(d._iv)unthink(d);d.textContent=e&&e.code==="not_granted"?s("offline")+"\n\n"+local(q):s("err");waBtn(d,q);busy=false;if(e&&e.code==="not_granted")aChips(LCHIPS)}
  busy=false}
 document.getElementById("cf").addEventListener("submit",e=>{e.preventDefault();const i=document.getElementById("ci");const q=i.value;i.value="";ask(q)});
 const AGOALS={fa:[["اقامت اروپا","هدفم دریافت اقامت اروپا برای خودم و خانواده است."],["سرمایه‌گذاری و درآمد یورویی","هدفم سرمایه‌گذاری و درآمد اجاره‌ای یورویی است."],["هر دو","هم اقامت می‌خواهم هم سرمایه‌گذاری."]],en:[["EU residency","My goal is European residency for me and my family."],["Investment & euro income","My goal is investment and euro rental income."],["Both","I want both residency and investment."]]};
-const SG={fa:["با ۲۵۰ هزار یورو اقامت می‌گیرم؟","پدر و مادرم هم اقامت می‌گیرند؟","با گلدن ویزا می‌توانم کار کنم؟","سه پروژهٔ موجود زیر ۴۰۰ هزار یورو معرفی کن","هزینه‌های جانبی خرید ملک چقدر است؟","مالیات جدید ۱۵٪ یونان یعنی چه؟"],
- en:["Can I get residency with €250k?","Do my parents get residency too?","Can I work with the Golden Visa?","Show 3 available projects under €400k","What are the side costs of buying?","What does Greece's new 15% tax mean?"]};
+const SG={fa:["گلدن ویزا رو مثل بچه‌ها توضیح بده 🧸","مراحل گرفتن اقامت قدم به قدم","پدر و مادرم هم اقامت می‌گیرند؟","۲ خوابه نزدیک دریا تا ۵۰۰ هزار یورو","هزینه جانبی ملک ۳۰۰ هزار یورویی","مالیات جدید ۱۵٪ یونان یعنی چه؟","زندگی در آتن چقدر خرج داره؟","چه کارهایی می‌تونی بکنی؟"],
+ en:["Explain the Golden Visa like I'm 5 🧸","Golden Visa steps, step by step","Do my parents get residency too?","2-bed near the sea up to €500k","Side costs for a €300k property","What does Greece's new 15% tax mean?","How much does living in Athens cost?","What can you do?"]};
 function sugg(){const g=AGOALS[L].map(([l,q])=>`<button class="gchip" data-g="${l}" data-q="${q}">${l}</button>`).join("");
  document.getElementById("sugg").innerHTML=`<div class="grow">${g}</div>`+SG[L].map(q=>`<button>${q}</button>`).join("");
  document.querySelectorAll("#sugg button").forEach(b=>b.onclick=()=>{if(b.dataset.g)LEAD.goal=b.dataset.g;ask(b.dataset.q||b.textContent)})}
