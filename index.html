@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta name="etc-build" content="20261215.190743">
+<meta name="etc-build" content="20261215.192403">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EuroTurk Capital | اقامت و املاک یونان</title>
@@ -714,6 +714,20 @@ section.in-view .sub{animation:popIn .7s var(--ease) .08s both}
 .fbar .fq:focus-within{outline:2px solid var(--gr)}
 .fav2{display:inline-flex;align-items:center;gap:6px;font-size:14px;min-height:44px;cursor:pointer}.fav2 input{width:18px;height:18px;accent-color:var(--gr)}
 .fcount{color:var(--mut);font-size:14px;margin:4px 0 10px}.fcount b{color:var(--ink)}
+/* saved-search alerts */
+.fcount{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.ssb{display:inline-flex;align-items:center;gap:7px;border:1.5px dashed var(--gr,#1f8a5b);background:rgba(31,138,91,.07);color:var(--gr,#1f8a5b);font:inherit;font-size:13.5px;font-weight:700;padding:7px 14px;border-radius:999px;cursor:pointer;transition:background .2s,transform .2s}
+.ssb:hover{background:rgba(31,138,91,.14);transform:translateY(-1px)}.ssb.on{border-style:solid;background:var(--gr,#1f8a5b);color:#fff}.ssb span{font-size:15px}
+.soon .ssb{margin-top:8px}
+.ssnew{position:absolute;inset-block-start:12px;inset-inline-start:12px;background:#e0475b;color:#fff;font-size:12px;font-weight:800;border-radius:8px;padding:3px 9px;z-index:3;box-shadow:0 4px 12px rgba(224,71,91,.4);animation:ssp 1.6s ease-in-out infinite}
+@keyframes ssp{50%{transform:scale(1.08)}}
+.ssl{display:grid;gap:8px;margin:8px 0}.ssi{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid rgba(11,31,75,.1);border-radius:14px;background:var(--card,#fff)}
+.ssi>div{flex:1;min-width:0}.ssi b{display:block;font-size:14px}.ssi small{color:var(--mut)}.ssi em{font-style:normal;color:#e0475b;font-weight:800}
+.ssi .ic{font-size:18px}.ssv{border:0;background:var(--navy,#0b2a5b);color:#fff;font:inherit;font-size:12.5px;font-weight:700;border-radius:10px;padding:6px 12px;cursor:pointer}
+.ssx{border:0;background:none;color:var(--mut);font-size:15px;cursor:pointer;padding:6px}.ssx:hover{color:#e0475b}
+.ssl0{text-align:center;padding:16px 6px}.ssl0 b{font-size:30px;display:block}.ssl0 p{color:var(--mut);font-size:14px}
+@media(max-width:600px){.ssb{width:100%;justify-content:center}.ptab2 button{flex:1 1 calc(50% - 6px)}}
+
 .gmore{display:flex;justify-content:center;margin-top:22px}.gmore small{opacity:.7;font-weight:500}
 .cico{position:absolute;inset-block-start:10px;inset-inline-end:10px;display:flex;gap:8px;z-index:2}
 .cico .heart{position:static}
@@ -1172,6 +1186,7 @@ const MAXC=4;
 let sel=(()=>{try{const v=JSON.parse(localStorage.getItem("etc_cmp")||"null");if(Array.isArray(v))return v.filter(id=>P.some(p=>p.id===id)).slice(0,MAXC)}catch(e){}return []})();
 let USER=(()=>{try{return JSON.parse(localStorage.getItem("etc_user")||"null")}catch(e){return null}})();
 let CAT="all";
+let SSL=[],SSNEW=new Set(),PSS=null;
 let FAV=(()=>{try{return JSON.parse(localStorage.getItem("etc_fav")||"[]")}catch(e){return[]}})();
 /* star (save) merged into heart (like): move any old saved items into likes */
 (()=>{try{const sv=JSON.parse(localStorage.getItem("etc_saved")||"[]");if(sv.length){FAV=[...new Set([...FAV,...sv])];localStorage.setItem("etc_fav",JSON.stringify(FAV));localStorage.removeItem("etc_saved")}}catch(e){}})();
@@ -1182,23 +1197,23 @@ function waP(p){return waLink(F(`سلام، دربارهٔ پروژهٔ ${p.code
 function card(p,i=0){const on=sel.includes(p.id),fv=FAV.includes(p.id);
  return `<article class="card" style="--c:var(--gr);--i:${i%12}"><div class="cov" data-open="${p.id}" role="button" tabindex="0" aria-label="${esc(tx(p.name))}"><img src="${p.img}" alt="${esc(tx(p.name)+" · "+tx(p.loc)+" · "+p.code)}" loading="lazy"><span class="code">${p.code}</span>
  <div class="cico"><button class="heart ${fv?"on":""}" data-fav="${p.id}" aria-label="${F("لایک","Like")}" aria-pressed="${fv}" title="${F("لایک","Like")}">${fv?"♥":"♡"}</button><button class="cmpb ${on?"on":""}" data-cmp="${p.id}" aria-label="${F("مقایسه","Compare")}" aria-pressed="${on}" title="${on?F("حذف از مقایسه","Remove from compare"):F("افزودن به مقایسه","Add to compare")}">${SCALE}</button></div>
- ${p.imgs.length>1?`<span class="nimg">${nf(p.imgs.length)} ${F("عکس","photos")}</span>`:""}${USER&&score(p)>=5?`<span class="foru">${F("مناسب شما","For you")}</span>`:""}</div>
+ ${p.imgs.length>1?`<span class="nimg">${nf(p.imgs.length)} ${F("عکس","photos")}</span>`:""}${SSNEW.has(p.code)?`<span class="ssnew">${F("جدید","New")}</span>`:""}${USER&&score(p)>=5?`<span class="foru">${F("مناسب شما","For you")}</span>`:""}</div>
  <div class="cb"><h3>${window.SHLW&&SHLW.has(p.code)?`<a href="p/${p.code}/${L==="en"?"en/":""}" data-open="${p.id}" class="cnm">${esc(tx(p.name))}</a>`:esc(tx(p.name))}</h3><div class="loc">${esc(tx(p.loc))}</div>
  <div class="pr ltr" style="text-align:start">${price(p)}</div>
  <div class="tags">${resTag(p)}<span class="tag">${esc(tx(p.del))}</span>${p.nAv?`<span class="tag avt">${nf(p.nAv)} ${F("واحد موجود","available")}</span>`:""}</div>
  <div class="cacts"><button data-open="${p.id}">${F("عکس‌ها و جزئیات","Photos & details")}</button><a href="${waP(p)}" target="_blank" rel="noopener" class="cwa">${F("واتساپ","WhatsApp")}</a></div></div></article>`}
-function matchP(p){const q=FL.q.trim().toLowerCase();
+function matchP(p,f=FL,cat=CAT){const q=f.q.trim().toLowerCase();
  if(q&&![p.code,p.name.fa,p.name.en,p.loc.fa,p.loc.en,RG[p.reg][0],RG[p.reg][1]].some(v=>String(v).toLowerCase().includes(q)))return false;
- if(FL.reg!=="all"&&p.reg!==FL.reg)return false;
- if(FL.bud&&!(p.min&&p.min<=FL.bud))return false;
- if(FL.gv!=="all"&&!(p.gvMin&&p.res!=="dev"&&(FL.gv==="800"?p.gvMin>=800000:p.gvMin===+FL.gv*1000)))return false;
- if(FL.st!=="all"&&p.stage!==FL.st)return false;
- if(FL.av&&!p.nAv)return false;
- if(CAT==="fav"&&!FAV.includes(p.id))return false;
- if(CAT==="foru"&&score(p)<5)return false;
- if(CAT==="inv"&&!(p.min&&p.min<=300000))return false;
- if(CAT==="avail"&&p.nAv<3)return false;
- if(CAT==="lux"&&!(p.min>=700000))return false;
+ if(f.reg!=="all"&&p.reg!==f.reg)return false;
+ if(f.bud&&!(p.min&&p.min<=f.bud))return false;
+ if(f.gv!=="all"&&!(p.gvMin&&p.res!=="dev"&&(f.gv==="800"?p.gvMin>=800000:p.gvMin===+f.gv*1000)))return false;
+ if(f.st!=="all"&&p.stage!==f.st)return false;
+ if(f.av&&!p.nAv)return false;
+ if(cat==="fav"&&!FAV.includes(p.id))return false;
+ if(cat==="foru"&&score(p)<5)return false;
+ if(cat==="inv"&&!(p.min&&p.min<=300000))return false;
+ if(cat==="avail"&&p.nAv<3)return false;
+ if(cat==="lux"&&!(p.min>=700000))return false;
  return true}
 function sorted(a){const k=FL.sort,z=x=>x||9e9;
  return [...a].sort(k==="pa"?(x,y)=>z(x.min)-z(y.min):k==="pd"?(x,y)=>(y.max||0)-(x.max||0):k==="av"?(x,y)=>y.nAv-x.nAv:k==="ppm"?(x,y)=>z(x.ppm)-z(y.ppm):k==="new"?(x,y)=>y.code.localeCompare(x.code):
@@ -1216,10 +1231,10 @@ function fbar(){const el=document.getElementById("fbar");if(!el)return;
  const up=()=>{FL={q:document.getElementById("fQ").value,reg:document.getElementById("fR").value,bud:+document.getElementById("fBd").value,gv:document.getElementById("fG").value,st:document.getElementById("fS").value,av:document.getElementById("fA").checked,sort:document.getElementById("fO").value};SHOW=12;lists()};
  el.querySelectorAll("select,input[type=checkbox]").forEach(x=>x.onchange=up);let tm;document.getElementById("fQ").oninput=()=>{clearTimeout(tm);tm=setTimeout(up,180)}}
 function lists(){
- const all=sorted(P.filter(matchP)),gl=all.slice(0,SHOW);
- document.getElementById("grList").innerHTML=gl.length?gl.map(card).join(""):`<div class="soon"><p>${F("پروژه‌ای با این فیلترها پیدا نشد.","No project matches these filters.")}</p><button class="btn ghost" id="fReset">${F("پاک کردن فیلترها","Clear filters")}</button></div>`;
- const rs=document.getElementById("fReset");if(rs)rs.onclick=()=>{FL={q:"",reg:"all",bud:0,gv:"all",st:"all",av:false,sort:"rec"};CAT="all";fbar();lists()};
- document.getElementById("fCount").innerHTML=`<b>${nf(all.length)}</b> ${F("پروژه از","of")} ${nf(P.length)} ${F("","projects")}`;
+ let all=sorted(P.filter(p=>matchP(p)));if(SSNEW.size)all=[...all.filter(p=>SSNEW.has(p.code)),...all.filter(p=>!SSNEW.has(p.code))];const gl=all.slice(0,SHOW);
+ document.getElementById("grList").innerHTML=gl.length?gl.map(card).join(""):`<div class="soon"><p>${F("پروژه‌ای با این فیلترها پیدا نشد.","No project matches these filters.")}</p>${ssOn(ssF())&&!ssHas(ssF())?`<p class="note">${F("می‌خواهید هر وقت پروژه‌ای با همین فیلترها اضافه شد خبرتان کنیم؟","Want us to tell you when a project with these filters is added?")}</p>${ssBtn()}`:""}<button class="btn ghost" id="fReset">${F("پاک کردن فیلترها","Clear filters")}</button></div>`;
+ const rs=document.getElementById("fReset");if(rs)rs.onclick=()=>{FL={q:"",reg:"all",bud:0,gv:"all",st:"all",av:false,sort:"rec"};CAT="all";SSNEW=new Set();fbar();lists()};
+ document.getElementById("fCount").innerHTML=`<span><b>${nf(all.length)}</b> ${F("پروژه از","of")} ${nf(P.length)} ${F("","projects")}</span>${ssBtn()}`;
  document.getElementById("grMore").innerHTML=all.length>SHOW?`<button class="btn ghost" id="moreB">${F(`نمایش ${nf(Math.min(12,all.length-SHOW))} پروژهٔ دیگر`,`Show ${Math.min(12,all.length-SHOW)} more`)} <small>(${nf(all.length-SHOW)} ${F("باقی‌مانده","left")})</small></button>`:"";
  const mb=document.getElementById("moreB");if(mb)mb.onclick=()=>{SHOW+=12;lists()};
  cats();tray();
@@ -1509,7 +1524,7 @@ document.getElementById("fab").onclick=()=>{location.hash="assistant";setTimeout
 function askAboutP(){if(!PM)return;const c=PM.code;CURP=c;closeP();location.hash="assistant";setTimeout(()=>{const i=document.getElementById("ci");i.value=(L==="fa"?`دربارهٔ ${c} توضیح بده`:`Tell me about ${c}`);i.focus()},400)}
 
 /* language */
-function apply(){try{if(NTOPEN)ntDraw();ntBadge()}catch(e){}
+function apply(){if(PSS&&USER&&ACC.sess()){const f=PSS;PSS=null;FL={...FL,...f};CAT="all";setTimeout(()=>{ssAdd(f);lists()},400)}try{if(NTOPEN)ntDraw();ntBadge()}catch(e){}
  const r=document.documentElement;r.lang=L;r.dir=L==="fa"?"rtl":"ltr";
  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
  document.querySelectorAll("[data-tp]").forEach(e=>e.placeholder=t(e.dataset.tp));
@@ -1758,10 +1773,10 @@ const ACC={all(){try{return JSON.parse(localStorage.getItem("etc_accts")||"{}")}
 async function phash(pw,salt,it){if(window.ETCSEC&&crypto&&crypto.subtle)return ETCSEC.pbk(pw,salt,it||120000);const enc=new TextEncoder();
  if(crypto&&crypto.subtle){const k=await crypto.subtle.importKey("raw",enc.encode(pw),"PBKDF2",false,["deriveBits"]);const b=await crypto.subtle.deriveBits({name:"PBKDF2",salt:enc.encode(salt),iterations:120000,hash:"SHA-256"},k,256);return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
  let h=0;for(const c of salt+pw)h=(h*31+c.charCodeAt(0))|0;return "x"+h}
-function syncAcct(){const u=ACC.sess();if(!u)return;const a=ACC.all();if(!a[u])return;a[u]={...a[u],user:USER,fav:FAV,cmp:sel,at:Date.now()};ACC.put(a);window.ETCDB&&ETCDB.userSave({user:USER,fav:FAV,cmp:sel,ua:window.ETCUA||null})}
-function loadAcct(u){const a=ACC.all()[u];if(!a)return false;USER=a.user||null;FAV=(a.fav||[]).filter(id=>P.some(p=>p.id===id));sel=(a.cmp||[]).filter(id=>P.some(p=>p.id===id)).slice(0,MAXC);
+function syncAcct(){const u=ACC.sess();if(!u)return;const a=ACC.all();if(!a[u])return;a[u]={...a[u],user:USER,fav:FAV,cmp:sel,ss:SSL,at:Date.now()};ACC.put(a);window.ETCDB&&ETCDB.userSave({user:USER,fav:FAV,cmp:sel,ss:SSL,ua:window.ETCUA||null})}
+function loadAcct(u){const a=ACC.all()[u];if(!a)return false;USER=a.user||null;SSL=Array.isArray(a.ss)?a.ss.slice(0,10):[];FAV=(a.fav||[]).filter(id=>P.some(p=>p.id===id));sel=(a.cmp||[]).filter(id=>P.some(p=>p.id===id)).slice(0,MAXC);
  try{localStorage.setItem("etc_user",JSON.stringify(USER));localStorage.setItem("etc_fav",JSON.stringify(FAV));localStorage.setItem("etc_cmp",JSON.stringify(sel))}catch(e){}return true}
-function logout(){syncAcct();window.ETCDB&&setTimeout(()=>ETCDB.userLogout(),900);ACC.setSess("");USER=null;FAV=[];sel=[];try{["etc_user","etc_fav","etc_cmp"].forEach(k=>localStorage.removeItem(k))}catch(e){}CAT="all";AT="sug";AMODE="in";apply();toast(F("از حساب خارج شدید. اطلاعاتتان محفوظ است.","Signed out. Your data is kept."))}
+function logout(){syncAcct();window.ETCDB&&setTimeout(()=>ETCDB.userLogout(),900);ACC.setSess("");USER=null;FAV=[];sel=[];SSL=[];SSNEW=new Set();try{["etc_user","etc_fav","etc_cmp"].forEach(k=>localStorage.removeItem(k))}catch(e){}CAT="all";AT="sug";AMODE="in";apply();toast(F("از حساب خارج شدید. اطلاعاتتان محفوظ است.","Signed out. Your data is kept."))}
 (()=>{const u=ACC.sess();if(u&&!loadAcct(u))ACC.setSess("");if(!u){USER=null;try{localStorage.removeItem("etc_user")}catch(e){}}})();
 let AMODE="in";window.ETC={st:()=>({fav:FAV.length,user:USER&&USER.name,sess:ACC.sess()})};
 const UNRE=/^[a-zA-Z0-9_.]{3,20}$/;
@@ -1807,7 +1822,7 @@ function bindForm(){
    if(window.ETCDB&&ETCDB.cloud){const r=await ETCDB.userLogin(un,pw);
     if(!r.ok){if(r.err==="rate")lk();else if(S&&S.fail(un))lk(S.locked(un));else aerr(bad);return}
     if(r.admin){S&&S.ok(un);credSave(un,pw);acctBtn();admBtn();closeAcct();welcome("admin");return}
-    S&&S.ok(un);const d=(r.profile&&r.profile.data)||{},all=ACC.all();all[un]={cloud:1,user:d.user||{name:(r.profile&&r.profile.name)||un},fav:d.fav||[],cmp:d.cmp||[],created:r.profile?String(r.profile.created_at).slice(0,10):""};ACC.put(all);ETCDB.userTouch(window.ETCDEV||"")}
+    S&&S.ok(un);const d=(r.profile&&r.profile.data)||{},all=ACC.all();all[un]={cloud:1,user:d.user||{name:(r.profile&&r.profile.name)||un},fav:d.fav||[],cmp:d.cmp||[],ss:d.ss||[],created:r.profile?String(r.profile.created_at).slice(0,10):""};ACC.put(all);ETCDB.userTouch(window.ETCDEV||"")}
    else{
    const a=ACC.all()[un];const h=a?await phash(pw,a.s,a.it):await phash(pw,"x");
    if(!a||!(S?S.ctEq(h,a.h):h===a.h)){if(S&&S.fail(un)){lk(S.locked(un))}else aerr(bad);return}
@@ -1841,25 +1856,26 @@ function bindForm(){
  {const f=document.getElementById("uF");if(f)f.onsubmit=e=>{e.preventDefault();save()};else document.getElementById("uS").onclick=save}
  {const o=document.getElementById("uO");if(o)o.onclick=logout}
  document.querySelectorAll("#uSx .chip").forEach(b=>b.onclick=e=>{e.preventDefault();document.querySelectorAll("#uSx .chip").forEach(x=>{const on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-checked",on)})});
- const x=document.getElementById("uX");if(x)x.onclick=()=>{window.ETCDB&&ETCDB.userDelete();const u=ACC.sess(),a=ACC.all();delete a[u];ACC.put(a);ACC.setSess("");USER=null;FAV=[];sel=[];try{["etc_user","etc_fav","etc_cmp"].forEach(k=>localStorage.removeItem(k))}catch(e){}CAT="all";AMODE="up";apply()}}
+ const x=document.getElementById("uX");if(x)x.onclick=()=>{window.ETCDB&&ETCDB.userDelete();const u=ACC.sess(),a=ACC.all();delete a[u];ACC.put(a);ACC.setSess("");USER=null;FAV=[];sel=[];SSL=[];SSNEW=new Set();try{["etc_user","etc_fav","etc_cmp"].forEach(k=>localStorage.removeItem(k))}catch(e){}CAT="all";AMODE="up";apply()}}
 function mini(p,kind){return `<div class="mini">${p.img?`<img src="${p.img}" alt="">`:"<span></span>"}<div><b>${esc(tx(p.name))}</b><small>${p.code} · ${money(p.min,p.cur)}</small></div><button data-${kind}="${p.id}" aria-label="remove">✕</button></div>`}
 function acct(){try{profCheck()}catch(e){}const el=document.getElementById("drwC");
  if(isAdm()&&!USER){admView(el);return}
  if(!USER||AT==="edit"){el.innerHTML=form(USER);bindForm();if(AT==="edit")AT="sug";return}
  const liked=P.filter(p=>FAV.includes(p.id)),sug=[...P].sort((a,b)=>score(b)-score(a)).filter(p=>score(p)>=5).slice(0,12);
  const goalsT=(USER.goals||[]).map(g=>GOALS.find(x=>x[0]===g)?.[1][L==="fa"?0:1]).filter(Boolean).join(L==="fa"?"، ":", ");
- const body=AT==="fav"?(liked.length?liked.map(p=>mini(p,"fav")).join(""):`<p class="note">${F("هنوز پروژه‌ای لایک نکرده‌اید. روی ♡ کارت‌ها بزنید.","No liked projects yet. Tap ♡ on a card.")}</p>`)
+ const body=AT==="ss"?ssList():AT==="fav"?(liked.length?liked.map(p=>mini(p,"fav")).join(""):`<p class="note">${F("هنوز پروژه‌ای لایک نکرده‌اید. روی ♡ کارت‌ها بزنید.","No liked projects yet. Tap ♡ on a card.")}</p>`)
     :(sug.length?sug.map(p=>`<div class="mini">${p.img?`<img src="${p.img}" alt="">`:"<span></span>"}<div><b>${esc(tx(p.name))}</b><small>${p.code} · ${money(p.min,p.cur)} · ${F("امتیاز تناسب","match")} ${nf(score(p))}/${nf(8)}</small></div><a href="#greece" data-close>›</a></div>`).join(""):`<p class="note">${F("فعلاً پروژه‌ای با علایق شما جور نیست. بودجه یا کشور را تغییر دهید.","No project matches your interests yet. Try another budget or country.")}</p>`);
  const msg=F(`مشخصات من:\nهدف: ${goalsT}\nبودجه: ${(BUD.find(b=>b[0]===+USER.bud)||[0,["-","-"]])[1][0]}\nلایک‌شده‌ها: ${liked.map(p=>p.code).join("، ")||"-"}`,`My profile:\nGoals: ${goalsT}\nBudget: ${(BUD.find(b=>b[0]===+USER.bud)||[0,["-","-"]])[1][1]}\nLiked: ${liked.map(p=>p.code).join(", ")||"-"}`);
  el.innerHTML=`<h3 id="drwT">${F("حساب من","My account")}</h3>
  <div class="hello"><button class="aoutT" id="aOut2" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>${F("خروج","Sign out")}</button><b>${esc(USER.name)}</b> <small class="ltr">@${esc(ACC.sess())}</small><br><small class="ltr">${esc(USER.phone||"")}</small><br><small>${esc(goalsT)} · ${(BUD.find(b=>b[0]===+USER.bud)||[0,["-","-"]])[1][L==="fa"?0:1]}</small>${profPct()<100?`<button type="button" class="gnudge" data-at="edit"><span>${F("تکمیل پروفایل","Complete your profile")} · ${F(nf(profPct())+"٪",profPct()+"%")}</span><s><em style="width:${profPct()}%"></em></s></button>`:""}</div>
- <div class="ptab2"><button data-at="sug" class="${AT==="sug"?"on":""}">${F("برای شما","For you")} (${nf(sug.length)})</button><button data-at="fav" class="lkt ${AT==="fav"?"on":""}"><svg class="hrt ${liked.length?"hf":""}" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.7 3.7 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.3 0 5.5 3.2 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg><span>${F("لایک‌ها","Likes")}</span><i class="lkn">${nf(liked.length)}</i></button><button data-at="edit">${F("ویرایش","Edit")}</button></div>
+ <div class="ptab2"><button data-at="sug" class="${AT==="sug"?"on":""}">${F("برای شما","For you")} (${nf(sug.length)})</button><button data-at="fav" class="lkt ${AT==="fav"?"on":""}"><svg class="hrt ${liked.length?"hf":""}" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.7 3.7 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.3 0 5.5 3.2 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg><span>${F("لایک‌ها","Likes")}</span><i class="lkn">${nf(liked.length)}</i></button><button data-at="ss" class="${AT==="ss"?"on":""}">🔔 ${F("هشدارها","Alerts")}${SSL.length?` <i class="lkn">${nf(SSL.length)}</i>`:""}</button><button data-at="edit">${F("ویرایش","Edit")}</button></div>
  ${body}
  ${liked.length>1?`<button class="btn" id="aCmp">${F("مقایسهٔ لایک‌شده‌ها","Compare liked projects")}</button>`:""}
  <a class="btn bwa" target="_blank" rel="noopener" href="${waLink(msg)}">${F("ارسال مشخصاتم برای مشاور","Send my profile to an advisor")}</a>
  <button class="btn ghost" id="aOut">${F("خروج از حساب","Sign out")}</button>
  <p class="privacy">${F("پیام‌های واتساپ سایت از این پس با نام شما شروع می‌شوند.","WhatsApp messages from this site now start with your name.")}</p>`;
- el.querySelectorAll("[data-at]").forEach(b=>b.onclick=()=>{AT=b.dataset.at;acct()});document.getElementById("aOut").onclick=logout;{const o2=document.getElementById("aOut2");if(o2)o2.onclick=logout}
+ el.querySelectorAll("[data-at]").forEach(b=>b.onclick=()=>{AT=b.dataset.at;acct()});document.getElementById("aOut").onclick=logout;
+ el.querySelectorAll("[data-ssx]").forEach(b=>b.onclick=()=>{ssDel(b.dataset.ssx);acct();lists();ntBadge();toast(F("هشدار حذف شد","Alert removed"))});el.querySelectorAll("[data-ssgo]").forEach(b=>b.onclick=()=>{closeAcct();ssGo(b.dataset.ssgo)});{const o2=document.getElementById("aOut2");if(o2)o2.onclick=logout}
  const c=document.getElementById("aCmp");if(c)c.onclick=()=>{sel=liked.map(p=>p.id).slice(-MAXC);saveSel();lists();compare();closeAcct();document.querySelector('[data-p="pp"]').click();document.getElementById("compare").scrollIntoView({behavior:"smooth"})}}
 document.addEventListener("click",e=>{if(e.target.closest("[data-fav]")&&!document.getElementById("drw").hidden)setTimeout(acct,0)});
 
@@ -2004,6 +2020,7 @@ function ntItems(){const it=[],adm=isAdm();
   (NTMY||[]).forEach(k=>{const o=LJ2(k.text)||{};const sub=o.sub||F("تیکت","Ticket");
    if(k.reply)it.push({id:"tk:"+k.id+":"+k.st,sec:"me",ic:"✅",c:"g",t:F("پاسخ تیکت شما رسید","Your ticket was answered"),x:`«${sub}»${o.tid?" #"+o.tid:""}`,rp:k.reply,at:k.t});
    else if(k.st==="open")it.push({id:"tk:"+k.id+":open",sec:"me",ic:"⏳",c:"b",t:F("تیکت شما در حال بررسی است","Your ticket is being reviewed"),x:`«${sub}»${o.tid?" #"+o.tid:""}`,at:k.t})});
+  SSL.forEach(x=>{const nw=ssNew(x);if(nw.length)it.push({id:"ss:"+x.id+":"+nw.join(","),sec:"me",ic:"🏠",c:"g",t:F(`${nf(nw.length)} پروژهٔ جدید مطابق هشدار شما`,`${nw.length} new project${nw.length>1?"s":""} match your alert`),x:"🔔 "+ssLab(x.f),ul:nw.slice(0,4).map(c=>{const p=P.find(q=>q.code===c);return p?`${c} · ${tx(p.loc)}${p.min?" · "+money(p.min,p.cur):""}`:c}),act:"ss:"+x.id,gl:F("دیدن پروژه‌های جدید","See the new projects")})});
   (MYREV||[]).filter(r=>r.approved).forEach(r=>it.push({id:"rv:"+r.id,sec:"me",ic:"⭐",c:"g",t:F("نظر شما منتشر شد","Your review is live"),x:String(r.text||"").slice(0,80),at:r.t,act:"rev",gl:F("دیدن نظرها","See reviews")}))}
  (SITE.news||[]).filter(n=>n&&(L==="fa"?(n.fa||n.en):n.en)).slice(-5).reverse().forEach(n=>it.push({id:"nw:"+n.id,sec:"news",ic:"📣",c:"b",t:L==="fa"?(n.fa||n.en):(n.en||n.fa),x:L==="fa"?(n.xfa||""):(n.xen||""),at:n.t,go:n.link||"",gl:n.link?F("مشاهده","Open"):""}));
  return it}
@@ -2017,7 +2034,7 @@ function ntDraw(){const p=document.querySelector(".ntp");if(!p)return;const r=nt
  const all=p.querySelector("#ntAll");if(all)all.onclick=e=>{e.stopPropagation();ntMark(it.map(i=>i.id));ntDraw();ntBadge()};
  const si=p.querySelector("#ntIn");if(si)si.onclick=()=>{ntClose();openAcct()};
  p.querySelectorAll("[data-ni]").forEach(el=>el.onclick=e=>{ntMark([el.dataset.ni]);el.classList.remove("un");ntBadge();const a=e.target.closest("[data-na]");
-  if(a){ntClose();if(a.dataset.na==="reload"){try{navigator.serviceWorker&&navigator.serviceWorker.getRegistrations().then(r=>r.forEach(x=>x.update()))}catch(e){}location.reload()}else if(a.dataset.na==="prof"){AT="edit";openAcct()}else if(a.dataset.na==="rev"){location.hash="#reviews"}}else if(e.target.closest("a.go"))ntClose()})}
+  if(a){ntClose();if(a.dataset.na==="reload"){try{navigator.serviceWorker&&navigator.serviceWorker.getRegistrations().then(r=>r.forEach(x=>x.update()))}catch(e){}location.reload()}else if(a.dataset.na==="prof"){AT="edit";openAcct()}else if(a.dataset.na==="rev"){location.hash="#reviews"}else if(a.dataset.na.startsWith("ss:"))ssGo(a.dataset.na.slice(3))}else if(e.target.closest("a.go"))ntClose()})}
 function ntClose(){const p=document.querySelector(".ntp");NTOPEN=false;const b=document.getElementById("ntB");b&&(b.classList.remove("on"),b.setAttribute("aria-expanded","false"));if(p){p.classList.add("out");setTimeout(()=>p.remove(),200)}}
 function ntOpen(){if(document.querySelector(".ntp:not(.out)")){ntClose();return}document.querySelectorAll(".ntp").forEach(x=>x.remove());burst();const p=document.createElement("div");p.className="ntp";p.setAttribute("role","dialog");p.setAttribute("aria-label",F("اعلان‌ها","Notifications"));{const r=document.getElementById("ntB").getBoundingClientRect();p.style.top=Math.max(8,r.bottom+10)+"px";p.style.maxHeight=`calc(100vh - ${Math.round(r.bottom+30)}px)`}document.body.appendChild(p);NTOPEN=true;
  const b=document.getElementById("ntB");b.classList.add("on");b.setAttribute("aria-expanded","true");ntDraw();ntLoad()}
@@ -2030,6 +2047,33 @@ async function ntLoad(){if(!ntBusy&&isAdm()&&!(window.ETCDB&&ETCDB.cloud)){try{N
   if(isAdm()&&ETCDB.adminFeed){NTAD=await ETCDB.adminFeed()}else NTAD=null;if(isAdm()){try{NTVER=await (await fetch("data/version.json?t="+Date.now(),{cache:"no-store"})).json()}catch(e){}}else NTVER=null}catch(e){}
  ntBusy=false;ntBadge();if(NTOPEN)ntDraw()}
 setTimeout(ntLoad,1500);setInterval(()=>{if(!document.hidden)ntLoad()},90000);setInterval(ntBadge,4000);
+/* ===== saved-search alerts (idea #1): save filters, get a bell notice when a NEW project matches ===== */
+const SSK=["q","reg","bud","gv","st","av"];
+const ssF=()=>({q:String(FL.q||"").trim(),reg:FL.reg,bud:+FL.bud||0,gv:FL.gv,st:FL.st,av:!!FL.av});
+const ssOn=f=>!!(f.q||f.reg!=="all"||f.bud||f.gv!=="all"||f.st!=="all"||f.av);
+const ssKey=f=>SSK.map(k=>String(f[k]==null?"":f[k])).join("|").toLowerCase();
+const ssHas=f=>SSL.find(x=>ssKey(x.f)===ssKey(f));
+const ssMatch=f=>P.filter(p=>matchP(p,{...FL,...f},"all")).map(p=>p.code);
+function ssLab(f,l){const fa=(l||L)==="fa",a=[];if(f.reg!=="all"&&RG[f.reg])a.push(RG[f.reg][fa?0:1]);if(f.bud)a.push((fa?"تا ":"up to ")+"€"+(f.bud/1000)+"k");
+ if(f.gv!=="all")a.push(fa?`گلدن ویزا ${f.gv==="800"?"۸۰۰":f.gv==="400"?"۴۰۰":"۲۵۰"} هزار`:`€${f.gv}k Golden Visa`);if(f.st!=="all")a.push(f.st==="ready"?(fa?"آمادهٔ تحویل":"ready"):(fa?"در حال ساخت":"under construction"));
+ if(f.av)a.push(fa?"فقط واحد موجود":"available only");if(f.q)a.push("«"+f.q+"»");return a.join(" · ")||(fa?"همهٔ پروژه‌ها":"All projects")}
+function ssNew(x){const seen=new Set(x.seen||[]);return ssMatch(x.f).filter(c=>!seen.has(c))}
+function ssAdd(f){if(ssHas(f))return;if(SSL.length>=10){toast(F("حداکثر ۱۰ هشدار؛ یکی را از «حساب من» پاک کنید.","Up to 10 alerts; remove one in My account."));return}
+ SSL=[...SSL,{id:Date.now().toString(36),f,seen:ssMatch(f),t:new Date().toISOString(),lab:{fa:ssLab(f,"fa"),en:ssLab(f,"en")}}];syncAcct();
+ toast(F("🔔 هشدار ساخته شد. هر پروژهٔ جدیدی با این فیلترها بیاید، در زنگولهٔ سایت خبرتان می‌کنیم.","🔔 Alert saved. We'll tell you in the bell when a new project matches."))}
+function ssDel(id){SSL=SSL.filter(x=>x.id!==id);syncAcct()}
+function ssGo(id){const x=SSL.find(y=>y.id===id);if(!x)return;SSNEW=new Set(ssNew(x));SSL=SSL.map(y=>y.id===id?{...y,seen:[...new Set([...(y.seen||[]),...ssMatch(y.f)])]}:y);syncAcct();
+ FL={...FL,...x.f,sort:SSNEW.size?"new":FL.sort};CAT="all";SHOW=12;if(location.hash!=="#greece")location.hash="greece";fbar();lists();ntBadge();
+ setTimeout(()=>{const g=document.getElementById("fbar");g&&g.scrollIntoView({behavior:"smooth",block:"start"})},350)}
+function ssToggle(){const f=ssF();if(!ssOn(f))return;const h=ssHas(f);
+ if(h){ssDel(h.id);toast(F("هشدار این جست‌وجو خاموش شد","Alert turned off"));lists();return}
+ if(!USER||!ACC.sess()){PSS=f;AMODE="in";AT="sug";openAcct();toast(F("برای ساخت هشدار، اول وارد حسابتان شوید.","Sign in first to save the alert."));return}
+ ssAdd(f);lists()}
+function ssBtn(){const f=ssF();if(!ssOn(f))return"";const h=ssHas(f);
+ return `<button type="button" class="ssb ${h?"on":""}" data-ssb aria-pressed="${!!h}"><span aria-hidden="true">🔔</span>${h?F("هشدار این جست‌وجو روشن است · خاموش کن","Alert is on · turn off"):F("پروژهٔ جدید با این فیلترها آمد، خبرم کن","Tell me when a new project matches")}</button>`}
+function ssList(){if(!SSL.length)return `<div class="ssl0"><b>🔔</b><p>${F("هنوز هشداری نساخته‌اید. در صفحهٔ پروژه‌ها فیلتر منطقه یا بودجه را بزنید و «خبرم کن» را انتخاب کنید؛ هر پروژهٔ جدیدی که جور باشد، در زنگولهٔ سایت می‌آید.","No alerts yet. On the projects page pick an area or budget and tap “Tell me”; any new matching project shows up in the bell.")}</p><a href="#greece" class="btn ghost" data-close>${F("رفتن به پروژه‌ها","Go to projects")}</a></div>`;
+ return `<div class="ssl">${SSL.map(x=>{const n=ssNew(x).length,m=ssMatch(x.f).length;return `<div class="ssi"><span class="ic">🔔</span><div><b>${esc(ssLab(x.f))}</b><small>${F(`${nf(m)} پروژهٔ مطابق الان`,`${m} matching now`)}${n?` · <em>${F(nf(n)+" جدید",n+" new")}</em>`:""}</small></div><button type="button" class="ssv" data-ssgo="${x.id}">${F("دیدن","View")}</button><button type="button" class="ssx" data-ssx="${x.id}" aria-label="${F("حذف هشدار","Remove alert")}">✕</button></div>`}).join("")}</div><p class="note">${F("هر وقت پروژهٔ جدیدی با این فیلترها به سایت اضافه شود (یا قیمتش به بودجهٔ شما برسد)، در زنگولهٔ بالای سایت خبرتان می‌کنیم.","When a new project matching these filters is added (or its price drops into your budget), you'll see it in the bell at the top.")}</p>`}
+document.addEventListener("click",e=>{if(e.target.closest("[data-ssb]")){e.preventDefault();ssToggle()}});
 /* ===== welcome card after sign-in ===== */
 /* ===== sign-in gate for requests (Ayda: no request without an account + phone) ===== */
 let PEND=null;

@@ -1,15 +1,31 @@
 {
- "v": "20261215.190743",
- "t": "2026-12-15T19:07:43+00:00",
+ "v": "20261215.192403",
+ "t": "2026-12-15T19:24:03+00:00",
  "fa": [
-  "نرخ زندهٔ یورو به تومان و دلار، هر ۲ دقیقه خودکار به‌روز می‌شه",
-  "کلید روشن/خاموش نرخ زنده در پنل → متن‌ها و تنظیمات"
+  "هشدار پروژهٔ جدید: کاربر فیلتر منطقه و بودجه رو ذخیره می‌کنه و وقتی پروژهٔ جدید مطابق اومد، تو زنگوله خبردار می‌شه",
+  "برچسب «جدید» روی پروژه‌های تازهٔ مطابق هشدار",
+  "تب «هشدارها» تو حساب من + ستون هشدارها تو لیست کاربرای پنل"
  ],
  "en": [
-  "Live euro rate in toman and dollars, refreshed every 2 minutes",
-  "Live-rate on/off switch in Panel → Texts & settings"
+  "Saved-search alerts: save area/budget filters and get a bell notice when a new matching project is added",
+  "“New” badge on freshly matching projects",
+  "Alerts tab in My account + alerts column in the panel's users list"
  ],
  "log": [
+  {
+   "v": "20261215.192403",
+   "t": "2026-12-15T19:24:03+00:00",
+   "fa": [
+    "هشدار پروژهٔ جدید: کاربر فیلتر منطقه و بودجه رو ذخیره می‌کنه و وقتی پروژهٔ جدید مطابق اومد، تو زنگوله خبردار می‌شه",
+    "برچسب «جدید» روی پروژه‌های تازهٔ مطابق هشدار",
+    "تب «هشدارها» تو حساب من + ستون هشدارها تو لیست کاربرای پنل"
+   ],
+   "en": [
+    "Saved-search alerts: save area/budget filters and get a bell notice when a new matching project is added",
+    "“New” badge on freshly matching projects",
+    "Alerts tab in My account + alerts column in the panel's users list"
+   ]
+  },
   {
    "v": "20261215.190743",
    "t": "2026-12-15T19:07:43+00:00",
@@ -116,24 +132,6 @@
     "Real 404 page",
     "Structured data and canonical tags",
     "Loading splash only on the first load of a visit"
-   ]
-  },
-  {
-   "v": "20261215.180022",
-   "t": "2026-12-15T18:00:22+00:00",
-   "fa": [
-    "دستیار هوشمند خیلی قوی‌تر شد: ۴۳ موضوع جدید (خانواده، مدارک، مالیات، اجاره، مدرسه، زندگی در یونان، مناطق و...)",
-    "هر جواب به چند سبک: مثل بچه‌ها، ساده، خلاصه، کامل، قدم‌به‌قدم، با مثال، مزایا و معایب",
-    "پیدا کردن پروژه با بودجه، منطقه، تعداد خواب و آماده/در حال ساخت، و مقایسهٔ چند پروژه",
-    "حساب هزینهٔ جانبی، درآمد اجاره و تبدیل یورو به تومان در خود چت",
-    "دکمه‌های «مثل بچه‌ها بگو / کامل‌ترش کن / مثال بزن» زیر هر جواب"
-   ],
-   "en": [
-    "Much stronger assistant: 43 new topics (family, documents, tax, rental, schools, life in Greece, areas...)",
-    "Every answer in several styles: like I'm 5, simple, short, full, step by step, example, pros and cons",
-    "Find projects by budget, area, bedrooms and stage, and compare projects",
-    "Side costs, rental income and euro↔toman conversion right in the chat",
-    "Quick buttons under each answer: like I'm 5 / more detail / example"
    ]
   }
  ]
