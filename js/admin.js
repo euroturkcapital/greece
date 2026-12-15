@@ -470,17 +470,17 @@ function liveHTML(){if(!can("texts"))return "";return `<div class="lv">
  <div class="lvbar"><div class="lvpg" role="tablist" aria-label="صفحه">${LPG.map(([h,l,p],i)=>`<button data-lp="${h}" class="${i?"":"on"}" style="--i:${i}">${ic(p,17)}${l}</button>`).join("")}</div>
  <div class="lvsw"><div class="seg" id="lvM"><button data-m="1" class="on">${ic('<path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/>',16)}ویرایش</button><button data-m="0">${ic('<path d="M9 11V5a2 2 0 0 1 4 0v6M13 10V8a2 2 0 0 1 4 0v4M17 11a2 2 0 0 1 4 0v3a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3l-3-5a2 2 0 0 1 3.4-2L9 13"/>',16)}مرور</button></div>
  <div class="seg" id="lvL"><button data-l="fa" class="on">فارسی</button><button data-l="en">English</button></div>
- <div class="seg lvdv" id="lvD"><button data-d="pc" class="on" title="کامپیوتر" aria-label="نمای کامپیوتر">${ic('<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',17)}</button><button data-d="mob" title="موبایل" aria-label="نمای موبایل">${ic('<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/>',17)}</button></div></div></div>
+ <div class="seg lvdv" id="lvD"><button data-d="pc" class="${innerWidth<=860?"":"on"}" title="کامپیوتر" aria-label="نمای کامپیوتر">${ic('<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',17)}</button><button data-d="mob" class="${innerWidth<=860?"on":""}" title="موبایل" aria-label="نمای موبایل">${ic('<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/>',17)}</button></div></div></div>
  <div class="lvwrap"><div class="lvstage" id="lvS"><div class="lvdev" id="lvV"><div class="lvload" id="lvLd"><i></i><span>در حال باز کردن سایت…</span></div><iframe id="lvF" title="پیش‌نمایش زندهٔ سایت" src="${HOME}?embed=edit#top"></iframe></div></div>
  <aside class="lved" id="lvE"></aside></div></div>`}
 function liveInit(m){const F=m.querySelector("#lvF");if(!F)return;const S=m.querySelector("#lvS"),VW=m.querySelector("#lvV"),ED=m.querySelector("#lvE");
- let DEV="pc",PICK=null,LANG="fa";const ORG=location.origin;
+ let DEV=innerWidth<=860?"mob":"pc",PICK=null,LANG="fa";const ORG=location.origin;
  const post=x=>{try{F.contentWindow.postMessage(Object.assign({etc:1},x),ORG)}catch(e){}};
  const tt=()=>JSON.parse(JSON.stringify(site().t||{t:{},F:{}}));
  const nChg=()=>{const o=site().t||{};return Object.keys(o.t||{}).length+Object.keys(o.F||{}).length};
- const fit=()=>{const w=S.clientWidth,h=S.clientHeight;if(!w)return;if(DEV==="mob"){const s=Math.min(1,(h-24)/760);VW.style.cssText=`width:390px;height:${Math.round((h-24)/s)}px;transform:scale(${s});`;F.style.cssText="width:100%;height:100%"}
+ const fit=()=>{const w=S.clientWidth,h=S.clientHeight;if(!w)return;S.classList.toggle("fill",DEV==="mob"&&w<=480);if(DEV==="mob"&&w<=480){VW.style.cssText=`width:${w}px;height:${h}px;`;F.style.cssText="width:100%;height:100%";return}if(DEV==="mob"){const s=Math.min(1,(h-24)/760,(w-30)/390);VW.style.cssText=`width:390px;height:${Math.round((h-24)/s)}px;transform:scale(${s});`;F.style.cssText="width:100%;height:100%"}
   else{const W=Math.max(w,1280),s=w/W;VW.style.cssText=`width:${W}px;height:${Math.round(h/s)}px;transform:scale(${s});`;F.style.cssText="width:100%;height:100%"}};
- const ro=new ResizeObserver(fit);ro.observe(S);fit();
+ S.classList.toggle("mob",DEV==="mob");const ro=new ResizeObserver(fit);ro.observe(S);fit();
  const empty=n=>{PICK=null;ED.classList.remove("open");ED.innerHTML=`<div class="lvempty"><div class="tap">${ic('<path d="M9 11V5a2 2 0 0 1 4 0v6M13 10V8a2 2 0 0 1 4 0v4M17 11a2 2 0 0 1 4 0v3a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3l-3-5a2 2 0 0 1 3.4-2L9 13"/>',40)}</div>
   <h3>روی هر نوشته‌ای در سایت بزن</h3><p>نوشته‌هایی که قاب نقطه‌چین طلایی دارند قابل ویرایش‌اند. بزن رویش تا همین‌جا عوضش کنی؛ همین‌طور که تایپ می‌کنی، سایت کنارش عوض می‌شود.</p>
   <ul><li><i class="d1"></i>قاب طلایی: قابل ویرایش</li><li><i class="d2"></i>قاب سبز با ✓: قبلاً عوض شده</li><li><i class="d3"></i>برای رفتن بین صفحه‌ها، از دکمه‌های بالا یا حالت «مرور» استفاده کن</li></ul>
