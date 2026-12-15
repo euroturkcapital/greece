@@ -1,13 +1,39 @@
 {
- "v": "20261215.112422",
- "t": "2026-12-15T11:24:22+00:00",
+ "v": "20261215.134934",
+ "t": "2026-12-15T13:49:34+00:00",
  "fa": [
-  "نقشهٔ سایت برای گوگل (sitemap) با همهٔ پروژه‌ها، فارسی و انگلیسی"
+  "سئو: هر پروژه یه صفحهٔ واقعی برای گوگل داره (عنوان، توضیح، عکس با متن جایگزین)",
+  "فهرست کامل پروژه‌ها در /p/",
+  "صفحهٔ ۴۰۴ واقعی",
+  "داده ساختاریافته و canonical برای گوگل",
+  "صفحهٔ لودینگ فقط بار اول هر بازدید"
  ],
  "en": [
-  "Sitemap for Google with every project in Persian and English"
+  "SEO: every project has a real Google-readable page",
+  "Full project list at /p/",
+  "Real 404 page",
+  "Structured data and canonical tags",
+  "Loading splash only on the first load of a visit"
  ],
  "log": [
+  {
+   "v": "20261215.134934",
+   "t": "2026-12-15T13:49:34+00:00",
+   "fa": [
+    "سئو: هر پروژه یه صفحهٔ واقعی برای گوگل داره (عنوان، توضیح، عکس با متن جایگزین)",
+    "فهرست کامل پروژه‌ها در /p/",
+    "صفحهٔ ۴۰۴ واقعی",
+    "داده ساختاریافته و canonical برای گوگل",
+    "صفحهٔ لودینگ فقط بار اول هر بازدید"
+   ],
+   "en": [
+    "SEO: every project has a real Google-readable page",
+    "Full project list at /p/",
+    "Real 404 page",
+    "Structured data and canonical tags",
+    "Loading splash only on the first load of a visit"
+   ]
+  },
   {
    "v": "20261215.112422",
    "t": "2026-12-15T11:24:22+00:00",
@@ -114,22 +140,6 @@
     "Copy link & share buttons",
     "Call-back request (ASAP or chosen time)",
     "Call requests tab in panel + bell"
-   ]
-  },
-  {
-   "v": "20261213.233259",
-   "t": "2026-12-13T23:32:59+00:00",
-   "fa": [
-    "لیست «🆕 تازه‌ها»: بررسی پروژه‌های جدید و افزودن با تأیید",
-    "چک عکس تکراری پروژه‌های جدید",
-    "افزودن مستقیم پوشه از Google Drive (بعد از وارد کردن کلیدها)",
-    "فهرست IPهای مسدود برای ادمین‌های با دسترسی کامل"
-   ],
-   "en": [
-    "New-projects inbox with approval",
-    "Duplicate photo check for new projects",
-    "Direct add from Google Drive folders (after keys)",
-    "IP block list for full-access admins"
    ]
   }
  ]
