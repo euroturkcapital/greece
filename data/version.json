@@ -1,13 +1,23 @@
 {
- "v": "20261215.190115",
- "t": "2026-12-15T19:01:15+00:00",
+ "v": "20261215.190259",
+ "t": "2026-12-15T19:02:59+00:00",
  "fa": [
-  "ویرایش زنده روی گوشی: دکمهٔ بزرگ‌نمایی − / + اضافه شد"
+  "ویرایش متن‌ها روی گوشی: خود سایت در حالت ویرایش باز می‌شود (دیگر پیش‌نمایش سنگین داخل پنل نیست)"
  ],
  "en": [
-  "Live editor on phones: − / + zoom buttons"
+  "Text editing on phones opens the site itself in edit mode (no heavy in-panel preview)"
  ],
  "log": [
+  {
+   "v": "20261215.190259",
+   "t": "2026-12-15T19:02:59+00:00",
+   "fa": [
+    "ویرایش متن‌ها روی گوشی: خود سایت در حالت ویرایش باز می‌شود (دیگر پیش‌نمایش سنگین داخل پنل نیست)"
+   ],
+   "en": [
+    "Text editing on phones opens the site itself in edit mode (no heavy in-panel preview)"
+   ]
+  },
   {
    "v": "20261215.190115",
    "t": "2026-12-15T19:01:15+00:00",
@@ -120,16 +130,6 @@
    ],
    "en": [
     "Sitemap for Google with every project in Persian and English"
-   ]
-  },
-  {
-   "v": "20261214.230244",
-   "t": "2026-12-14T23:02:44+00:00",
-   "fa": [
-    "صفحهٔ ورود سایت (لودینگ) در حالت انگلیسی، انگلیسی شد"
-   ],
-   "en": [
-    "Loading splash follows the site language"
    ]
   }
  ]
