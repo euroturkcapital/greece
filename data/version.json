@@ -1,15 +1,23 @@
 {
- "v": "20261215.185559",
- "t": "2026-12-15T18:55:59+00:00",
+ "v": "20261215.185924",
+ "t": "2026-12-15T18:59:24+00:00",
  "fa": [
-  "پنل ادمین روی موبایل: فضای خالی بالای صفحه‌ها رفع شد",
-  "ویرایش زنده متن‌ها روی موبایل: سایت در اندازهٔ واقعی، بدون نیاز به زوم"
+  "پنل ادمین روی آیفون سبک‌تر شد تا موقع زوم کرش نکند"
  ],
  "en": [
-  "Admin on phones: removed the empty gap above pages",
-  "Live text editing on phones: site shown at real size, no zoom needed"
+  "Lighter admin panel on iPhone so zooming no longer crashes"
  ],
  "log": [
+  {
+   "v": "20261215.185924",
+   "t": "2026-12-15T18:59:24+00:00",
+   "fa": [
+    "پنل ادمین روی آیفون سبک‌تر شد تا موقع زوم کرش نکند"
+   ],
+   "en": [
+    "Lighter admin panel on iPhone so zooming no longer crashes"
+   ]
+  },
   {
    "v": "20261215.185559",
    "t": "2026-12-15T18:55:59+00:00",
@@ -126,20 +134,6 @@
     "Tehran/Athens clock and euro rate bar back on mobile",
     "AI button back on mobile",
     "Euro rate editable in panel settings"
-   ]
-  },
-  {
-   "v": "20261214.031350",
-   "t": "2026-12-14T03:13:50+00:00",
-   "fa": [
-    "حالت انگلیسی کامل: مشخصات پروژه‌ها، نوع واحد، طبقه، گلدن ویزا، پیشنهادهای مقایسه و حالت ویرایش سایت",
-    "لینک اشتراک انگلیسی جدا برای هر پروژه",
-    "عکس‌های خودکار بالای صفحه: فقط ۳۲ عکس نمای بیرونی بزرگ و باکیفیت"
-   ],
-   "en": [
-    "Full English mode: project facts, unit types, floors, Golden Visa notes, compare suggestions and site edit mode",
-    "Separate English share link for every project",
-    "Auto hero photos: only 32 large, high-quality exterior shots"
    ]
   }
  ]

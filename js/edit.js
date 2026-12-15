@@ -104,6 +104,8 @@ try{if(ETCSEC.adminOn()&&DB.myPerms)DB.myPerms().then(()=>btn())}catch(e){}
 if(EMB){
  const P=window.parent,send=m=>{try{P.postMessage(Object.assign({etc:1},m),location.origin)}catch(e){}};
  const st=document.createElement("style");st.textContent=`
+ body.emb *,body.emb *::before,body.emb *::after{animation-duration:0s!important;animation-iteration-count:1!important;transition:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ body.emb.edm .ed-t.ed-sel{animation:none!important}
  body.emb #admB,body.emb .edt,body.emb .edm-bar,body.emb .inst,body.emb #pre{display:none!important}
  body.emb.edm .ed-t{transition:outline-color .2s,background .2s,box-shadow .25s}
  body.emb.edm .ed-t::after{transform:scale(.6);opacity:0;transition:transform .2s,opacity .2s}
