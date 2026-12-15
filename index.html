@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta name="etc-build" content="20261215.180538">
+<meta name="etc-build" content="20261215.182011">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EuroTurk Capital | اقامت و املاک یونان</title>
@@ -1073,7 +1073,7 @@ p.sub{font-size:17px;line-height:1.9}
 
 <div class="pm" id="pm" hidden><div class="pmbg" data-pmclose></div><div class="pmp" role="dialog" aria-modal="true" aria-labelledby="pmT"><button class="pmx" data-pmclose aria-label="close">✕</button><div id="pmC" style="display:contents"></div></div></div>
 <div class="ctray" id="ctray" hidden></div>
-<script src="data/projects.js?v=1797160000"></script>
+<script src="data/projects.js?v=1797170000"></script>
 <script src="js/cfg.js?v=1797150000"></script>
 <script src="js/db.js?v=1797158000"></script>
 <script src="js/sec.js?v=1797150000"></script>
@@ -1376,11 +1376,18 @@ document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.que
 const SL=[...document.querySelectorAll("#slides div")],HC=[["GR-001 · پروژه لوکس ریویرای آتن","GR-001 · Athens Riviera luxury residences"],["GR-113 · مزونت باغ‌دار و آپارتمان‌های دریادید گلیفادا","GR-113 · Garden maisonettes & sea-view flats, Glyfada"],["GR-069 · مجموعهٔ لوکس وولا","GR-069 · Luxury residence, Voula"],["GR-051 · ویلاهای لوکس نئا اریتریا","GR-051 · Luxury villas, Nea Erythraia"]];
 /* auto-rotating hero photos (panel → عکس‌ها): every N days, 4 attractive visible projects, same choice for every visitor that day */
 const HAUTO=SITE.heroAuto&&SITE.heroAuto.on;
-if(HAUTO){try{const days=Math.max(1,+SITE.heroAuto.days||2),seed=Math.floor(Date.now()/864e5/days);
- const pool=(window.GRD_HERO||[]).map(([c,f])=>{const p=P.find(q=>q.code===c);return p&&p.min?{...p,img:"img/h/"+f}:null}).filter(Boolean).sort((a,b)=>a.code.localeCompare(b.code));
- let x=seed*2654435761%4294967296||1;const rnd=()=>(x=(x*1103515245+12345)%2147483648)/2147483648;
- for(let i=pool.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+/* phone (narrow or portrait screen) gets tall photos from GRD_HERO_M, computer gets wide ones from GRD_HERO; re-picked if the screen turns */
+const HMQ=matchMedia("(max-width:700px),(max-aspect-ratio:3/4)");
+function heroPick(){try{const days=Math.max(1,+SITE.heroAuto.days||2),seed=Math.floor(Date.now()/864e5/days),mob=HMQ.matches;
+ const mk=(list,dir)=>(list||[]).map(([c,f])=>{const p=P.find(q=>q.code===c);return p&&p.min?{...p,img:dir+f}:null}).filter(Boolean).sort((a,b)=>a.code.localeCompare(b.code)||a.img.localeCompare(b.img));
+ const shuf=a=>{let x=seed*2654435761%4294967296||1;const rnd=()=>(x=(x*1103515245+12345)%2147483648)/2147483648;
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+ /* one photo per project, so the 4 slides always show 4 different projects */
+ const one=a=>{const seen=new Set;return a.filter(p=>!seen.has(p.code)&&seen.add(p.code))};
+ let pool=one(shuf(mk(mob?window.GRD_HERO_M:window.GRD_HERO,mob?"img/hm/":"img/h/")));
+ if(pool.length<SL.length)pool=one(pool.concat(shuf(mk(window.GRD_HERO,"img/h/"))));
  pool.slice(0,SL.length).forEach((p,i)=>{SL[i].style.backgroundImage=`url("${p.img}")`;HC[i]=[`${p.code} · ${p.name.fa}`,`${p.code} · ${p.name.en}`]})}catch(e){}}
+if(HAUTO){heroPick();const hre=()=>{heroPick();slide(si)};HMQ.addEventListener?HMQ.addEventListener("change",hre):HMQ.addListener&&HMQ.addListener(hre)}
 let si=0;function slide(n){si=(n+SL.length)%SL.length;SL.forEach((d,k)=>d.classList.toggle("on",k===si));document.getElementById("hcap").textContent=HC[si][L==="fa"?0:1];
  document.getElementById("dots").innerHTML=SL.map((_,k)=>`<button class="${k===si?"on":""}" data-s="${k}" aria-label="${k+1}"></button>`).join("")}
 document.getElementById("dots").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b){slide(+b.dataset.s);clearInterval(st);st=setInterval(()=>slide(si+1),6500)}});
