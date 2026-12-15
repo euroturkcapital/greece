@@ -1,15 +1,27 @@
 {
- "v": "20261215.182414",
- "t": "2026-12-15T18:24:14+00:00",
+ "v": "20261215.185559",
+ "t": "2026-12-15T18:55:59+00:00",
  "fa": [
-  "عکس صفحهٔ اول: روی گوشی عکس عمودی و روی سیستم عکس افقی (حالت خودکار)",
-  "متن بخش عوض شدن خودکار عکس‌ها در پنل دیگر از کادر بیرون نمی‌زند"
+  "پنل ادمین روی موبایل: فضای خالی بالای صفحه‌ها رفع شد",
+  "ویرایش زنده متن‌ها روی موبایل: سایت در اندازهٔ واقعی، بدون نیاز به زوم"
  ],
  "en": [
-  "Home photos: tall shots on phones, wide shots on computers (auto mode)",
-  "Panel auto-photo text no longer overflows its box"
+  "Admin on phones: removed the empty gap above pages",
+  "Live text editing on phones: site shown at real size, no zoom needed"
  ],
  "log": [
+  {
+   "v": "20261215.185559",
+   "t": "2026-12-15T18:55:59+00:00",
+   "fa": [
+    "پنل ادمین روی موبایل: فضای خالی بالای صفحه‌ها رفع شد",
+    "ویرایش زنده متن‌ها روی موبایل: سایت در اندازهٔ واقعی، بدون نیاز به زوم"
+   ],
+   "en": [
+    "Admin on phones: removed the empty gap above pages",
+    "Live text editing on phones: site shown at real size, no zoom needed"
+   ]
+  },
   {
    "v": "20261215.182414",
    "t": "2026-12-15T18:24:14+00:00",
@@ -128,20 +140,6 @@
     "Full English mode: project facts, unit types, floors, Golden Visa notes, compare suggestions and site edit mode",
     "Separate English share link for every project",
     "Auto hero photos: only 32 large, high-quality exterior shots"
-   ]
-  },
-  {
-   "v": "20261214.000844",
-   "t": "2026-12-14T00:08:44+00:00",
-   "fa": [
-    "درخواست تماس: انتخاب زمان فقط برای تماس تلفنی",
-    "واتساپ: ثبت درخواست یا پیام مستقیم",
-    "رفع لگ دکمه‌های فرم تماس"
-   ],
-   "en": [
-    "Callback: time choice only for phone call",
-    "WhatsApp: request or message directly",
-    "Fixed lag in callback form buttons"
    ]
   }
  ]
