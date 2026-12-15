@@ -1,21 +1,23 @@
 {
- "v": "20261215.180538",
- "t": "2026-12-15T18:05:38+00:00",
+ "v": "20261215.181351",
+ "t": "2026-12-15T18:13:51+00:00",
  "fa": [
-  "سئو: هر پروژه یه صفحهٔ واقعی برای گوگل داره (عنوان، توضیح، عکس با متن جایگزین)",
-  "فهرست کامل پروژه‌ها در /p/",
-  "صفحهٔ ۴۰۴ واقعی",
-  "داده ساختاریافته و canonical برای گوگل",
-  "صفحهٔ لودینگ فقط بار اول هر بازدید"
+  "دکمهٔ ورود حالا اول صفحهٔ ورود رو نشون می‌ده، ثبت‌نام تب دومه"
  ],
  "en": [
-  "SEO: every project has a real Google-readable page",
-  "Full project list at /p/",
-  "Real 404 page",
-  "Structured data and canonical tags",
-  "Loading splash only on the first load of a visit"
+  "Sign-in button now opens the sign-in form first; sign-up is the second tab"
  ],
  "log": [
+  {
+   "v": "20261215.181351",
+   "t": "2026-12-15T18:13:51+00:00",
+   "fa": [
+    "دکمهٔ ورود حالا اول صفحهٔ ورود رو نشون می‌ده، ثبت‌نام تب دومه"
+   ],
+   "en": [
+    "Sign-in button now opens the sign-in form first; sign-up is the second tab"
+   ]
+  },
   {
    "v": "20261215.180538",
    "t": "2026-12-15T18:05:38+00:00",
@@ -132,16 +134,6 @@
    ],
    "en": [
     "SQL file hints in panel"
-   ]
-  },
-  {
-   "v": "20261213.235155",
-   "t": "2026-12-13T23:51:55+00:00",
-   "fa": [
-    "دیتابیس: همهٔ فایل‌های SQL یکی شد"
-   ],
-   "en": [
-    "Database: all SQL merged into one file"
    ]
   }
  ]
