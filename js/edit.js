@@ -24,6 +24,7 @@ body.edm .ed-t::after{content:"✎";position:absolute;top:-10px;inset-inline-end
 .edx .fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.edx .hint{color:#ffd77a;font-size:13px;margin:0}
 `;document.head.appendChild(css);
 let ON=false,TXT=null,MAP=null;
+const EMB=(()=>{try{return new URLSearchParams(location.search).get("embed")==="edit"&&window.parent!==window&&window.parent.location.origin===location.origin}catch(e){return false}})();
 const site=()=>X.SITE;
 const T=(fa,en)=>X.lang()==="fa"?fa:en,EDBAR=()=>T("حالت ویرایش روشن است: روی هر نوشتهٔ قاب‌دار یا دکمهٔ ✎ بزنید","Edit mode is on: tap any framed text or a ✎ button");
 async function saveSite(){try{await DB.kvSet("site",JSON.parse(JSON.stringify(site())));X.toast(T("ذخیره شد ✓ برای همهٔ بازدیدکننده‌ها","Saved ✓ for all visitors"));return true}catch(e){X.toast(T("ذخیره نشد: ","Not saved: ")+e.message);return false}}
@@ -73,7 +74,7 @@ function heroEdit(){const i=X.slideIdx?X.slideIdx():0;const sl=document.querySel
  const r=d.querySelector("#hR");if(r)r.onclick=async()=>{const a=[...(site().hero||[])];a[i]=null;site().hero=a;if(await saveSite()){(d.classList.add("out"),setTimeout(()=>d.remove(),300));reloadKeep()}}}
 /* ---- mode ---- */
 function reloadKeep(){try{sessionStorage.setItem("etc_edit","1");sessionStorage.setItem("etc_kvr","1")}catch(e){}location.reload()}
-function decorate(){if(!ON)return;mark();
+function decorate(){if(!ON)return;mark();if(EMB)return;
  if(CAN("proj"))document.querySelectorAll(".card").forEach(c=>{if(c.querySelector(".edp"))return;const o=c.querySelector("[data-open]");if(!o)return;const b=document.createElement("button");b.className="edp";b.type="button";b.dataset.pe=o.dataset.open;b.innerHTML=PEN+T("ویرایش","Edit");o.appendChild(b)});
  const pmb=CAN("proj")&&document.querySelector("#pm:not([hidden]) .pmb");if(pmb&&!pmb.querySelector(".edp")){const code=(pmb.querySelector(".code")||{}).textContent;if(code){const b=document.createElement("button");b.className="edp";b.style.position="static";b.dataset.pe=code.trim();b.innerHTML=PEN+T("ویرایش این پروژه","Edit this project");pmb.prepend(b)}}
  const hero=CAN("media")&&document.getElementById("slides");if(hero&&!document.querySelector(".edh")){const b=document.createElement("button");b.className="edp edh";b.type="button";b.dataset.he="1";b.innerHTML=PEN+T("عکس این اسلاید","This slide photo");hero.parentElement.appendChild(b)}}
@@ -84,16 +85,50 @@ async function setMode(on){ON=on;document.body.classList.toggle("edm",on);try{on
  else{mo&&mo.disconnect();document.querySelectorAll(".edp").forEach(b=>b.remove());document.querySelectorAll(".ed-t").forEach(e=>{e.classList.remove("ed-t");delete e.dataset.ek})}}
 function refresh(){X.apply();buildMap();setTimeout(decorate,50)}
 const CAN=p=>!DB.can||DB.can(p);
-function btn(){let b=document.getElementById("edT");if(!ETCSEC.adminOn()||!CAN("site_edit")){b&&b.remove();if(ON)setMode(false);return}
+function btn(){let b=document.getElementById("edT");if(EMB){b&&b.remove();return}if(!ETCSEC.adminOn()||!CAN("site_edit")){b&&b.remove();if(ON)setMode(false);return}
  if(!b){b=document.createElement("button");b.id="edT";b.className="edt";b.type="button";b.onclick=()=>setMode(!ON);document.body.appendChild(b)}
  b.classList.toggle("on",ON);b.innerHTML=PEN+(ON?T("پایان ویرایش","Finish editing"):T("ویرایش سایت","Edit site"));const eb=document.querySelector(".edm-bar");if(eb&&eb.textContent!==EDBAR()){eb.textContent=EDBAR();document.querySelectorAll(".edp").forEach(x=>x.remove());buildMap&&TXT&&buildMap();decorate()}}
-document.addEventListener("click",e=>{if(!ON)return;
+document.addEventListener("click",e=>{if(!ON||EMB)return;
  const pe=e.target.closest("[data-pe]");if(pe){e.preventDefault();e.stopPropagation();projEdit(pe.dataset.pe);return}
  const he=e.target.closest("[data-he]");if(he){e.preventDefault();e.stopPropagation();heroEdit();return}
  if(e.target.closest(".edt,.edx,.edm-bar,#admB"))return;
  const t=e.target.closest(".ed-t");if(t&&t.dataset.ek){e.preventDefault();e.stopPropagation();const i=t.dataset.ek.indexOf(":");editText(t.dataset.ek.slice(0,i),t.dataset.ek.slice(i+1))}},true);
 setInterval(btn,5000);btn();
 document.addEventListener("click",()=>setTimeout(btn,300));
-try{if(sessionStorage.getItem("etc_edit")==="1"&&ETCSEC.adminOn()&&CAN("site_edit"))setTimeout(()=>setMode(true),600)}catch(e){}
+try{if(!EMB&&sessionStorage.getItem("etc_edit")==="1"&&ETCSEC.adminOn()&&CAN("site_edit"))setTimeout(()=>setMode(true),600)}catch(e){}
 try{if(ETCSEC.adminOn()&&DB.myPerms)DB.myPerms().then(()=>btn())}catch(e){}
+
+/* ---- embedded live editor (admin panel → متن‌ها → ویرایش زنده) ----
+   The panel shows this page in an iframe with ?embed=edit. Here we only mark texts and report clicks;
+   the panel does the editing and saving, and sends drafts back so the page updates while typing. */
+if(EMB){
+ const P=window.parent,send=m=>{try{P.postMessage(Object.assign({etc:1},m),location.origin)}catch(e){}};
+ const st=document.createElement("style");st.textContent=`
+ body.emb #admB,body.emb .edt,body.emb .edm-bar,body.emb .inst,body.emb #pre{display:none!important}
+ body.emb.edm .ed-t{transition:outline-color .2s,background .2s,box-shadow .25s}
+ body.emb.edm .ed-t::after{transform:scale(.6);opacity:0;transition:transform .2s,opacity .2s}
+ body.emb.edm .ed-t:hover::after{transform:none;opacity:1}
+ body.emb.edm .ed-t.ed-sel{outline:2.5px solid #f3c24f!important;background:rgba(243,194,79,.18)!important;box-shadow:0 0 0 6px rgba(243,194,79,.18);animation:edPulse 1.6s ease-in-out infinite}
+ body.emb.edm .ed-t.ed-sel::after{opacity:1;transform:none}
+ body.emb.edm .ed-t.ed-chg{outline-color:#2fbf71}
+ body.emb.edm .ed-t.ed-chg::after{background:#2fbf71;color:#fff;content:"✓"}
+ @keyframes edPulse{50%{box-shadow:0 0 0 11px rgba(243,194,79,0)}}
+ body.emb:not(.edm) .ed-t{outline:0!important}`;document.head.appendChild(st);
+ document.body.classList.add("emb");
+ let SEL=null;
+ const changed=()=>{const o=site().t||{};document.querySelectorAll(".ed-t").forEach(e=>{const i=(e.dataset.ek||"").indexOf(":");if(i<0)return;const c=(o[e.dataset.ek.slice(0,i)]||{})[e.dataset.ek.slice(i+1)];e.classList.toggle("ed-chg",!!(c&&(c.fa||c.en)));e.classList.toggle("ed-sel",e.dataset.ek===SEL)})};
+ const hook=()=>{const d=decorate;decorate=function(){d();changed()}};
+ const report=()=>{const pg=document.body.dataset.page||"home";send({type:"page",page:pg,lang:X.lang(),n:document.querySelectorAll(".ed-t").length})};
+ addEventListener("hashchange",()=>setTimeout(report,400));
+ addEventListener("message",async e=>{if(e.source!==P||e.origin!==location.origin||!e.data||!e.data.etc)return;const m=e.data;
+  if(m.type==="mode"){if(m.on!==ON)await setMode(m.on);changed();report()}
+  else if(m.type==="texts"){site().t=m.t||{t:{},F:{}};X.apply();buildMap();setTimeout(()=>{decorate();changed()},40)}
+  else if(m.type==="sel"){SEL=m.key||null;changed();if(SEL&&m.scroll){const el=document.querySelector(`.ed-t[data-ek="${CSS.escape(SEL)}"]`);el&&el.scrollIntoView({behavior:"smooth",block:"center"})}}
+  else if(m.type==="lang"&&X.setLang){X.setLang(m.lang);buildMap();setTimeout(()=>{decorate();changed();report()},60)}
+  else if(m.type==="go"){location.hash=m.hash||"top"}});
+ document.addEventListener("click",e=>{if(!ON)return;const t=e.target.closest(".ed-t");if(!t||!t.dataset.ek)return;
+  e.preventDefault();e.stopImmediatePropagation();const i=t.dataset.ek.indexOf(":"),kind=t.dataset.ek.slice(0,i),k=t.dataset.ek.slice(i+1);
+  SEL=t.dataset.ek;changed();const x=(TXT||[]).find(z=>z.kind===kind&&z.k===k)||{fa:k,en:"",sec:"dyn"};send({type:"pick",kind,k,sec:x.sec,fa:x.fa,en:x.en})},true);
+ (async()=>{await loadTxt();await setMode(true);hook();changed();send({type:"ready"});report()})();
+}
 })();
