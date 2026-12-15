@@ -1,13 +1,27 @@
 {
- "v": "20261215.190259",
- "t": "2026-12-15T19:02:59+00:00",
+ "v": "20261215.190743",
+ "t": "2026-12-15T19:07:43+00:00",
  "fa": [
-  "ویرایش متن‌ها روی گوشی: خود سایت در حالت ویرایش باز می‌شود (دیگر پیش‌نمایش سنگین داخل پنل نیست)"
+  "نرخ زندهٔ یورو به تومان و دلار، هر ۲ دقیقه خودکار به‌روز می‌شه",
+  "کلید روشن/خاموش نرخ زنده در پنل → متن‌ها و تنظیمات"
  ],
  "en": [
-  "Text editing on phones opens the site itself in edit mode (no heavy in-panel preview)"
+  "Live euro rate in toman and dollars, refreshed every 2 minutes",
+  "Live-rate on/off switch in Panel → Texts & settings"
  ],
  "log": [
+  {
+   "v": "20261215.190743",
+   "t": "2026-12-15T19:07:43+00:00",
+   "fa": [
+    "نرخ زندهٔ یورو به تومان و دلار، هر ۲ دقیقه خودکار به‌روز می‌شه",
+    "کلید روشن/خاموش نرخ زنده در پنل → متن‌ها و تنظیمات"
+   ],
+   "en": [
+    "Live euro rate in toman and dollars, refreshed every 2 minutes",
+    "Live-rate on/off switch in Panel → Texts & settings"
+   ]
+  },
   {
    "v": "20261215.190259",
    "t": "2026-12-15T19:02:59+00:00",
@@ -120,16 +134,6 @@
     "Find projects by budget, area, bedrooms and stage, and compare projects",
     "Side costs, rental income and euro↔toman conversion right in the chat",
     "Quick buttons under each answer: like I'm 5 / more detail / example"
-   ]
-  },
-  {
-   "v": "20261215.112422",
-   "t": "2026-12-15T11:24:22+00:00",
-   "fa": [
-    "نقشهٔ سایت برای گوگل (sitemap) با همهٔ پروژه‌ها، فارسی و انگلیسی"
-   ],
-   "en": [
-    "Sitemap for Google with every project in Persian and English"
    ]
   }
  ]
