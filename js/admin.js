@@ -69,18 +69,24 @@ function gate(m){GATE.forEach(([p,sel])=>{if(can(p))return;m.querySelectorAll(se
   if(e.id==="sSave"||e.id==="tSave"||e.id==="nwS"){const b=e.closest(".box");b&&b.remove();return}
   if(/^(SELECT|INPUT|TEXTAREA)$/.test(e.tagName)&&e.type!=="file"){e.disabled=true;e.title="دسترسی ندارید";return}
   (e.closest("label.btn")||e).remove()})})}
+const NCOL={dash:"#f3c24f",visits:"#40c4e0",users:"#a77bff",projects:"#3b7bff",leads:"#2fbf71",comments:"#ff9f43",content:"#ff5a7a",media:"#22d3ee",security:"#8fa8ff"};let NAVY=null,FIRST=true;
+function navInd(){const n=document.getElementById("nav"),i=document.getElementById("nind"),b=n&&n.querySelector("button.on");if(!i||!b)return;const y=b.offsetTop;
+ if(NAVY!=null&&NAVY!==y){i.style.transition="none";i.style.transform=`translateY(${NAVY}px)`;void i.offsetWidth;i.style.transition=""}
+ i.style.height=b.offsetHeight+"px";i.style.setProperty("--c",b.style.getPropertyValue("--c"));requestAnimationFrame(()=>{i.style.transform=`translateY(${y}px)`;i.style.opacity=1});NAVY=y}
 function shell(){const nNew=DATA.leads.filter(l=>l.st==="new"&&l.src!=="aiq").length,nC=DATA.comments.filter(c=>!c.approved).length,cur=NAVX().find(n=>n[0]===VIEW)||NAVX()[0];
  root.innerHTML=`<div class="mtop"><button class="hbg" id="hbg" aria-label="منو" aria-expanded="false"><span></span><span></span><span></span></button><b>${cur[1]}${cur[2]}</b><a class="btn s" href="${HOME}">سایت</a></div>
  <div class="scrim" id="scrim"></div>
- <div class="app"><aside class="side" id="side"><div class="brand"><img src="img/logo.jpg" alt=""><div><b>EuroTurk<span>Capital</span></b><small>پنل مدیریت</small></div></div>
- <nav class="nav">${NAVX().map(([k,i,l])=>`<button data-v="${k}" class="${VIEW===k?"on":""}"><span class="ni">${i}</span>${l}${k==="leads"&&nNew?`<span class="n">${nf(nNew)}</span>`:""}${k==="comments"&&nC?`<span class="n">${nf(nC)}</span>`:""}</button>`).join("")}</nav>
+ <div class="app"><aside class="side" id="side"><div class="brand"><span class="ring"></span><img src="img/logo.jpg" alt=""><div><b>EuroTurk<span>Capital</span></b><small>پنل مدیریت</small></div></div>
+ <nav class="nav" id="nav"><i class="nind" id="nind"></i>${NAVX().map(([k,i,l],j)=>`<button data-v="${k}" class="${VIEW===k?"on":""}" style="--c:${NCOL[k]||"#f3c24f"};--i:${j}"><span class="ni">${i}</span>${l}${k==="leads"&&nNew?`<span class="n">${nf(nNew)}</span>`:""}${k==="comments"&&nC?`<span class="n">${nf(nC)}</span>`:""}</button>`).join("")}</nav>
  <div class="foot"><a class="btn" href="${HOME}">↩ بازگشت به سایت</a><button class="btn r" id="lo">خروج از پنل</button></div></aside>
  <main id="main"></main></div>`;
  const side=document.getElementById("side"),sc=document.getElementById("scrim"),hb=document.getElementById("hbg");
  const tog=o=>{side.classList.toggle("open",o);sc.classList.toggle("on",o);hb.setAttribute("aria-expanded",o);document.body.style.overflow=o?"hidden":""};
  hb.onclick=()=>tog(!side.classList.contains("open"));sc.onclick=()=>tog(false);
  root.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{tog(false);VIEW=b.dataset.v;try{history.replaceState(null,"","#"+VIEW)}catch(e){}render();scrollTo(0,0)});
- document.getElementById("lo").onclick=logout}
+ document.getElementById("lo").onclick=logout;
+ if(FIRST){root.querySelector(".app").classList.add("first");FIRST=false}navInd();
+ root.querySelectorAll(".nav button").forEach(b=>b.addEventListener("pointermove",e=>{const r=b.getBoundingClientRect();b.style.setProperty("--mx",(e.clientX-r.left)+"px");b.style.setProperty("--my",(e.clientY-r.top)+"px")}))}
 function head(t,extra=""){return `<div class="top"><h2>${t}</h2><div class="tools">${extra}<button class="btn s" data-reload>${svgI("ref",16)}بروزرسانی</button></div></div>
  <div class="mode ${DB.cloud?"c":"l"}">${DB.cloud?"✓ متصل به دیتابیس آنلاین؛ داده‌ها مربوط به همهٔ بازدیدکننده‌ها و همهٔ دستگاه‌هاست.":"حالت پیش‌نمایش (لینک Claude): داده‌ها فقط مربوط به همین دستگاه است و IP ثبت نمی‌شود. نسخهٔ کامل روی euroturkcapital.github.io/greece است."}</div>`}
 async function load(){const TP={visits:"stats",leads:"leads",comments:"rev",profiles:"users"};const tasks=["visits","leads","comments","profiles"].filter(k=>can(TP[k])||(k==="comments"&&can("rev_ok"))).map(async k=>{try{DATA[k]=await DB.list(k,{limit:k==="visits"?5000:2000,order:k==="profiles"?"created_at.desc":"t.desc"})||[]}catch(e){DATA[k]=[];console.warn(k,e)}});
@@ -447,10 +453,71 @@ function urlPick(){return new Promise(res=>{openM(`<h3>🔗 افزودن عکس 
 function shrink(f){return new Promise(res=>{const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const s=Math.min(1,1600/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
  c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>res(b?new File([b],f.name.replace(/\.\w+$/,"")+".jpg",{type:"image/jpeg"}):f),"image/jpeg",.82)};im.onerror=()=>res(f);im.src=u})}
 
+
+/* content tabs + live on-page text editor */
+let CTAB="live",LVH=null;
+const LSEC={header:"منوی بالا",top:"صفحهٔ اول",greece:"پروژه‌ها / گلدن ویزا",compare:"مقایسه",tools:"ماشین‌حساب‌ها",process:"مراحل خرید",assistant:"دستیار هوشمند",footer:"پایین سایت",dyn:"متن‌های صفحه"};
+const LPG=[["top","خانه",'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'],["greece","پروژه‌ها",'<path d="M3 21h18M5 21V7l7-4 7 4v14M10 21v-4h4v4"/>'],["compare","مقایسه",'<path d="M7 4 3 8l4 4M3 8h13M17 12l4 4-4 4M21 16H8"/>'],["tools","ماشین‌حساب‌ها",'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2"/>'],["assistant","دستیار",'<path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4z"/>'],["about","درباره ما",'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>']];
+const ic=(p,s=18)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+function ctabs(){const T=[["live","ویرایش زنده روی سایت",'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',can("texts")],["list","فهرست همهٔ نوشته‌ها",'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',can("texts")],["set","تنظیمات، نرخ یورو و خبر",'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',can("settings")]].filter(x=>x[3]);
+ if(!T.some(x=>x[0]===CTAB))CTAB=(T[0]||["set"])[0];
+ return `<div class="ctabs" role="tablist"><i class="cind"></i>${T.map(([k,l,p])=>`<button role="tab" data-ct="${k}" class="${CTAB===k?"on":""}">${ic(p)}<span>${l}</span></button>`).join("")}</div>`}
+function ctabsBind(m){const bar=m.querySelector(".ctabs");if(!bar)return;const ind=bar.querySelector(".cind");
+ const show=k=>{CTAB=k;bar.querySelectorAll("[data-ct]").forEach(b=>b.classList.toggle("on",b.dataset.ct===k));m.querySelectorAll("[data-pane]").forEach(p=>{const on=p.dataset.pane===k;if(on&&p.hidden){p.hidden=false;p.classList.remove("pin");void p.offsetWidth;p.classList.add("pin")}else if(!on)p.hidden=true});moveInd()};
+ const moveInd=()=>{const b=bar.querySelector("[data-ct].on");if(!b||!ind)return;ind.style.width=b.offsetWidth+"px";ind.style.height=b.offsetHeight+"px";ind.style.transform=`translate(${b.offsetLeft}px,${b.offsetTop}px)`};
+ bar.querySelectorAll("[data-ct]").forEach(b=>b.onclick=()=>show(b.dataset.ct));show(CTAB);requestAnimationFrame(moveInd);setTimeout(moveInd,400);addEventListener("resize",moveInd)}
+function liveHTML(){if(!can("texts"))return "";return `<div class="lv">
+ <div class="lvbar"><div class="lvpg" role="tablist" aria-label="صفحه">${LPG.map(([h,l,p],i)=>`<button data-lp="${h}" class="${i?"":"on"}" style="--i:${i}">${ic(p,17)}${l}</button>`).join("")}</div>
+ <div class="lvsw"><div class="seg" id="lvM"><button data-m="1" class="on">${ic('<path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/>',16)}ویرایش</button><button data-m="0">${ic('<path d="M9 11V5a2 2 0 0 1 4 0v6M13 10V8a2 2 0 0 1 4 0v4M17 11a2 2 0 0 1 4 0v3a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3l-3-5a2 2 0 0 1 3.4-2L9 13"/>',16)}مرور</button></div>
+ <div class="seg" id="lvL"><button data-l="fa" class="on">فارسی</button><button data-l="en">English</button></div>
+ <div class="seg lvdv" id="lvD"><button data-d="pc" class="on" title="کامپیوتر" aria-label="نمای کامپیوتر">${ic('<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',17)}</button><button data-d="mob" title="موبایل" aria-label="نمای موبایل">${ic('<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/>',17)}</button></div></div></div>
+ <div class="lvwrap"><div class="lvstage" id="lvS"><div class="lvdev" id="lvV"><div class="lvload" id="lvLd"><i></i><span>در حال باز کردن سایت…</span></div><iframe id="lvF" title="پیش‌نمایش زندهٔ سایت" src="${HOME}?embed=edit#top"></iframe></div></div>
+ <aside class="lved" id="lvE"></aside></div></div>`}
+function liveInit(m){const F=m.querySelector("#lvF");if(!F)return;const S=m.querySelector("#lvS"),VW=m.querySelector("#lvV"),ED=m.querySelector("#lvE");
+ let DEV="pc",PICK=null,LANG="fa";const ORG=location.origin;
+ const post=x=>{try{F.contentWindow.postMessage(Object.assign({etc:1},x),ORG)}catch(e){}};
+ const tt=()=>JSON.parse(JSON.stringify(site().t||{t:{},F:{}}));
+ const nChg=()=>{const o=site().t||{};return Object.keys(o.t||{}).length+Object.keys(o.F||{}).length};
+ const fit=()=>{const w=S.clientWidth,h=S.clientHeight;if(!w)return;if(DEV==="mob"){const s=Math.min(1,(h-24)/760);VW.style.cssText=`width:390px;height:${Math.round((h-24)/s)}px;transform:scale(${s});`;F.style.cssText="width:100%;height:100%"}
+  else{const W=Math.max(w,1280),s=w/W;VW.style.cssText=`width:${W}px;height:${Math.round(h/s)}px;transform:scale(${s});`;F.style.cssText="width:100%;height:100%"}};
+ const ro=new ResizeObserver(fit);ro.observe(S);fit();
+ const empty=n=>{PICK=null;ED.classList.remove("open");ED.innerHTML=`<div class="lvempty"><div class="tap">${ic('<path d="M9 11V5a2 2 0 0 1 4 0v6M13 10V8a2 2 0 0 1 4 0v4M17 11a2 2 0 0 1 4 0v3a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3l-3-5a2 2 0 0 1 3.4-2L9 13"/>',40)}</div>
+  <h3>روی هر نوشته‌ای در سایت بزن</h3><p>نوشته‌هایی که قاب نقطه‌چین طلایی دارند قابل ویرایش‌اند. بزن رویش تا همین‌جا عوضش کنی؛ همین‌طور که تایپ می‌کنی، سایت کنارش عوض می‌شود.</p>
+  <ul><li><i class="d1"></i>قاب طلایی: قابل ویرایش</li><li><i class="d2"></i>قاب سبز با ✓: قبلاً عوض شده</li><li><i class="d3"></i>برای رفتن بین صفحه‌ها، از دکمه‌های بالا یا حالت «مرور» استفاده کن</li></ul>
+  <div class="lvst"><span><b id="lvN">${n==null?"…":nf(n)}</b>نوشتهٔ قابل ویرایش در این صفحه</span><span><b>${nf(nChg())}</b>نوشتهٔ تغییرکرده در کل سایت</span></div></div>`};
+ const pick=x=>{PICK=x;const o=site().t||{},c=((o[x.kind]||{})[x.k])||{},was=!!(c.fa||c.en);
+  ED.innerHTML=`<div class="lvf"><div class="lvh"><span class="pill gold">${E(LSEC[x.sec]||x.sec||"متن")}</span>${was?`<span class="pill ok">تغییر کرده</span>`:""}<button class="lvx" data-lx aria-label="بستن">${svgI("x",18)}</button></div>
+   <div class="lvo"><small>متن اصلی سایت</small><p>${E(x.fa||"—")}</p><p class="ltr">${E(x.en||"")}</p></div>
+   <label>فارسی<textarea id="lvFa" rows="4">${E(c.fa||x.fa||"")}</textarea></label>
+   <label>English<textarea id="lvEn" rows="3" class="ltr">${E(c.en||x.en||"")}</textarea></label>
+   <p class="lvhint"><span class="live"></span>پیش‌نمایش زنده است؛ تا «ذخیره» نزنی، روی سایت اصلی نمی‌رود.</p>
+   <div class="lvbt"><button class="btn g" id="lvSv">${svgI("pen",16)}ذخیره روی سایت</button>${was?`<button class="btn r" id="lvRs">برگرداندن متن اصلی</button>`:""}<button class="btn" data-lx>لغو</button></div></div>`;
+  ED.classList.remove("open");void ED.offsetWidth;ED.classList.add("open");
+  const fa=ED.querySelector("#lvFa"),en=ED.querySelector("#lvEn");
+  const val=()=>{const a=fa.value.trim(),b=en.value.trim(),v={};if(a&&a!==x.fa)v.fa=a;if(b&&b!==x.en)v.en=b;return v};
+  const withV=v=>{const o=tt();o[x.kind]=o[x.kind]||{};if(v.fa||v.en)o[x.kind][x.k]=v;else delete o[x.kind][x.k];return o};
+  let tm=null;const prev=()=>{clearTimeout(tm);tm=setTimeout(()=>post({type:"texts",t:withV(val())}),120)};fa.oninput=prev;en.oninput=prev;
+  (LANG==="en"?en:fa).focus();
+  ED.querySelectorAll("[data-lx]").forEach(b=>b.onclick=()=>{post({type:"texts",t:tt()});post({type:"sel",key:null});empty()});
+  ED.querySelector("#lvSv").onclick=async e=>{const b=e.currentTarget;b.disabled=true;const o=withV(val());if(await saveKV("site",{...site(),t:o})){post({type:"texts",t:tt()});b.classList.add("done");b.innerHTML="✓ ذخیره شد";setTimeout(()=>{post({type:"sel",key:null});empty()},900)}else b.disabled=false};
+  const rs=ED.querySelector("#lvRs");if(rs)rs.onclick=()=>ask("این نوشته به متن اصلی سایت برگردد؟",async()=>{if(await saveKV("site",{...site(),t:withV({})})){post({type:"texts",t:tt()});post({type:"sel",key:null});empty()}})};
+ if(LVH)removeEventListener("message",LVH);
+ LVH=e=>{if(e.source!==F.contentWindow||e.origin!==ORG||!e.data||!e.data.etc)return;const d=e.data;
+  if(d.type==="ready"){m.querySelector("#lvLd").classList.add("gone");post({type:"texts",t:tt()});post({type:"lang",lang:LANG})}
+  else if(d.type==="page"){const pg=d.page==="home"?"top":d.page;m.querySelectorAll("[data-lp]").forEach(b=>b.classList.toggle("on",b.dataset.lp===pg));if(!PICK)empty(d.n)}
+  else if(d.type==="pick")pick(d)};
+ addEventListener("message",LVH);
+ F.addEventListener("load",()=>setTimeout(()=>{const l=m.querySelector("#lvLd");l&&l.classList.add("gone")},6000));
+ m.querySelectorAll("[data-lp]").forEach(b=>b.onclick=()=>{m.querySelectorAll("[data-lp]").forEach(x=>x.classList.toggle("on",x===b));post({type:"sel",key:null});empty();post({type:"go",hash:b.dataset.lp})});
+ const seg=(id,fn)=>m.querySelectorAll(id+" button").forEach(b=>b.onclick=()=>{m.querySelectorAll(id+" button").forEach(x=>x.classList.toggle("on",x===b));fn(b)});
+ seg("#lvM",b=>{post({type:"mode",on:b.dataset.m==="1"});S.classList.toggle("browse",b.dataset.m!=="1")});
+ seg("#lvL",b=>{LANG=b.dataset.l;post({type:"lang",lang:LANG})});
+ seg("#lvD",b=>{DEV=b.dataset.d;S.classList.toggle("mob",DEV==="mob");fit()});
+ empty()}
 /* content: texts + settings */
 let TXT=null;
 V.content=async m=>{const st=site();
- m.innerHTML=head("متن‌ها و تنظیمات")+`<div class="box"><h3>تنظیمات عمومی</h3><div class="fg">
+ m.innerHTML=head("متن‌ها و تنظیمات")+`${ctabs()}<div data-pane="live">${liveHTML()}</div><div data-pane="set" hidden><div class="box"><h3>تنظیمات عمومی</h3><div class="fg">
  <label>شمارهٔ واتساپ (با کد کشور)<input id="sWa" class="ltr" value="${E(st.wa||"905555256752")}"></label>
  <label>اعلان بالای سایت (فارسی)<input id="sAf" value="${E(st.ann&&st.ann.fa||"")}" placeholder="خالی = بدون اعلان"></label>
  <label>اعلان بالای سایت (انگلیسی)<input id="sAe" class="ltr" value="${E(st.ann&&st.ann.en||"")}"></label>
@@ -460,8 +527,9 @@ V.content=async m=>{const st=site();
  <div class="fg"><label>عنوان (فارسی)<input id="nwF" maxlength="90" placeholder="مثلاً: ۳ پروژهٔ تازه در جنوب آتن اضافه شد"></label><label>توضیح کوتاه (فارسی)<input id="nwXF" maxlength="160"></label>
  <label>Title (English)<input id="nwE" class="ltr" maxlength="90"></label><label>Short text (English)<input id="nwXE" class="ltr" maxlength="160"></label>
  <label>لینک (اختیاری)<input id="nwL" class="ltr" placeholder="#greece یا https://…"></label></div><p></p><button class="btn g" id="nwS">ارسال خبر</button><div id="nwList"></div></div>
- <div class="box"><h3>همهٔ نوشته‌های سایت</h3><p style="color:var(--mut);margin-top:0">هر نوشته‌ای را تغییر دهید؛ خالی گذاشتن یعنی همان متن اصلی. نوشته‌های تغییرکرده با قاب طلایی مشخص می‌شوند.</p>
- <div class="tools"><input id="tq" placeholder="جستجو در نوشته‌ها…"><select id="ts"><option value="">همهٔ بخش‌ها</option></select><button class="btn g" id="tSave">ذخیرهٔ نوشته‌ها</button></div><p></p><div class="tx" id="tl">در حال بارگذاری…</div></div>`;
+ </div><div data-pane="list" hidden><div class="box"><h3>همهٔ نوشته‌های سایت</h3><p style="color:var(--mut);margin-top:0">هر نوشته‌ای را تغییر دهید؛ خالی گذاشتن یعنی همان متن اصلی. نوشته‌های تغییرکرده با قاب طلایی مشخص می‌شوند.</p>
+ <div class="tools"><input id="tq" placeholder="جستجو در نوشته‌ها…"><select id="ts"><option value="">همهٔ بخش‌ها</option></select><button class="btn g" id="tSave">ذخیرهٔ نوشته‌ها</button></div><p></p><div class="tx" id="tl">در حال بارگذاری…</div></div></div>`;
+ ctabsBind(m);liveInit(m);
  bindReload(m);
  const nwDraw=()=>{const l=m.querySelector("#nwList");if(!l)return;const a=(site().news||[]).slice().reverse();l.innerHTML=a.length?`<h4 class="pg">خبرهای ارسال‌شده</h4>`+a.map(n=>`<p style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin:6px 0"><span><b>${E(n.fa||n.en)}</b> <small style="color:var(--mut)">${dt(n.t)}</small></span><button class="btn s r" data-nx="${E(n.id)}">حذف</button></p>`).join(""):"";
   l.querySelectorAll("[data-nx]").forEach(b=>b.onclick=()=>ask("این خبر از زنگوله حذف شود؟",async()=>{await saveKV("site",{...site(),news:(site().news||[]).filter(n=>String(n.id)!==b.dataset.nx)});nwDraw()}))};nwDraw();
