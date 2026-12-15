@@ -1,13 +1,23 @@
 {
- "v": "20261214.230244",
- "t": "2026-12-14T23:02:44+00:00",
+ "v": "20261215.112422",
+ "t": "2026-12-15T11:24:22+00:00",
  "fa": [
-  "صفحهٔ ورود سایت (لودینگ) در حالت انگلیسی، انگلیسی شد"
+  "نقشهٔ سایت برای گوگل (sitemap) با همهٔ پروژه‌ها، فارسی و انگلیسی"
  ],
  "en": [
-  "Loading splash follows the site language"
+  "Sitemap for Google with every project in Persian and English"
  ],
  "log": [
+  {
+   "v": "20261215.112422",
+   "t": "2026-12-15T11:24:22+00:00",
+   "fa": [
+    "نقشهٔ سایت برای گوگل (sitemap) با همهٔ پروژه‌ها، فارسی و انگلیسی"
+   ],
+   "en": [
+    "Sitemap for Google with every project in Persian and English"
+   ]
+  },
   {
    "v": "20261214.230244",
    "t": "2026-12-14T23:02:44+00:00",
@@ -120,24 +130,6 @@
     "Duplicate photo check for new projects",
     "Direct add from Google Drive folders (after keys)",
     "IP block list for full-access admins"
-   ]
-  },
-  {
-   "v": "20261213.231149",
-   "t": "2026-12-13T23:11:49+00:00",
-   "fa": [
-    "قوانین کامل/کم‌اطلاعات/مشکل‌دار یکی شد (پنل و گزارش کارفرما)",
-    "۴ پروژهٔ بی‌عکس هم در پنل دیده می‌شوند",
-    "روشن/خاموش گروهی پروژه‌ها",
-    "جزئیات مشکلات قرمز و موارد درست سبز",
-    "انتخاب عکس از Google Drive یا لینک"
-   ],
-   "en": [
-    "One shared health rulebook for panel and client report",
-    "4 photo-less projects now listed in panel",
-    "Bulk on/off",
-    "Red/green health detail",
-    "Drive/link photo import"
    ]
   }
  ]
