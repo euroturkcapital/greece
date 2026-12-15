@@ -15,6 +15,7 @@ body.edm .ed-t::after{content:"✎";position:absolute;top:-10px;inset-inline-end
 .edm-bar{position:fixed;top:0;left:0;right:0;z-index:62;background:linear-gradient(90deg,#c08a2a,#f3c24f);color:#1a1300;text-align:center;font:800 14px Vazirmatn,sans-serif;padding:6px 10px}
 .edx{position:fixed;inset:0;z-index:80;background:rgba(2,8,20,.7);backdrop-filter:blur(4px);display:grid;place-items:center;padding:12px}
 .edx>div{background:linear-gradient(180deg,#10285a,#0a1b40);color:#eef3ff;border:1px solid rgba(120,160,230,.25);border-radius:20px;width:min(640px,100%);max-height:92vh;overflow:auto;padding:20px;display:grid;gap:12px;font:15px/1.6 Vazirmatn,sans-serif;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+@media(max-width:860px),(pointer:coarse){.edx{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(2,8,20,.85)}}
 .edx h3{margin:0;font-size:18px}.edx label{display:grid;gap:4px;font-size:13px;color:#9fb3d9}
 .edx input,.edx textarea{font:inherit;font-size:16px;color:#eef3ff;background:rgba(5,15,36,.6);border:1px solid rgba(120,160,230,.25);border-radius:12px;padding:10px 12px;width:100%;box-sizing:border-box}
 .edx .row{display:flex;flex-wrap:wrap;gap:8px}.edx .b{min-height:42px;padding:8px 16px;border-radius:12px;border:1px solid rgba(120,160,230,.25);background:#13305f;color:#eef3ff;font:700 14px Vazirmatn,sans-serif;cursor:pointer}

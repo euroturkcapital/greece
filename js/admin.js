@@ -466,14 +466,19 @@ function ctabsBind(m){const bar=m.querySelector(".ctabs");if(!bar)return;const i
  const show=k=>{CTAB=k;bar.querySelectorAll("[data-ct]").forEach(b=>b.classList.toggle("on",b.dataset.ct===k));m.querySelectorAll("[data-pane]").forEach(p=>{const on=p.dataset.pane===k;if(on&&p.hidden){p.hidden=false;p.classList.remove("pin");void p.offsetWidth;p.classList.add("pin")}else if(!on)p.hidden=true});moveInd()};
  const moveInd=()=>{const b=bar.querySelector("[data-ct].on");if(!b||!ind)return;ind.style.width=b.offsetWidth+"px";ind.style.height=b.offsetHeight+"px";ind.style.transform=`translate(${b.offsetLeft}px,${b.offsetTop}px)`};
  bar.querySelectorAll("[data-ct]").forEach(b=>b.onclick=()=>show(b.dataset.ct));show(CTAB);requestAnimationFrame(moveInd);setTimeout(moveInd,400);addEventListener("resize",moveInd)}
-function liveHTML(){if(!can("texts"))return "";return `<div class="lv">
+const LITE=()=>matchMedia("(max-width:860px),(pointer:coarse)").matches;
+function liteHTML(){return `<div class="lite box"><div class="lvempty"><div class="tap">${ic('<path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/>',38)}</div>
+ <h3>ویرایش مستقیم روی خود سایت</h3><p>روی گوشی، سایت داخل پنل باز نمی‌شود (آیفون حافظه‌اش کم می‌آید). به‌جایش خود سایت در حالت ویرایش باز می‌شود: روی هر نوشتهٔ قاب‌طلایی بزن، کادر ویرایش باز می‌شود، ذخیره کن. برای برگشتن به پنل، دکمهٔ طلایی «پنل ادمین» پایین سایت را بزن.</p></div>
+ <p class="litel">کدام صفحه؟</p><div class="litepg">${LPG.map(([h,l,p])=>`<button class="btn" data-lo="${h}">${ic(p,18)}${l}</button>`).join("")}</div>
+ <button class="btn g litego" data-lo="top">${ic('<path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/>',18)}باز کردن سایت در حالت ویرایش</button></div>`}
+function liveHTML(){if(!can("texts"))return "";if(LITE())return liteHTML();return `<div class="lv">
  <div class="lvbar"><div class="lvpg" role="tablist" aria-label="صفحه">${LPG.map(([h,l,p],i)=>`<button data-lp="${h}" class="${i?"":"on"}" style="--i:${i}">${ic(p,17)}${l}</button>`).join("")}</div>
  <div class="lvsw"><div class="seg" id="lvM"><button data-m="1" class="on">${ic('<path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/>',16)}ویرایش</button><button data-m="0">${ic('<path d="M9 11V5a2 2 0 0 1 4 0v6M13 10V8a2 2 0 0 1 4 0v4M17 11a2 2 0 0 1 4 0v3a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3l-3-5a2 2 0 0 1 3.4-2L9 13"/>',16)}مرور</button></div>
  <div class="seg" id="lvL"><button data-l="fa" class="on">فارسی</button><button data-l="en">English</button></div>
  <div class="seg lvzm" id="lvZ"><button data-z="-1" aria-label="کوچک‌تر">−</button><b id="lvZv">۱۰۰٪</b><button data-z="1" aria-label="بزرگ‌تر">+</button></div><div class="seg lvdv" id="lvD"><button data-d="pc" class="${innerWidth<=860?"":"on"}" title="کامپیوتر" aria-label="نمای کامپیوتر">${ic('<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',17)}</button><button data-d="mob" class="${innerWidth<=860?"on":""}" title="موبایل" aria-label="نمای موبایل">${ic('<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/>',17)}</button></div></div></div>
  <div class="lvwrap"><div class="lvstage" id="lvS"><div class="lvdev" id="lvV"><div class="lvload" id="lvLd"><i></i><span>در حال باز کردن سایت…</span></div><iframe id="lvF" title="پیش‌نمایش زندهٔ سایت" src="${HOME}?embed=edit#top"></iframe></div></div>
  <aside class="lved" id="lvE"></aside></div></div>`}
-function liveInit(m){const F=m.querySelector("#lvF");if(!F)return;const S=m.querySelector("#lvS"),VW=m.querySelector("#lvV"),ED=m.querySelector("#lvE");
+function liveInit(m){m.querySelectorAll("[data-lo]").forEach(b=>b.onclick=()=>{try{sessionStorage.setItem("etc_edit","1")}catch(e){}location.href=HOME+"#"+b.dataset.lo});const F=m.querySelector("#lvF");if(!F)return;const S=m.querySelector("#lvS"),VW=m.querySelector("#lvV"),ED=m.querySelector("#lvE");
  let DEV=innerWidth<=860?"mob":"pc",ZM=1,PICK=null,LANG="fa";const ORG=location.origin;
  const post=x=>{try{F.contentWindow.postMessage(Object.assign({etc:1},x),ORG)}catch(e){}};
  const tt=()=>JSON.parse(JSON.stringify(site().t||{t:{},F:{}}));
