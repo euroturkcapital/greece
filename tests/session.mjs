@@ -65,3 +65,45 @@ await check('logout during refresh',async()=>{
   window.fetch=previous;
   return !sessionStorage.etc_sb_adm&&!s.adminOn();
 });
+await check('remote logout for current session',async()=>{
+  await d.adminLogin("test","fixture");
+  calls.length=0;
+  await d.adminLogout();
+  return !s.adminOn()&&calls.some(([url,method])=>url.endsWith('/logout?scope=local')&&method==='POST');
+});
+await check('flush final profile and clear tokens immediately',async()=>{
+  rows=[];
+  await d.userLogin("test","fixture");
+  calls.length=0;
+  d.userSave({user:{name:'fixture'}});
+  const done=d.userLogout();
+  const cleared=!d.hasUserSess();
+  await done;
+  return cleared&&calls.some(c=>c[1]==='PATCH')&&calls.at(-1)[0].endsWith('/logout?scope=local');
+});
+await check('offline signout clears local state',async()=>{
+  await d.userLogin("test","fixture");
+  const previous=fetch;
+  window.fetch=async()=>{throw new Error('offline')};
+  try{await d.userLogout();return !d.hasUserSess()}finally{window.fetch=previous}
+});
+await check('new login survives old logout',async()=>{
+  rows=[];
+  await d.userLogin("test","fixture");
+  d.userSave({user:{name:'fixture'}});
+  let release;
+  const prev=fetch;
+  window.fetch=(url,opt)=>opt?.method==='PATCH'?new Promise(resolve=>{release=resolve}):prev(url,opt);
+  const oldLogout=d.userLogout();
+  localStorage.etc_sb_usr=JSON.stringify({uid:'b',at:'new-account'});
+  release(new Response(null,{status:204}));
+  await oldLogout;
+  window.fetch=prev;
+  return JSON.parse(localStorage.etc_sb_usr).uid==='b';
+});
+await check('admin exit clears cached role, identity, clock and tokens',async()=>{
+  rows=[{uid:'a',owner:true,perms:[]}];
+  await d.adminLogin('test','fixture');
+  await d.adminLogout();
+  return ['etc_sb_adm','etc_adm','etc_admperm','etc_admmail'].every(k=>sessionStorage.getItem(k)===null);
+});

@@ -28,7 +28,10 @@ function adminOn(touch=false){
   const a=JSON.parse(sessionStorage.getItem("etc_sb_adm")||"null");
   if(!o||o.tok!=="sb"||!a?.uid||!a.at||a.uid!==o.uid||
      !Number.isFinite(o.start)||!Number.isFinite(o.last)||o.start>o.last||
-     now<o.last||now-o.last>=IDLE||now-o.start>=MAX){adminOut();return false}
+     now<o.last||now-o.last>=IDLE||now-o.start>=MAX){
+   if(a?.at&&window.ETCDB?.adminLogout)window.ETCDB.adminLogout();else adminOut();
+   return false
+  }
   if(touch){o.last=now;sessionStorage.setItem(AK,JSON.stringify(o))}
   return true
  }catch(e){adminOut();return false}

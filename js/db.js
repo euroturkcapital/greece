@@ -37,7 +37,7 @@ async function token(kind){
 async function req(path,{method="GET",body,kind,headers={},raw}={}){const h={apikey:C.key,...headers};const tk=kind?await token(kind):null;if(kind&&(!tk||sess(kind)?.at!==tk))throw Object.assign(new Error("Session unavailable"),{status:401});
  if(tk)h.Authorization="Bearer "+tk;
  if(body!==undefined&&!raw)h["Content-Type"]="application/json";
- const r=await fetch(C.url+path,{method,headers:h,body:raw?body:body!==undefined?JSON.stringify(body):undefined});
+ const r=await fetch(C.url+path,{method,headers:h,cache:"no-store",redirect:"error",body:raw?body:body!==undefined?JSON.stringify(body):undefined});
  const txt=await r.text();let j=null;try{j=txt?JSON.parse(txt):null}catch(e){j=txt}
  if(!r.ok){const m=(j&&(j.msg||j.message||j.error_description||j.error))||("HTTP "+r.status);const e=new Error(m);e.status=r.status;throw e}return j}
 const rpc=(fn,p,kind)=>req("/rest/v1/rpc/"+fn,{method:"POST",body:{p},kind});
@@ -70,12 +70,24 @@ async function adminLogin(user,pw){
   adminLogout();
   let permissions;
   try{permissions=await readRole(j.user?.id,j.access_token)}catch(e){return {err:"db",msg:e.message}}
-  if(!permissions){const f=await fail("notadmin");return f.blocked?{err:"blocked",until:f.until}:{err:"notadmin",left:f.left}}
+  if(!permissions){void revokeSession({at:j.access_token});const f=await fail("notadmin");return f.blocked?{err:"blocked",until:f.until}:{err:"notadmin",left:f.left}}
   openAdmin(j,user,permissions);
   try{await rpc("admin_ok",{},"adm")}catch(e){}
   return {ok:true}
  }catch(e){return {err:"net",msg:String(e&&e.message||e)}}}
-function adminLogout(){setSess("adm",null);SS.del("etc_admmail");SS.del("etc_admperm");window.ETCSEC&&ETCSEC.adminOut()}
+// End only the captured session. Local state must never wait on the network.
+async function revokeSession(session){
+ if(!cloud||!session?.at)return false;
+ try{
+  const res=await fetch(C.url+"/auth/v1/logout?scope=local",{method:"POST",headers:{apikey:C.key,Authorization:"Bearer "+session.at},cache:"no-store",keepalive:true,redirect:"error"});
+  return res.ok
+ }catch(e){return false}
+}
+function adminLogout(){
+ const old=sess("adm");
+ setSess("adm",null);SS.del("etc_admmail");SS.del("etc_admperm");window.ETCSEC?.adminOut();
+ return revokeSession(old)
+}
 async function list(table,{limit=1000,order="t.desc",since}={}){
  if(!cloud){if(table==="profiles"){const a=LS.get("etc_accts",{});return Object.entries(a).map(([u,v])=>({id:u,username:u,name:v.user&&v.user.name||"",phone:v.user&&v.user.phone||"",data:{fav:v.fav||[],cmp:v.cmp||[],user:v.user||null},created_at:v.created||"",last_seen:v.at?new Date(v.at).toISOString():"",last_ip:"",dev:""}))}
   let a=LS.get(LOC[table],[]).slice().reverse();if(since)a=a.filter(r=>r.t>=since);return a.slice(0,limit)}
@@ -111,14 +123,35 @@ async function userLogin(un,pw){const r=await fetch(C.url+"/auth/v1/token?grant_
  let p=null;try{p=(await req("/rest/v1/profiles?select=*&id=eq."+j.user.id,{kind:"usr"}))[0]||null}catch(e){}
  if(!p){try{await req("/rest/v1/profiles",{method:"POST",kind:"usr",headers:{Prefer:"return=minimal"},body:{id:j.user.id,username:un,name:(j.user.user_metadata||{}).name||un}})}catch(e){}}
  userTouch(window.ETCDEV||"");return {ok:true,profile:p}}
-let saveT=null;
-function userSave(data){if(!cloud||!sess("usr"))return;const uid=sess("usr").uid;
- clearTimeout(saveT);saveT=setTimeout(async()=>{const s=sess("usr");if(!uid||s?.uid!==uid)return;
- try{await req("/rest/v1/profiles?id=eq."+s.uid,{method:"PATCH",kind:"usr",headers:{Prefer:"return=minimal"},body:{data,name:data.user&&data.user.name||null,phone:data.user&&data.user.phone||null}})}catch(e){}},800)}
+let saveT=null,pendingSave=null;
+function userSave(data){
+ const uid=sess("usr")?.uid;
+ if(!cloud||!uid)return;
+ clearTimeout(saveT);
+ pendingSave={uid,body:JSON.stringify({data,name:data.user?.name||null,phone:data.user?.phone||null})};
+ saveT=setTimeout(async()=>{
+  const pending=pendingSave;pendingSave=null;
+  if(!pending||sess("usr")?.uid!==pending.uid)return;
+  try{await req("/rest/v1/profiles?id=eq."+encodeURIComponent(pending.uid),{method:"PATCH",kind:"usr",headers:{Prefer:"return=minimal"},body:JSON.parse(pending.body)})}catch(e){}
+ },800)
+}
 async function userTouch(dev){if(cloud&&sess("usr")){try{await rpc("touch_profile",{dev},"usr")}catch(e){}}}
-async function userDelete(){const s=sess("usr");if(!cloud||!s)return;try{await req("/rest/v1/profiles?id=eq."+s.uid,{method:"PATCH",kind:"usr",headers:{Prefer:"return=minimal"},body:{data:{},name:null,phone:null}})}catch(e){}setSess("usr",null)}
-function userLogout(){clearTimeout(saveT);setSess("usr",null)}
-
+async function userLogout({erase=false}={}){
+ const old=sess("usr"),pending=pendingSave;
+ clearTimeout(saveT);pendingSave=null;setSess("usr",null);
+ if(!cloud||!old?.uid||!old.at)return false;
+ const body=erase?JSON.stringify({data:{},name:null,phone:null}):pending?.uid===old.uid?pending.body:null;
+ if(body){
+  try{
+   await fetch(C.url+"/rest/v1/profiles?id=eq."+encodeURIComponent(old.uid),{
+    method:"PATCH",headers:{apikey:C.key,Authorization:"Bearer "+old.at,"Content-Type":"application/json",Prefer:"return=minimal"},
+    body,cache:"no-store",redirect:"error",keepalive:body.length<16000,signal:AbortSignal.timeout(5000)
+   })
+  }catch(e){}
+ }
+ return revokeSession(old)
+}
+function userDelete(){return userLogout({erase:true})}
 async function ipBlocks(){return rpc("list_ip_blocks",{},"adm")}
 async function unblockIp(ip){return rpc("unblock_ip",{ip},"adm")}
 async function admins(){return req("/rest/v1/rpc/list_admins",{method:"POST",kind:"adm",body:{}})}

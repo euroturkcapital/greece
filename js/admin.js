@@ -49,6 +49,8 @@ function loginView(msg){
 function authed(){return SEC.adminOn()}
 setInterval(()=>{if(VIEW&&document.getElementById("main")&&!authed()){loginView("نشست شما به‌خاطر عدم فعالیت بسته شد. دوباره وارد شوید.")}},60000);
 
+window.addEventListener("pageshow",event=>{if(event.persisted)location.reload()});
+window.addEventListener("pagehide",event=>{if(event.persisted)loginView("")});
 function logout(){DB.adminLogout();loginView("از پنل خارج شدید.")}
 
 /* ---------- shell ---------- */
@@ -91,9 +93,9 @@ function shell(){const nNew=DATA.leads.filter(l=>l.st==="new"&&l.src!=="aiq").le
  root.querySelectorAll(".nav button").forEach(b=>b.addEventListener("pointermove",e=>{const r=b.getBoundingClientRect();b.style.setProperty("--mx",(e.clientX-r.left)+"px");b.style.setProperty("--my",(e.clientY-r.top)+"px")}))}
 function head(t,extra=""){return `<div class="top"><h2>${t}</h2><div class="tools">${extra}<button class="btn s" data-reload>${svgI("ref",16)}بروزرسانی</button></div></div>
  <div class="mode ${DB.cloud?"c":"l"}">${DB.cloud?"✓ متصل به دیتابیس آنلاین؛ داده‌ها مربوط به همهٔ بازدیدکننده‌ها و همهٔ دستگاه‌هاست.":"حالت پیش‌نمایش (لینک Claude): داده‌ها فقط مربوط به همین دستگاه است و IP ثبت نمی‌شود. نسخهٔ کامل روی euroturkcapital.github.io/greece است."}</div>`}
-async function load(){const TP={visits:"stats",leads:"leads",comments:"rev",profiles:"users"};const tasks=["visits","leads","comments","profiles"].filter(k=>can(TP[k])||(k==="comments"&&can("rev_ok"))).map(async k=>{try{DATA[k]=await DB.list(k,{limit:k==="visits"?5000:2000,order:k==="profiles"?"created_at.desc":"t.desc"})||[]}catch(e){DATA[k]=[];console.warn(k,e)}});
+async function load(){const target=DATA;const TP={visits:"stats",leads:"leads",comments:"rev",profiles:"users"};const tasks=["visits","leads","comments","profiles"].filter(k=>can(TP[k])||(k==="comments"&&can("rev_ok"))).map(async k=>{try{target[k]=await DB.list(k,{limit:k==="visits"?5000:2000,order:k==="profiles"?"created_at.desc":"t.desc"})||[]}catch(e){target[k]=[];console.warn(k,e)}});
  try{KV=await DB.kvRefresh()}catch(e){}await Promise.all(tasks)}
-function render(){if(!okV(VIEW))VIEW=(NAVX()[0]||["security"])[0];shell();const m=document.getElementById("main");Promise.resolve((V[VIEW]||V.dash)(m)).then(()=>gate(m));gate(m);m.querySelectorAll("[data-reload]").forEach(b=>b.onclick=async()=>{b.disabled=true;await load();render()})}
+function render(){if(!authed())return loginView("");if(!okV(VIEW))VIEW=(NAVX()[0]||["security"])[0];shell();const m=document.getElementById("main");Promise.resolve((V[VIEW]||V.dash)(m)).then(()=>gate(m));gate(m);m.querySelectorAll("[data-reload]").forEach(b=>b.onclick=async()=>{b.disabled=true;await load();render()})}
 async function start(){root.innerHTML=`<div class="login"><div class="lbox"><img src="img/logo.jpg" alt=""><h1>در حال بارگذاری داده‌ها…</h1></div></div>`;
  if(DB.cloud&&!(await DB.myPerms()))return loginView("مجوز مدیریت تأیید نشد. دوباره وارد شوید.");
  await load();if(!authed())return loginView("");const h=(location.hash||"").slice(1);if(NAVX().some(n=>n[0]===h))VIEW=h;render()}

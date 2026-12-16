@@ -1,9 +1,40 @@
-/* EuroTurk Capital service worker: offline shell + fast images. Only same-origin GET requests under /greece/. */
-const V="etc-v12",SHELL=["./","index.html","img/logo.jpg","img/icon64.png","img/app192.png"];
-self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).catch(()=>{}));self.skipWaiting()});
-self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
-self.addEventListener("fetch",e=>{const r=e.request,u=new URL(r.url);
- if(r.method!=="GET"||u.origin!==location.origin||!u.pathname.startsWith(new URL(self.registration.scope).pathname))return;
- if(/\.(jpe?g|png|webp|gif|svg|pdf)$/i.test(u.pathname)){
-  e.respondWith(caches.open(V).then(async c=>{const hit=await c.match(r);if(hit)return hit;const res=await fetch(r);if(res.ok)c.put(r,res.clone());return res}));return}
- e.respondWith(fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(V).then(c=>c.put(r,cp))}return res}).catch(()=>caches.match(r).then(m=>m||caches.match("index.html"))))});
+/* Only public files within this app's scope belong in the offline cache. */
+const V="etc-v13",SHELL=["./","index.html","img/logo.jpg","img/icon64.png","img/app192.png"];
+self.addEventListener("install",e=>{
+ e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).catch(()=>{}));
+ self.skipWaiting()
+});
+self.addEventListener("activate",e=>e.waitUntil((async()=>{
+ const names=await caches.keys();
+ await Promise.all(names.filter(k=>/^etc-v\d+$/.test(k)&&Number(k.slice(5))<13).map(k=>caches.delete(k)));
+ await self.clients.claim()
+})()));
+self.addEventListener("fetch",e=>{
+ const r=e.request,u=new URL(r.url),scope=new URL(self.registration.scope);
+ if(r.method!=="GET"||u.origin!==scope.origin||!u.pathname.startsWith(scope.pathname)||
+    r.headers.has("authorization")||r.headers.has("range")||r.cache==="no-store")return;
+ const path=u.pathname.slice(scope.pathname.length);
+ const shell=path===""||path==="index.html";
+ const asset=/^(?:js|data|img)\/[\w./-]+\.(?:js|json|png|jpe?g|svg|webp|gif)$/i.test(path);
+ if(!shell&&!asset)return;
+ if(u.search&&(!asset||!/^\?v=[\w.-]{1,48}$/.test(u.search)))return;
+ if(/^js\/(?:admin|edit)\.js$/i.test(path))return;
+ e.respondWith((async()=>{
+  const c=await caches.open(V).catch(()=>null);
+  if(c&&path.startsWith("img/")){
+   const hit=await c.match(r).catch(()=>null);
+   if(hit)return hit
+  }
+  let res;
+  try{res=await fetch(r)}catch(err){
+   const hit=c&&await c.match(r);
+   if(hit)return hit;
+   if(shell&&c)return (await c.match("index.html"))||Response.error();
+   throw err
+  }
+  if(c&&res.ok&&!res.redirected&&!/private|no-store/i.test(res.headers.get("cache-control")||"")){
+   await c.put(r,res.clone()).catch(()=>{})
+  }
+  return res
+ })())
+});

@@ -3,6 +3,8 @@
 <head>
 <meta name="etc-build" content="20261215.192403">
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EuroTurk Capital | اقامت و املاک یونان</title>
 <meta name="description" content="EuroTurk Capital: مشاور اقامت، گلدن ویزا و خرید ملک در یونان. پروژه‌های بررسی‌شده با قیمت و واحدهای موجود.">
@@ -1089,8 +1091,8 @@ p.sub{font-size:17px;line-height:1.9}
 <div class="ctray" id="ctray" hidden></div>
 <script src="data/projects.js?v=1797170000"></script>
 <script src="js/cfg.js?v=1797150000"></script>
-<script src="js/db.js?v=session2"></script>
-<script src="js/sec.js?v=session2"></script>
+<script src="js/db.js?v=session3"></script>
+<script src="js/sec.js?v=session3"></script>
 <script src="js/en.js?v=1797160000"></script>
 <script src="js/ai-kb.js?v=1797170000"></script>
 <script src="js/ai.js?v=1797180000"></script>
@@ -1773,10 +1775,17 @@ const ACC={all(){try{return JSON.parse(localStorage.getItem("etc_accts")||"{}")}
 async function phash(pw,salt,it){if(window.ETCSEC&&crypto&&crypto.subtle)return ETCSEC.pbk(pw,salt,it||120000);const enc=new TextEncoder();
  if(crypto&&crypto.subtle){const k=await crypto.subtle.importKey("raw",enc.encode(pw),"PBKDF2",false,["deriveBits"]);const b=await crypto.subtle.deriveBits({name:"PBKDF2",salt:enc.encode(salt),iterations:120000,hash:"SHA-256"},k,256);return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
  let h=0;for(const c of salt+pw)h=(h*31+c.charCodeAt(0))|0;return "x"+h}
+window.addEventListener("storage",event=>{
+ if(event.key==="etc_sess"&&event.newValue!==event.oldValue)location.reload()
+});
 function syncAcct(){const u=ACC.sess();if(!u)return;const a=ACC.all();if(!a[u])return;a[u]={...a[u],user:USER,fav:FAV,cmp:sel,ss:SSL,at:Date.now()};ACC.put(a);window.ETCDB&&ETCDB.userSave({user:USER,fav:FAV,cmp:sel,ss:SSL,ua:window.ETCUA||null})}
 function loadAcct(u){const a=ACC.all()[u];if(!a)return false;USER=a.user||null;SSL=Array.isArray(a.ss)?a.ss.slice(0,10):[];FAV=(a.fav||[]).filter(id=>P.some(p=>p.id===id));sel=(a.cmp||[]).filter(id=>P.some(p=>p.id===id)).slice(0,MAXC);
  try{localStorage.setItem("etc_user",JSON.stringify(USER));localStorage.setItem("etc_fav",JSON.stringify(FAV));localStorage.setItem("etc_cmp",JSON.stringify(sel))}catch(e){}return true}
-function logout(){syncAcct();window.ETCDB&&setTimeout(()=>ETCDB.userLogout(),900);ACC.setSess("");USER=null;FAV=[];sel=[];SSL=[];SSNEW=new Set();try{["etc_user","etc_fav","etc_cmp"].forEach(k=>localStorage.removeItem(k))}catch(e){}CAT="all";AT="sug";AMODE="in";apply();toast(F("از حساب خارج شدید. اطلاعاتتان محفوظ است.","Signed out. Your data is kept."))}
+function logout(){syncAcct();if(window.ETCDB){
+  const u=ACC.sess(),accounts=ACC.all();
+  if(accounts[u]?.cloud){delete accounts[u];ACC.put(accounts)}
+  ETCDB.userLogout()
+ }ACC.setSess("");USER=null;FAV=[];sel=[];SSL=[];SSNEW=new Set();try{["etc_user","etc_fav","etc_cmp"].forEach(k=>localStorage.removeItem(k))}catch(e){}CAT="all";AT="sug";AMODE="in";apply();toast(F("از حساب خارج شدید. اطلاعاتتان محفوظ است.","Signed out. Your data is kept."))}
 (()=>{const u=ACC.sess();if(u&&!loadAcct(u))ACC.setSess("");if(!u){USER=null;try{localStorage.removeItem("etc_user")}catch(e){}}})();
 let AMODE="in";window.ETC={st:()=>({fav:FAV.length,user:USER&&USER.name,sess:ACC.sess()})};
 const UNRE=/^[a-zA-Z0-9_.]{3,20}$/;
