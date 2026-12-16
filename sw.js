@@ -1,12 +1,12 @@
 /* Only public files within this app's scope belong in the offline cache. */
-const V="etc-v14",SHELL=["./","index.html","img/logo.jpg","img/icon64.png","img/app192.png"];
+const V="etc-v15",SHELL=["./","index.html","img/logo.jpg","img/icon64.png","img/app192.png"];
 self.addEventListener("install",e=>{
  e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).catch(()=>{}));
  self.skipWaiting()
 });
 self.addEventListener("activate",e=>e.waitUntil((async()=>{
  const names=await caches.keys();
- await Promise.all(names.filter(k=>/^etc-v\d+$/.test(k)&&Number(k.slice(5))<14).map(k=>caches.delete(k)));
+ await Promise.all(names.filter(k=>/^etc-v\d+$/.test(k)&&Number(k.slice(5))<15).map(k=>caches.delete(k)));
  await self.clients.claim()
 })()));
 self.addEventListener("fetch",e=>{
