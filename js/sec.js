@@ -17,7 +17,24 @@ function strong(pw){return pw.length>=8&&/[a-zA-Z]/.test(pw)&&/\d/.test(pw)}
 /* admin */
 const AK="etc_adm",IDLE=30*60000,MAX=8*3600000;
 function isAdminName(un){return /@/.test(un)}
-function adminOn(){try{const o=JSON.parse(sessionStorage.getItem(AK)||"null");if(!o)return false;const now=Date.now();if(now-o.last>IDLE||now-o.start>MAX){sessionStorage.removeItem(AK);return false}o.last=now;sessionStorage.setItem(AK,JSON.stringify(o));return true}catch(e){return false}}
-function adminOut(){try{sessionStorage.removeItem(AK)}catch(e){}}
+function adminOut(){
+ for(const key of [AK,"etc_sb_adm","etc_admmail","etc_admperm"]){
+  try{sessionStorage.removeItem(key)}catch(e){}
+ }
+}
+function adminOn(touch=false){
+ try{
+  const o=JSON.parse(sessionStorage.getItem(AK)||"null"),now=Date.now();
+  const a=JSON.parse(sessionStorage.getItem("etc_sb_adm")||"null");
+  if(!o||o.tok!=="sb"||!a?.uid||!a.at||a.uid!==o.uid||
+     !Number.isFinite(o.start)||!Number.isFinite(o.last)||o.start>o.last||
+     now<o.last||now-o.last>=IDLE||now-o.start>=MAX){adminOut();return false}
+  if(touch){o.last=now;sessionStorage.setItem(AK,JSON.stringify(o))}
+  return true
+ }catch(e){adminOut();return false}
+}
+for(const event of ["pointerdown","keydown","wheel"]){
+ window.addEventListener?.(event,e=>{if(e.isTrusted&&sessionStorage.getItem(AK))adminOn(true)},{passive:true,capture:true})
+}
 window.ETCSEC={pbk,sha,ctEq,salt,locked,fail,ok,strong,isAdminName,adminOn,adminOut};
 })();

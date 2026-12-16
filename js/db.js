@@ -12,10 +12,30 @@ const SK={adm:"etc_sb_adm",usr:"etc_sb_usr"};
 function store(kind){return kind==="adm"?SS:LS}
 function sess(kind){return store(kind).get(SK[kind],null)}
 function setSess(kind,s){s?store(kind).set(SK[kind],{at:s.access_token,rt:s.refresh_token,exp:Date.now()+(s.expires_in||3600)*1000-60000,uid:s.user&&s.user.id}):store(kind).del(SK[kind])}
-async function token(kind){const s=sess(kind);if(!s)return null;if(Date.now()<s.exp)return s.at;
- try{const r=await fetch(C.url+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:{apikey:C.key,"Content-Type":"application/json"},body:JSON.stringify({refresh_token:s.rt})});
-  if(!r.ok){setSess(kind,null);return null}const j=await r.json();setSess(kind,j);return j.access_token}catch(e){return null}}
-async function req(path,{method="GET",body,kind,headers={},raw}={}){const h={apikey:C.key,...headers};const tk=kind?await token(kind):null;if(tk)h.Authorization="Bearer "+tk;
+const refreshing=new Map();
+async function token(kind){
+ const s=sess(kind);
+ if(!s?.uid||!s.at||(kind==="adm"&&!window.ETCSEC?.adminOn()))return null;
+ if(Date.now()<s.exp)return s.at;
+ if(!s.rt)return null;
+ if(refreshing.has(s.rt))return refreshing.get(s.rt);
+ const pending=(async()=>{
+  try{
+   const r=await fetch(C.url+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:{apikey:C.key,"Content-Type":"application/json"},body:JSON.stringify({refresh_token:s.rt})});
+   const j=await r.json();
+   if(sess(kind)?.rt!==s.rt)return null;
+   if(!r.ok||j.user?.id!==s.uid||!j.access_token){
+    if(kind==="adm")adminLogout();else setSess(kind,null);
+    return null
+   }
+   setSess(kind,j);return j.access_token
+  }catch(e){return null}
+ })();
+ refreshing.set(s.rt,pending);
+ try{return await pending}finally{refreshing.delete(s.rt)}
+}
+async function req(path,{method="GET",body,kind,headers={},raw}={}){const h={apikey:C.key,...headers};const tk=kind?await token(kind):null;if(kind&&(!tk||sess(kind)?.at!==tk))throw Object.assign(new Error("Session unavailable"),{status:401});
+ if(tk)h.Authorization="Bearer "+tk;
  if(body!==undefined&&!raw)h["Content-Type"]="application/json";
  const r=await fetch(C.url+path,{method,headers:h,body:raw?body:body!==undefined?JSON.stringify(body):undefined});
  const txt=await r.text();let j=null;try{j=txt?JSON.parse(txt):null}catch(e){j=txt}
@@ -47,10 +67,14 @@ async function adminLogin(user,pw){
  try{const g=await rpc("admin_gate",{});if(g&&g.blocked)return {err:"blocked",until:g.until}}catch(e){}
  try{const r=await fetch(C.url+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:C.key,"Content-Type":"application/json"},body:JSON.stringify({email:mail(user),password:pw})});
   const j=await r.json();if(!r.ok){if(r.status===429)return {err:"rate"};const f=await fail("bad");return f.blocked?{err:"blocked",until:f.until}:{err:"bad",left:f.left}}
-  setSess("adm",j);let a;try{a=await req("/rest/v1/admins?select=uid",{kind:"adm"})}catch(e){setSess("adm",null);return {err:"db",msg:e.message}}
-  if(!a||!a.length){try{await req("/auth/v1/logout",{method:"POST",kind:"adm"})}catch(e){}setSess("adm",null);const f=await fail("notadmin");return f.blocked?{err:"blocked",until:f.until}:{err:"notadmin",left:f.left}}
+  adminLogout();
+  let permissions;
+  try{permissions=await readRole(j.user?.id,j.access_token)}catch(e){return {err:"db",msg:e.message}}
+  if(!permissions){const f=await fail("notadmin");return f.blocked?{err:"blocked",until:f.until}:{err:"notadmin",left:f.left}}
+  openAdmin(j,user,permissions);
   try{await rpc("admin_ok",{},"adm")}catch(e){}
-  const now=Date.now();SS.set("etc_adm",{tok:"sb",start:now,last:now});SS.set("etc_admmail",mail(user));await myPerms();return {ok:true}}catch(e){return {err:"net",msg:String(e&&e.message||e)}}}
+  return {ok:true}
+ }catch(e){return {err:"net",msg:String(e&&e.message||e)}}}
 function adminLogout(){setSess("adm",null);SS.del("etc_admmail");SS.del("etc_admperm");window.ETCSEC&&ETCSEC.adminOut()}
 async function list(table,{limit=1000,order="t.desc",since}={}){
  if(!cloud){if(table==="profiles"){const a=LS.get("etc_accts",{});return Object.entries(a).map(([u,v])=>({id:u,username:u,name:v.user&&v.user.name||"",phone:v.user&&v.user.phone||"",data:{fav:v.fav||[],cmp:v.cmp||[],user:v.user||null},created_at:v.created||"",last_seen:v.at?new Date(v.at).toISOString():"",last_ip:"",dev:""}))}
@@ -78,29 +102,56 @@ async function userSignup(un,pw,name){const r=await fetch(C.url+"/auth/v1/signup
  try{await req("/rest/v1/profiles",{method:"POST",kind:"usr",headers:{Prefer:"return=minimal"},body:{id:j.user.id,username:un,name}})}catch(e){}userTouch(window.ETCDEV||"");return {ok:true}}
 async function userLogin(un,pw){const r=await fetch(C.url+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:C.key,"Content-Type":"application/json"},body:JSON.stringify({email:mail(un),password:pw})});
  const j=await r.json();if(!r.ok)return {err:r.status===429?"rate":"bad"};
- try{const ad=await fetch(C.url+"/rest/v1/admins?select=uid",{headers:{apikey:C.key,Authorization:"Bearer "+j.access_token}}).then(x=>x.ok?x.json():[]);
-  if(ad&&ad.length){setSess("adm",j);const now=Date.now();SS.set("etc_adm",{tok:"sb",start:now,last:now});SS.set("etc_admmail",mail(un));await myPerms();return {ok:true,admin:true}}}catch(e){}
+ adminLogout();
+ try{
+  const permissions=await readRole(j.user?.id,j.access_token);
+  if(permissions){openAdmin(j,un,permissions);return {ok:true,admin:true}}
+ }catch(e){if(e.status!==403)return {err:"net"}}
  setSess("usr",j);
  let p=null;try{p=(await req("/rest/v1/profiles?select=*&id=eq."+j.user.id,{kind:"usr"}))[0]||null}catch(e){}
  if(!p){try{await req("/rest/v1/profiles",{method:"POST",kind:"usr",headers:{Prefer:"return=minimal"},body:{id:j.user.id,username:un,name:(j.user.user_metadata||{}).name||un}})}catch(e){}}
  userTouch(window.ETCDEV||"");return {ok:true,profile:p}}
 let saveT=null;
-function userSave(data){if(!cloud||!sess("usr"))return;clearTimeout(saveT);saveT=setTimeout(async()=>{const s=sess("usr");if(!s)return;
+function userSave(data){if(!cloud||!sess("usr"))return;const uid=sess("usr").uid;
+ clearTimeout(saveT);saveT=setTimeout(async()=>{const s=sess("usr");if(!uid||s?.uid!==uid)return;
  try{await req("/rest/v1/profiles?id=eq."+s.uid,{method:"PATCH",kind:"usr",headers:{Prefer:"return=minimal"},body:{data,name:data.user&&data.user.name||null,phone:data.user&&data.user.phone||null}})}catch(e){}},800)}
 async function userTouch(dev){if(cloud&&sess("usr")){try{await rpc("touch_profile",{dev},"usr")}catch(e){}}}
 async function userDelete(){const s=sess("usr");if(!cloud||!s)return;try{await req("/rest/v1/profiles?id=eq."+s.uid,{method:"PATCH",kind:"usr",headers:{Prefer:"return=minimal"},body:{data:{},name:null,phone:null}})}catch(e){}setSess("usr",null)}
-function userLogout(){setSess("usr",null)}
+function userLogout(){clearTimeout(saveT);setSess("usr",null)}
 
 async function ipBlocks(){return rpc("list_ip_blocks",{},"adm")}
 async function unblockIp(ip){return rpc("unblock_ip",{ip},"adm")}
 async function admins(){return req("/rest/v1/rpc/list_admins",{method:"POST",kind:"adm",body:{}})}
 async function addAdmin(email,perms){return req("/rest/v1/rpc/add_admin",{method:"POST",kind:"adm",body:{p_email:email.trim().toLowerCase(),...(perms?{p_perms:perms}:{})}})}
 async function setAdminPerms(uid,perms){return req("/rest/v1/rpc/set_admin_perms",{method:"POST",kind:"adm",body:{p_uid:uid,p_perms:perms}})}
-/* permissions of the signed-in admin: {owner,perms}. Before the permissions SQL is run, the column is missing => full access (old behaviour). */
-async function myPerms(){if(!cloud||!sess("adm"))return null;let o;
- try{const a=await req("/rest/v1/admins?select=owner,perms",{kind:"adm"});o=a&&a[0]?{owner:!!a[0].owner,perms:a[0].perms||[]}:{owner:false,perms:[]}}
- catch(e){if(e.status===400||/column/i.test(e.message||""))o={owner:true,perms:[],legacy:true};else return SS.get("etc_admperm",null)}
- SS.set("etc_admperm",o);return o}
+// UI state only. Supabase RLS must enforce access independently.
+async function readRole(uid,at){
+ if(!uid||!at)return null;
+ const rows=await req("/rest/v1/admins?select=uid,owner,perms&uid=eq."+encodeURIComponent(uid),{headers:{Authorization:"Bearer "+at}});
+ if(!Array.isArray(rows)||rows.length!==1||rows[0]?.uid!==uid)return null;
+ const {owner,perms}=rows[0];
+ if(typeof owner!=="boolean"||(perms!=null&&!Array.isArray(perms)))return null;
+ return {uid,owner,perms:(perms||[]).filter(p=>typeof p==="string")}
+}
+function openAdmin(j,user,permissions){
+ const now=Date.now();
+ setSess("adm",j);
+ SS.set("etc_adm",{tok:"sb",uid:j.user.id,start:now,last:now});
+ SS.set("etc_admmail",mail(user));SS.set("etc_admperm",permissions)
+}
+async function myPerms(){
+ const session=sess("adm");
+ if(!cloud||!session)return null;
+ try{
+  const at=await token("adm");
+  const role=await readRole(session.uid,at);
+  if(at&&sess("adm")?.at===at&&role&&window.ETCSEC?.adminOn()){
+   SS.set("etc_admperm",role);return role
+  }
+ }catch(e){}
+ if(sess("adm")?.uid===session.uid)adminLogout();
+ return null
+}
 async function myTickets(){if(!cloud||!sess("usr"))return null;try{const r=await rpc("my_tickets",{},"usr");return Array.isArray(r)?r:null}catch(e){return null}}
 /* admin bell: what is new (only the parts this admin may see) */
 async function adminFeed(){if(!cloud||!sess("adm"))return null;const o={},wk=new Date(Date.now()-7*864e5).toISOString(),g=async(k,q)=>{try{o[k]=await req(q,{kind:"adm"})||[]}catch(e){o[k]=[]}};
@@ -108,8 +159,12 @@ async function adminFeed(){if(!cloud||!sess("adm"))return null;const o={},wk=new
   can("rev")&&g("rv","/rest/v1/comments?select=id,t,name,text&approved=eq.false&order=t.desc&limit=50"),
   can("users")&&g("us","/rest/v1/profiles?select=id,username,created_at&created_at=gte."+encodeURIComponent(wk)+"&order=created_at.desc&limit=50")].filter(Boolean));
  const ld=o.ld||[];return {tk:ld.filter(l=>l.src==="ticket"),cb:ld.filter(l=>l.src==="call"),rq:ld.filter(l=>l.src!=="ticket"&&l.src!=="call"),rv:o.rv||[],us:o.us||[]}}
-function can(p){if(!cloud)return true;const o=SS.get("etc_admperm",null);if(!o)return true;return !!(o.owner||(o.perms||[]).includes(p))}
-function isOwner(){if(!cloud)return true;const o=SS.get("etc_admperm",null);return !o||!!o.owner}
+function currentRole(){
+ const o=SS.get("etc_admperm",null);
+ return o&&o.uid===sess("adm")?.uid&&window.ETCSEC?.adminOn()?o:null
+}
+function can(p){if(!cloud)return true;const o=currentRole();return !!o&&(o.owner===true||Array.isArray(o.perms)&&o.perms.includes(p))}
+function isOwner(){return !cloud||currentRole()?.owner===true}
 async function removeAdmin(uid){return req("/rest/v1/rpc/remove_admin",{method:"POST",kind:"adm",body:{p_uid:uid}})}
 async function adminPassword(pw){if(!cloud)return {err:"local"};try{await req("/auth/v1/user",{method:"PUT",kind:"adm",body:{password:pw}});return {ok:true}}catch(e){return {err:e.message}}}
 window.ETCDB={ipBlocks,unblockIp,myTickets,adminFeed,myPerms,can,isOwner,setAdminPerms,adminEmail:()=>SS.get("etc_admmail",""),cloud,adminPassword,admins,addAdmin,removeAdmin,inClaude,kvCache,kvRefresh,kvSet,logVisit,addLead,addComment,approvedComments,myComments,deleteMyComment,adminLogin,adminLogout,list,update,remove,clear,upload,delMedia,
