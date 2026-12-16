@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta name="etc-build" content="20261215.192403">
+<meta name="etc-build" content="20261217.0136">
 <meta charset="utf-8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self'">
@@ -946,7 +946,9 @@ p.sub{font-size:17px;line-height:1.9}
 #cbPick{display:grid;grid-template-columns:1fr 1fr;gap:8px}#cbPick[hidden]{display:none}.cbs{color:var(--mut)}.cbp .btn{min-height:52px;font-size:17px}
 .bcall{background:var(--card);color:var(--ink);border:1px solid var(--line)}
 </style>
-</head>
+
+<link rel="stylesheet" href="discovery.css?v=20261217">
+<script>try{document.documentElement.dataset.theme=["light","dark"].includes(localStorage.getItem("gr_theme"))?localStorage.getItem("gr_theme"):(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch{document.documentElement.dataset.theme="light"}</script></head>
 <body>
 <div class="pre" id="pre" aria-hidden="true"><div class="prei"><div class="pring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" class="pr1"/><circle cx="60" cy="60" r="54" class="pr2"/></svg><div class="pmono"><img src="img/logo.jpg" alt=""></div><span class="porb o1"></span><span class="porb o2"></span></div>
 <div class="pword ltr"><b class="le">Euro</b><i>Turk</i><u>Capital</u></div><div class="pbar2"><i></i></div><small id="plSub">اقامت و املاک یونان</small></div></div>
@@ -960,7 +962,7 @@ p.sub{font-size:17px;line-height:1.9}
  <span class="soc"><a href="https://www.instagram.com/euroturkcapital/" target="_blank" rel="noopener" aria-label="Instagram" class="sig"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a><a href="https://wa.me/905555256752" target="_blank" rel="noopener" aria-label="WhatsApp" class="swa"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg></a></span>
  <button class="ntb" id="ntB" type="button" aria-label="notifications" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i id="ntN" hidden></i></button>
  <button class="acct" id="acctBtn" aria-label="account"><span id="acctIc">👤</span><span id="acctLbl"></span></button>
- <button class="lang" id="lang" aria-label="Language">EN</button>
+ <button type="button" id="etcMode"></button><button class="lang" id="lang" aria-label="Language">EN</button>
 </div></header>
 <nav class="mnav" aria-label="mobile">
  <a href="#top"><b>⌂</b><span data-t="nHm">خانه</span></a><a href="#greece"><b>▤</b><span data-t="nGr">پروژه‌ها</span></a><a href="#tools"><b>∑</b><span data-t="nTl">ماشین‌حساب</span></a><a href="#compare"><b>⇄</b><span data-t="nCmp">مقایسه</span></a><a href="#assistant"><b>AI</b><span data-t="nAi2">دستیار</span></a>
@@ -972,7 +974,7 @@ p.sub{font-size:17px;line-height:1.9}
   <span class="kick" data-t="kick">مشاوره فارسی · آتن</span>
   <h1><span data-t="h1a">خانه‌ای در آتن،</span><br><span class="g" data-t="h1b">اقامت اروپا</span> <span data-t="h1c">برای</span> <span class="t" data-t="h1d">کل خانواده</span></h1>
   <p data-t="hp">بیش از ۱۰۰ پروژهٔ آتن و یونان را با فیلتر منطقه، بودجه و مسیر گلدن ویزا ببینید، تا ۴ پروژه را مقایسه کنید، هزینه و سود را حساب کنید و از دستیار هوشمند ما بپرسید کدام برای شما مناسب‌تر است.</p>
-  <div class="cta"><a class="btn b1" href="#compare" data-t="hc1">مقایسه پروژه‌ها</a><a class="btn b2" href="#greece" data-t="hc3">دیدن همهٔ پروژه‌ها</a></div>
+  <div class="cta"><button id="reelHome" class="btn"></button><a class="btn b1" href="#compare" data-t="hc1">مقایسه پروژه‌ها</a><a class="btn b2" href="#greece" data-t="hc3">دیدن همهٔ پروژه‌ها</a></div>
   <div class="hbar">
    <div class="stats">
     <div><b id="stGr">۸</b><small data-t="s1">پروژه در آتن و یونان</small></div>
@@ -998,7 +1000,7 @@ p.sub{font-size:17px;line-height:1.9}
  </div>
  <div class="fbar" id="fbar"></div>
  <div class="cats" id="cats"></div>
- <div class="fcount" id="fCount" aria-live="polite"></div>
+ <button id="reelList"></button><div class="fcount" id="fCount" aria-live="polite"></div>
  <div class="grid" id="grList"></div>
  <div class="gmore" id="grMore"></div>
 </div></section>
@@ -1089,6 +1091,10 @@ p.sub{font-size:17px;line-height:1.9}
 
 <div class="pm" id="pm" hidden><div class="pmbg" data-pmclose></div><div class="pmp" role="dialog" aria-modal="true" aria-labelledby="pmT"><button class="pmx" data-pmclose aria-label="close">✕</button><div id="pmC" style="display:contents"></div></div></div>
 <div class="ctray" id="ctray" hidden></div>
+<dialog id="tour" aria-label="ریلز پروژه‌ها"><div class="stream"></div>
+<div class="topline"><div class="segments"></div><div class="toprow"><button id="tourClose" aria-label="بستن">✕</button><span class="pos"></span><button id="tourPause"></button></div></div>
+<div class="rail"><button id="tourPrev" aria-label="پروژه قبلی"><svg width="23" height="23" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+<button id="tourNext" aria-label="پروژه بعدی"><svg width="23" height="23" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div></dialog>
 <script src="data/projects.js?v=1797170000"></script>
 <script src="js/cfg.js?v=1797150000"></script>
 <script src="js/db.js?v=session3"></script>
@@ -1329,7 +1335,7 @@ const MO=()=>window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").m
 let LXY=[innerWidth/2,innerHeight/2];document.addEventListener("pointerdown",e=>{LXY=[e.clientX,e.clientY]},true);
 function burst(){if(MO())return;const[x,y]=LXY;["","b2"].forEach(c=>{const b=document.createElement("i");b.className="burst "+c;b.style.setProperty("--bx",x+"px");b.style.setProperty("--by",y+"px");document.body.appendChild(b);setTimeout(()=>b.remove(),950)})}
 function shut(el,ms,cb){if(!el||el.hidden||el.classList.contains("out"))return;if(MO()){el.hidden=true;cb&&cb();return}el.classList.add("out");setTimeout(()=>{el.hidden=true;el.classList.remove("out");cb&&cb()},ms||420)}
-function openP(id){PM=P.find(p=>p.id===id);if(!PM)return;CURP=PM.code;pUrl(PM.code);PMI=0;PMF=PM.nAv?"av":"all";const m=document.getElementById("pm");m.classList.remove("out");m.hidden=false;burst();document.body.style.overflow="hidden";pmRender();{const pp=m.querySelector(".pmp"),r=pp.getBoundingClientRect();pp.style.setProperty("--ox",Math.round(LXY[0]-r.left)+"px");pp.style.setProperty("--oy",Math.round(LXY[1]-r.top)+"px")}m.querySelector(".pmx").focus({preventScroll:true})}
+function openP(id){PM=P.find(p=>p.id===id);if(!PM)return;CURP=PM.code;pUrl(PM.code);PMI=0;PMF=PM.nAv?"av":"all";const m=document.getElementById("pm");m.classList.remove("out");m.hidden=false;burst();document.body.style.overflow="hidden";pmRender();{const pp=m.querySelector(".pmp"),r=pp.getBoundingClientRect();pp.scrollTop=0;pp.style.setProperty("--ox",Math.round(LXY[0]-r.left)+"px");pp.style.setProperty("--oy",Math.round(LXY[1]-r.top)+"px")}m.querySelector(".pmx").focus({preventScroll:true})}
 function pUrl(c){try{const u=new URL(location.href);if(c)u.searchParams.set("p",c);else u.searchParams.delete("p");history.replaceState(history.state,"",u.pathname+u.search+u.hash)}catch(e){}}
 
 /* share a project: its own link (p/GR-xxx/) shows a photo preview in WhatsApp/Telegram */
@@ -1351,6 +1357,7 @@ function pmRender(){const p=PM;if(!p)return;const fv=FAV.includes(p.id),on=sel.i
  <div class="pr ltr" style="text-align:start">${price(p)}</div>
  <div class="tags">${resTag(p)}${stTag(p)}<span class="tag">${esc(tx(p.del))}</span>${p.nAv?`<span class="tag avt">${nf(p.nAv)} ${F("واحد موجود از","available of")} ${nf(p.nU)}</span>`:""}</div>
  <div class="pmacts"><button class="heart2 ${fv?"on":""}" data-fav="${p.id}">${fv?"♥":"♡"} ${F("لایک","Like")}</button><button class="cmp2 ${on?"on":""}" data-cmp="${p.id}">${SCALE} ${on?F("در مقایسه","In comparison"):F("مقایسه","Compare")}</button><a class="btn bwa" target="_blank" rel="noopener" href="${waP(p)}">${F("درخواست اطلاعات کامل","Request full details")}</a><button class="btn askai" data-askai>✦ ${F("از دستیار بپرس","Ask the AI")}</button><button class="shr2" data-call="${p.code}">📞 ${F("درخواست تماس","Request a call")}</button><button class="shr2" data-share="${p.code}">🔗 ${F("اشتراک‌گذاری","Share")}</button></div>
+ ${similarPanel(p)}
  ${p.facts.length?`<div class="pmf">${p.facts.filter(f=>TL(f[0])&&TL(f[1])).map(f=>`<div><small>${esc(TL(f[0]))}</small><b>${esc(TL(f[1]))}</b></div>`).join("")}</div>`:""}
  ${p.units.length?`<h4>${F("واحدها","Units")}</h4><div class="ufil">${[["all",F("همه","All"),p.nU],["av",UST.av[L==="fa"?0:1],p.nAv],["rs",UST.rs[L==="fa"?0:1],p.nRs],["inq",UST.inq[L==="fa"?0:1],p.units.filter(u=>u[4]==="inq").length]].filter(f=>f[0]==="all"||f[2]).map(f=>`<button class="${PMF===f[0]?"on":""}" data-uf="${f[0]}">${f[1]} · ${nf(f[2])}</button>`).join("")}</div>
  <div class="utab"><table><thead><tr><th>${F("نوع","Type")}</th><th>${F("خواب","Beds")}</th><th>${s("m2")}</th><th>${F("طبقه","Floor")}</th><th>${F("قیمت","Price")}</th><th>${F("وضعیت","Status")}</th></tr></thead><tbody>${us.map(u=>`<tr class="s-${u[4]}"><td>${esc(TL(u[0])||"—")}</td><td>${u[1]==null?"—":u[1]===0?F("استودیو","Studio"):nf(u[1])}</td><td>${u[2]?nf(u[2]):"—"}</td><td>${esc(TL(u[5]||"—")||"—")}</td><td class="ltr">${u[3]?money(u[3],"EUR"):"—"}</td><td><span class="ust ${u[4]}">${(UST[u[4]]||UST.inq)[L==="fa"?0:1]}</span></td></tr>`).join("")}</tbody></table></div>`:""}
@@ -1527,7 +1534,7 @@ function askAboutP(){if(!PM)return;const c=PM.code;CURP=c;closeP();location.hash
 
 /* language */
 function apply(){if(PSS&&USER&&ACC.sess()){const f=PSS;PSS=null;FL={...FL,...f};CAT="all";setTimeout(()=>{ssAdd(f);lists()},400)}try{if(NTOPEN)ntDraw();ntBadge()}catch(e){}
- const r=document.documentElement;r.lang=L;r.dir=L==="fa"?"rtl":"ltr";
+ previewLabels();const r=document.documentElement;r.lang=L;r.dir=L==="fa"?"rtl":"ltr";
  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
  document.querySelectorAll("[data-tp]").forEach(e=>e.placeholder=t(e.dataset.tp));
  document.getElementById("lang").textContent=L==="fa"?"EN":"فا";
@@ -2178,6 +2185,119 @@ function hub(){const el=document.querySelector("#hub .w");if(!el)return;const ic
  if(CURPG)pgCrumb()}
 addEventListener("hashchange",()=>route());
 window.ETCX={apply:()=>apply(),SITE,KV,t,lang:()=>L,setLang:l=>{if(l==="fa"||l==="en"){L=l;apply()}},toast:m=>toast(m),slideIdx:()=>si};
+const elx=id=>document.getElementById(id);
+if("IntersectionObserver" in window){
+ const heroWatcher=new IntersectionObserver(([entry])=>document.body.classList.toggle("hero-visible",entry.isIntersecting));
+ heroWatcher.observe(elx("top"))
+}
+const vsym=(d,size=21)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const filmIcon=vsym('<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 9h18M8 3l4 6m2-6 4 6M10 12l5 3-5 3Z"/>');
+function setAppearance(mode){
+ const dark=mode==="dark",b=elx("etcMode");
+ document.documentElement.dataset.theme=mode;
+ document.querySelector('meta[name="theme-color"]').content=dark?"#06162f":"#0b2a5b";
+ b.innerHTML=vsym(dark?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/>':'<path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/>');
+ b.title=dark?F("حالت روشن","Light mode"):F("حالت تاریک","Dark mode");b.setAttribute("aria-label",b.title)
+}
+elx("etcMode").onclick=()=>{const mode=document.documentElement.dataset.theme==="dark"?"light":"dark";setAppearance(mode);try{localStorage.setItem("gr_theme",mode)}catch{}};
+function previewLabels(){
+ setAppearance(document.documentElement.dataset.theme);
+ tour.setAttribute("aria-label",F("ریلز پروژه‌ها","Project reels"));
+ elx("tourNext").setAttribute("aria-label",F("پروژه بعدی","Next project"));
+ elx("tourPrev").setAttribute("aria-label",F("پروژه قبلی","Previous project"));
+ elx("tourClose").setAttribute("aria-label",F("بستن","Close"));
+ for(const i of ["reelHome","reelList"])elx(i).innerHTML=filmIcon+F("ریلز پروژه‌ها","Project reels");
+}
+function safeProjectPhoto(src){
+ try{
+  const u=new URL(String(src),location.href);
+  if((u.origin===location.origin||u.protocol==="https:")&&!u.username&&!u.password&&["https:","http:"].includes(u.protocol))return u.href
+ }catch{}
+ return "img/logo.jpg"
+}
+function nearMatches(p){
+ const cost=x=>x.rp||x.min;
+ const rank=x=>{
+  const same=String(x.loc.fa).split("،")[0]===String(p.loc.fa).split("،")[0];
+  const gap=cost(p)&&cost(x)?Math.abs(cost(x)/cost(p)-1):null;
+  const similarSize=p.sz&&x.sz&&x.sz[0]<=p.sz[1]&&x.sz[1]>=p.sz[0];
+  const reasons=[];
+  if(same)reasons.push(F("هم‌محله","Same area"));else if(x.reg===p.reg)reasons.push(F("هم‌منطقه","Same district"));
+  if(gap!==null&&gap<.2)reasons.push(F("قیمت نزدیک","Similar price"));
+  if(similarSize)reasons.push(F("متراژ مشابه","Similar size"));
+  if(x.stage===p.stage&&p.stage)reasons.push(F("مرحله ساخت مشابه","Similar stage"));
+  return {x,reasons,score:(same?5:x.reg===p.reg?3:0)+(gap===null?0:Math.max(0,5-gap*12))+(similarSize?2:0)+(x.stage===p.stage?1:0)+(x.bedsA.some(z=>p.bedsA.includes(z))?1:0)}
+ };
+ return P.filter(x=>x.id!==p.id&&x.nAv&&x.img).map(rank).filter(a=>a.reasons.length).sort((a,b)=>b.score-a.score).slice(0,3)
+}
+function similarPanel(p){
+ const items=nearMatches(p);
+ return items.length?`<div class="nearby"><strong>${F("پروژه‌های مشابه","Similar projects")}</strong>${items.map(({x,reasons})=>`<button type="button" data-open="${esc(x.id)}"><img src="${esc(safeProjectPhoto(x.img))}" loading="lazy" alt=""><span><b>${esc(tx(x.name))}</b><small>${reasons.slice(0,2).join(" · ")} · <bdi>${esc(x.code)}</bdi></small><em>${x.rp?F("از ","From ")+"<bdi dir=ltr>"+money(x.rp,"EUR")+"</bdi>":s("ask")}</em></span></button>`).join("")}</div>`:""
+}
+const tour=elx("tour"),stream=tour.querySelector(".stream");
+let deck=[],idx=-1,pic=0,paused=false,slideTimer,oldOverflow="";
+const frames=()=>stream.children;
+function displayPhoto(n){
+ const p=deck[idx],f=frames()[idx];if(!tour.open||!f||!p)return;
+ clearTimeout(slideTimer);
+ const photos=p.imgs.slice(0,6);
+ pic=(n+photos.length)%photos.length;
+ const img=new Image();img.alt=tx(p.name);img.src=safeProjectPhoto(photos[pic]);
+ img.onerror=()=>{img.onerror=null;img.src=safeProjectPhoto(p.img)};
+ f.querySelector("img").replaceWith(img);
+ f.querySelectorAll(".thumbs button").forEach((b,i)=>b.classList.toggle("chosen",i===pic));
+ tour.querySelector(".segments").innerHTML=photos.map((_,i)=>`<i class="${i<=pic?"seen":""}"></i>`).join("");
+ const control=elx("tourPause");
+ control.innerHTML=vsym(paused?'<path d="M7 4l13 8-13 8Z"/>':'<path d="M8 5v14M16 5v14"/>');
+ control.setAttribute("aria-label",paused?F("پخش","Play"):F("مکث","Pause"));
+ tour.classList.toggle("paused",paused);
+ if(!paused&&!document.hidden&&photos.length>1)slideTimer=setTimeout(()=>displayPhoto(pic+1),4700);
+}
+function viewFrame(i){
+ if(i===idx||!deck[i]||!tour.open)return;
+ frames()[idx]?.classList.remove("active");idx=i;
+ for(const j of [i-1,i,i+1]){
+  const f=frames()[j],p=deck[j];if(!p||f.firstChild)continue;
+  f.innerHTML=`<img src="${esc(safeProjectPhoto(p.img))}" alt=""><div class="brief"><div class="thumbs">${p.imgs.slice(0,6).map((src,k)=>`<button data-photo="${k}" aria-label="${F("عکس","Photo")} ${k+1}"><img src="${esc(safeProjectPhoto(src))}" alt=""></button>`).join("")}</div>
+  <small><bdi>${esc(p.code)}</bdi> · ${esc(tx(p.loc))}</small><h2>${esc(tx(p.name))}</h2>
+  <b>${p.rp?F("از ","From ")+"<bdi dir=ltr>"+money(p.rp,"EUR")+"</bdi>":s("ask")}</b> · ${esc(tx(p.size))}
+  <br><small>${esc(tx(p.del))} · ${p.nAv?nf(p.nAv)+F(" واحد موجود"," available"):F("استعلام موجودی","Check availability")}</small>
+  <div class="info"><button class="moreinfo">${F("مشخصات و پروژه‌های مشابه","Details & similar projects")}</button><button class="love" data-fav="${esc(p.id)}" aria-label="${F("علاقه‌مندی","Favorite")}"></button></div></div>`
+ }
+ for(const [k,node] of Array.from(frames()).entries()){node.inert=k!==i;if(Math.abs(k-i)>2&&node.firstChild)node.replaceChildren()}
+ const f=frames()[i];f.classList.add("active");updateLove();
+ elx("tourPrev").disabled=!i;elx("tourNext").disabled=i===deck.length-1;
+ tour.querySelector(".pos").textContent=F("یونان","Greece")+"  ·  "+nf(i+1)+F(" از "," of ")+nf(deck.length);
+ displayPhoto(0)
+}
+function updateLove(){const b=frames()[idx]?.querySelector(".love");if(!b)return;const liked=FAV.includes(deck[idx].id);b.textContent=liked?"♥":"♡";b.setAttribute("aria-pressed",String(liked))}
+function showTour(filtered){
+ deck=(filtered?sorted(P.filter(x=>matchP(x))):P.slice().sort((a,b)=>Number(!!b.nAv)-Number(!!a.nAv))).filter(x=>x.imgs.length);
+ if(!deck.length)return toast(F("برای این فیلتر پروژه‌ای پیدا نشد.","No projects match these filters."));
+ oldOverflow=document.body.style.overflow;document.body.style.overflow="hidden";idx=-1;paused=matchMedia("(prefers-reduced-motion:reduce)").matches;
+ stream.innerHTML=deck.map(()=>'<div class="frame"></div>').join("");
+ tour.showModal();stream.scrollTop=0;viewFrame(0);
+ elx("tourClose").focus({preventScroll:true})
+}
+function exitTour(){clearTimeout(slideTimer);tour.close();document.body.style.overflow=oldOverflow;stream.replaceChildren();idx=-1}
+const stepTour=d=>{if(deck[idx+d])stream.scrollTo({top:(idx+d)*stream.clientHeight,behavior:MO()?"instant":"smooth"})};
+window.addEventListener("resize",()=>{if(tour.open&&idx>=0)stream.scrollTop=idx*stream.clientHeight});
+elx("reelHome").onclick=()=>showTour(false);elx("reelList").onclick=()=>showTour(true);
+elx("tourClose").onclick=exitTour;
+elx("tourPrev").onclick=()=>stepTour(-1);elx("tourNext").onclick=()=>stepTour(1);
+elx("tourPause").onclick=()=>{paused=!paused;displayPhoto(pic)};
+tour.oncancel=e=>{e.preventDefault();exitTour()};
+stream.onscroll=()=>{if(tour.open&&stream.clientHeight)viewFrame(Math.round(stream.scrollTop/stream.clientHeight))};
+tour.onclick=e=>{
+ const b=e.target.closest("button");
+ if(!b){if(e.target===tour)exitTour();else if(e.target.closest(".frame"))displayPhoto(pic+1);return}
+ if(b.dataset.photo!==undefined)displayPhoto(+b.dataset.photo);
+ if(b.matches(".love"))setTimeout(updateLove,0);
+ if(b.matches(".moreinfo")){const id=deck[idx].id;exitTour();openP(id)}
+};
+tour.onkeydown=e=>{if(["ArrowDown","ArrowUp","ArrowLeft","ArrowRight"].includes(e.key)){e.preventDefault();e.stopPropagation();if(e.key==="ArrowDown"||e.key==="ArrowUp")stepTour(e.key==="ArrowDown"?1:-1);else displayPhoto(pic+(e.key==="ArrowRight"?1:-1))}};
+document.addEventListener("visibilitychange",()=>{if(tour.open)displayPhoto(pic)});
+
 apply();route(true);
 {const qp=(new URLSearchParams(location.search).get("p")||"").toUpperCase();if(/^GR-\d+$/.test(qp)){const x=P.find(p=>p.code===qp);if(x)setTimeout(()=>openP(x.id),500)}}
 }
