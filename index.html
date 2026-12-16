@@ -948,7 +948,7 @@ p.sub{font-size:17px;line-height:1.9}
 .bcall{background:var(--card);color:var(--ink);border:1px solid var(--line)}
 </style>
 
-<link rel="stylesheet" href="discovery.css?v=20261217">
+<link rel="stylesheet" href="discovery.css?v=20261217c">
 </head>
 <body>
 <div class="pre" id="pre" aria-hidden="true"><div class="prei"><div class="pring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" class="pr1"/><circle cx="60" cy="60" r="54" class="pr2"/></svg><div class="pmono"><img src="img/logo.jpg" alt=""></div><span class="porb o1"></span><span class="porb o2"></span></div>
@@ -2243,11 +2243,21 @@ function displayPhoto(n){
  clearTimeout(slideTimer);
  const photos=p.imgs.slice(0,6);
  pic=(n+photos.length)%photos.length;
- const img=new Image();img.alt=tx(p.name);img.src=safeProjectPhoto(photos[pic]);
- img.onerror=()=>{img.onerror=null;img.src=safeProjectPhoto(p.img)};
- f.querySelector("img").replaceWith(img);
+ const src=safeProjectPhoto(photos[pic]);
+ const prev=f.querySelector(":scope > img:not(.prior)");
+ f.dataset.photo=src;
+ if(prev&&prev.src!==src){
+  const img=new Image();img.alt=tx(p.name);
+  img.onload=()=>{
+   if(!tour.open||!f.isConnected||f.dataset.photo!==src||!prev.isConnected||prev.classList.contains("prior"))return;
+   f.querySelector(":scope > .prior")?.remove();
+   prev.classList.add("prior");prev.alt="";img.className="arriving";prev.after(img);
+   setTimeout(()=>{prev.remove();img.classList.remove("arriving")},520)
+  };
+  img.src=src
+ }else if(prev)prev.alt=tx(p.name);
  f.querySelectorAll(".thumbs button").forEach((b,i)=>b.classList.toggle("chosen",i===pic));
- tour.querySelector(".segments").innerHTML=photos.map((_,i)=>`<i class="${i<=pic?"seen":""}"></i>`).join("");
+ tour.querySelector(".segments").innerHTML=photos.map((_,i)=>`<i class="${i<pic?"seen":i===pic?(!paused&&photos.length>1?"now":"seen"):""}"></i>`).join("");
  const control=elx("tourPause");
  control.innerHTML=vsym(paused?'<path d="M7 4l13 8-13 8Z"/>':'<path d="M8 5v14M16 5v14"/>');
  control.setAttribute("aria-label",paused?F("پخش","Play"):F("مکث","Pause"));
@@ -2261,8 +2271,8 @@ function viewFrame(i){
   const f=frames()[j],p=deck[j];if(!p||f.firstChild)continue;
   f.innerHTML=`<img src="${esc(safeProjectPhoto(p.img))}" alt=""><div class="brief"><div class="thumbs">${p.imgs.slice(0,6).map((src,k)=>`<button data-photo="${k}" aria-label="${F("عکس","Photo")} ${k+1}"><img src="${esc(safeProjectPhoto(src))}" alt=""></button>`).join("")}</div>
   <small><bdi>${esc(p.code)}</bdi> · ${esc(tx(p.loc))}</small><h2>${esc(tx(p.name))}</h2>
-  <b>${p.rp?F("از ","From ")+"<bdi dir=ltr>"+money(p.rp,"EUR")+"</bdi>":s("ask")}</b> · ${esc(tx(p.size))}
-  <br><small>${esc(tx(p.del))} · ${p.nAv?nf(p.nAv)+F(" واحد موجود"," available"):F("استعلام موجودی","Check availability")}</small>
+  <div class="amount"><b>${p.rp?F("از ","From ")+"<bdi dir=ltr>"+money(p.rp,"EUR")+"</bdi>":s("ask")}</b> · ${esc(tx(p.size))}
+  <br><small>${esc(tx(p.del))} · ${p.nAv?nf(p.nAv)+F(" واحد موجود"," available"):F("استعلام موجودی","Check availability")}</small></div>
   <div class="info"><button class="moreinfo">${F("مشخصات و پروژه‌های مشابه","Details & similar projects")}</button><button class="love" data-fav="${esc(p.id)}" aria-label="${F("علاقه‌مندی","Favorite")}"></button></div></div>`
  }
  for(const [k,node] of Array.from(frames()).entries()){node.inert=k!==i;if(Math.abs(k-i)>2&&node.firstChild)node.replaceChildren()}
@@ -2288,7 +2298,24 @@ elx("tourClose").onclick=exitTour;
 elx("tourPrev").onclick=()=>stepTour(-1);elx("tourNext").onclick=()=>stepTour(1);
 elx("tourPause").onclick=()=>{paused=!paused;displayPhoto(pic)};
 tour.oncancel=e=>{e.preventDefault();exitTour()};
-stream.onscroll=()=>{if(tour.open&&stream.clientHeight)viewFrame(Math.round(stream.scrollTop/stream.clientHeight))};
+let reelPaint=0;
+stream.onscroll=()=>{
+ if(reelPaint||!tour.open)return;
+ reelPaint=requestAnimationFrame(()=>{
+  reelPaint=0;
+  if(!tour.open||!stream.clientHeight)return;
+  const at=Math.max(0,Math.min(deck.length-1,stream.scrollTop/stream.clientHeight));
+  viewFrame(Math.round(at));
+  if(MO())return;
+  for(let j=idx-1;j<=idx+1;j++){
+   const node=frames()[j];if(!node)continue;
+   const d=Math.min(1,Math.max(-1,at-j));
+   node.style.setProperty("--reelY",(d*18).toFixed(2)+"%");
+   node.style.setProperty("--reelZoom",String(1+Math.abs(d)*.09));
+   node.style.setProperty("--reelAlpha",String(1-Math.abs(d)*.4))
+  }
+ })
+};
 tour.onclick=e=>{
  const b=e.target.closest("button");
  if(!b){if(e.target===tour)exitTour();else if(e.target.closest(".frame"))displayPhoto(pic+1);return}
