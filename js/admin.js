@@ -28,6 +28,8 @@ async function saveKV(k,v){try{KV=await DB.kvSet(k,v);toast("ذخیره شد ✓
 
 /* ---------- auth ---------- */
 function loginView(msg){
+ DATA={visits:[],leads:[],comments:[],profiles:[]};Q={};
+ closeM();
  root.innerHTML=`<div class="login"><form class="lbox" id="lf" method="post" action="" autocomplete="on"><img src="img/logo.jpg" alt=""><h1>ورود مدیر سایت</h1>
  <label>نام کاربری یا ایمیل<input id="u" name="username" type="text" autocomplete="username" autocapitalize="off" spellcheck="false" required class="ltr" placeholder="username / name@company.com"></label>
  <label>رمز عبور<input id="p" name="password" type="password" autocomplete="current-password" required class="ltr"></label>
@@ -46,7 +48,7 @@ function loginView(msg){
   er.textContent=GEN}}
 function authed(){return SEC.adminOn()}
 setInterval(()=>{if(VIEW&&document.getElementById("main")&&!authed()){loginView("نشست شما به‌خاطر عدم فعالیت بسته شد. دوباره وارد شوید.")}},60000);
-document.addEventListener("click",()=>{if(document.getElementById("main"))SEC.adminOn()},true);
+
 function logout(){DB.adminLogout();loginView("از پنل خارج شدید.")}
 
 /* ---------- shell ---------- */
@@ -59,7 +61,7 @@ const PERMS=[["پنل مدیریت",[["stats","دیدن داشبورد، آما�
  ["داخل خود سایت",[["site_edit","دکمهٔ «ویرایش سایت» (ویرایش مستقیم روی صفحه، طبق دسترسی‌های بالا)"]]]];
 const ALLP=PERMS.flatMap(g=>g[1].map(x=>x[0])),PL=Object.fromEntries(PERMS.flatMap(g=>g[1]));
 const PRESET={view:["stats","users","leads","rev"],support:["stats","leads","leads_edit","rev","rev_ok"],content:["proj","texts","media","site_edit"]};
-const can=p=>DB.can?DB.can(p):true,owner=()=>DB.isOwner?DB.isOwner():true;
+const can=p=>DB.can?.(p)===true,owner=()=>DB.isOwner?.()===true;
 const NEED={dash:["stats"],visits:["stats"],users:["users"],projects:["proj","proj_del"],leads:["leads"],comments:["rev"],content:["texts","settings"],media:["media"],security:[]};
 const okV=k=>!NEED[k]||!NEED[k].length||NEED[k].some(can);
 const NAVX=()=>NAV.filter(n=>okV(n[0]));
@@ -93,7 +95,8 @@ async function load(){const TP={visits:"stats",leads:"leads",comments:"rev",prof
  try{KV=await DB.kvRefresh()}catch(e){}await Promise.all(tasks)}
 function render(){if(!okV(VIEW))VIEW=(NAVX()[0]||["security"])[0];shell();const m=document.getElementById("main");Promise.resolve((V[VIEW]||V.dash)(m)).then(()=>gate(m));gate(m);m.querySelectorAll("[data-reload]").forEach(b=>b.onclick=async()=>{b.disabled=true;await load();render()})}
 async function start(){root.innerHTML=`<div class="login"><div class="lbox"><img src="img/logo.jpg" alt=""><h1>در حال بارگذاری داده‌ها…</h1></div></div>`;
- try{DB.myPerms&&await DB.myPerms()}catch(e){}await load();const h=(location.hash||"").slice(1);if(NAVX().some(n=>n[0]===h))VIEW=h;render()}
+ if(DB.cloud&&!(await DB.myPerms()))return loginView("مجوز مدیریت تأیید نشد. دوباره وارد شوید.");
+ await load();if(!authed())return loginView("");const h=(location.hash||"").slice(1);if(NAVX().some(n=>n[0]===h))VIEW=h;render()}
 
 /* ---------- views ---------- */
 const V={};
