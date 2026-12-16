@@ -37,6 +37,7 @@
 #tour .brief{position:absolute;inset-inline:20px;bottom:max(22px,env(safe-area-inset-bottom));line-height:1.65;text-shadow:0 1px 6px #0005}
 #tour .brief h2{font-size:clamp(19px,3.1dvh,25px);color:white;margin:5px 0;font-weight:850}
 .brief small{font-size:13px;color:#e0efff}.brief b{font-size:19px}
+#tour .brief .why{display:block;width:max-content;max-width:100%;margin-bottom:7px;padding:3px 10px;border-radius:999px;background:#f7ce78;color:#0b2450;font-size:12px;font-weight:850;line-height:1.5;text-shadow:none}
 #tour .brief .info{display:flex;align-items:center;gap:8px;margin-top:15px}
 #tour button.moreinfo{border-radius:13px;background:white;color:#0c2b52;flex:1;font-weight:850;height:48px}
 #tour .topline{position:absolute;z-index:3;inset:0 15px auto;top:max(14px,env(safe-area-inset-top));pointer-events:none}

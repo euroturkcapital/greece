@@ -949,7 +949,7 @@ p.sub{font-size:17px;line-height:1.9}
 .bcall{background:var(--card);color:var(--ink);border:1px solid var(--line)}
 </style>
 
-<link rel="stylesheet" href="discovery.css?v=20261217d">
+<link rel="stylesheet" href="discovery.css?v=20261217e">
 </head>
 <body>
 <div class="pre" id="pre" aria-hidden="true"><div class="prei"><div class="pring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" class="pr1"/><circle cx="60" cy="60" r="54" class="pr2"/></svg><div class="pmono"><img src="img/logo.jpg" alt=""></div><span class="porb o1"></span><span class="porb o2"></span></div>
@@ -2217,6 +2217,30 @@ function safeProjectPhoto(src){
  }catch{}
  return "img/logo.jpg"
 }
+/* what the account holder told us, used to rank the reel: budget, goals, likes */
+function reelProfile(){
+ if(!USER)return null;
+ const goals=[...(USER.goals||[])],bud=Number(USER.bud)||0;
+ return (goals.length||bud||FAV.length)?{goals,bud,fav:FAV}:null;
+}
+function reelReason(p,pr){
+ if(!pr)return "";
+ const cost=p.rp||p.min||0,g=pr.goals;
+ if(pr.fav.includes(p.id))return F("♥ لایک‌شدهٔ شما","♥ You liked this");
+ if(cost&&pr.bud&&cost<=pr.bud)return F("در بودجهٔ شما","Within your budget");
+ if(g.includes("res")&&p.gvMin&&p.res!=="dev"&&(!pr.bud||p.gvMin<=pr.bud))return F("مسیر گلدن ویزا","Golden Visa route");
+ if(g.includes("inv")&&cost&&cost<=350000)return F("مناسب سرمایه‌گذاری و اجاره","Good for investment and rent");
+ if(g.includes("live"))return F("برای زندگی در یونان","For living in Greece");
+ return F("شاید بپسندید","You may like this");
+}
+/* a reel deck: everything, but the projects that match the account come first */
+function reelDeck(filtered){
+ const pr=reelProfile();
+ const base=(filtered?sorted(P.filter(x=>matchP(x))):P.slice().sort((a,b)=>Number(!!b.nAv)-Number(!!a.nAv))).filter(x=>x.imgs.length);
+ if(!pr||(filtered&&FL.sort!=="rec"))return base;
+ const rank=p=>score(p)+(pr.fav.includes(p.id)?4:0);
+ return [...base].sort((a,b)=>rank(b)-rank(a));
+}
 function nearMatches(p){
  const cost=x=>x.rp||x.min;
  const rank=x=>{
@@ -2237,7 +2261,7 @@ function similarPanel(p){
  return items.length?`<div class="nearby"><strong>${F("پروژه‌های مشابه","Similar projects")}</strong>${items.map(({x,reasons})=>`<button type="button" data-open="${esc(x.id)}"><img src="${esc(safeProjectPhoto(x.img))}" loading="lazy" alt=""><span><b>${esc(tx(x.name))}</b><small>${reasons.slice(0,2).join(" · ")} · <bdi>${esc(x.code)}</bdi></small><em>${x.rp?F("از ","From ")+"<bdi dir=ltr>"+money(x.rp,"EUR")+"</bdi>":s("ask")}</em></span></button>`).join("")}</div>`:""
 }
 const tour=elx("tour"),stream=tour.querySelector(".stream");
-let deck=[],idx=-1,pic=0,paused=false,slideTimer,oldOverflow="";
+let deck=[],idx=-1,pic=0,paused=false,slideTimer,oldOverflow="";const reelTop=new Set();
 const frames=()=>stream.children;
 function displayPhoto(n){
  const p=deck[idx],f=frames()[idx];if(!tour.open||!f||!p)return;
@@ -2271,6 +2295,7 @@ function viewFrame(i){
  for(const j of [i-1,i,i+1]){
   const f=frames()[j],p=deck[j];if(!p||f.firstChild)continue;
   f.innerHTML=`<img src="${esc(safeProjectPhoto(p.img))}" alt=""><div class="brief"><div class="thumbs">${p.imgs.slice(0,6).map((src,k)=>`<button data-photo="${k}" aria-label="${F("عکس","Photo")} ${k+1}"><img src="${esc(safeProjectPhoto(src))}" alt=""></button>`).join("")}</div>
+  ${reelTop.has(p.id)?`<span class="why">${esc(reelReason(p,reelProfile()))}</span>`:""}
   <small><bdi>${esc(p.code)}</bdi> · ${esc(tx(p.loc))}</small><h2>${esc(tx(p.name))}</h2>
   <div class="amount"><b>${p.rp?F("از ","From ")+"<bdi dir=ltr>"+money(p.rp,"EUR")+"</bdi>":s("ask")}</b> · ${esc(tx(p.size))}
   <br><small>${esc(tx(p.del))} · ${p.nAv?nf(p.nAv)+F(" واحد موجود"," available"):F("استعلام موجودی","Check availability")}</small></div>
@@ -2284,7 +2309,9 @@ function viewFrame(i){
 }
 function updateLove(){const b=frames()[idx]?.querySelector(".love");if(!b)return;const liked=FAV.includes(deck[idx].id);b.textContent=liked?"♥":"♡";b.setAttribute("aria-pressed",String(liked))}
 function showTour(filtered){
- deck=(filtered?sorted(P.filter(x=>matchP(x))):P.slice().sort((a,b)=>Number(!!b.nAv)-Number(!!a.nAv))).filter(x=>x.imgs.length);
+ const pr=reelProfile();
+ deck=reelDeck(filtered);reelTop.clear();
+ if(pr)deck.forEach(p=>{if(score(p)+(pr.fav.includes(p.id)?4:0)>=5)reelTop.add(p.id)});
  if(!deck.length)return toast(F("برای این فیلتر پروژه‌ای پیدا نشد.","No projects match these filters."));
  oldOverflow=document.body.style.overflow;document.body.style.overflow="hidden";idx=-1;paused=matchMedia("(prefers-reduced-motion:reduce)").matches;
  stream.innerHTML=deck.map(()=>'<div class="frame"></div>').join("");
