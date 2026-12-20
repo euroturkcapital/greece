@@ -1,5 +1,5 @@
 /* Only public files within this app's scope belong in the offline cache. */
-const V="etc-v18",SHELL=["./","index.html","img/logo.jpg","img/icon64.png","img/app192.png"];
+const V="etc-v19",SHELL=["./","index.html","img/logo.jpg","img/icon64.png","img/app192.png"];
 self.addEventListener("install",e=>{
  e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).catch(()=>{}));
  self.skipWaiting()
@@ -15,7 +15,7 @@ self.addEventListener("fetch",e=>{
     r.headers.has("authorization")||r.headers.has("range")||r.cache==="no-store")return;
  const path=u.pathname.slice(scope.pathname.length);
  const shell=path===""||path==="index.html";
- const asset=/^(?:js|data|img)\/[\w./-]+\.(?:js|json|png|jpe?g|svg|webp|gif)$/i.test(path);
+ const asset=/^(?:js|data|img|fonts)\/[\w./-]+\.(?:js|json|png|jpe?g|svg|webp|gif|woff2)$/i.test(path);
  if(!shell&&!asset)return;
  if(u.search&&(!asset||!/^\?v=[\w.-]{1,48}$/.test(u.search)))return;
  if(/^js\/(?:admin|edit)\.js$/i.test(path))return;

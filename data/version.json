@@ -1,15 +1,31 @@
 {
- "v": "20261220.192659",
- "t": "2026-12-20T19:26:59+00:00",
+ "v": "20261220.194035",
+ "t": "2026-12-20T19:40:35+00:00",
  "fa": [
-  "ریلزها روی گوشی سبک‌تر شدند و دیگر صفحه سفید نمی‌آید",
-  "اگر مرورگر گوشی قدیمی باشد هم ریلز باز می‌شود"
+  "فونت جدید سایت (استعداد)",
+  "«درباره ما» رفت تو منوی اصلی، گوشی و کامپیوتر",
+  "شعار جدید بالای سایت"
  ],
  "en": [
-  "Reels are lighter on phones and no longer show a white page",
-  "Reels also open on older phone browsers"
+  "New site font (Estedad)",
+  "About us moved into the main menu on phone and desktop",
+  "New headline slogan"
  ],
  "log": [
+  {
+   "v": "20261220.194035",
+   "t": "2026-12-20T19:40:35+00:00",
+   "fa": [
+    "فونت جدید سایت (استعداد)",
+    "«درباره ما» رفت تو منوی اصلی، گوشی و کامپیوتر",
+    "شعار جدید بالای سایت"
+   ],
+   "en": [
+    "New site font (Estedad)",
+    "About us moved into the main menu on phone and desktop",
+    "New headline slogan"
+   ]
+  },
   {
    "v": "20261220.192659",
    "t": "2026-12-20T19:26:59+00:00",
@@ -114,18 +130,6 @@
    "en": [
     "Admin on phones: removed the empty gap above pages",
     "Live text editing on phones: site shown at real size, no zoom needed"
-   ]
-  },
-  {
-   "v": "20261215.182414",
-   "t": "2026-12-15T18:24:14+00:00",
-   "fa": [
-    "عکس صفحهٔ اول: روی گوشی عکس عمودی و روی سیستم عکس افقی (حالت خودکار)",
-    "متن بخش عوض شدن خودکار عکس‌ها در پنل دیگر از کادر بیرون نمی‌زند"
-   ],
-   "en": [
-    "Home photos: tall shots on phones, wide shots on computers (auto mode)",
-    "Panel auto-photo text no longer overflows its box"
    ]
   }
  ]
