@@ -353,7 +353,7 @@ function editP(p,isNew){p=JSON.parse(JSON.stringify(p));let imgs=[...(p.img||[])
   if(await saveKV("pov",o)){closeM();const h=health({...rec,code});setTimeout(()=>toast(`${code} ذخیره شد · بررسی خودکار: ${h.k==="ok"?"✓ کامل است":h.k==="bad"?"⛔ "+h.big.map(x=>x.t).join("، "):"⚠ "+nf(h.small.length)+" کمبود (در فهرست پروژه‌ها جزئیات و پیشنهاد اصلاح را ببینید)"}`),900);render()}}}
 /* ---------- «تازه‌ها»: new projects found in Drive / the app, waiting for approval ---------- */
 const DRIVE_DB="10xoh1lPRNw5wVuIaE4NMkN6W6Gv46u_C";
-const APPU=()=>location.origin+"/app/";
+const APPU=()=>"https://euroturkcapital.github.io/app/"; /* the app lives on the Turkey github.io site, not on euroturkcapital.com */
 const REN={south:"South Athens",center:"Central Athens",riviera:"Athens Riviera",north:"North Athens",piraeus:"Piraeus",west:"West Athens",east:"East Attica",thess:"Thessaloniki",other:"Greece"};
 /* contacts must never reach the site: strip phones, emails, links */
 const clean=t=>String(t==null?"":t).replace(/https?:\/\/\S+|www\.\S+/gi,"").replace(/[\w.+-]+@[\w-]+\.[\w.]+/g,"").replace(/(\+?[\d۰-۹][\d۰-۹\s()-]{7,}[\d۰-۹])/g,"").replace(/\s{2,}/g," ").trim();
