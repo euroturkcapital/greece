@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl" data-theme="dark">
 <head>
-<meta name="etc-build" content="20261220.194035">
+<meta name="etc-build" content="20261220.195512">
 <meta charset="utf-8">
 <script>try{if(localStorage.getItem("gr_theme")==="light")document.documentElement.dataset.theme="light"}catch{}</script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -830,7 +830,7 @@ body.cmp-in .ctray{opacity:0;pointer-events:none;transform:translateY(20px)}.ctr
 @media(prefers-reduced-motion:reduce){.fab::before,.fab svg{animation:none}}
 #about{background:var(--alt)}
 .abg{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:start}
-.avals{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.avals{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.acard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 22px;box-shadow:0 10px 30px rgba(11,31,75,.06)}.acard .act{display:block;font-size:18px;margin-bottom:8px;color:var(--gr)}.acard dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 16px}.acard dt{font-weight:800;font-size:14px;color:var(--mut);white-space:nowrap}.acard dd{margin:0;font-size:15px;font-weight:600}.acard dd a{color:var(--gr);text-decoration:none;font-weight:800;direction:ltr;unicode-bidi:isolate}.asrv{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.asrv div{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;animation:popIn .5s var(--ease) both;animation-delay:calc(var(--i)*60ms)}.asrv span{font-size:24px;flex:none}.asrv b{font-size:15px;line-height:1.6}.amotto{margin:14px 0 0;font-weight:900;font-size:17px;color:var(--gr);border-inline-start:4px solid #e0a93a;padding-inline-start:12px}
 .avals div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;animation:popIn .5s var(--ease) both;animation-delay:calc(var(--i)*80ms)}
 .avals span{font-size:26px}.avals b{display:block;margin:6px 0 4px;font-size:16px}.avals p{margin:0;font-size:14px;color:var(--mut)}
 .ah{margin:34px 0 12px;font-size:22px}
@@ -838,8 +838,8 @@ body.cmp-in .ctray{opacity:0;pointer-events:none;transform:translateY(20px)}.ctr
 .asteps li{background:var(--card);border-radius:16px;padding:16px;border:1px solid var(--line)}
 .asteps i{font-style:normal;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font-weight:900;margin-bottom:8px}
 .asteps b{display:block}.asteps p{margin:4px 0 0;font-size:14px;color:var(--mut)}
-@media(max-width:900px){.abg{grid-template-columns:1fr}.asteps{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.avals,.asteps{grid-template-columns:1fr}}
+@media(max-width:900px){.abg{grid-template-columns:1fr}.asteps,.avals{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.avals,.asteps{grid-template-columns:1fr}.acard dl{grid-template-columns:1fr;gap:2px}.acard dd{margin-bottom:8px}}
 .soc{display:inline-flex;gap:6px}.soc a,.fsoc a{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;color:#fff;transition:transform .2s}
 .soc a:hover{transform:translateY(-2px)}
 .sig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}.swa{background:#1fa855}
@@ -1684,20 +1684,41 @@ function guide(){document.querySelector("#guide .w").innerHTML=`<div class="gbox
  const hide=()=>{if(done)return;done=true;const w=Math.max(0,1300-(performance.now()-t0));setTimeout(()=>{p.classList.add("out");setTimeout(()=>p.remove(),700)},w)};
  if(document.readyState==="complete")hide();else addEventListener("load",hide);setTimeout(hide,3500)})();
 function about(){const el=document.querySelector("#about .w");if(!el)return;
- const V=[["🤝",F("فارسی و بی‌واسطه","In Persian, face to face"),F("از اولین پیام تا تحویل کلید، یک مشاور فارسی‌زبان کنار شماست و همه‌چیز را به زبان خودتان توضیح می‌دهد.","From the first message to the keys, a Persian-speaking advisor stays with you and explains everything in your language.")],
-  ["🔎",F("شفاف و بدون هزینهٔ پنهان","Transparent, no hidden costs"),F("قیمت هر واحد، همهٔ هزینه‌های خرید و شرایط اقامت را قبل از تصمیم، مکتوب و کامل می‌بینید.","You see each unit's price, every purchase cost and the residency terms in writing before you decide.")],
-  ["⚖️",F("حقوقی و قانونی","Legally sound"),F("هر خرید با وکیل مستقل یونانی، شماره مالیاتی، حساب بانکی و ثبت رسمی ملک انجام می‌شود.","Every purchase runs through an independent Greek lawyer, tax number, bank account and official land registration.")],
-  ["🏗️",F("پروژه‌های بررسی‌شده","Vetted projects"),F("هر پروژه با لیست قیمت و مدارک سازنده معرفی می‌شود و پیش از خرید، مجوز ساخت و سند با وکیل بررسی می‌شود.","Each project comes with the developer's price list and documents, and the building permit and title are checked with a lawyer before you buy.")]];
+ const V=[["🔎",F("شفافیت","Transparency"),F("قیمت، هزینه‌ها و شرایط هر پروژه را پیش از تصمیم، کامل و مکتوب می‌بینید.","You see every price, cost and condition in full and in writing before you decide.")],
+  ["🤝",F("صداقت","Honesty"),F("آنچه را هست می‌گوییم، نه آنچه شنیدنش خوشایند است.","We tell you how things are, not what is nice to hear.")],
+  ["🎓",F("تخصص","Expertise"),F("بررسی بازار، ارزیابی پروژه و تحلیل رشد سرمایه، کار هر روز ماست.","Market research, project checks and growth analysis are our daily work.")],
+  ["🛡️",F("اعتماد","Trust"),F("رابطه‌ای بلندمدت می‌سازیم، نه یک معاملهٔ یک‌باره.","We build a long-term relationship, not a one-off deal.")],
+  ["📌",F("مسئولیت‌پذیری","Accountability"),F("از نخستین مشاوره تا تحویل کلید و دریافت اقامت، پاسخگوی کارمان هستیم.","From the first consultation to the keys and the residence card, we stand behind our work.")],
+  ["💼",F("حفظ منافع مشتری","Your interests first"),F("پیشنهاد ما همان چیزی است که با هدف و بودجهٔ شما جور است.","We only recommend what fits your goals and budget.")]];
+ const SV=[["🏠",F("مشاورهٔ تخصصی خرید و فروش املاک بین‌المللی","Expert advice on buying and selling property abroad")],
+  ["🇬🇷",F("مشاورهٔ دریافت گلدن ویزای یونان","Greek Golden Visa advice")],
+  ["💡",F("معرفی فرصت‌های سرمایه‌گذاری ملکی","Property investment opportunities")],
+  ["📈",F("تحلیل بازار املاک و پتانسیل رشد سرمایه","Market analysis and capital growth potential")],
+  ["🏙️",F("معرفی پروژه‌های مسکونی، تجاری و لوکس","Residential, commercial and luxury projects")],
+  ["📑",F("همراهی در مراحل حقوقی و اداری خرید ملک و اخذ اقامت","Support through the legal and paperwork steps of buying and residency")],
+  ["💶",F("راهنمایی در مدیریت دارایی و درآمد ارزی","Guidance on asset management and foreign-currency income")]];
  const S=[[F("مشاوره","Consultation"),F("هدف، بودجه و اعضای خانواده را بررسی می‌کنیم و مسیر مناسب گلدن ویزا را پیشنهاد می‌دهیم.","We look at your goal, budget and family and recommend the right Golden Visa route.")],
   [F("انتخاب ملک","Choosing a property"),F("پروژه‌های مناسب را با عکس، پلان و قیمت مقایسه می‌کنید؛ بازدید حضوری یا ویدیویی هم ممکن است.","You compare matching projects with photos, plans and prices; in-person or video viewings are possible.")],
   [F("خرید و اقامت","Purchase & residency"),F("قرارداد، انتقال سند و پروندهٔ اقامت را با وکیل و تیم ما پیش می‌برید.","Contract, title transfer and your residency file are handled with the lawyer and our team.")],
   [F("بعد از خرید","After purchase"),F("مدیریت اجاره، تمدید اقامت و هر سؤالی که بعداً پیش بیاید.","Rental management, permit renewals and any question that comes up later.")]];
+ const CI=[[F("نام برند","Brand"),`<span class="ltr">EuroTurk Capital</span>`],[F("نام فارسی","Persian name"),"یوروتورک کپیتال"],
+  [F("حوزهٔ فعالیت","What we do"),F("مشاورهٔ سرمایه‌گذاری بین‌المللی در یونان و ترکیه، املاک و مستغلات و اخذ اقامت از طریق سرمایه‌گذاری","International investment advice in Greece and Turkey, real estate, and residency by investment")],
+  [F("بازارهای هدف","Markets"),F("یونان، ترکیه و فرصت‌های سرمایه‌گذاری در اروپا","Greece, Turkey and investment opportunities across Europe")],
+  [F("تماس و واتساپ","Phone & WhatsApp"),`<a class="ltr" href="https://wa.me/905555256752" target="_blank" rel="noopener">+90 555 525 67 52</a>`],
+  [F("اینستاگرام","Instagram"),`<a class="ltr" href="https://www.instagram.com/euroturkcapital/" target="_blank" rel="noopener">@Euroturkcapital</a>`]];
  el.innerHTML=`<div class="abg"><div><span class="flag" style="color:var(--gr)">${F("درباره ما","About us")}</span>
- <h2>${F("EuroTurk Capital؛ همراه فارسی‌زبان شما برای خانه و اقامت در یونان","EuroTurk Capital: your Persian-speaking partner for a home and residency in Greece")}</h2>
- <p class="sub">${F("EuroTurk Capital یک تیم مشاورهٔ املاک و سرمایه‌گذاری است که به خانواده‌های فارسی‌زبان کمک می‌کند در آتن و سایر شهرهای یونان ملک بخرند و از مسیر گلدن ویزا اقامت اروپا بگیرند. ما بیش از صد پروژهٔ نوساز و آماده را بررسی و دسته‌بندی کرده‌ایم تا شما به‌جای سردرگمی بین ده‌ها آگهی، با اطلاعات روشن و مقایسهٔ واقعی تصمیم بگیرید.","EuroTurk Capital is a real-estate and investment advisory team helping Persian-speaking families buy property in Athens and across Greece and gain EU residency through the Golden Visa. We have reviewed and organised more than a hundred new and ready projects so you can decide with clear information and real comparisons instead of guessing between dozens of listings.")}</p>
- <p class="sub">${F("مأموریت ما ساده است: اینکه خرید ملک در کشوری دیگر برای شما همان‌قدر روشن و مطمئن باشد که خرید در شهر خودتان.","Our mission is simple: buying property in another country should feel as clear and safe as buying in your own city.")}</p>
+ <h2>${F("یوروتورک کپیتال؛ سرمایه‌گذاری، ملک و اقامت در یونان و ترکیه","EuroTurk Capital: international investment, property and residency in Greece and Turkey")}</h2>
+ <p class="sub">${F("یوروتورک کپیتال مجموعه‌ای تخصصی در حوزهٔ سرمایه‌گذاری بین‌المللی، املاک و اخذ اقامت از طریق سرمایه‌گذاری است که با تمرکز بر بازار یونان و ترکیه، فرصت‌های ارزشمند سرمایه‌گذاری را به مشتریان خود معرفی می‌کند.","EuroTurk Capital is a specialist firm in international investment, real estate and residency by investment. Focused on the Greek and Turkish markets, we bring our clients valuable investment opportunities.")}</p>
+ <p class="sub">${F("ما معتقدیم خرید ملک در خارج از کشور تنها یک معاملهٔ مالی نیست؛ تصمیمی مهم برای آینده، حفظ ارزش سرمایه، بهتر شدن کیفیت زندگی و ساختن فرصت‌های تازه برای نسل‌های بعد است.","We believe buying property abroad is more than a financial deal: it is a decision about your future, protecting the value of your capital, a better quality of life and new opportunities for the next generation.")}</p>
+ <p class="sub">${F("با بررسی تخصصی بازار، ارزیابی پروژه‌های ساختمانی، تحلیل موقعیت و ظرفیت رشد سرمایه، کمک می‌کنیم انتخابی آگاهانه و متناسب با هدف خودتان داشته باشید. هدف ما فقط فروش ملک نیست؛ ساختن رابطه‌ای بلندمدت بر پایهٔ اعتماد، شفافیت و منافع مشترک است.","Through careful market research, project assessment and analysis of location and growth potential, we help you make an informed choice that fits your own goals. Our aim is not just to sell property but to build a long-term relationship based on trust, transparency and shared interests.")}</p>
+ <p class="sub">${F("از نخستین مشاوره تا خرید ملک و طی مراحل دریافت اقامت، کنار شما هستیم تا مسیر سرمایه‌گذاری بین‌المللی را با اطمینان بیشتری طی کنید.","From the first consultation to the purchase and your residency application, we stay by your side so you can invest abroad with confidence.")}</p>
+ <p class="amotto">${F("یوروتورک کپیتال؛ فراتر از مرزها، به سوی آینده‌ای ارزشمندتر.","EuroTurk Capital: beyond borders, toward a more valuable future.")}</p>
  <div class="cta" style="margin-top:14px"><a class="btn bwa" target="_blank" rel="noopener" href="${waLink(F("سلام، می‌خواهم با یک مشاور EuroTurk Capital صحبت کنم.","Hi, I'd like to talk to a EuroTurk Capital advisor."))}">${F("گفتگو با مشاور","Talk to an advisor")}</a></div></div>
- <div class="avals">${V.map((v,i)=>`<div style="--i:${i}"><span>${v[0]}</span><b>${v[1]}</b><p>${v[2]}</p></div>`).join("")}</div></div>
+ <div class="acard"><b class="act">${F("مشخصات شرکت","Company profile")}</b><dl>${CI.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join("")}</dl></div></div>
+ <h3 class="ah">${F("خدمات ما","Our services")}</h3>
+ <div class="asrv">${SV.map((v,i)=>`<div style="--i:${i}"><span>${v[0]}</span><b>${v[1]}</b></div>`).join("")}</div>
+ <h3 class="ah">${F("ارزش‌های ما","Our values")}</h3>
+ <div class="avals">${V.map((v,i)=>`<div style="--i:${i}"><span>${v[0]}</span><b>${v[1]}</b><p>${v[2]}</p></div>`).join("")}</div>
  <h3 class="ah">${F("چطور کار می‌کنیم","How we work")}</h3>
  <ol class="asteps">${S.map((x,i)=>`<li><i>${nf(i+1)}</i><b>${x[0]}</b><p>${x[1]}</p></li>`).join("")}</ol>`}
 /* AI button: hides while scrolling down so it never sits on text, returns on scroll up or when you stop */
