@@ -1,13 +1,27 @@
 {
- "v": "20261220.200054",
- "t": "2026-12-20T20:00:54+00:00",
+ "v": "20261220.200947",
+ "t": "2026-12-20T20:09:47+00:00",
  "fa": [
-  "شعار جدید: یونان، دروازهٔ ورود امن و مادام‌العمر به اروپا"
+  "مقایسه از نو: هر دسته‌ای رو بزنی خودت پروژه‌هاش رو انتخاب می‌کنی (دیگه خودکار ۳ تا انتخاب نمی‌کنه)",
+  "مقایسهٔ دسته‌بندی‌شده با جمع‌بندی، امتیاز و «چی برات مهم‌تره؟»"
  ],
  "en": [
-  "New slogan: Greece, a safe, lifelong gateway to Europe"
+  "Compare rebuilt: tapping a group now lets you pick its projects yourself (no more automatic 3)",
+  "Grouped comparison with a summary, score and “What matters most?”"
  ],
  "log": [
+  {
+   "v": "20261220.200947",
+   "t": "2026-12-20T20:09:47+00:00",
+   "fa": [
+    "مقایسه از نو: هر دسته‌ای رو بزنی خودت پروژه‌هاش رو انتخاب می‌کنی (دیگه خودکار ۳ تا انتخاب نمی‌کنه)",
+    "مقایسهٔ دسته‌بندی‌شده با جمع‌بندی، امتیاز و «چی برات مهم‌تره؟»"
+   ],
+   "en": [
+    "Compare rebuilt: tapping a group now lets you pick its projects yourself (no more automatic 3)",
+    "Grouped comparison with a summary, score and “What matters most?”"
+   ]
+  },
   {
    "v": "20261220.200054",
    "t": "2026-12-20T20:00:54+00:00",
@@ -114,16 +128,6 @@
    ],
    "en": [
     "Text editing on phones opens the site itself in edit mode (no heavy in-panel preview)"
-   ]
-  },
-  {
-   "v": "20261215.190115",
-   "t": "2026-12-15T19:01:15+00:00",
-   "fa": [
-    "ویرایش زنده روی گوشی: دکمهٔ بزرگ‌نمایی − / + اضافه شد"
-   ],
-   "en": [
-    "Live editor on phones: − / + zoom buttons"
    ]
   }
  ]
