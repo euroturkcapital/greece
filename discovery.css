@@ -109,3 +109,19 @@
  @keyframes reelDrift{from{transform:scale(1.025)}to{transform:scale(1.095)}}
 }
 @media(prefers-reduced-motion:reduce){#tour .segments i.now:after{animation:none}}
+/* reels on phones: keep it light so mobile browsers (iPhone Safari, in-app browsers) don't run out of memory and show a white page */
+#tour .frame:empty{isolation:auto}
+#tour .frame:empty:after{content:none}
+#tour.nomodal{position:fixed;inset:0;z-index:9999;display:block}
+#tour.nomodal:not([open]){display:none}
+html.reel-on body{overflow:hidden}
+@media(max-width:900px),(pointer:coarse){
+ #tour{box-shadow:none}
+ #tour::backdrop{backdrop-filter:none;-webkit-backdrop-filter:none;background:#020d21}
+ #tour button{backdrop-filter:none;-webkit-backdrop-filter:none;background:#0b1830b8}
+ #tour[open]{animation:reelFade .3s ease both}
+ #tour .frame>img{translate:none;scale:none;opacity:1}
+ #tour .frame.active>img:not(.prior),#tour .frame.active>img.arriving,.frame.active>img{animation:reelFade .45s ease both}
+ #tour .frame.active .brief,#tour .frame.active .brief h2,#tour .frame.active .brief .info,#tour .frame.active .brief .amount,#tour .frame.active .thumbs button{animation:reelFade .35s ease backwards}
+ #tour .brief h2:before{animation:none}
+}
