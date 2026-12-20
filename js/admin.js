@@ -38,7 +38,7 @@ function loginView(msg){
  document.getElementById("lf").onsubmit=async e=>{e.preventDefault();const u=document.getElementById("u").value,p=document.getElementById("p").value,er=document.getElementById("er"),b=e.target.querySelector("button");
   const GEN="⛔ ورود ناموفق بود.";if(SEC.locked("@adm")){er.textContent="";await new Promise(r=>setTimeout(r,600));er.textContent=GEN;return}
   b.disabled=true;er.textContent="در حال بررسی…";
-  if(!DB.cloud){b.disabled=false;er.textContent="پنل مدیریت فقط روی نسخهٔ آنلاین سایت (euroturkcapital.github.io/greece) کار می‌کند.";return}
+  if(!DB.cloud){b.disabled=false;er.textContent="پنل مدیریت فقط روی نسخهٔ آنلاین سایت (euroturkcapital.com) کار می‌کند.";return}
   const r=await DB.adminLogin(u,p);
   b.disabled=false;
   if(r.ok){SEC.ok("@adm");try{if(window.PasswordCredential&&navigator.credentials)navigator.credentials.store(new PasswordCredential({id:u,password:p})).catch(()=>{})}catch(x){}start();return}
@@ -92,7 +92,7 @@ function shell(){const nNew=DATA.leads.filter(l=>l.st==="new"&&l.src!=="aiq").le
  if(FIRST){root.querySelector(".app").classList.add("first");FIRST=false}navInd();
  root.querySelectorAll(".nav button").forEach(b=>b.addEventListener("pointermove",e=>{const r=b.getBoundingClientRect();b.style.setProperty("--mx",(e.clientX-r.left)+"px");b.style.setProperty("--my",(e.clientY-r.top)+"px")}))}
 function head(t,extra=""){return `<div class="top"><h2>${t}</h2><div class="tools">${extra}<button class="btn s" data-reload>${svgI("ref",16)}بروزرسانی</button></div></div>
- <div class="mode ${DB.cloud?"c":"l"}">${DB.cloud?"✓ متصل به دیتابیس آنلاین؛ داده‌ها مربوط به همهٔ بازدیدکننده‌ها و همهٔ دستگاه‌هاست.":"حالت پیش‌نمایش (لینک Claude): داده‌ها فقط مربوط به همین دستگاه است و IP ثبت نمی‌شود. نسخهٔ کامل روی euroturkcapital.github.io/greece است."}</div>`}
+ <div class="mode ${DB.cloud?"c":"l"}">${DB.cloud?"✓ متصل به دیتابیس آنلاین؛ داده‌ها مربوط به همهٔ بازدیدکننده‌ها و همهٔ دستگاه‌هاست.":"حالت پیش‌نمایش (لینک Claude): داده‌ها فقط مربوط به همین دستگاه است و IP ثبت نمی‌شود. نسخهٔ کامل روی euroturkcapital.com است."}</div>`}
 async function load(){const target=DATA;const TP={visits:"stats",leads:"leads",comments:"rev",profiles:"users"};const tasks=["visits","leads","comments","profiles"].filter(k=>can(TP[k])||(k==="comments"&&can("rev_ok"))).map(async k=>{try{target[k]=await DB.list(k,{limit:k==="visits"?5000:2000,order:k==="profiles"?"created_at.desc":"t.desc"})||[]}catch(e){target[k]=[];console.warn(k,e)}});
  try{KV=await DB.kvRefresh()}catch(e){}await Promise.all(tasks)}
 function render(){if(!authed())return loginView("");if(!okV(VIEW))VIEW=(NAVX()[0]||["security"])[0];shell();const m=document.getElementById("main");Promise.resolve((V[VIEW]||V.dash)(m)).then(()=>gate(m));gate(m);m.querySelectorAll("[data-reload]").forEach(b=>b.onclick=async()=>{b.disabled=true;await load();render()})}
