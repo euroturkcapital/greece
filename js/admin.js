@@ -267,7 +267,7 @@ V.projects=m=>{const f=Q.pf||(Q.pf={tab:"site",reg:"all",st:"all",sort:"code",gr
  <td>${p._st==="del"?`<span class="pill new">حذف‌شده</span>`:p._st==="new"?`<span class="pill ok">جدید</span>`:p._st==="edit"?`<span class="pill wait">ویرایش‌شده</span>`:`<button class="hbtn ${H(p).k}" data-ph="${E(p.code)}">${H(p).k==="ok"?"✓ کامل":H(p).k==="bad"?"⛔ "+nf(H(p).big.length+H(p).small.length)+" مشکل":"⚠ "+nf(H(p).small.length)+" کمبود"}</button>`}</td>
  <td>${p._st==="del"?`<button class="btn s" data-pr="${E(p.code)}">بازگرداندن</button>`:`<button class="btn s g" data-pe="${E(p.code)}">ویرایش</button> <button class="btn s r" data-px="${E(p.code)}">حذف</button>`}</td></tr>`;
  const body=f.grp?regs.concat(["_"]).map(k=>{const g=rows.filter(p=>k==="_"?!RG[p.reg]:p.reg===k);return g.length?`<tr class="grp"><td colspan="12"><b>${k==="_"?"بدون منطقه":RG[k]}</b> · ${nf(g.length)} پروژه</td></tr>`+g.map(p=>row(p)+det(p)).join(""):""}).join(""):rows.map(p=>row(p)+det(p)).join("");
- const HB=`<button class="btn" id="pscan">🔎 بررسی پروژه‌های جدید Drive</button><button class="btn" id="pdrv">📁 افزودن مستقیم از Google Drive</button><button class="btn g" id="padd">＋ افزودن پروژه</button>`;
+ const HB=`<button class="btn g" id="pupd">🔄 آپدیت پروژه‌ها از Drive</button><button class="btn" id="pscan">🔎 بررسی پروژه‌های جدید Drive</button><button class="btn" id="pdrv">📁 افزودن مستقیم از Google Drive</button><button class="btn g" id="padd">＋ افزودن پروژه</button>`;
  const TABS=`<div class="ltabs">${T.map(t=>`<button data-ptab="${t[0]}" class="${f.tab===t[0]?"on":""}${t[0]==="inbox"&&t[2].length?" nw":""}">${t[1]}<b>${nf(t[2].length)}</b></button>`).join("")}</div>`;
  if(f.tab==="inbox")return INBOX(m,INB,H,HB,TABS,f);
  m.innerHTML=head("پروژه‌ها",HB)+
@@ -405,7 +405,61 @@ async function driveAddFolders(){let docs;try{await gTok()}catch(e){toast(e.mess
   const ap=app&&(app.projects||[]).find(p=>p.code===c);const d=ap?fromApp(ap):{code:c,fa:"پروژهٔ جدید "+c,en:"Apartments",area:"",areaEn:"",reg:"other",del:"",delEn:"",stage:"",gv:{t:"verify",l:"گلدن ویزا: در حال بررسی",x:"",s:"",m:null},facts:[],desc:[],min:0,max:0,beds:[],nAv:0,img:[],u:[],goals:["invest"],_src:"drive",flag:"اطلاعاتش هنوز در اپ ثبت نشده"};
   toast(`دریافت عکس‌های ${c}…`);try{const im=await driveImgs(f.id);if(im.length)d.img=im}catch(e){}add.push(d);K.add(c)}
  const n=await stage(add,"pick");Q.pf=Q.pf||{};Q.pf.tab="inbox";render();toast(`${nf(n)} پروژه به «تازه‌ها» رفت${skip.length?" · رد شد: "+skip.join("، "):""}`)}
-function bindScan(m){const a=m.querySelector("#pscan"),b=m.querySelector("#pdrv");if(a)a.onclick=async()=>{a.disabled=true;try{await scanNew()}catch(e){toast("بررسی انجام نشد: "+e.message)}a.disabled=false};if(b)b.onclick=()=>driveAddFolders().catch(e=>toast(e.message))}
+/* ---------- «🔄 آپدیت پروژه‌ها از Drive»: read new/changed brochure PDFs of EXISTING projects,
+   pull the unit table + delivery out of them (js/pdfunits.js) and show before/after; the admin applies. ---------- */
+let PDFJS=null;
+async function pdfLib(){if(PDFJS)return PDFJS;const b=new URL("js/vendor/pdfjs/",location.href).href;PDFJS=await import(b+"pdf.min.mjs");PDFJS.GlobalWorkerOptions.workerSrc=b+"pdf.worker.min.mjs";return PDFJS}
+async function pdfText(buf){const L=await pdfLib(),doc=await L.getDocument({data:buf,isEvalSupported:false}).promise,out=[];
+ for(let i=1;i<=doc.numPages;i++){const pg=await doc.getPage(i),tc=await pg.getTextContent();out.push(tc.items.map(x=>(x.str||"")+(x.hasEOL?"\n":" ")).join(""));pg.cleanup()}
+ doc.destroy();return out.join("\n")}
+async function codeFolders(){const out={};let tok="";do{const j=await (await gApi(`files?q=${encodeURIComponent(`'${DRIVE_DB}' in parents and mimeType='application/vnd.google-apps.folder' and trashed=false`)}&fields=nextPageToken,files(id,name)&pageSize=1000${tok?"&pageToken="+tok:""}`)).json();
+ (j.files||[]).forEach(f=>{const m=/GR-?\s*(\d{3})/i.exec(f.name||"");if(m)out[f.id]="GR-"+m[1]});tok=j.nextPageToken||""}while(tok);return out}
+async function codeOf(f,FC,PC){let ids=f.parents||[];for(let lv=0;lv<5&&ids.length;lv++){const nx=[];
+ for(const id of ids){if(FC[id])return FC[id];if(id===DRIVE_DB)continue;if(!(id in PC)){try{PC[id]=(await (await gApi(`files/${id}?fields=parents`)).json()).parents||[]}catch(e){PC[id]=[]}}nx.push(...PC[id])}ids=nx}return null}
+function updStart(){if(!GD().key||!GD().client){toast("اول در «عکس‌ها ← اتصال به Google Drive» دو کلید را وارد کن");return}
+ const last=pov().updAt;
+ openM(`<h3>🔄 گرفتن آپدیت پروژه‌ها از Drive</h3><p>هر PDF که توی پوشهٔ یه پروژه تو Drive گذاشتی یا عوضش کردی رو می‌خونه، جدول واحدها (قیمت، موجود/رزرو/فروخته) و زمان تحویل رو درمیاره و قبل/بعدش رو نشونت میده. تا خودت «اعمال» نزنی هیچی روی سایت عوض نمیشه.</p>
+ <label style="display:grid;gap:4px;margin:10px 0">فایل‌های عوض‌شده از کی؟<select id="uSince" style="width:100%">${last?`<option value="last">از آخرین بار (${E(new Date(last).toLocaleString("fa-IR"))})</option>`:""}<option value="1">۲۴ ساعت اخیر</option><option value="7"${last?"":" selected"}>۷ روز اخیر</option><option value="30">۳۰ روز اخیر</option><option value="90">۹۰ روز اخیر</option></select></label>
+ <label style="display:grid;gap:4px;margin:10px 0">یا فقط یه پروژه (اختیاری)<input id="uCode" style="width:100%" placeholder="مثلاً GR-081" dir="ltr"></label>
+ <div class="tools"><button class="btn g" id="uGo">شروع بررسی</button><button class="btn" data-close>انصراف</button></div>`);
+ mp.querySelector("#uGo").onclick=()=>{const v=mp.querySelector("#uSince").value,c=(mp.querySelector("#uCode").value||"").toUpperCase().replace(/^GR-?\s*(\d{1,3})$/,(m,d)=>"GR-"+d.padStart(3,"0")).trim();
+  const since=v==="last"?last:new Date(Date.now()-Number(v)*864e5).toISOString();updScan(since,c).catch(e=>{toast("بررسی انجام نشد: "+e.message)})}}
+async function updScan(since,only){await gTok();
+ openM(`<h3>🔄 در حال بررسی…</h3><p id="uMsg">پیدا کردن پوشهٔ پروژه‌ها…</p>`);const msg=t=>{const el=mp.querySelector("#uMsg");if(el)el.textContent=t};
+ const FC=await codeFolders(),PC={},files=[];let tok="";
+ const q=only?`mimeType='application/pdf' and trashed=false`:`mimeType='application/pdf' and trashed=false and modifiedTime > '${since}'`;
+ do{const j=await (await gApi(`files?q=${encodeURIComponent(q)}&fields=nextPageToken,files(id,name,modifiedTime,parents,size)&pageSize=200&orderBy=modifiedTime desc${tok?"&pageToken="+tok:""}`)).json();files.push(...(j.files||[]));tok=j.nextPageToken||""}while(tok&&files.length<600);
+ msg(`${nf(files.length)} فایل PDF؛ پیدا کردن پروژهٔ هر فایل…`);
+ const P=projects(),byCode={};P.forEach(p=>byCode[p.code]=p);const hits=[];
+ for(const f of files){if(/persian|فارسی/i.test(f.name||""))continue;const c=await codeOf(f,FC,PC);if(!c||(only&&c!==only)||!byCode[c])continue;hits.push({...f,code:c})}
+ if(!hits.length){openM(`<h3>🔄 نتیجه</h3><p>${only?`برای ${E(only)} هیچ PDFی تو پوشه‌اش پیدا نشد.`:"از اون زمان هیچ PDF تازه‌ای تو پوشهٔ پروژه‌ها نیست."}</p><div class="tools"><button class="btn g" data-close>باشه</button></div>`);return}
+ const R=[];let i=0;
+ for(const f of hits){i++;msg(`خوندن ${f.code} (${nf(i)} از ${nf(hits.length)})${f.size>2e7?" · فایل بزرگه، یه کم صبر کن":""}…`);const p=byCode[f.code],r={f,p};
+  try{const buf=await (await gApi(`files/${f.id}?alt=media`)).arrayBuffer(),t=await pdfText(buf),X=window.ETC_PDFU;
+   const nu=X.parseUnits(t),dl=X.parseDelivery(t);r.dl=dl&&dl.fa!==p.del?dl:null;
+   if(nu.length){const c=X.compare(p.u||[],nu);Object.assign(r,c)}else r.err=t.replace(/\s/g,"").length<200?"این PDF متن نداره (احتمالاً عکسه)؛ دستی ویرایشش کن":"جدول واحدها توی این فایل پیدا نشد؛ دستی ویرایشش کن"}catch(e){r.err="فایل خونده نشد: "+e.message}
+  R.push(r)}
+ updShow(R)}
+function updShow(R){const card=(r,k)=>{const ch=(r.ch||[]).filter(c=>c.k!=="gone"),gone=(r.ch||[]).filter(c=>c.k==="gone"),has=!r.err&&(ch.length||r.dl);
+  return `<div style="margin:8px 0;padding:10px;border:1px solid var(--line,#8884);border-radius:12px"><b>${E(r.f.code)}</b> · ${E(r.p.fa||"")} <span style="color:var(--mut);font-size:.85em" dir="ltr">${E(r.f.name)} · ${E(new Date(r.f.modifiedTime).toLocaleString("fa-IR"))}</span>
+  ${r.err?`<p style="color:#e5484d">⚠ ${E(r.err)}</p>`:`<p style="color:var(--mut);font-size:.9em">${nf(r.found)} واحد تو فایل · ${nf(r.matched)} تاش با سایت جور شد${r.skip?` · ${nf(r.skip)} واحد فروخته که از اول روی سایت نبود اضافه نشد`:""}</p>
+  ${r.dl?`<p>📅 تحویل: ${E(r.p.del||"—")} ← <b>${E(r.dl.fa)}</b></p>`:""}
+  ${ch.length?`<ul style="margin:4px 0;padding-inline-start:18px">${ch.map(c=>`<li>${E(c.t)}</li>`).join("")}</ul>`:has?"":`<p>✓ با سایت یکیه، تغییری نداره.</p>`}
+  ${gone.length?`<details><summary style="cursor:pointer;color:var(--mut)">${nf(gone.length)} واحد سایت تو فایل نبود (دست نمی‌خوره)</summary><ul>${gone.map(c=>`<li>${E(c.t)}</li>`).join("")}</ul></details>`:""}
+  ${r.ok===false?`<p style="color:#e5484d">⚠ کمتر از نصف واحدهای سایت تو فایل پیدا شد؛ قبل از اعمال چک کن.</p>`:""}
+  ${has?`<label style="display:flex;gap:6px;align-items:center;margin-top:6px"><input type="checkbox" style="width:auto;flex:none" data-uk="${k}"${r.ok===false?"":" checked"}> اعمال روی سایت</label>`:""}`}</div>`};
+ const n=R.filter(r=>!r.err&&((r.ch||[]).some(c=>c.k!=="gone")||r.dl)).length;
+ openM(`<h3>🔄 آپدیت پروژه‌ها از Drive</h3><p>${nf(R.length)} فایل خونده شد · ${nf(n)} پروژه تغییر داره.</p><div style="max-height:60vh;overflow:auto">${R.map(card).join("")}</div>
+ <div class="tools">${n?`<button class="btn g" id="uApply">اعمال تغییرات تیک‌خورده</button>`:""}<button class="btn" id="uDone">${n?"انصراف":"باشه"}</button></div>`);
+ const mark=async()=>{const o=pov();o.updAt=new Date().toISOString();await DB.kvSet("pov",o).then(k=>KV=k).catch(()=>{})};
+ mp.querySelector("#uDone").onclick=async()=>{await mark();closeM()};
+ const ap=mp.querySelector("#uApply");if(ap)ap.onclick=async()=>{const pick=[...mp.querySelectorAll("[data-uk]:checked")].map(x=>R[+x.dataset.uk]);if(!pick.length){toast("هیچی تیک نخورده");return}
+  const o=pov();o.edit=o.edit||{};o.add=o.add||[];o.updAt=new Date().toISOString();
+  for(const r of pick){const c=r.f.code,ch={};if(r.u){const pr=r.u.map(u=>u[3]).filter(Boolean);ch.u=r.u;ch.beds=[...new Set(r.u.map(u=>u[1]).filter(x=>x!=null))].sort((a,b)=>a-b);ch.nAv=r.u.filter(u=>u[4]==="av").length;if(pr.length){ch.min=Math.min(...pr);ch.max=Math.max(...pr)}}
+   if(r.dl){ch.del=r.dl.fa;ch.delEn=r.dl.en}ch._upd={file:r.f.name,at:o.updAt};
+   const ai=o.add.findIndex(x=>x.code===c);if(ai>=0)o.add[ai]={...o.add[ai],...ch};else o.edit[c]={...(o.edit[c]||{}),...ch}}
+  if(await saveKV("pov",o)){closeM();render();setTimeout(()=>toast(`${nf(pick.length)} پروژه آپدیت شد: ${pick.map(r=>r.f.code).join("، ")} ✓`),700)}}}
+function bindScan(m){const a=m.querySelector("#pscan"),b=m.querySelector("#pdrv"),c=m.querySelector("#pupd");if(c)c.onclick=updStart;if(a)a.onclick=async()=>{a.disabled=true;try{await scanNew()}catch(e){toast("بررسی انجام نشد: "+e.message)}a.disabled=false};if(b)b.onclick=()=>driveAddFolders().catch(e=>toast(e.message))}
 async function approve(codes){const o=pov(),inb=o.inbox||[],go=inb.filter(d=>codes.includes(d.code));if(!go.length)return;
  const hide=new Set(o.hide||[]),off=[];o.add=[...(o.add||[])];go.forEach(d=>{const {_found,_how,_why,_src,...x}=d;o.add.push(x);if(window.ETC_RULES.health({...x,_why:x.flag||""}).k==="bad"){hide.add(x.code);off.push(x.code)}});
  o.hide=[...hide];o.inbox=inb.filter(d=>!codes.includes(d.code));
