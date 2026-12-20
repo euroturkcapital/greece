@@ -1,15 +1,27 @@
 {
- "v": "20261219.100536",
- "t": "2026-12-19T10:05:36+00:00",
+ "v": "20261220.192650",
+ "t": "2026-12-20T19:26:50+00:00",
  "fa": [
-  "صفحهٔ تازهٔ «نقشه»: پروژه‌ها روی نقشهٔ آتن و یونان، فقط در حد محله",
-  "دکمهٔ «نمایش پروژه‌ها روی نقشه» در صفحهٔ پروژه‌ها و «📍 روی نقشه» در صفحهٔ هر پروژه"
+  "ریلزها روی گوشی سبک‌تر شدند و دیگر صفحه سفید نمی‌آید",
+  "اگر مرورگر گوشی قدیمی باشد هم ریلز باز می‌شود"
  ],
  "en": [
-  "New Map page: projects pinned on a map of Athens and Greece, neighbourhood level only",
-  "«Show projects on the map» button on the projects page and «📍 On the map» in each project sheet"
+  "Reels are lighter on phones and no longer show a white page",
+  "Reels also open on older phone browsers"
  ],
  "log": [
+  {
+   "v": "20261220.192650",
+   "t": "2026-12-20T19:26:50+00:00",
+   "fa": [
+    "ریلزها روی گوشی سبک‌تر شدند و دیگر صفحه سفید نمی‌آید",
+    "اگر مرورگر گوشی قدیمی باشد هم ریلز باز می‌شود"
+   ],
+   "en": [
+    "Reels are lighter on phones and no longer show a white page",
+    "Reels also open on older phone browsers"
+   ]
+  },
   {
    "v": "20261219.100536",
    "t": "2026-12-19T10:05:36+00:00",
@@ -109,18 +121,6 @@
   {
    "v": "20261215.182414",
    "t": "2026-12-15T18:24:14+00:00",
-   "fa": [
-    "عکس صفحهٔ اول: روی گوشی عکس عمودی و روی سیستم عکس افقی (حالت خودکار)",
-    "متن بخش عوض شدن خودکار عکس‌ها در پنل دیگر از کادر بیرون نمی‌زند"
-   ],
-   "en": [
-    "Home photos: tall shots on phones, wide shots on computers (auto mode)",
-    "Panel auto-photo text no longer overflows its box"
-   ]
-  },
-  {
-   "v": "20261215.182330",
-   "t": "2026-12-15T18:23:30+00:00",
    "fa": [
     "عکس صفحهٔ اول: روی گوشی عکس عمودی و روی سیستم عکس افقی (حالت خودکار)",
     "متن بخش عوض شدن خودکار عکس‌ها در پنل دیگر از کادر بیرون نمی‌زند"

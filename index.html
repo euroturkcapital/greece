@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl" data-theme="dark">
 <head>
-<meta name="etc-build" content="20261219.100536">
+<meta name="etc-build" content="20261220.192650">
 <meta charset="utf-8">
 <script>try{if(localStorage.getItem("gr_theme")==="light")document.documentElement.dataset.theme="light"}catch{}</script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -987,7 +987,7 @@ p.sub{font-size:17px;line-height:1.9}
 .pmmap{color:var(--gr);font-size:13px;text-decoration:none;margin-inline-start:6px;white-space:nowrap}
 </style>
 
-<link rel="stylesheet" href="discovery.css?v=20261217e">
+<link rel="stylesheet" href="discovery.css?v=20261220r">
 </head>
 <body>
 <div class="pre" id="pre" aria-hidden="true"><div class="prei"><div class="pring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" class="pr1"/><circle cx="60" cy="60" r="54" class="pr2"/></svg><div class="pmono"><img src="img/logo.jpg" alt=""></div><span class="porb o1"></span><span class="porb o2"></span></div>
@@ -2318,10 +2318,12 @@ function similarPanel(p){
  return items.length?`<div class="nearby"><strong>${F("پروژه‌های مشابه","Similar projects")}</strong>${items.map(({x,reasons})=>`<button type="button" data-open="${esc(x.id)}"><img src="${esc(safeProjectPhoto(x.img))}" loading="lazy" alt=""><span><b>${esc(tx(x.name))}</b><small>${reasons.slice(0,2).join(" · ")} · <bdi>${esc(x.code)}</bdi></small><em>${x.rp?F("از ","From ")+"<bdi dir=ltr>"+money(x.rp,"EUR")+"</bdi>":s("ask")}</em></span></button>`).join("")}</div>`:""
 }
 const tour=elx("tour"),stream=tour.querySelector(".stream");
+const REEL_LITE=()=>matchMedia("(max-width:900px),(pointer:coarse)").matches;
+const MODAL=typeof tour.showModal==="function";if(!MODAL)tour.classList.add("nomodal");
 let deck=[],idx=-1,pic=0,paused=false,slideTimer,oldOverflow="";const reelTop=new Set();
 const frames=()=>stream.children;
 function displayPhoto(n){
- const p=deck[idx],f=frames()[idx];if(!tour.open||!f||!p)return;
+ const p=deck[idx],f=frames()[idx];if(!tour.hasAttribute("open")||!f||!p)return;
  clearTimeout(slideTimer);
  const photos=p.imgs.slice(0,6);
  pic=(n+photos.length)%photos.length;
@@ -2331,7 +2333,7 @@ function displayPhoto(n){
  if(prev&&prev.src!==src){
   const img=new Image();img.alt=tx(p.name);
   img.onload=()=>{
-   if(!tour.open||!f.isConnected||f.dataset.photo!==src||!prev.isConnected||prev.classList.contains("prior"))return;
+   if(!tour.hasAttribute("open")||!f.isConnected||f.dataset.photo!==src||!prev.isConnected||prev.classList.contains("prior"))return;
    f.querySelector(":scope > .prior")?.remove();
    prev.classList.add("prior");prev.alt="";img.className="arriving";prev.after(img);
    setTimeout(()=>{prev.remove();img.classList.remove("arriving")},520)
@@ -2347,11 +2349,11 @@ function displayPhoto(n){
  if(!paused&&!document.hidden&&photos.length>1)slideTimer=setTimeout(()=>displayPhoto(pic+1),4700);
 }
 function viewFrame(i){
- if(i===idx||!deck[i]||!tour.open)return;
+ if(i===idx||!deck[i]||!tour.hasAttribute("open"))return;
  frames()[idx]?.classList.remove("active");idx=i;
  for(const j of [i-1,i,i+1]){
   const f=frames()[j],p=deck[j];if(!p||f.firstChild)continue;
-  f.innerHTML=`<img src="${esc(safeProjectPhoto(p.img))}" alt=""><div class="brief"><div class="thumbs">${p.imgs.slice(0,6).map((src,k)=>`<button data-photo="${k}" aria-label="${F("عکس","Photo")} ${k+1}"><img src="${esc(safeProjectPhoto(src))}" alt=""></button>`).join("")}</div>
+  f.innerHTML=`<img src="${esc(safeProjectPhoto(p.img))}" alt="" decoding="async"><div class="brief"><div class="thumbs">${p.imgs.slice(0,6).map((src,k)=>`<button data-photo="${k}" aria-label="${F("عکس","Photo")} ${k+1}"><img src="${esc(safeProjectPhoto(src))}" alt="" decoding="async"></button>`).join("")}</div>
   ${reelTop.has(p.id)?`<span class="why">${esc(reelReason(p,reelProfile()))}</span>`:""}
   <small><bdi>${esc(p.code)}</bdi> · ${esc(tx(p.loc))}</small><h2>${esc(tx(p.name))}</h2>
   <div class="amount"><b>${p.rp?F("از ","From ")+"<bdi dir=ltr>"+money(p.rp,"EUR")+"</bdi>":s("ask")}</b> · ${esc(tx(p.size))}
@@ -2370,14 +2372,17 @@ function showTour(filtered){
  deck=reelDeck(filtered);reelTop.clear();
  if(pr)deck.forEach(p=>{if(score(p)+(pr.fav.includes(p.id)?4:0)>=5)reelTop.add(p.id)});
  if(!deck.length)return toast(F("برای این فیلتر پروژه‌ای پیدا نشد.","No projects match these filters."));
- oldOverflow=document.body.style.overflow;document.body.style.overflow="hidden";idx=-1;paused=matchMedia("(prefers-reduced-motion:reduce)").matches;
- stream.innerHTML=deck.map(()=>'<div class="frame"></div>').join("");
- tour.showModal();stream.scrollTop=0;viewFrame(0);
- elx("tourClose").focus({preventScroll:true})
+ oldOverflow=document.body.style.overflow;document.body.style.overflow="hidden";document.documentElement.classList.add("reel-on");idx=-1;paused=matchMedia("(prefers-reduced-motion:reduce)").matches;
+ try{
+  stream.innerHTML=deck.map(()=>'<div class="frame"></div>').join("");
+  if(MODAL)tour.showModal();else tour.setAttribute("open","");
+  stream.scrollTop=0;viewFrame(0);
+  try{elx("tourClose").focus({preventScroll:true})}catch(e){}
+ }catch(err){console.error(err);exitTour();toast(F("ریلز باز نشد، یه بار صفحه رو رفرش کن.","Reels could not open, please refresh the page."))}
 }
-function exitTour(){clearTimeout(slideTimer);tour.close();document.body.style.overflow=oldOverflow;stream.replaceChildren();idx=-1}
+function exitTour(){clearTimeout(slideTimer);try{if(MODAL)tour.close();else tour.removeAttribute("open")}catch(e){}document.body.style.overflow=oldOverflow;document.documentElement.classList.remove("reel-on");stream.replaceChildren();idx=-1}
 const stepTour=d=>{if(deck[idx+d])stream.scrollTo({top:(idx+d)*stream.clientHeight,behavior:MO()?"instant":"smooth"})};
-window.addEventListener("resize",()=>{if(tour.open&&idx>=0)stream.scrollTop=idx*stream.clientHeight});
+window.addEventListener("resize",()=>{if(tour.hasAttribute("open")&&idx>=0)stream.scrollTop=idx*stream.clientHeight});
 elx("reelHome").onclick=()=>showTour(false);elx("reelList").onclick=()=>showTour(true);
 elx("tourClose").onclick=exitTour;
 elx("tourPrev").onclick=()=>stepTour(-1);elx("tourNext").onclick=()=>stepTour(1);
@@ -2385,13 +2390,13 @@ elx("tourPause").onclick=()=>{paused=!paused;displayPhoto(pic)};
 tour.oncancel=e=>{e.preventDefault();exitTour()};
 let reelPaint=0;
 stream.onscroll=()=>{
- if(reelPaint||!tour.open)return;
+ if(reelPaint||!tour.hasAttribute("open"))return;
  reelPaint=requestAnimationFrame(()=>{
   reelPaint=0;
-  if(!tour.open||!stream.clientHeight)return;
+  if(!tour.hasAttribute("open")||!stream.clientHeight)return;
   const at=Math.max(0,Math.min(deck.length-1,stream.scrollTop/stream.clientHeight));
   viewFrame(Math.round(at));
-  if(MO())return;
+  if(MO()||REEL_LITE())return;
   for(let j=idx-1;j<=idx+1;j++){
    const node=frames()[j];if(!node)continue;
    const d=Math.min(1,Math.max(-1,at-j));
@@ -2408,8 +2413,8 @@ tour.onclick=e=>{
  if(b.matches(".love"))setTimeout(updateLove,0);
  if(b.matches(".moreinfo")){const id=deck[idx].id;exitTour();openP(id)}
 };
-tour.onkeydown=e=>{if(["ArrowDown","ArrowUp","ArrowLeft","ArrowRight"].includes(e.key)){e.preventDefault();e.stopPropagation();if(e.key==="ArrowDown"||e.key==="ArrowUp")stepTour(e.key==="ArrowDown"?1:-1);else displayPhoto(pic+(e.key==="ArrowRight"?1:-1))}};
-document.addEventListener("visibilitychange",()=>{if(tour.open)displayPhoto(pic)});
+tour.onkeydown=e=>{if(e.key==="Escape"&&!MODAL){e.preventDefault();exitTour();return}if(["ArrowDown","ArrowUp","ArrowLeft","ArrowRight"].includes(e.key)){e.preventDefault();e.stopPropagation();if(e.key==="ArrowDown"||e.key==="ArrowUp")stepTour(e.key==="ArrowDown"?1:-1);else displayPhoto(pic+(e.key==="ArrowRight"?1:-1))}};
+document.addEventListener("visibilitychange",()=>{if(tour.hasAttribute("open"))displayPhoto(pic)});
 
 apply();route(true);
 {const qp=(new URLSearchParams(location.search).get("p")||"").toUpperCase();if(/^GR-\d+$/.test(qp)){const x=P.find(p=>p.code===qp);if(x)setTimeout(()=>openP(x.id),500)}}
