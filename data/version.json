@@ -1,17 +1,23 @@
 {
- "v": "20261220.194035",
- "t": "2026-12-20T19:40:35+00:00",
+ "v": "20261220.195512",
+ "t": "2026-12-20T19:55:12+00:00",
  "fa": [
-  "فونت جدید سایت (استعداد)",
-  "«درباره ما» رفت تو منوی اصلی، گوشی و کامپیوتر",
-  "شعار جدید بالای سایت"
+  "صفحهٔ «درباره ما» با معرفی کامل شرکت، خدمات، ارزش‌ها و مشخصات تماس"
  ],
  "en": [
-  "New site font (Estedad)",
-  "About us moved into the main menu on phone and desktop",
-  "New headline slogan"
+  "About us page now has the full company intro, services, values and contact details"
  ],
  "log": [
+  {
+   "v": "20261220.195512",
+   "t": "2026-12-20T19:55:12+00:00",
+   "fa": [
+    "صفحهٔ «درباره ما» با معرفی کامل شرکت، خدمات، ارزش‌ها و مشخصات تماس"
+   ],
+   "en": [
+    "About us page now has the full company intro, services, values and contact details"
+   ]
+  },
   {
    "v": "20261220.194035",
    "t": "2026-12-20T19:40:35+00:00",
@@ -118,18 +124,6 @@
    ],
    "en": [
     "Lighter admin panel on iPhone so zooming no longer crashes"
-   ]
-  },
-  {
-   "v": "20261215.185559",
-   "t": "2026-12-15T18:55:59+00:00",
-   "fa": [
-    "پنل ادمین روی موبایل: فضای خالی بالای صفحه‌ها رفع شد",
-    "ویرایش زنده متن‌ها روی موبایل: سایت در اندازهٔ واقعی، بدون نیاز به زوم"
-   ],
-   "en": [
-    "Admin on phones: removed the empty gap above pages",
-    "Live text editing on phones: site shown at real size, no zoom needed"
    ]
   }
  ]
