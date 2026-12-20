@@ -1,13 +1,23 @@
 {
- "v": "20261220.195512",
- "t": "2026-12-20T19:55:12+00:00",
+ "v": "20261220.200054",
+ "t": "2026-12-20T20:00:54+00:00",
  "fa": [
-  "صفحهٔ «درباره ما» با معرفی کامل شرکت، خدمات، ارزش‌ها و مشخصات تماس"
+  "شعار جدید: یونان، دروازهٔ ورود امن و مادام‌العمر به اروپا"
  ],
  "en": [
-  "About us page now has the full company intro, services, values and contact details"
+  "New slogan: Greece, a safe, lifelong gateway to Europe"
  ],
  "log": [
+  {
+   "v": "20261220.200054",
+   "t": "2026-12-20T20:00:54+00:00",
+   "fa": [
+    "شعار جدید: یونان، دروازهٔ ورود امن و مادام‌العمر به اروپا"
+   ],
+   "en": [
+    "New slogan: Greece, a safe, lifelong gateway to Europe"
+   ]
+  },
   {
    "v": "20261220.195512",
    "t": "2026-12-20T19:55:12+00:00",
@@ -114,16 +124,6 @@
    ],
    "en": [
     "Live editor on phones: − / + zoom buttons"
-   ]
-  },
-  {
-   "v": "20261215.185924",
-   "t": "2026-12-15T18:59:24+00:00",
-   "fa": [
-    "پنل ادمین روی آیفون سبک‌تر شد تا موقع زوم کرش نکند"
-   ],
-   "en": [
-    "Lighter admin panel on iPhone so zooming no longer crashes"
    ]
   }
  ]
