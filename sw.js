@@ -1,30 +1,42 @@
-/* Only public files within this app's scope belong in the offline cache. */
-const V="etc-v21",SHELL=["./","index.html","img/logo.jpg","img/icon64.png","img/app192.png"];
+/* Only public files within this app's scope belong in the offline cache.
+   V = the site's code (bump it when the shell changes). Photos and the font live in their own
+   cache (IMGC) that survives a new version, so returning visitors don't download every photo again. */
+const V="etc-v22",IMGC="etc-img-1",SHELL=["./","index.html","img/logo.jpg","img/icon64.png","img/app192.png"];
 self.addEventListener("install",e=>{
  e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).catch(()=>{}));
  self.skipWaiting()
 });
 self.addEventListener("activate",e=>e.waitUntil((async()=>{
  const names=await caches.keys();
- await Promise.all(names.filter(k=>/^etc-v\d+$/.test(k)&&Number(k.slice(5))<16).map(k=>caches.delete(k)));
+ await Promise.all(names.filter(k=>/^etc-v\d+$/.test(k)&&k!==V).map(k=>caches.delete(k)));
  await self.clients.claim()
 })()));
+const okRes=res=>res&&res.ok&&!res.redirected&&!/private|no-store/i.test(res.headers.get("cache-control")||"");
 self.addEventListener("fetch",e=>{
  const r=e.request,u=new URL(r.url),scope=new URL(self.registration.scope);
  if(r.method!=="GET"||u.origin!==scope.origin||!u.pathname.startsWith(scope.pathname)||
     r.headers.has("authorization")||r.headers.has("range")||r.cache==="no-store")return;
  const path=u.pathname.slice(scope.pathname.length);
  const shell=path===""||path==="index.html";
- const asset=/^(?:js|data|img|fonts)\/[\w./-]+\.(?:js|json|png|jpe?g|svg|webp|gif|woff2)$/i.test(path);
+ const asset=/^(?:(?:js|data|img|fonts)\/[\w./-]+\.(?:js|json|png|jpe?g|svg|webp|gif|woff2)|discovery\.css)$/i.test(path);
  if(!shell&&!asset)return;
  if(u.search&&(!asset||!/^\?v=[\w.-]{1,48}$/.test(u.search)))return;
  if(/^js\/(?:admin|edit)\.js$/i.test(path))return;
+ const media=/^(?:img|fonts)\//i.test(path)&&!u.search;
+ /* photos, font and versioned files (?v=…): show the saved copy at once and refresh it quietly in the background */
+ if(media||u.search){
+  e.respondWith((async()=>{
+   const c=await caches.open(media?IMGC:V).catch(()=>null);
+   const hit=c&&await c.match(r).catch(()=>null);
+   const net=fetch(r).then(async res=>{if(c&&okRes(res))await c.put(r,res.clone()).catch(()=>{});return res});
+   if(hit){e.waitUntil(net.catch(()=>{}));return hit}
+   return net
+  })());
+  return
+ }
+ /* the page itself and unversioned files: network first, saved copy when offline */
  e.respondWith((async()=>{
   const c=await caches.open(V).catch(()=>null);
-  if(c&&path.startsWith("img/")){
-   const hit=await c.match(r).catch(()=>null);
-   if(hit)return hit
-  }
   let res;
   try{res=await fetch(r)}catch(err){
    const hit=c&&await c.match(r);
@@ -32,9 +44,7 @@ self.addEventListener("fetch",e=>{
    if(shell&&c)return (await c.match("index.html"))||Response.error();
    throw err
   }
-  if(c&&res.ok&&!res.redirected&&!/private|no-store/i.test(res.headers.get("cache-control")||"")){
-   await c.put(r,res.clone()).catch(()=>{})
-  }
+  if(c&&okRes(res))await c.put(r,res.clone()).catch(()=>{});
   return res
  })())
 });
