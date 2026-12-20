@@ -1,13 +1,39 @@
 {
- "v": "20261220.203740",
- "t": "2026-12-20T20:37:40+00:00",
+ "v": "20261220.225708",
+ "t": "2026-12-20T22:57:08+00:00",
  "fa": [
-  "دکمهٔ «🔄 آپدیت پروژه‌ها از Drive» در پنل: PDFهای جدید پوشهٔ پروژه‌ها رو می‌خونه و قیمت، وضعیت واحدها و زمان تحویل رو آپدیت می‌کنه"
+  "سایت سریع‌تر شد: عکس‌ها سبک‌تر (WebP)، فونت سبک‌تر، صفحهٔ اول زودتر باز می‌شود",
+  "بازدید دوباره خیلی سریع‌تر (عکس‌ها و کدها در گوشی ذخیره می‌مانند)"
  ],
  "en": [
-  "Panel button «Update projects from Drive»: reads new brochure PDFs in project folders and updates unit prices, availability and delivery"
+  "Faster site: lighter photos (WebP), lighter font, home page opens sooner",
+  "Repeat visits much faster (photos and code stay saved on the device)"
  ],
  "log": [
+  {
+   "v": "20261220.225708",
+   "t": "2026-12-20T22:57:08+00:00",
+   "fa": [
+    "سایت سریع‌تر شد: عکس‌ها سبک‌تر (WebP)، فونت سبک‌تر، صفحهٔ اول زودتر باز می‌شود",
+    "بازدید دوباره خیلی سریع‌تر (عکس‌ها و کدها در گوشی ذخیره می‌مانند)"
+   ],
+   "en": [
+    "Faster site: lighter photos (WebP), lighter font, home page opens sooner",
+    "Repeat visits much faster (photos and code stay saved on the device)"
+   ]
+  },
+  {
+   "v": "20261220.225234",
+   "t": "2026-12-20T22:52:34+00:00",
+   "fa": [
+    "سایت سریع‌تر شد: عکس‌ها سبک‌تر (WebP)، فونت سبک‌تر، صفحهٔ اول زودتر باز می‌شود",
+    "بازدید دوباره خیلی سریع‌تر (عکس‌ها در گوشی ذخیره می‌مانند)"
+   ],
+   "en": [
+    "Faster site: lighter photos (WebP), lighter font, home page opens sooner",
+    "Repeat visits much faster (photos stay saved on the device)"
+   ]
+  },
   {
    "v": "20261220.203740",
    "t": "2026-12-20T20:37:40+00:00",
@@ -94,36 +120,6 @@
    ],
    "en": [
     "The projects map page was removed"
-   ]
-  },
-  {
-   "v": "20261217.0136",
-   "t": "2026-12-16T22:08:06.927Z",
-   "fa": [
-    "انتخاب حالت روشن و تاریک با ذخیره روی همین مرورگر",
-    "ریلز عکس‌های پروژه‌ها در خانه و فهرست فیلترشده",
-    "پیشنهاد پروژه‌های مشابه با ذکر دلیل در صفحه مشخصات",
-    "تنظیم نمایش دکمه‌ها و ریلز برای گوشی"
-   ],
-   "en": [
-    "Light and dark modes with a saved browser preference",
-    "Photo reels on the homepage and filtered results",
-    "Similar projects with reasons in project details",
-    "Mobile layout and reel controls"
-   ]
-  },
-  {
-   "v": "20261215.192403",
-   "t": "2026-12-15T19:24:03+00:00",
-   "fa": [
-    "هشدار پروژهٔ جدید: کاربر فیلتر منطقه و بودجه رو ذخیره می‌کنه و وقتی پروژهٔ جدید مطابق اومد، تو زنگوله خبردار می‌شه",
-    "برچسب «جدید» روی پروژه‌های تازهٔ مطابق هشدار",
-    "تب «هشدارها» تو حساب من + ستون هشدارها تو لیست کاربرای پنل"
-   ],
-   "en": [
-    "Saved-search alerts: save area/budget filters and get a bell notice when a new matching project is added",
-    "“New” badge on freshly matching projects",
-    "Alerts tab in My account + alerts column in the panel's users list"
    ]
   }
  ]
