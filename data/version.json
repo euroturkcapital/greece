@@ -1,25 +1,21 @@
 {
- "v": "20261219.100536",
- "t": "2026-12-19T10:05:36+00:00",
+ "v": "20261220.192312",
+ "t": "2026-12-20T19:23:12+00:00",
  "fa": [
-  "صفحهٔ تازهٔ «نقشه»: پروژه‌ها روی نقشهٔ آتن و یونان، فقط در حد محله",
-  "دکمهٔ «نمایش پروژه‌ها روی نقشه» در صفحهٔ پروژه‌ها و «📍 روی نقشه» در صفحهٔ هر پروژه"
+  "صفحهٔ نقشهٔ پروژه‌ها حذف شد"
  ],
  "en": [
-  "New Map page: projects pinned on a map of Athens and Greece, neighbourhood level only",
-  "«Show projects on the map» button on the projects page and «📍 On the map» in each project sheet"
+  "The projects map page was removed"
  ],
  "log": [
   {
-   "v": "20261219.100536",
-   "t": "2026-12-19T10:05:36+00:00",
+   "v": "20261220.192312",
+   "t": "2026-12-20T19:23:12+00:00",
    "fa": [
-    "صفحهٔ تازهٔ «نقشه»: پروژه‌ها روی نقشهٔ آتن و یونان، فقط در حد محله",
-    "دکمهٔ «نمایش پروژه‌ها روی نقشه» در صفحهٔ پروژه‌ها و «📍 روی نقشه» در صفحهٔ هر پروژه"
+    "صفحهٔ نقشهٔ پروژه‌ها حذف شد"
    ],
    "en": [
-    "New Map page: projects pinned on a map of Athens and Greece, neighbourhood level only",
-    "«Show projects on the map» button on the projects page and «📍 On the map» in each project sheet"
+    "The projects map page was removed"
    ]
   },
   {
