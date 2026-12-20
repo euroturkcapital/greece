@@ -1,15 +1,23 @@
 {
- "v": "20261220.200947",
- "t": "2026-12-20T20:09:47+00:00",
+ "v": "20261220.202539",
+ "t": "2026-12-20T20:25:39+00:00",
  "fa": [
-  "مقایسه از نو: هر دسته‌ای رو بزنی خودت پروژه‌هاش رو انتخاب می‌کنی (دیگه خودکار ۳ تا انتخاب نمی‌کنه)",
-  "مقایسهٔ دسته‌بندی‌شده با جمع‌بندی، امتیاز و «چی برات مهم‌تره؟»"
+  "آپدیت پروژه‌های GR-081 ایلیوپولی و GR-005 گلیفادا از فایل‌های جدید Drive (تحویل، رزرو/فروش)"
  ],
  "en": [
-  "Compare rebuilt: tapping a group now lets you pick its projects yourself (no more automatic 3)",
-  "Grouped comparison with a summary, score and “What matters most?”"
+  "Updated GR-081 Ilioupoli and GR-005 Glyfada from the new Drive files (delivery, reserved/sold)"
  ],
  "log": [
+  {
+   "v": "20261220.202539",
+   "t": "2026-12-20T20:25:39+00:00",
+   "fa": [
+    "آپدیت پروژه‌های GR-081 ایلیوپولی و GR-005 گلیفادا از فایل‌های جدید Drive (تحویل، رزرو/فروش)"
+   ],
+   "en": [
+    "Updated GR-081 Ilioupoli and GR-005 Glyfada from the new Drive files (delivery, reserved/sold)"
+   ]
+  },
   {
    "v": "20261220.200947",
    "t": "2026-12-20T20:09:47+00:00",
@@ -118,16 +126,6 @@
    "en": [
     "Live euro rate in toman and dollars, refreshed every 2 minutes",
     "Live-rate on/off switch in Panel → Texts & settings"
-   ]
-  },
-  {
-   "v": "20261215.190259",
-   "t": "2026-12-15T19:02:59+00:00",
-   "fa": [
-    "ویرایش متن‌ها روی گوشی: خود سایت در حالت ویرایش باز می‌شود (دیگر پیش‌نمایش سنگین داخل پنل نیست)"
-   ],
-   "en": [
-    "Text editing on phones opens the site itself in edit mode (no heavy in-panel preview)"
    ]
   }
  ]
