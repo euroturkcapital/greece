@@ -1,13 +1,23 @@
 {
- "v": "20261220.202539",
- "t": "2026-12-20T20:25:39+00:00",
+ "v": "20261220.203740",
+ "t": "2026-12-20T20:37:40+00:00",
  "fa": [
-  "آپدیت پروژه‌های GR-081 ایلیوپولی و GR-005 گلیفادا از فایل‌های جدید Drive (تحویل، رزرو/فروش)"
+  "دکمهٔ «🔄 آپدیت پروژه‌ها از Drive» در پنل: PDFهای جدید پوشهٔ پروژه‌ها رو می‌خونه و قیمت، وضعیت واحدها و زمان تحویل رو آپدیت می‌کنه"
  ],
  "en": [
-  "Updated GR-081 Ilioupoli and GR-005 Glyfada from the new Drive files (delivery, reserved/sold)"
+  "Panel button «Update projects from Drive»: reads new brochure PDFs in project folders and updates unit prices, availability and delivery"
  ],
  "log": [
+  {
+   "v": "20261220.203740",
+   "t": "2026-12-20T20:37:40+00:00",
+   "fa": [
+    "دکمهٔ «🔄 آپدیت پروژه‌ها از Drive» در پنل: PDFهای جدید پوشهٔ پروژه‌ها رو می‌خونه و قیمت، وضعیت واحدها و زمان تحویل رو آپدیت می‌کنه"
+   ],
+   "en": [
+    "Panel button «Update projects from Drive»: reads new brochure PDFs in project folders and updates unit prices, availability and delivery"
+   ]
+  },
   {
    "v": "20261220.202539",
    "t": "2026-12-20T20:25:39+00:00",
@@ -114,18 +124,6 @@
     "Saved-search alerts: save area/budget filters and get a bell notice when a new matching project is added",
     "“New” badge on freshly matching projects",
     "Alerts tab in My account + alerts column in the panel's users list"
-   ]
-  },
-  {
-   "v": "20261215.190743",
-   "t": "2026-12-15T19:07:43+00:00",
-   "fa": [
-    "نرخ زندهٔ یورو به تومان و دلار، هر ۲ دقیقه خودکار به‌روز می‌شه",
-    "کلید روشن/خاموش نرخ زنده در پنل → متن‌ها و تنظیمات"
-   ],
-   "en": [
-    "Live euro rate in toman and dollars, refreshed every 2 minutes",
-    "Live-rate on/off switch in Panel → Texts & settings"
    ]
   }
  ]
