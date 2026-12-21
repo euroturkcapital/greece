@@ -19,7 +19,7 @@ pF:"Portfolio · Athens",pH:"Flip through our full project brochures right here"
 stH:"From first message to keys",st1:"Free consultation",st1s:"We hear your goal, budget and family",st2:"Choose a property",st2s:"Compare Athens projects",st3:"Viewing",st3s:"In person or by video call",st4:"Contract and payment",st4s:"With a lawyer and a secure bank account",st5:"Residence card",st5s:"We follow the file until the card is issued",
 aF:"AI assistant",aH:"Ask anything about us, our projects and the rules",aP:"The assistant answers from the information on this site, in Persian or English. For a final decision, continue with an advisor on WhatsApp.",aIn:"Type your question…",aSend:"Send",
 fH2:"Talk to an advisor",fP:"Persian-speaking advice on Athens property and the Greek Golden Visa.",fWa:"Chat on WhatsApp",fCall:"Request a call",fWn:"WhatsApp:",
-disc:"Prices, availability and delivery dates come from developers and may change. Images are architectural renders. Residency eligibility is reviewed for each buyer. This page is a sample version."}};
+disc:"Prices, availability and delivery dates come from developers and may change. Images are architectural renders. Residency eligibility is reviewed for each buyer."}};
 const FA={};document.querySelectorAll("[data-t]").forEach(e=>FA[e.dataset.t]=e.textContent);document.querySelectorAll("[data-tp]").forEach(e=>FA[e.dataset.tp]=e.placeholder);
 const t=k=>{const o=SITE.t&&SITE.t.t&&SITE.t.t[k];if(o){if(o[ETCI.lg])return o[ETCI.lg];if(ETCI.lg===L&&o[L])return o[L]}return L==="en"?TR(T.en[k]??FA[k]??k):(FA[k]??S.fa[k]??k)};
 const S={fa:{more:"جزئیات و گفتگو",cmp:"مقایسه",cmpd:"در مقایسه",from:"از",to:"تا",res_yes:"دارای شرایط (طبق سازنده)",res_dev:"در حال بررسی",res_no:"به‌تنهایی شرایط ندارد",cz_yes:"مناسب شهروندی (طبق سازنده)",
@@ -510,7 +510,7 @@ function apply(){if(PSS&&USER&&ACC.sess()){const f=PSS;PSS=null;FL={...FL,...f};
  document.querySelectorAll("[data-tp]").forEach(e=>e.placeholder=t(e.dataset.tp));
  lgBtn();
  document.title=L==="fa"?"EuroTurk Capital | اقامت و املاک یونان":TR("EuroTurk Capital | Greek Golden Visa & property");
- {const cn=document.getElementById("canon");if(cn)cn.href="https://euroturkcapital.com/"+(ETCI.query?"?"+ETCI.query:"");const ap=document.getElementById("allP");if(ap){ap.href="p/"+ETCI.path;ap.textContent=L==="en"?TR("All projects (full list)"):"فهرست کامل پروژه‌ها"}}
+ {const cn=document.getElementById("canon");if(cn)cn.href="https://euroturkcapital.com/"+(ETCI.query?"?"+ETCI.query:"");const ap=document.getElementById("allP");if(ap){ap.href="p/"+ETCI.path;ap.textContent=L==="en"?TR("All projects (full list)"):"فهرست کامل پروژه‌ها"}const aq=document.getElementById("allQ");if(aq){aq.href="faq/"+ETCI.path;aq.textContent=L==="en"?TR("Questions and answers"):"سؤال‌ها و جواب‌ها"}const fl=document.getElementById("faL");if(fl)fl.hidden=L==="en"}
   document.getElementById("wa").href=waLink(L==="fa"?"سلام، از سایت EuroTurk Capital پیام می‌دهم.":TR("Hi, I'm writing from the EuroTurk Capital website."));
  fbar();lists();compare();chipset("fGoal",["eu","inv"],"goal");chipset("fPar",["n","y"],"par");chipset("fSp",["y","n"],"sp");finder();fbar();csearch();clock();sugg();admBtn();slide(si);reveal();ext();acctBtn();if(!document.getElementById("drw").hidden)acct();
  if(!msgs.children.length||msgs.children.length===1){msgs.innerHTML="";add("a",s("hello"))}

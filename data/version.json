@@ -1,15 +1,31 @@
 {
- "v": "20261221.222213",
- "t": "2026-12-21T22:22:13+00:00",
+ "v": "20261221.223624",
+ "t": "2026-12-21T22:36:24+00:00",
  "fa": [
-  "لحن دستیار هوشمند رسمی و در سطح سرمایه‌گذار شد",
-  "دکمهٔ «خلاصهٔ مدیریتی» اضافه شد"
+  "مرکز دانش یونان: راهنماهای فارسی با منبع",
+  "صفحهٔ سؤال و جواب به ۵ زبان",
+  "ChatGPT و بقیهٔ هوش مصنوعی‌ها راحت‌تر سایت را می‌خوانند"
  ],
  "en": [
-  "The AI assistant now speaks in a formal, investor-level tone",
-  "New \"Executive summary\" button"
+  "Greece knowledge centre: guides in Persian with sources",
+  "Questions and answers page in 5 languages",
+  "ChatGPT and other AI assistants can read the site more easily"
  ],
  "log": [
+  {
+   "v": "20261221.223624",
+   "t": "2026-12-21T22:36:24+00:00",
+   "fa": [
+    "مرکز دانش یونان: راهنماهای فارسی با منبع",
+    "صفحهٔ سؤال و جواب به ۵ زبان",
+    "ChatGPT و بقیهٔ هوش مصنوعی‌ها راحت‌تر سایت را می‌خوانند"
+   ],
+   "en": [
+    "Greece knowledge centre: guides in Persian with sources",
+    "Questions and answers page in 5 languages",
+    "ChatGPT and other AI assistants can read the site more easily"
+   ]
+  },
   {
    "v": "20261221.222213",
    "t": "2026-12-21T22:22:13+00:00",
@@ -100,26 +116,6 @@
    "en": [
     "Faster site: lighter photos (WebP), lighter font, home page opens sooner",
     "Repeat visits much faster (photos stay saved on the device)"
-   ]
-  },
-  {
-   "v": "20261220.203740",
-   "t": "2026-12-20T20:37:40+00:00",
-   "fa": [
-    "دکمهٔ «🔄 آپدیت پروژه‌ها از Drive» در پنل: PDFهای جدید پوشهٔ پروژه‌ها رو می‌خونه و قیمت، وضعیت واحدها و زمان تحویل رو آپدیت می‌کنه"
-   ],
-   "en": [
-    "Panel button «Update projects from Drive»: reads new brochure PDFs in project folders and updates unit prices, availability and delivery"
-   ]
-  },
-  {
-   "v": "20261220.202539",
-   "t": "2026-12-20T20:25:39+00:00",
-   "fa": [
-    "آپدیت پروژه‌های GR-081 ایلیوپولی و GR-005 گلیفادا از فایل‌های جدید Drive (تحویل، رزرو/فروش)"
-   ],
-   "en": [
-    "Updated GR-081 Ilioupoli and GR-005 Glyfada from the new Drive files (delivery, reserved/sold)"
    ]
   }
  ]
