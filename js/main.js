@@ -364,11 +364,11 @@ document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.que
 
 
 /* hero slideshow */
-const SL=[...document.querySelectorAll("#slides div")],HC=[["GR-001 · پروژه لوکس ریویرای آتن","GR-001 · Athens Riviera luxury residences"],["GR-113 · مزونت باغ‌دار و آپارتمان‌های دریادید گلیفادا","GR-113 · Garden maisonettes & sea-view flats, Glyfada"],["GR-069 · مجموعهٔ لوکس وولا","GR-069 · Luxury residence, Voula"],["GR-051 · ویلاهای لوکس نئا اریتریا","GR-051 · Luxury villas, Nea Erythraia"]];
+const SL=[...document.querySelectorAll("#slides div")],HC=[["GR-057 · لافت‌های لوکس گلیفادا","GR-057 · Luxury lofts, Glyfada"],["GR-113 · مزونت باغ‌دار و آپارتمان‌های دریادید گلیفادا","GR-113 · Garden maisonettes & sea-view flats, Glyfada"],["GR-069 · مجموعهٔ لوکس وولا","GR-069 · Luxury residence, Voula"],["GR-051 · ویلاهای لوکس نئا اریتریا","GR-051 · Luxury villas, Nea Erythraia"]];
 /* slide 1 paints at once; slides 2-4 get their photo after the page has loaded (or when shown), so they don't slow the first view */
 let HREADY=false;const HSET=(d,u)=>{d.style.backgroundImage=`url("${String(u).replace(/"/g,"%22")}")`;delete d.dataset.bg};
 const HB=(i,u)=>{const d=SL[i];if(!d)return;u=ETCW(u);if(i===0||HREADY)HSET(d,u);else{d.style.backgroundImage="";d.dataset.bg=u}};
-const HLOAD=()=>{if(HREADY)return;HREADY=true;SL.forEach(d=>{if(d.dataset.bg)HSET(d,d.dataset.bg)})};
+const HLOAD=()=>{if(HREADY)return;HREADY=true;SL.forEach(d=>{if(d.dataset.bg)HSET(d,d.dataset.bg)});document.getElementById("slides").classList.add("ld")};
 if(document.readyState==="complete")setTimeout(HLOAD,300);else addEventListener("load",()=>setTimeout(HLOAD,300));setTimeout(HLOAD,5000);
 /* auto-rotating hero photos (panel → عکس‌ها): every N days, 4 attractive visible projects, same choice for every visitor that day */
 const HAUTO=SITE.heroAuto&&SITE.heroAuto.on;
@@ -384,7 +384,7 @@ function heroPick(){try{const days=Math.max(1,+SITE.heroAuto.days||2),seed=Math.
  if(pool.length<SL.length)pool=one(pool.concat(shuf(mk(window.GRD_HERO,"img/h/"))));
  pool.slice(0,SL.length).forEach((p,i)=>{HB(i,p.img);HC[i]=[`${p.code} · ${p.name.fa}`,`${p.code} · ${p.name.en}`]})}catch(e){}}
 if(HAUTO){heroPick();const hre=()=>{heroPick();slide(si)};HMQ.addEventListener?HMQ.addEventListener("change",hre):HMQ.addListener&&HMQ.addListener(hre)}
-let si=0;function slide(n){si=(n+SL.length)%SL.length;if(SL[si]&&SL[si].dataset.bg)HSET(SL[si],SL[si].dataset.bg);SL.forEach((d,k)=>d.classList.toggle("on",k===si));document.getElementById("hcap").textContent=TR(HC[si][L==="fa"?0:1]);
+let si=0;function slide(n){si=(n+SL.length)%SL.length;if(si)HLOAD();SL.forEach((d,k)=>d.classList.toggle("on",k===si));document.getElementById("hcap").textContent=TR(HC[si][L==="fa"?0:1]);
  document.getElementById("dots").innerHTML=SL.map((_,k)=>`<button class="${k===si?"on":""}" data-s="${k}" aria-label="${k+1}"></button>`).join("")}
 document.getElementById("dots").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b){slide(+b.dataset.s);clearInterval(st);st=setInterval(()=>slide(si+1),6500)}});
 let st=matchMedia("(prefers-reduced-motion: reduce)").matches?0:setInterval(()=>slide(si+1),6500);

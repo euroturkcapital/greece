@@ -299,7 +299,7 @@ s:{
 "New-build Athens projects with lower entry prices suit long-term rental. On their own they do not qualify for the Golden Visa. Check returns in the Calculators section.":"تناسب مشاريع أثينا الجديدة ذات سعر الدخول الأقل التأجير الطويل. وهي وحدها لا تؤهل للإقامة الذهبية. اطّلع على العائد في قسم الحاسبات.",
 "Our suggestion":"اقتراحنا",
 "Tap a project to add it to the comparison.":"اضغط على مشروع لإضافته إلى المقارنة.",
-"GR-001 · Athens Riviera luxury residences":"GR-001 · مساكن فاخرة في ريفييرا أثينا",
+"GR-057 · Luxury lofts, Glyfada":"GR-057 · شقق لوفت فاخرة في غليفادا",
 "GR-113 · Garden maisonettes & sea-view flats, Glyfada":"GR-113 · ميزونيت بحدائق وشقق بإطلالة بحرية، غليفادا",
 "GR-069 · Luxury residence, Voula":"GR-069 · مسكن فاخر، فولا",
 "GR-051 · Luxury villas, Nea Erythraia":"GR-051 · فلل فاخرة، نيا إريثريا",
