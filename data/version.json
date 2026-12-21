@@ -1,15 +1,23 @@
 {
- "v": "20261220.225708",
- "t": "2026-12-20T22:57:08+00:00",
+ "v": "20261221.115457",
+ "t": "2026-12-21T11:54:57+00:00",
  "fa": [
-  "سایت سریع‌تر شد: عکس‌ها سبک‌تر (WebP)، فونت سبک‌تر، صفحهٔ اول زودتر باز می‌شود",
-  "بازدید دوباره خیلی سریع‌تر (عکس‌ها و کدها در گوشی ذخیره می‌مانند)"
+  "دکمه‌های واتساپ حالا مستقیم واتساپ رو باز می‌کنن، بدون فرم ثبت‌نام"
  ],
  "en": [
-  "Faster site: lighter photos (WebP), lighter font, home page opens sooner",
-  "Repeat visits much faster (photos and code stay saved on the device)"
+  "WhatsApp buttons now open WhatsApp straight away, no sign-up form"
  ],
  "log": [
+  {
+   "v": "20261221.115457",
+   "t": "2026-12-21T11:54:57+00:00",
+   "fa": [
+    "دکمه‌های واتساپ حالا مستقیم واتساپ رو باز می‌کنن، بدون فرم ثبت‌نام"
+   ],
+   "en": [
+    "WhatsApp buttons now open WhatsApp straight away, no sign-up form"
+   ]
+  },
   {
    "v": "20261220.225708",
    "t": "2026-12-20T22:57:08+00:00",
@@ -110,16 +118,6 @@
    "en": [
     "Reels are lighter on phones and no longer show a white page",
     "Reels also open on older phone browsers"
-   ]
-  },
-  {
-   "v": "20261220.192312",
-   "t": "2026-12-20T19:23:12+00:00",
-   "fa": [
-    "صفحهٔ نقشهٔ پروژه‌ها حذف شد"
-   ],
-   "en": [
-    "The projects map page was removed"
    ]
   }
  ]

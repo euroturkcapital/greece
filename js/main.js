@@ -920,7 +920,7 @@ function support(){const el=document.querySelector("#support .w");if(!el)return;
  const setTM=v=>{TM=v;document.querySelectorAll("[data-tm]").forEach(b=>{const on=b.dataset.tm===v;b.classList.toggle("on",on);b.setAttribute("aria-checked",on)});pL.hidden=v==="wa"||!!pL.dataset.me;tb.classList.toggle("bwa",v==="wa");tb.textContent=v==="wa"?F("ادامه در واتساپ","Continue in WhatsApp"):F("ارسال تیکت","Send ticket");th.textContent=v==="wa"?F("پیامتان آماده در واتساپ باز می‌شود؛ فقط «ارسال» را بزنید.","Your message opens ready in WhatsApp; just press Send."):F("تیکت در پنل کارشناسان ثبت می‌شود و پاسخ را در واتساپ برایتان می‌فرستند.","Your ticket goes to our advisors, who reply on WhatsApp.");document.getElementById("tkE").textContent=""};
  document.querySelectorAll("[data-tm]").forEach(b=>b.onclick=()=>setTM(b.dataset.tm));
  document.getElementById("tkF").onsubmit=async e=>{e.preventDefault();
-  if(needAcct({kind:"ticket",tm:TM,msg:document.getElementById("tkM").value,sub:sS.value,pc:(document.getElementById("tkC")||{}).value||""}))return;const n=document.getElementById("tkN").value.trim(),ph=document.getElementById("tkP").value.trim(),msg=document.getElementById("tkM").value.trim(),er=document.getElementById("tkE");
+  if(TM!=="wa"&&needAcct({kind:"ticket",tm:TM,msg:document.getElementById("tkM").value,sub:sS.value,pc:(document.getElementById("tkC")||{}).value||""}))return;const n=document.getElementById("tkN").value.trim(),ph=document.getElementById("tkP").value.trim(),msg=document.getElementById("tkM").value.trim(),er=document.getElementById("tkE");
   if(TM==="wa"){if(msg.length<3){er.textContent=F("لطفاً متن پیام را بنویسید.","Please write your message.");return}
    const sub=TSUB.find(s=>s[0]===sS.value),pc=sS.value==="proj"?document.getElementById("tkC").value.trim():"";
    const nn=UN()?"":n;const txt=(L==="fa"?`${UN()?"":"سلام"+(nn?"، "+nn+" هستم":"")+".\n"}موضوع: ${sub[1]}${pc?" ("+pc+")":""}\n${msg}`:`${UN()?"":"Hi"+(nn?", this is "+nn:"")+".\n"}Subject: ${sub[2]}${pc?" ("+pc+")":""}\n${msg}`);
@@ -1086,8 +1086,7 @@ function resumePend(){if(!PEND||!ACC.sess())return;
   document.querySelectorAll(".gres").forEach(x=>x.remove());const d=document.createElement("div");d.className="gres";d.setAttribute("role","dialog");
   d.innerHTML=`<span class="gi">✓</span><div><b>${F("حساب شما آماده است","Your account is ready")}</b><small>${F("حالا درخواستتان را در واتساپ بفرستید.","Now send your request on WhatsApp.")}</small></div><a class="btn bwa" href="${esc(href)}" target="_blank" rel="noopener">${F("ارسال درخواست در واتساپ","Send on WhatsApp")}</a><button class="gx" aria-label="close">×</button>`;
   document.body.appendChild(d);d.querySelector(".gx").onclick=()=>d.remove();d.querySelector("a").addEventListener("click",()=>setTimeout(()=>d.remove(),300))},450)}
-addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(!a||a.closest(".gres"))return;
- if(!gateOK()){e.preventDefault();e.stopImmediatePropagation();needAcct({kind:"wa",href:a.href})}},true);
+/* WhatsApp links open straight away, no sign-up needed (Ayda, 21 Dec): the easier first contact, the better */
 function welcome(kind){document.querySelectorAll(".wlc").forEach(x=>x.remove());
  const hr=new Date().getHours(),fa=L==="fa";
  const greet=hr<5?F("شب بخیر","Good evening"):hr<12?F("صبح بخیر","Good morning"):hr<17?F("ظهر بخیر","Good afternoon"):hr<20?F("عصر بخیر","Good evening"):F("شب بخیر","Good evening");
