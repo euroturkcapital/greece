@@ -1155,16 +1155,18 @@ function welcome(kind){document.querySelectorAll(".wlc").forEach(x=>x.remove());
 const PG={home:["top","hub","process","guide","reviews"],greece:["greece"],compare:["compare"],view360:["view360"],tools:["tools"],assistant:["assistant","support"],about:["about","trust","wall","reviews"]};
 const PGN={greece:["پروژه‌ها","Projects"],compare:["مقایسه","Compare"],view360:["نمای ۳۶۰ درجه","360° view"],tools:["ماشین‌حساب","Calculators"],assistant:["دستیار هوشمند","AI assistant"],about:["درباره ما","About us"]};
 const SECS=[...document.querySelectorAll("body>section[id]")];
-let CURPG=null;
+let CURPG=null,ONCT=false;/* ONCT: the visitor picked «تماس با ما», so the desktop menu highlights it while the footer is on screen */
 function pageOf(id){if(!id||id==="top")return"home";if(PG[id])return id;for(const k in PG)if(PG[k].includes(id))return k;return null}
-function pgNav(){document.querySelectorAll("nav.m a,.mnav a").forEach(a=>{const h=a.getAttribute("href").slice(1);a.classList.toggle("cur",pageOf(h)===CURPG&&h!=="contact")});navInd()}
+function pgNav(){document.querySelectorAll("nav.m a,.mnav a").forEach(a=>{const h=a.getAttribute("href").slice(1);const ct=ONCT&&!!a.closest("nav.m");a.classList.toggle("cur",h==="contact"?ct:!ct&&pageOf(h)===CURPG)});navInd()}
+function setCt(on){if(ONCT!==on){ONCT=on;pgNav()}}
 function navInd(){const n=document.querySelector("nav.m"),i=n&&n.querySelector(".nind"),a=n&&n.querySelector("a.cur");if(!i)return;if(!a){i.style.opacity=0;return}i.style.opacity=1;const nr=n.getBoundingClientRect(),ar=a.getBoundingClientRect();i.style.width=ar.width+"px";i.style.transform=`translateX(${ar.left-nr.left-n.clientLeft+n.scrollLeft}px)`}
 addEventListener("resize",()=>navInd());try{document.fonts&&document.fonts.ready.then(()=>navInd())}catch(e){}setTimeout(()=>navInd(),1200);setTimeout(()=>navInd(),3000);addEventListener("scroll",()=>document.querySelector("header").classList.toggle("scr",scrollY>8),{passive:true});
 function pgCrumb(){document.querySelectorAll(".pghead").forEach(e=>e.remove());if(CURPG==="home")return;const s=document.getElementById(PG[CURPG][0]);if(!s)return;const w=s.querySelector(".w");if(!w)return;const d=document.createElement("div");d.className="pghead";d.innerHTML=`<a href="#top">${F("خانه","Home")}</a><span>${ETCI.rtl?"‹":"›"}</span><span>${F(...PGN[CURPG])}</span>`;w.prepend(d)}
 function route(first){const id=decodeURIComponent(location.hash.slice(1));
- if(id==="contact"){document.getElementById("contact").scrollIntoView({behavior:"smooth"});return}
+ if(id==="contact"&&CURPG){setCt(true);document.getElementById("contact").scrollIntoView({behavior:"smooth"});return}
  if(!id&&!first)return;
- const pg=pageOf(id);if(!pg)return;
+ const pg=id==="contact"?"home":pageOf(id);if(!pg)return;/* opened straight on #contact: home page, scrolled to the footer */
+ setCt(id==="contact");
  const changed=pg!==CURPG;
  if(changed){CURPG=pg;document.body.dataset.page=pg;
   SECS.forEach(s=>{const on=PG[pg].includes(s.id);s.classList.toggle("pgoff",!on);s.classList.remove("pgin");if(on&&!first&&!MO()){void s.offsetWidth;s.classList.add("pgin")}});
@@ -1194,6 +1196,9 @@ function hub(){const el=document.querySelector("#hub .w");if(!el)return;const ic
  view360();
  if(CURPG)pgCrumb()}
 addEventListener("hashchange",()=>route());
+/* same address, so no hashchange: pressing «تماس با ما» again after scrolling away */
+document.querySelector('nav.m a[href="#contact"]').addEventListener("click",e=>{if(location.hash==="#contact"){e.preventDefault();route()}});
+if("IntersectionObserver" in window){let seen=false;new IntersectionObserver(([en])=>{if(!en.isIntersecting&&seen)setCt(false);seen=en.isIntersecting}).observe(document.getElementById("contact"))}
 window.ETCX={apply:()=>apply(),sugg:()=>sugg(),SITE,KV,t,lang:()=>L,lg:()=>ETCI.lg,setLang:l=>setLang(l,true),toast:m=>toast(m),slideIdx:()=>si};
 const elx=id=>document.getElementById(id);
 if("IntersectionObserver" in window){

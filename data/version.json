@@ -1,13 +1,23 @@
 {
- "v": "20261221.231510",
- "t": "2026-12-21T23:15:10+00:00",
+ "v": "20261221.232040",
+ "t": "2026-12-21T23:20:40+00:00",
  "fa": [
-  "منوی بالای سایت: «درباره ما» کنار «تماس با ما»"
+  "«تماس با ما» تو منو مثل بقیه زرد میشه و آیکون می‌گیره"
  ],
  "en": [
-  "Top menu: About us now sits next to Contact us"
+  "Contact us now lights up in the menu with its icon, like the other items"
  ],
  "log": [
+  {
+   "v": "20261221.232040",
+   "t": "2026-12-21T23:20:40+00:00",
+   "fa": [
+    "«تماس با ما» تو منو مثل بقیه زرد میشه و آیکون می‌گیره"
+   ],
+   "en": [
+    "Contact us now lights up in the menu with its icon, like the other items"
+   ]
+  },
   {
    "v": "20261221.231510",
    "t": "2026-12-21T23:15:10+00:00",
@@ -110,18 +120,6 @@
    "en": [
     "Faster site: lighter photos (WebP), lighter font, home page opens sooner",
     "Repeat visits much faster (photos and code stay saved on the device)"
-   ]
-  },
-  {
-   "v": "20261220.225234",
-   "t": "2026-12-20T22:52:34+00:00",
-   "fa": [
-    "سایت سریع‌تر شد: عکس‌ها سبک‌تر (WebP)، فونت سبک‌تر، صفحهٔ اول زودتر باز می‌شود",
-    "بازدید دوباره خیلی سریع‌تر (عکس‌ها در گوشی ذخیره می‌مانند)"
-   ],
-   "en": [
-    "Faster site: lighter photos (WebP), lighter font, home page opens sooner",
-    "Repeat visits much faster (photos stay saved on the device)"
    ]
   }
  ]
