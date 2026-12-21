@@ -596,9 +596,13 @@ function roiCalc(){
 /* process durations + my case */
 const STD=[["۱ روز","1 day"],["۱ تا ۳ هفته","1–3 weeks"],["۱ هفته","1 week"],["۲ تا ۴ هفته","2–4 weeks"],["۶ تا ۱۲ ماه","6–12 months"]];
 const DEMO={code:"ETC-1024",step:3};
+/* «پروندهٔ من» is switched off for now (Kian, 21 Dec); the code stays. Set MYCASE_ON=true to bring it back. */
+const MYCASE_ON=false;
 function caseUI(){
  document.querySelectorAll(".steps>div").forEach((d,i)=>{let t=d.querySelector("small.t");if(!t){t=document.createElement("small");t.className="t";d.appendChild(t)}t.textContent="⏱ "+STD[i][L==="fa"?0:1]});
  const el=document.getElementById("mycase");
+ if(!MYCASE_ON){el.style.display="none";el.innerHTML="";return}
+ el.style.display="";
  el.innerHTML=`<div><h3>${F("پروندهٔ من","My case")}</h3><p class="note">${F("کدی را که مشاور به شما داده وارد کنید تا ببینید پرونده‌تان در کدام مرحله است. برای دیدن نمونه، کد ETC-1024 را بزنید.","Enter the code your advisor gave you to see where your case stands. Try ETC-1024 for a demo.")}</p>
   <form id="mcf"><input id="mci" placeholder="ETC-…" autocomplete="off" class="ltr" aria-label="case code"><button class="btn">${F("پیگیری","Track")}</button></form></div><div id="mco"></div>`;
  document.getElementById("mcf").onsubmit=e=>{e.preventDefault();const c=document.getElementById("mci").value.trim().toUpperCase(),o=document.getElementById("mco");
