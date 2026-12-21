@@ -12,7 +12,7 @@ s:{
 "Investment return":"عائد الاستثمار",
 "AI assistant":"المساعد الذكي",
 "Assistant":"المساعد",
-"Contact":"اتصل بنا",
+"Contact us":"اتصل بنا",
 "About us":"من نحن",
 "Greece,":"اليونان،",
 "a safe, lifelong":"بوابتك الآمنة",
