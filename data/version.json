@@ -1,13 +1,23 @@
 {
- "v": "20261221.115457",
- "t": "2026-12-21T11:54:57+00:00",
+ "v": "20261221.124255",
+ "t": "2026-12-21T12:42:55+00:00",
  "fa": [
-  "دکمه‌های واتساپ حالا مستقیم واتساپ رو باز می‌کنن، بدون فرم ثبت‌نام"
+  "بخش «پروندهٔ من» فعلا خاموش شد"
  ],
  "en": [
-  "WhatsApp buttons now open WhatsApp straight away, no sign-up form"
+  "The «My case» tracker is switched off for now"
  ],
  "log": [
+  {
+   "v": "20261221.124255",
+   "t": "2026-12-21T12:42:55+00:00",
+   "fa": [
+    "بخش «پروندهٔ من» فعلا خاموش شد"
+   ],
+   "en": [
+    "The «My case» tracker is switched off for now"
+   ]
+  },
   {
    "v": "20261221.115457",
    "t": "2026-12-21T11:54:57+00:00",
@@ -106,18 +116,6 @@
     "New site font (Estedad)",
     "About us moved into the main menu on phone and desktop",
     "New headline slogan"
-   ]
-  },
-  {
-   "v": "20261220.192659",
-   "t": "2026-12-20T19:26:59+00:00",
-   "fa": [
-    "ریلزها روی گوشی سبک‌تر شدند و دیگر صفحه سفید نمی‌آید",
-    "اگر مرورگر گوشی قدیمی باشد هم ریلز باز می‌شود"
-   ],
-   "en": [
-    "Reels are lighter on phones and no longer show a white page",
-    "Reels also open on older phone browsers"
    ]
   }
  ]
