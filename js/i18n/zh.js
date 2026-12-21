@@ -12,7 +12,7 @@ s:{
 "Investment return":"投资回报",
 "AI assistant":"AI 助手",
 "Assistant":"助手",
-"Contact":"联系我们",
+"Contact us":"联系我们",
 "About us":"关于我们",
 "Greece,":"希腊，",
 "a safe, lifelong":"安全、终身的",

@@ -12,7 +12,7 @@ s:{
 "Investment return":"Yatırım getirisi",
 "AI assistant":"AI asistan",
 "Assistant":"Asistan",
-"Contact":"İletişim",
+"Contact us":"Bize ulaşın",
 "About us":"Hakkımızda",
 "Greece,":"Yunanistan,",
 "a safe, lifelong":"Avrupa'ya güvenli",

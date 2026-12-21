@@ -5,7 +5,7 @@ const KV=window.ETCDB?ETCDB.kvCache():{};const SITE=KV.site||{};const ESC=x=>Str
 const WA=String(SITE.wa||"").replace(/\D/g,"")||"905555256752";
 /* L = which built-in text to use (fa or en). Turkish, Chinese and Arabic start from the English text: TR() looks it up (js/i18n.js). */
 let L=ETCI.base;const TR=x=>ETCI.tr(x),LO=()=>ETCI.loc;
-const T={en:{nGr:"Projects",nHm:"Home",nCmp:"Compare",nPf:"Portfolio",nTl:"Calculators",xF:"Calculators",xH:"Real costs and real returns, no guesswork",xP:"See every purchase cost in euros, dollars and tomans, and compare rental income and price growth with keeping the same money in tomans.",xT1:"True cost of buying",xT2:"Investment return",nAi:"AI assistant",nAi2:"Assistant",nCt:"Contact",nAb:"About us",
+const T={en:{nGr:"Projects",nHm:"Home",nCmp:"Compare",nPf:"Portfolio",nTl:"Calculators",xF:"Calculators",xH:"Real costs and real returns, no guesswork",xP:"See every purchase cost in euros, dollars and tomans, and compare rental income and price growth with keeping the same money in tomans.",xT1:"True cost of buying",xT2:"Investment return",nAi:"AI assistant",nAi2:"Assistant",nCt:"Contact us",nAb:"About us",
 h1a:"Greece,",h1b:"a safe, lifelong",h1c:"gateway to",h1d:"Europe",
 hp:"Browse 100+ Athens and Greece projects by area, budget and Golden Visa route, compare up to four, work out costs and returns, and ask our AI assistant which one fits you best.",
 kick:"Persian-speaking advice · Athens",hc3:"See all projects",s4:"Golden Visa threshold in Athens",hc1:"Compare projects",hc2:"Ask the assistant",s1:"projects in Athens & Greece",s2:"units available now",s3:"lowest Greek residency route",hcap:"Athens",
