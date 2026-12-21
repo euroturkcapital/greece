@@ -1,0 +1,28 @@
+/* Projects whose photos suit the 360° view: code -> [photo number, place]. Made by tools/view360.py; photos in img/v/. */
+window.GRD_360={
+"GR-004":[[1, "Living room"], [3, "Bedroom"]],
+"GR-005":[[2, "Living room"], [3, "Kitchen"]],
+"GR-006":[[3, "Living room"], [2, "Kitchen"]],
+"GR-008":[[3, "Living room"], [2, "Kitchen"]],
+"GR-009":[[2, "Living room"], [3, "Living room, another view"]],
+"GR-019":[[1, "Living room"], [0, "Kitchen"], [2, "Bedroom"]],
+"GR-020":[[0, "Living room"], [1, "Kitchen"], [3, "Bathroom"]],
+"GR-022":[[3, "Living room"], [2, "Kitchen"], [1, "Bedroom"]],
+"GR-051":[[2, "Living room"], [3, "Kitchen"]],
+"GR-054":[[1, "Living room"], [2, "Kitchen"]],
+"GR-057":[[2, "Living room"], [1, "Roof terrace"]],
+"GR-061":[[2, "Living room"], [1, "Pool"]],
+"GR-062":[[1, "Living room"], [2, "Kitchen"], [3, "Living room, another view"]],
+"GR-064":[[1, "Living room"], [2, "Bedroom"]],
+"GR-065":[[2, "Living room"], [3, "Bedroom"]],
+"GR-066":[[2, "Living room"], [1, "Kitchen"]],
+"GR-071":[[3, "Bedroom"], [2, "Bedroom, another view"]],
+"GR-073":[[2, "Living room"], [3, "Bedroom"], [0, "Bathroom"]],
+"GR-075":[[0, "Living room"], [2, "Bedroom"]],
+"GR-078":[[0, "Living room"], [2, "Bedroom"], [1, "Pool"]],
+"GR-080":[[2, "Living room"], [0, "Kitchen"], [1, "Bedroom"]],
+"GR-090":[[0, "Bedroom"], [1, "Roof terrace"], [3, "Pool"]],
+"GR-093":[[1, "Living room"], [3, "Kitchen"], [0, "Bathroom"]],
+"GR-100":[[1, "Living room"], [2, "Kitchen"], [4, "Bedroom"]],
+"GR-110":[[2, "Living room"], [3, "Kitchen"]]
+};
