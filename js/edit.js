@@ -33,19 +33,22 @@ function modal(h){const d=document.createElement("div");d.className="edx";d.inne
  d.addEventListener("click",e=>{if(e.target===d||e.target.closest("[data-x]"))(d.classList.add("out"),setTimeout(()=>d.remove(),300))});const f=d.querySelector("textarea,input");f&&f.focus();return d}
 /* ---- texts ---- */
 async function loadTxt(){if(TXT)return;try{TXT=await (await fetch("data/texts.json")).json()}catch(e){TXT=[]}}
-function buildMap(){const L=X.lang(),o=(site().t)||{};MAP=new Map();
- for(const x of TXT){const ov=((o[x.kind]||{})[x.k]||{})[L];const v=(ov||(L==="fa"?x.fa:x.en)||"").replace(/\s+/g," ").trim();if(v.length>1&&!MAP.has(v))MAP.set(v,x)}}
+const LX=()=>{const l=X.lg?X.lg():X.lang();return l==="fa"||l==="en"?"":l}; // Turkish, Chinese or Arabic when one of them is on screen
+const trx=s=>window.ETCI?ETCI.tr(s||""):s||"";
+function buildMap(){const L=X.lang(),l3=LX(),o=(site().t)||{};MAP=new Map();
+ for(const x of TXT){const ov=((o[x.kind]||{})[x.k]||{})[l3||L];const v=(ov||(L==="fa"?x.fa:l3?trx(x.en):x.en)||"").replace(/\s+/g," ").trim();if(v.length>1&&!MAP.has(v))MAP.set(v,x)}}
 function mark(){if(!ON||!MAP||!CAN("texts"))return;
  document.querySelectorAll("[data-t]").forEach(e=>{e.classList.add("ed-t");e.dataset.ek="t:"+e.dataset.t});
  const skip=e=>e.closest(".edx,.edt,.edm-bar,#drw,.msgs,script,style,svg");
  document.querySelectorAll("body h1,body h2,body h3,body h4,body p,body span,body b,body small,body a,body button,body li,body label,body strong,body em,body div,body figcaption,body blockquote").forEach(e=>{
   if(e.dataset.ek||skip(e))return;if([...e.children].some(c=>!["BR","B","I","SMALL","STRONG","EM","U"].includes(c.tagName)))return;
   const v=e.textContent.replace(/\s+/g," ").trim();const x=MAP.get(v);if(x){e.classList.add("ed-t");e.dataset.ek=x.kind+":"+x.k}})}
-function editText(kind,k){const x=TXT.find(t=>t.kind===kind&&t.k===k)||{fa:k,en:""};const o=site().t=site().t||{t:{},F:{}};o[kind]=o[kind]||{};const c=o[kind][k]||{};
- const d=modal(`<h3>${T("ویرایش نوشته","Edit text")}</h3><label>${T("فارسی","Persian")}<textarea rows="3" id="eFa">${E(c.fa||x.fa||"")}</textarea></label><label>English<textarea rows="3" id="eEn" dir="ltr">${E(c.en||x.en||"")}</textarea></label>
- <div class="row"><button class="b g" id="eS">${T("ذخیره","Save")}</button>${c.fa||c.en?`<button class="b r" id="eR">${T("برگرداندن متن اصلی","Restore original text")}</button>`:""}<button class="b" data-x>${T("انصراف","Cancel")}</button></div>`);
- d.querySelector("#eS").onclick=async()=>{const fa=d.querySelector("#eFa").value.trim(),en=d.querySelector("#eEn").value.trim();const v={};if(fa&&fa!==x.fa)v.fa=fa;if(en&&en!==x.en)v.en=en;
-  if(v.fa||v.en)o[kind][k]=v;else delete o[kind][k];if(await saveSite()){(d.classList.add("out"),setTimeout(()=>d.remove(),300));refresh()}};
+function editText(kind,k){const x=TXT.find(t=>t.kind===kind&&t.k===k)||{fa:k,en:""};const o=site().t=site().t||{t:{},F:{}};o[kind]=o[kind]||{};const c=o[kind][k]||{},l3=LX(),d3=l3?trx(x.en):"";
+ const d=modal(`<h3>${T("ویرایش نوشته","Edit text")}</h3><label>${T("فارسی","Persian")}<textarea rows="3" id="eFa">${E(c.fa||x.fa||"")}</textarea></label><label>English<textarea rows="3" id="eEn" dir="ltr">${E(c.en||x.en||"")}</textarea></label>${l3?`<label>${ETCI.LANGS[l3].n}<textarea rows="3" id="eL3" dir="${ETCI.LANGS[l3].rtl?"rtl":"ltr"}">${E(c[l3]||d3)}</textarea></label>`:""}
+ <div class="row"><button class="b g" id="eS">${T("ذخیره","Save")}</button>${Object.keys(c).length?`<button class="b r" id="eR">${T("برگرداندن متن اصلی","Restore original text")}</button>`:""}<button class="b" data-x>${T("انصراف","Cancel")}</button></div>`);
+ d.querySelector("#eS").onclick=async()=>{const fa=d.querySelector("#eFa").value.trim(),en=d.querySelector("#eEn").value.trim();const v={...c};delete v.fa;delete v.en;if(l3){const t3=d.querySelector("#eL3").value.trim();delete v[l3];if(t3&&t3!==d3)v[l3]=t3}
+  if(fa&&fa!==x.fa)v.fa=fa;if(en&&en!==x.en)v.en=en;
+  if(Object.keys(v).length)o[kind][k]=v;else delete o[kind][k];if(await saveSite()){(d.classList.add("out"),setTimeout(()=>d.remove(),300));refresh()}};
  const r=d.querySelector("#eR");if(r)r.onclick=async()=>{delete o[kind][k];if(await saveSite()){(d.classList.add("out"),setTimeout(()=>d.remove(),300));refresh()}}}
 /* ---- projects ---- */
 function projEdit(code){const rec=(window.GRD||[]).find(p=>p.code===code);if(!rec)return;const p=JSON.parse(JSON.stringify(rec));let imgs=[...(p.img||[])];const IMG=x=>/^(https?:|data:)/.test(x)?x:"img/p/"+x;
@@ -119,7 +122,7 @@ if(EMB){
  body.emb:not(.edm) .ed-t{outline:0!important}`;document.head.appendChild(st);
  document.body.classList.add("emb");
  let SEL=null;
- const changed=()=>{const o=site().t||{};document.querySelectorAll(".ed-t").forEach(e=>{const i=(e.dataset.ek||"").indexOf(":");if(i<0)return;const c=(o[e.dataset.ek.slice(0,i)]||{})[e.dataset.ek.slice(i+1)];e.classList.toggle("ed-chg",!!(c&&(c.fa||c.en)));e.classList.toggle("ed-sel",e.dataset.ek===SEL)})};
+ const changed=()=>{const o=site().t||{};document.querySelectorAll(".ed-t").forEach(e=>{const i=(e.dataset.ek||"").indexOf(":");if(i<0)return;const c=(o[e.dataset.ek.slice(0,i)]||{})[e.dataset.ek.slice(i+1)];e.classList.toggle("ed-chg",!!(c&&Object.keys(c).length));e.classList.toggle("ed-sel",e.dataset.ek===SEL)})};
  const hook=()=>{const d=decorate;decorate=function(){d();changed()}};
  const report=()=>{const pg=document.body.dataset.page||"home";send({type:"page",page:pg,lang:X.lang(),n:document.querySelectorAll(".ed-t").length})};
  addEventListener("hashchange",()=>setTimeout(report,400));
@@ -127,11 +130,11 @@ if(EMB){
   if(m.type==="mode"){if(m.on!==ON)await setMode(m.on);changed();report()}
   else if(m.type==="texts"){site().t=m.t||{t:{},F:{}};X.apply();buildMap();setTimeout(()=>{decorate();changed()},40)}
   else if(m.type==="sel"){SEL=m.key||null;changed();if(SEL&&m.scroll){const el=document.querySelector(`.ed-t[data-ek="${CSS.escape(SEL)}"]`);el&&el.scrollIntoView({behavior:"smooth",block:"center"})}}
-  else if(m.type==="lang"&&X.setLang){X.setLang(m.lang);buildMap();setTimeout(()=>{decorate();changed();report()},60)}
+  else if(m.type==="lang"&&X.setLang){Promise.resolve(X.setLang(m.lang)).then(()=>{buildMap();setTimeout(()=>{decorate();changed();report()},60)})}
   else if(m.type==="go"){location.hash=m.hash||"top"}});
  document.addEventListener("click",e=>{if(!ON)return;const t=e.target.closest(".ed-t");if(!t||!t.dataset.ek)return;
   e.preventDefault();e.stopImmediatePropagation();const i=t.dataset.ek.indexOf(":"),kind=t.dataset.ek.slice(0,i),k=t.dataset.ek.slice(i+1);
-  SEL=t.dataset.ek;changed();const x=(TXT||[]).find(z=>z.kind===kind&&z.k===k)||{fa:k,en:"",sec:"dyn"};send({type:"pick",kind,k,sec:x.sec,fa:x.fa,en:x.en})},true);
+  SEL=t.dataset.ek;changed();const x=(TXT||[]).find(z=>z.kind===kind&&z.k===k)||{fa:k,en:"",sec:"dyn"};send({type:"pick",kind,k,sec:x.sec,fa:x.fa,en:x.en,l3:LX(),d3:LX()?trx(x.en):""})},true);
  (async()=>{await loadTxt();await setMode(true);hook();changed();send({type:"ready"});report()})();
 }
 })();

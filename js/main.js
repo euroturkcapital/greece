@@ -3,7 +3,8 @@
 {
 const KV=window.ETCDB?ETCDB.kvCache():{};const SITE=KV.site||{};const ESC=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const WA=String(SITE.wa||"").replace(/\D/g,"")||"905555256752";
-let L=(()=>{try{const q=new URLSearchParams(location.search).get("lang");if(q==="en"||q==="fa"){localStorage.setItem("etc_lang",q);return q}return localStorage.getItem("etc_lang")||"fa"}catch(e){return"fa"}})();
+/* L = which built-in text to use (fa or en). Turkish, Chinese and Arabic start from the English text: TR() looks it up (js/i18n.js). */
+let L=ETCI.base;const TR=x=>ETCI.tr(x),LO=()=>ETCI.loc;
 const T={en:{nGr:"Projects",nHm:"Home",nCmp:"Compare",nPf:"Portfolio",nTl:"Calculators",xF:"Calculators",xH:"Real costs and real returns, no guesswork",xP:"See every purchase cost in euros, dollars and tomans, and compare rental income and price growth with keeping the same money in tomans.",xT1:"True cost of buying",xT2:"Investment return",nAi:"AI assistant",nAi2:"Assistant",nCt:"Contact",nAb:"About us",
 h1a:"Greece,",h1b:"a safe, lifelong",h1c:"gateway to",h1d:"Europe",
 hp:"Browse 100+ Athens and Greece projects by area, budget and Golden Visa route, compare up to four, work out costs and returns, and ask our AI assistant which one fits you best.",
@@ -20,7 +21,7 @@ aF:"AI assistant",aH:"Ask anything about us, our projects and the rules",aP:"The
 fH2:"Talk to an advisor",fP:"Persian-speaking advice on Athens property and the Greek Golden Visa.",fWa:"Chat on WhatsApp",fCall:"Request a call",fWn:"WhatsApp:",
 disc:"Prices, availability and delivery dates come from developers and may change. Images are architectural renders. Residency eligibility is reviewed for each buyer. This page is a sample version."}};
 const FA={};document.querySelectorAll("[data-t]").forEach(e=>FA[e.dataset.t]=e.textContent);document.querySelectorAll("[data-tp]").forEach(e=>FA[e.dataset.tp]=e.placeholder);
-const t=k=>{const o=SITE.t&&SITE.t.t&&SITE.t.t[k];if(o&&o[L])return o[L];return L==="en"?(T.en[k]??FA[k]??k):(FA[k]??S.fa[k]??k)};
+const t=k=>{const o=SITE.t&&SITE.t.t&&SITE.t.t[k];if(o){if(o[ETCI.lg])return o[ETCI.lg];if(ETCI.lg===L&&o[L])return o[L]}return L==="en"?TR(T.en[k]??FA[k]??k):(FA[k]??S.fa[k]??k)};
 const S={fa:{more:"جزئیات و گفتگو",cmp:"مقایسه",cmpd:"در مقایسه",from:"از",to:"تا",res_yes:"دارای شرایط (طبق سازنده)",res_dev:"در حال بررسی",res_no:"به‌تنهایی شرایط ندارد",cz_yes:"مناسب شهروندی (طبق سازنده)",
  country:"کشور",price:"قیمت واحد مبنا",size:"متراژ",ppm:"قیمت هر متر (یورو)",beds:"خواب",deliv:"تحویل",res:"اقامت / شهروندی",yield:"درآمد اجاره",amen:"امکانات",gr:"یونان",tr:"ترکیه",none:"—",pick:"حداکثر ۳ ملک انتخاب کنید",
  sold:"فروخته شد",avail:"موجود",lvl:"طبقه",m2:"م²",bal:"بالکن",bed:"خواب",pool:"دید استخر",newp:"جدید",unit:"واحد",ask:"استعلام",
@@ -33,19 +34,19 @@ const S={fa:{more:"جزئیات و گفتگو",cmp:"مقایسه",cmpd:"در م�
  g_cz:"Second passport",g_eu:"EU residency",g_inv:"Investment & rent",p_y:"Yes",p_n:"No",
  typing:"Typing…",offline:"Quick answer from the site's information:",hello:"Hello and welcome to EuroTurk Capital. I'm your AI assistant for buying property and getting residency in Greece. Is your main goal European residency, investment and euro income, or both?",
  err:"I couldn't answer just now. Please try again or ask on WhatsApp.",waq:"Continue on WhatsApp"}};
-const s=k=>S[L][k];
+const s=k=>TR(S[L][k]);
 const nf=n=>Number(n).toLocaleString(L==="fa"?"fa-IR":"en-US");
-const money=(n,c,d)=>{n=Number(n);if(d==="USD")return "$"+Math.round(n*RATES.eurusd).toLocaleString("en-US");if(d==="IRT"){const v=n*RATES.eurirt;return L==="fa"?(v>=1e9?nf((v/1e9).toFixed(1))+" میلیارد تومان":nf(Math.round(v/1e6))+" میلیون تومان"):(v>=1e9?(v/1e9).toFixed(1)+"bn toman":Math.round(v/1e6)+"m toman")}return "€"+Math.round(n).toLocaleString("en-US")};
-const intro=x=>{if(!USER||!USER.name)return x;const n=USER.name.trim(),fa=/[\u0600-\u06FF]/.test(x);
- let un="";try{un=localStorage.getItem("etc_sess")||""}catch(e){}const tag=un?(fa?` (نام کاربری: ${un})`:` (username: ${un})`):"";
- const head=fa?`سلام، ${n} هستم${tag}.`:`Hi, this is ${n}${tag}.`;
- return head+"\n"+x.replace(/^سلام،?\s*/,"").replace(/^Hi,?\s*/i,"")};
+const money=(n,c,d)=>{n=Number(n);if(d==="USD")return "$"+Math.round(n*RATES.eurusd).toLocaleString("en-US");if(d==="IRT"){const v=n*RATES.eurirt;return L==="fa"?(v>=1e9?nf((v/1e9).toFixed(1))+" میلیارد تومان":nf(Math.round(v/1e6))+" میلیون تومان"):ETCI.lg==="zh"&&v>=1e8?Math.round(v/1e8)+" 亿土曼":(v>=1e9?(v/1e9).toFixed(1)+TR("bn toman"):Math.round(v/1e6)+TR("m toman"))}return "€"+Math.round(n).toLocaleString("en-US")};
+const intro=x=>{if(!USER||!USER.name)return x;const n=USER.name.trim(),fa=L==="fa"&&/[\u0600-\u06FF]/.test(x);
+ let un="";try{un=localStorage.getItem("etc_sess")||""}catch(e){}const tag=un?(fa?` (نام کاربری: ${un})`:TR(` (username: ${un})`)):"";
+ const head=fa?`سلام، ${n} هستم${tag}.`:TR(`Hi, this is ${n}.`)+tag;
+ return head+"\n"+x.replace(/^سلام،?\s*/,"").replace(/^(Hi|Merhaba|您好|مرحبًا)[,，،]?\s*/i,"")};
 const UN=()=>USER&&USER.name?USER.name.trim():"",UP=()=>USER&&USER.phone?USER.phone.trim():"";
-const TTL=(n,g)=>{n=String(n||"").trim();if(L!=="fa")return (g==="m"?"Mr. ":g==="f"?"Ms. ":"")+n;return g==="m"?"جناب آقای "+n:g==="f"?"سرکار خانم "+n:n};
+const TTL=(n,g)=>{n=String(n||"").trim();if(L!=="fa")return g==="m"?TR(`Mr. ${n}`):g==="f"?TR(`Ms. ${n}`):n;return g==="m"?"جناب آقای "+n:g==="f"?"سرکار خانم "+n:n};
 const SU=()=>{try{return localStorage.getItem("etc_sess")||""}catch(e){return""}};
 const meChip=()=>UN()?`<div class="mechip"><span>👤</span>${F(`ارسال به نام <b>${esc(UN())}</b>`,`Sending as <b>${esc(UN())}</b>`)}${(()=>{let u="";try{u=localStorage.getItem("etc_sess")||""}catch(e){}return u?` · <span class="ltr">@${esc(u)}</span>`:""})()}</div>`:"";
 const waLink=x=>"https://wa.me/"+WA+"?text="+encodeURIComponent(intro(x));
-const tx=o=>o==null?"":(typeof o==="string"?o:o[L]);
+const tx=o=>o==null?"":TR(typeof o==="string"?o:o[L]);
 
 /* ---------- data: Greece projects (from the EuroTurk project folders; anonymised: code + area + generic name only) ---------- */
 const AM={};
@@ -55,7 +56,7 @@ const GL=["گلدن ویزا","Golden Visa"];
 /* admin overrides (device-local until a real database is connected) */
 (function(){try{const o=KV.pov;if(!o||!window.GRD)return;const del=new Set(o.del||[]),hide=new Set(o.hide||[]),show=new Set(o.show||[]);
  window.GRD=window.GRD.concat((window.GRD_HIDDEN||[]).filter(d=>show.has(d.code))).filter(d=>!del.has(d.code)&&!hide.has(d.code)).map(d=>o.edit&&o.edit[d.code]?{...d,...o.edit[d.code]}:d).concat((o.add||[]).filter(d=>!del.has(d.code)&&!hide.has(d.code))).filter(d=>d.img&&d.img.length)}catch(e){}})();
-const TL=x=>x==null||x===""?x:L==="fa"?x:((window.ETC_EN?ETC_EN(x):"")||"");
+const TL=x=>x==null||x===""?x:L==="fa"?x:TR((window.ETC_EN?ETC_EN(x):"")||"");
 const PALL=(window.GRD||[]).map(d=>{
  const av=d.u.filter(u=>u[4]==="av"),pr=av.filter(u=>u[3]).sort((a,b)=>a[3]-b[3]),cheap=pr[0];
  const ppmL=d.u.filter(u=>u[3]&&u[2]).map(u=>u[3]/u[2]);
@@ -102,12 +103,12 @@ function card(p,i=0){const on=sel.includes(p.id),fv=FAV.includes(p.id);
  return `<article class="card" style="--c:var(--gr);--i:${i%12}"><div class="cov" data-open="${p.id}" role="button" tabindex="0" aria-label="${esc(tx(p.name))}"><img src="${p.img}" alt="${esc(tx(p.name)+" · "+tx(p.loc)+" · "+p.code)}" loading="lazy"><span class="code">${p.code}</span>
  <div class="cico"><button class="heart ${fv?"on":""}" data-fav="${p.id}" aria-label="${F("لایک","Like")}" aria-pressed="${fv}" title="${F("لایک","Like")}">${fv?"♥":"♡"}</button><button class="cmpb ${on?"on":""}" data-cmp="${p.id}" aria-label="${F("مقایسه","Compare")}" aria-pressed="${on}" title="${on?F("حذف از مقایسه","Remove from compare"):F("افزودن به مقایسه","Add to compare")}">${SCALE}</button></div>
  ${p.imgs.length>1?`<span class="nimg">${nf(p.imgs.length)} ${F("عکس","photos")}</span>`:""}${SSNEW.has(p.code)?`<span class="ssnew">${F("جدید","New")}</span>`:""}${USER&&score(p)>=5?`<span class="foru">${F("مناسب شما","For you")}</span>`:""}</div>
- <div class="cb"><h3>${window.SHLW&&SHLW.has(p.code)?`<a href="p/${p.code}/${L==="en"?"en/":""}" data-open="${p.id}" class="cnm">${esc(tx(p.name))}</a>`:esc(tx(p.name))}</h3><div class="loc">${esc(tx(p.loc))}</div>
+ <div class="cb"><h3>${window.SHLW&&SHLW.has(p.code)?`<a href="p/${p.code}/${ETCI.path}" data-open="${p.id}" class="cnm">${esc(tx(p.name))}</a>`:esc(tx(p.name))}</h3><div class="loc">${esc(tx(p.loc))}</div>
  <div class="pr ltr" style="text-align:start">${price(p)}</div>
  <div class="tags">${resTag(p)}<span class="tag">${esc(tx(p.del))}</span>${p.nAv?`<span class="tag avt">${nf(p.nAv)} ${F("واحد موجود","available")}</span>`:""}</div>
  <div class="cacts"><button data-open="${p.id}">${F("عکس‌ها و جزئیات","Photos & details")}</button><a href="${waP(p)}" target="_blank" rel="noopener" class="cwa">${F("واتساپ","WhatsApp")}</a></div></div></article>`}
 function matchP(p,f=FL,cat=CAT){const q=f.q.trim().toLowerCase();
- if(q&&![p.code,p.name.fa,p.name.en,p.loc.fa,p.loc.en,RG[p.reg][0],RG[p.reg][1]].some(v=>String(v).toLowerCase().includes(q)))return false;
+ if(q&&![p.code,p.name.fa,p.name.en,p.loc.fa,p.loc.en,RG[p.reg][0],RG[p.reg][1],tx(p.name),tx(p.loc),TR(RG[p.reg][1])].some(v=>String(v).toLowerCase().includes(q)))return false;
  if(f.reg!=="all"&&p.reg!==f.reg)return false;
  if(f.bud&&!(p.min&&p.min<=f.bud))return false;
  if(f.gv!=="all"&&!(p.gvMin&&p.res!=="dev"&&(f.gv==="800"?p.gvMin>=800000:p.gvMin===+f.gv*1000)))return false;
@@ -125,7 +126,7 @@ function sorted(a){const k=FL.sort,z=x=>x||9e9;
 function fbar(){const el=document.getElementById("fbar");if(!el)return;
  const o=(v,t,c)=>`<option value="${v}" ${String(c)===String(v)?"selected":""}>${t}</option>`;
  el.innerHTML=`<label class="fq"><span aria-hidden="true">⌕</span><input id="fQ" type="search" value="${esc(FL.q)}" placeholder="${F("جست‌وجو: کد، محله یا نوع ملک","Search: code, area or type")}" aria-label="search"></label>
- <select id="fR" aria-label="region">${o("all",F("همهٔ مناطق","All areas"),FL.reg)}${Object.keys(RG).filter(k=>P.some(p=>p.reg===k)).map(k=>o(k,RG[k][L==="fa"?0:1]+` (${nf(P.filter(p=>p.reg===k).length)})`,FL.reg)).join("")}</select>
+ <select id="fR" aria-label="region">${o("all",F("همهٔ مناطق","All areas"),FL.reg)}${Object.keys(RG).filter(k=>P.some(p=>p.reg===k)).map(k=>o(k,TR(RG[k][L==="fa"?0:1])+` (${nf(P.filter(p=>p.reg===k).length)})`,FL.reg)).join("")}</select>
  <select id="fBd" aria-label="budget">${o(0,F("هر بودجه‌ای","Any budget"),FL.bud)}${[250000,300000,400000,600000,800000,1200000].map(v=>o(v,F("تا ","Up to ")+"€"+(v/1000)+"k",FL.bud)).join("")}</select>
  <details class="fmore" ${FL.gv!=="all"||FL.st!=="all"||FL.av||FL.sort!=="rec"?"open":""}><summary>${F("فیلترهای بیشتر","More filters")}</summary><div>
  <select id="fG" aria-label="golden visa">${o("all",F("گلدن ویزا: همه","Golden Visa: all"),FL.gv)}${o("250",F("مسیر ۲۵۰ هزار","€250k route"),FL.gv)}${o("400",F("مسیر ۴۰۰ هزار","€400k route"),FL.gv)}${o("800",F("مسیر ۸۰۰ هزار","€800k route"),FL.gv)}</select>
@@ -175,7 +176,7 @@ function cSlots(){const el=document.getElementById("cslots");if(!el)return;const
 function pkOpen(scroll){PK.open=true;picker();const k=document.getElementById("pk");if(scroll&&k)k.scrollIntoView({behavior:"smooth",block:"start"})}
 function pkList(){const col=PKCOL().find(c=>c[0]===PK.col)||PKCOL()[0],bud=PKBUD_().find(b=>b[0]===PK.bud)||PKBUD_()[0],q=fa2en(PK.q).trim().toLowerCase();
  const z=v=>v||9e15;
- let m=P.filter(p=>col[2](p)&&bud[2](p)&&(PK.reg==="all"||p.reg===PK.reg)&&(!q||[p.code,p.name.fa,p.name.en,p.loc.fa,p.loc.en].some(v=>String(v).toLowerCase().includes(q))||(/^\d+$/.test(q)&&p.code.endsWith(q.padStart(3,"0")))));
+ let m=P.filter(p=>col[2](p)&&bud[2](p)&&(PK.reg==="all"||p.reg===PK.reg)&&(!q||[p.code,p.name.fa,p.name.en,p.loc.fa,p.loc.en,tx(p.name),tx(p.loc)].some(v=>String(v).toLowerCase().includes(q))||(/^\d+$/.test(q)&&p.code.endsWith(q.padStart(3,"0")))));
  if(PK.sort==="pa")m.sort((a,b)=>z(a.min)-z(b.min));else if(PK.sort==="ppm")m.sort((a,b)=>z(a.ppm)-z(b.ppm));else if(PK.sort==="av")m.sort((a,b)=>b.nAv-a.nAv);
  return m}
 function picker(){const el=document.getElementById("pk");if(!el)return;
@@ -189,7 +190,7 @@ function picker(){const el=document.getElementById("pk");if(!el)return;
  <p class="pkn">${F("اول یه دسته رو بزن (مثلاً «آمادهٔ تحویل»)، بعد از بین پروژه‌هاش هر کدوم رو خواستی با «+» انتخاب کن. تا ۴ تا.","Tap a group (e.g. “Ready to move in”), then pick any of its projects with “+”. Up to 4.")}</p>
  <div class="pkc" role="group">${cols.map(c=>{const n=cnt(c);return n||c[0]==="fav"?`<button type="button" data-pkc="${c[0]}" class="${PK.col===c[0]?"on":""}">${c[1]} <i>${nf(n)}</i></button>`:""}).join("")}</div>
  <div class="pkf"><label class="pks"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="cq" type="search" autocomplete="off" value="${esc(PK.q)}" placeholder="${F("کد، اسم یا محله (مثلاً 081 یا گلیفادا)","Code, name or area (e.g. 081 or Glyfada)")}" aria-label="${F("جستجو","Search")}"></label>
- <select id="pkR" aria-label="${F("منطقه","Area")}">${o("all",F("همهٔ مناطق","All areas"),PK.reg)}${regs.map(g=>o(g,RG[g][L==="fa"?0:1],PK.reg)).join("")}</select>
+ <select id="pkR" aria-label="${F("منطقه","Area")}">${o("all",F("همهٔ مناطق","All areas"),PK.reg)}${regs.map(g=>o(g,TR(RG[g][L==="fa"?0:1]),PK.reg)).join("")}</select>
  <select id="pkB" aria-label="${F("بودجه","Budget")}">${PKBUD_().map(b=>o(b[0],b[1],PK.bud)).join("")}</select>
  <select id="pkS" aria-label="${F("مرتب‌سازی","Sort")}">${o("rec",F("مرتب‌سازی: پیشنهادی","Sort: recommended"),PK.sort)}${o("pa",F("ارزان‌ترین","Lowest price"),PK.sort)}${o("ppm",F("کمترین قیمت هر متر","Lowest €/m²"),PK.sort)}${o("av",F("بیشترین واحد موجود","Most available"),PK.sort)}</select></div>
  <div id="pkL"></div>`;
@@ -225,7 +226,7 @@ function cmpRows(C){
  {g:"price",k:"tot",l:F("هزینهٔ کل خرید همین واحد (تقریبی)","Total cost to buy it (approx.)"),v:p=>{const x=cu(p)||p.min;return x?Math.round(x*(1+BUYK)):null},b:null,r:p=>{const x=cu(p)||p.min;return x?`<span class="ltr">${money(Math.round(x*(1+BUYK)),"EUR",CUR)}</span><small>${F("با مالیات ۳٪، وکیل، محضر و ثبت","incl. 3% tax, lawyer, notary, registry")}</small>`:"—"}},
  {g:"price",k:"ppm",l:F("قیمت هر متر","Price per m²"),v:p=>p.ppm?Math.round(p.ppm):null,b:"low",r:p=>p.ppm?`<b class="ltr">${money(Math.round(p.ppm),"EUR",CUR)}</b>`:"—",w:F("ارزان‌ترین قیمت هر متر","Lowest price per m²")},
  {g:"price",k:"max",l:F("گران‌ترین واحد","Top price"),v:p=>p.max||null,b:null,r:p=>p.max?`<span class="ltr">${money(p.max,"EUR",CUR)}</span>`:"—"},
- {g:"home",k:"loc",l:F("منطقه","Area"),v:p=>p.reg+p.loc.fa,b:null,r:p=>`${esc(tx(p.loc))}<small>${RG[p.reg]?RG[p.reg][L==="fa"?0:1]:""}</small>`},
+ {g:"home",k:"loc",l:F("منطقه","Area"),v:p=>p.reg+p.loc.fa,b:null,r:p=>`${esc(tx(p.loc))}<small>${RG[p.reg]?TR(RG[p.reg][L==="fa"?0:1]):""}</small>`},
  {g:"home",k:"sz",l:F("متراژ واحدها","Unit sizes"),v:p=>p.sz?p.sz[1]:null,b:"high",r:p=>esc(tx(p.size)),w:F("بزرگ‌ترین واحدها","Largest units")},
  {g:"home",k:"bd",l:F("تعداد خواب","Bedrooms"),v:p=>p.bedsA&&p.bedsA.length?Math.max(...p.bedsA):null,b:"high",r:p=>p.beds==="—"?"—":`<span class="ltr">${p.beds}</span> ${p.bedsA.length===1&&p.bedsA[0]===0?F("(استودیو)","(studio)"):""}`,w:F("بیشترین خواب","Most bedrooms")},
  {g:"home",k:"en",l:F("رده انرژی","Energy class"),v:p=>ENR(p.energy),b:"high",r:p=>p.energy?`<span class="ltr">${esc(p.energy)}</span>`:"—",w:F("بهترین رده انرژی","Best energy class")},
@@ -286,7 +287,7 @@ function pUrl(c){try{const u=new URL(location.href);if(c)u.searchParams.set("p",
 
 /* share a project: its own link (p/GR-xxx/) shows a photo preview in WhatsApp/Telegram */
 let SHL=null;fetch("p/list.json").then(r=>r.ok?r.json():[]).then(a=>{SHL=window.SHLW=new Set(a);try{lists();if(typeof hub==="function")hub()}catch(e){}}).catch(()=>SHL=new Set());
-const shareUrl=c=>{const b=location.origin+location.pathname.replace(/[^/]*$/,"");return SHL&&SHL.has(c)?b+"p/"+c+"/"+(L==="en"?"en/":"")+"?s=1":b+"?p="+c+(L==="en"?"&lang=en":"")};
+const shareUrl=c=>{const b=location.origin+location.pathname.replace(/[^/]*$/,"");return SHL&&SHL.has(c)?b+"p/"+c+"/"+ETCI.path+"?s=1":b+"?p="+c+(ETCI.query?"&"+ETCI.query:"")};
 function shareP(c,btn){const p=P.find(x=>x.code===c);if(!p)return;const u=shareUrl(c),txt=`${c} · ${tx(p.name)} · ${tx(p.loc)}`;
  const old=document.querySelector(".shpop");if(old){old.remove();if(old.dataset.c===c)return}
  const d=document.createElement("div");d.className="shpop";d.dataset.c=c;d.innerHTML=`<b>${F("اشتراک‌گذاری این پروژه","Share this project")}</b><div class="shl ltr">${esc(u)}</div>
@@ -305,9 +306,9 @@ function pmRender(){const p=PM;if(!p)return;const fv=FAV.includes(p.id),on=sel.i
  <div class="pmacts"><button class="heart2 ${fv?"on":""}" data-fav="${p.id}">${fv?"♥":"♡"} ${F("لایک","Like")}</button><button class="cmp2 ${on?"on":""}" data-cmp="${p.id}">${SCALE} ${on?F("در مقایسه","In comparison"):F("مقایسه","Compare")}</button><a class="btn bwa" target="_blank" rel="noopener" href="${waP(p)}">${F("درخواست اطلاعات کامل","Request full details")}</a><button class="btn askai" data-askai>✦ ${F("از دستیار بپرس","Ask the AI")}</button><button class="shr2" data-call="${p.code}">📞 ${F("درخواست تماس","Request a call")}</button><button class="shr2" data-share="${p.code}">🔗 ${F("اشتراک‌گذاری","Share")}</button></div>
  ${similarPanel(p)}
  ${p.facts.length?`<div class="pmf">${p.facts.filter(f=>TL(f[0])&&TL(f[1])).map(f=>`<div><small>${esc(TL(f[0]))}</small><b>${esc(TL(f[1]))}</b></div>`).join("")}</div>`:""}
- ${p.units.length?`<h4>${F("واحدها","Units")}</h4><div class="ufil">${[["all",F("همه","All"),p.nU],["av",UST.av[L==="fa"?0:1],p.nAv],["rs",UST.rs[L==="fa"?0:1],p.nRs],["inq",UST.inq[L==="fa"?0:1],p.units.filter(u=>u[4]==="inq").length]].filter(f=>f[0]==="all"||f[2]).map(f=>`<button class="${PMF===f[0]?"on":""}" data-uf="${f[0]}">${f[1]} · ${nf(f[2])}</button>`).join("")}</div>
- <div class="utab"><table><thead><tr><th>${F("نوع","Type")}</th><th>${F("خواب","Beds")}</th><th>${s("m2")}</th><th>${F("طبقه","Floor")}</th><th>${F("قیمت","Price")}</th><th>${F("وضعیت","Status")}</th></tr></thead><tbody>${us.map(u=>`<tr class="s-${u[4]}"><td>${esc(TL(u[0])||"—")}</td><td>${u[1]==null?"—":u[1]===0?F("استودیو","Studio"):nf(u[1])}</td><td>${u[2]?nf(u[2]):"—"}</td><td>${esc(TL(u[5]||"—")||"—")}</td><td class="ltr">${u[3]?money(u[3],"EUR"):"—"}</td><td><span class="ust ${u[4]}">${(UST[u[4]]||UST.inq)[L==="fa"?0:1]}</span></td></tr>`).join("")}</tbody></table></div>`:""}
- ${TL(p.gvX)?`<div class="gvnote"><b>${GL[L==="fa"?0:1]}</b><p>${esc(TL(p.gvX))}</p>${TL(p.gvS)?`<small>${esc(TL(p.gvS))}</small>`:""}</div>`:""}
+ ${p.units.length?`<h4>${F("واحدها","Units")}</h4><div class="ufil">${[["all",F("همه","All"),p.nU],["av",TR(UST.av[L==="fa"?0:1]),p.nAv],["rs",TR(UST.rs[L==="fa"?0:1]),p.nRs],["inq",TR(UST.inq[L==="fa"?0:1]),p.units.filter(u=>u[4]==="inq").length]].filter(f=>f[0]==="all"||f[2]).map(f=>`<button class="${PMF===f[0]?"on":""}" data-uf="${f[0]}">${f[1]} · ${nf(f[2])}</button>`).join("")}</div>
+ <div class="utab"><table><thead><tr><th>${F("نوع","Type")}</th><th>${F("خواب","Beds")}</th><th>${s("m2")}</th><th>${F("طبقه","Floor")}</th><th>${F("قیمت","Price")}</th><th>${F("وضعیت","Status")}</th></tr></thead><tbody>${us.map(u=>`<tr class="s-${u[4]}"><td>${esc(TL(u[0])||"—")}</td><td>${u[1]==null?"—":u[1]===0?F("استودیو","Studio"):nf(u[1])}</td><td>${u[2]?nf(u[2]):"—"}</td><td>${esc(TL(u[5]||"—")||"—")}</td><td class="ltr">${u[3]?money(u[3],"EUR"):"—"}</td><td><span class="ust ${u[4]}">${TR((UST[u[4]]||UST.inq)[L==="fa"?0:1])}</span></td></tr>`).join("")}</tbody></table></div>`:""}
+ ${TL(p.gvX)?`<div class="gvnote"><b>${TR(GL[L==="fa"?0:1])}</b><p>${esc(TL(p.gvX))}</p>${TL(p.gvS)?`<small>${esc(TL(p.gvS))}</small>`:""}</div>`:""}
  ${p.desc.length&&L==="fa"?`<div class="pmd">${p.desc.filter(d=>d[0]!=="🏡").map(d=>`<div><b>${esc(d[0])}</b><p>${esc(d[1])}</p></div>`).join("")}</div>`:""}
  <p class="note">${F("نام پروژه، سازنده و نشانی دقیق پس از مشاوره و به‌صورت خصوصی ارائه می‌شود. قیمت‌ها و موجودی را پیش از تصمیم با مشاور تأیید کنید.","The project name, developer and exact address are shared privately after a consultation. Confirm prices and availability with an advisor before deciding.")}</p></div>`;
  replay(document.querySelector(".pmm"),"swap")}
@@ -317,7 +318,7 @@ document.addEventListener("click",e=>{const o=e.target.closest("[data-open]");if
  if(e.target.closest("[data-askai]")){askAboutP();return}
  const sh=e.target.closest("[data-share]");if(sh){shareP(sh.dataset.share,sh);return}
  if(e.target.closest("[data-pmclose]"))closeP()});
-document.addEventListener("keydown",e=>{const m=document.getElementById("pm");if(m.hidden)return;if(e.key==="Escape")closeP();if(PM&&PM.imgs.length>1&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){const d=(e.key==="ArrowLeft")===(L==="fa")?1:-1;PMI=(PMI+d+PM.imgs.length)%PM.imgs.length;pmRender()}
+document.addEventListener("keydown",e=>{const m=document.getElementById("pm");if(m.hidden)return;if(e.key==="Escape")closeP();if(PM&&PM.imgs.length>1&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){const d=(e.key==="ArrowLeft")===ETCI.rtl?1:-1;PMI=(PMI+d+PM.imgs.length)%PM.imgs.length;pmRender()}
  if(e.key==="Enter"&&e.target.matches(".cov[data-open]"))openP(e.target.dataset.open)});
 document.addEventListener("click",e=>{if(e.target.closest("[data-fav]")&&!document.getElementById("pm").hidden)setTimeout(pmRender,0)});
 const fxEl={value:1};
@@ -332,12 +333,12 @@ function finder(){
  const b=+fB.value;document.getElementById("fBv").textContent="€"+b.toLocaleString("en-US");
  const fa=L==="fa";let h,w,list;
  if(FD.goal==="eu"){
-  h=fa?(b>=800000?"مسیر ۸۰۰ هزار یورو در آتن":b>=400000?"مسیر ۴۰۰ هزار یورو خارج از آتیکا":"مسیر ۲۵۰ هزار یورو (تبدیل کاربری)"):(b>=800000?"The €800k Athens route":b>=400000?"The €400k route outside Attica":"The €250k conversion route");
+  h=fa?(b>=800000?"مسیر ۸۰۰ هزار یورو در آتن":b>=400000?"مسیر ۴۰۰ هزار یورو خارج از آتیکا":"مسیر ۲۵۰ هزار یورو (تبدیل کاربری)"):(b>=800000?TR("The €800k Athens route"):b>=400000?TR("The €400k route outside Attica"):TR("The €250k conversion route"));
   w=(fa?(b>=800000?"بودجهٔ شما به حد گلدن ویزا در آتن می‌رسد؛ یک ملک واحد با حداقل ۱۲۰ متر.":b>=400000?"خارج از آتیکا و تسالونیکی، یک ملک ۱۲۰ متری از ۴۰۰ هزار یورو؛ یا در آتن، ملک تبدیل کاربری از ۲۵۰ هزار.":"با این بودجه، ملک تبدیل کاربری تجاری به مسکونی یا مرمت بنای ثبت‌شده از ۲۵۰ هزار یورو گزینهٔ شماست.")+(FD.par==="y"?" والدین هر دو همسر هم اقامت می‌گیرند.":"")+" خرید پیش از جولای ۲۰۲۷ از مالیات ۱۵٪ جلوگیری می‌کند.":
-   (b>=800000?"Your budget reaches the Athens Golden Visa threshold: one property of at least 120 m².":b>=400000?"Outside Attica and Thessaloniki, a 120 m² property from €400k; or in Athens, a conversion property from €250k.":"With this budget, a commercial-to-residential conversion or listed-building restoration from €250k fits you.")+(FD.par==="y"?" Both spouses' parents are covered too.":"")+" Buying before July 2027 avoids the 15% transfer tax.");
+   (b>=800000?TR("Your budget reaches the Athens Golden Visa threshold: one property of at least 120 m²."):b>=400000?TR("Outside Attica and Thessaloniki, a 120 m² property from €400k; or in Athens, a conversion property from €250k."):TR("With this budget, a commercial-to-residential conversion or listed-building restoration from €250k fits you."))+(FD.par==="y"?TR(" Both spouses' parents are covered too."):"")+TR(" Buying before July 2027 avoids the 15% transfer tax."));
   list=P.filter(p=>p.min&&p.min<=b&&p.gvMin&&p.res!=="dev"&&p.gvMin<=b).sort((x,y)=>y.nAv-x.nAv||x.min-y.min).slice(0,8)}
- else{h=fa?"سرمایه‌گذاری و اجاره در آتن":"Investment and rent in Athens";w=fa?"پروژه‌های نوساز آتن با قیمت ورودی پایین‌تر برای اجارهٔ بلندمدت مناسب‌اند. این واحدها به‌تنهایی گلدن ویزا نمی‌دهند. سود را در بخش ماشین‌حساب ببینید.":"New-build Athens projects with lower entry prices suit long-term rental. On their own they do not qualify for the Golden Visa. Check returns in the Calculators section.";list=P.filter(p=>p.min&&p.min<=b&&p.nAv).sort((x,y)=>(x.ppm||9e9)-(y.ppm||9e9)).slice(0,8)}
- document.getElementById("fRec").innerHTML=`<small>${fa?"پیشنهاد ما":"Our suggestion"}</small><b class="big">${h}</b><p>${w}</p>${list.length?`<div class="tags">${list.map(p=>`<button class="tag" style="border:0;min-height:36px" data-cmp="${p.id}">${p.code} · ${tx(p.name)}</button>`).join("")}</div><p class="note">${fa?"روی هر پروژه بزنید تا به مقایسه اضافه شود.":"Tap a project to add it to the comparison."}</p>`:""}`+fam(b);
+ else{h=fa?"سرمایه‌گذاری و اجاره در آتن":TR("Investment and rent in Athens");w=fa?"پروژه‌های نوساز آتن با قیمت ورودی پایین‌تر برای اجارهٔ بلندمدت مناسب‌اند. این واحدها به‌تنهایی گلدن ویزا نمی‌دهند. سود را در بخش ماشین‌حساب ببینید.":TR("New-build Athens projects with lower entry prices suit long-term rental. On their own they do not qualify for the Golden Visa. Check returns in the Calculators section.");list=P.filter(p=>p.min&&p.min<=b&&p.nAv).sort((x,y)=>(x.ppm||9e9)-(y.ppm||9e9)).slice(0,8)}
+ document.getElementById("fRec").innerHTML=`<small>${fa?"پیشنهاد ما":TR("Our suggestion")}</small><b class="big">${h}</b><p>${w}</p>${list.length?`<div class="tags">${list.map(p=>`<button class="tag" style="border:0;min-height:36px" data-cmp="${p.id}">${p.code} · ${tx(p.name)}</button>`).join("")}</div><p class="note">${fa?"روی هر پروژه بزنید تا به مقایسه اضافه شود.":TR("Tap a project to add it to the comparison.")}</p>`:""}`+fam(b);
 }
 
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.id===b.dataset.p))});
@@ -364,7 +365,7 @@ function heroPick(){try{const days=Math.max(1,+SITE.heroAuto.days||2),seed=Math.
  if(pool.length<SL.length)pool=one(pool.concat(shuf(mk(window.GRD_HERO,"img/h/"))));
  pool.slice(0,SL.length).forEach((p,i)=>{HB(i,p.img);HC[i]=[`${p.code} · ${p.name.fa}`,`${p.code} · ${p.name.en}`]})}catch(e){}}
 if(HAUTO){heroPick();const hre=()=>{heroPick();slide(si)};HMQ.addEventListener?HMQ.addEventListener("change",hre):HMQ.addListener&&HMQ.addListener(hre)}
-let si=0;function slide(n){si=(n+SL.length)%SL.length;if(SL[si]&&SL[si].dataset.bg)HSET(SL[si],SL[si].dataset.bg);SL.forEach((d,k)=>d.classList.toggle("on",k===si));document.getElementById("hcap").textContent=HC[si][L==="fa"?0:1];
+let si=0;function slide(n){si=(n+SL.length)%SL.length;if(SL[si]&&SL[si].dataset.bg)HSET(SL[si],SL[si].dataset.bg);SL.forEach((d,k)=>d.classList.toggle("on",k===si));document.getElementById("hcap").textContent=TR(HC[si][L==="fa"?0:1]);
  document.getElementById("dots").innerHTML=SL.map((_,k)=>`<button class="${k===si?"on":""}" data-s="${k}" aria-label="${k+1}"></button>`).join("")}
 document.getElementById("dots").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b){slide(+b.dataset.s);clearInterval(st);st=setInterval(()=>slide(si+1),6500)}});
 let st=matchMedia("(prefers-reduced-motion: reduce)").matches?0:setInterval(()=>slide(si+1),6500);
@@ -375,7 +376,7 @@ function reveal(){if(!io)return;document.querySelectorAll(".card,.prog>div,.step
 
 /* clock */
 function clock(){const z=[["تهران","Tehran","Asia/Tehran"],["آتن","Athens","Europe/Athens"]];
- document.getElementById("clock").innerHTML=z.map(c=>{let v="";try{v=new Date().toLocaleTimeString(L==="fa"?"fa-IR":"en-GB",{timeZone:c[2],hour:"2-digit",minute:"2-digit"})}catch(e){}return `<span>${c[L==="fa"?0:1]} <b>${v}</b></span>`}).reduce((a,x)=>a+x,`<span class="grp">`)+`</span><span class="grp">`+rates()+`</span>`}
+ document.getElementById("clock").innerHTML=z.map(c=>{let v="";try{v=new Date().toLocaleTimeString(LO(),{timeZone:c[2],hour:"2-digit",minute:"2-digit"})}catch(e){}return `<span>${TR(c[L==="fa"?0:1])} <b>${v}</b></span>`}).reduce((a,x)=>a+x,`<span class="grp">`)+`</span><span class="grp">`+rates()+`</span>`}
 setInterval(clock,30000);
 
 /* AI assistant — follows Ayda's AI spec (EUROTURKCAPITAL AI REAL ESTATE & RESIDENCY ASSISTANT) */
@@ -429,16 +430,16 @@ const KB=()=>JSON.stringify({facts:FACTS,visitor:{goal:LEAD.goal,budget:LEAD.bud
   units:(p.units||[]).filter(u=>u[4]==="av"||u[4]==="inq").filter(u=>u[3]).sort((a,b)=>a[3]-b[3]).slice(0,4).map(u=>[u[0],u[1],u[2],u[3],u[4]==="av"?"available":"inquiry",u[5]])}))});
 const TH={fa:["در حال بررسی سؤال شما","جستجو در پروژه‌ها و قوانین گلدن ویزا","در حال آماده‌سازی پاسخ"],en:["Reading your question","Searching projects and Golden Visa rules","Preparing your answer"]};
 function aiLog(q,a){try{if(!window.ETCDB||(window.ETCSEC&&ETCSEC.adminOn()))return;let u="";try{u=localStorage.getItem("etc_sess")||""}catch(e){}ETCDB.addLead({src:"aiq",vid:window.ETCVID||"",dev:window.ETCDEV||"",usr:u,text:JSON.stringify({q:String(q).slice(0,300),a:String(a).slice(0,620)})})}catch(e){}}
-function think(lg){const d=document.createElement("div");d.className="msg a think pop";d.innerHTML='<span class="th-orb"></span><span class="th-tx"></span><span class="th-dt"><i></i><i></i><i></i></span>';const tx=d.querySelector(".th-tx"),ph=TH[lg||L]||TH.fa;let i=0;tx.textContent=ph[0];d._iv=setInterval(()=>{i=Math.min(i+1,ph.length-1);tx.style.opacity=0;setTimeout(()=>{tx.textContent=ph[i];tx.style.opacity=.85},250)},1100);msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
+function think(lg){const d=document.createElement("div");d.className="msg a think pop";d.innerHTML='<span class="th-orb"></span><span class="th-tx"></span><span class="th-dt"><i></i><i></i><i></i></span>';const tx=d.querySelector(".th-tx"),ph=(TH[lg||L]||TH.fa).map(TR);let i=0;tx.textContent=ph[0];d._iv=setInterval(()=>{i=Math.min(i+1,ph.length-1);tx.style.opacity=0;setTimeout(()=>{tx.textContent=ph[i];tx.style.opacity=.85},250)},1100);msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
 function unthink(d){clearInterval(d._iv);d._iv=0;d.className="msg a pop";d.innerHTML="";return d}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function typeOut(d,text){d.classList.add("typ");const parts=text.split(/(\s+)/);let out="";const sp=parts.length>320?5:parts.length>160?10:parts.length>80?18:30;
  for(let k=0;k<parts.length;k++){out+=parts[k];if(/\S/.test(parts[k])){d.textContent=out;msgs.scrollTop=msgs.scrollHeight;await wait(sp+Math.random()*sp*.8+(/[.؟?!،,:\n]$/.test(parts[k])?90:0))}}
  d.textContent=text;d.classList.remove("typ")}
 function add(role,text){const d=document.createElement("div");d.className="msg "+(role==="user"?"u":"a");d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
-function waSum(q){const fa=L==="fa",b=[];if(LEAD.goal)b.push((fa?"هدف: ":"Goal: ")+LEAD.goal);if(LEAD.budget)b.push((fa?"بودجه: ":"Budget: ")+LEAD.budget);if(CURP)b.push((fa?"پروژه: ":"Project: ")+CURP);b.push((fa?"سؤال: ":"Question: ")+q);return b.join(" | ")}
+function waSum(q){const fa=L==="fa",b=[];if(LEAD.goal)b.push((fa?"هدف: ":TR("Goal: "))+LEAD.goal);if(LEAD.budget)b.push((fa?"بودجه: ":TR("Budget: "))+LEAD.budget);if(CURP)b.push((fa?"پروژه: ":TR("Project: "))+CURP);b.push((fa?"سؤال: ":TR("Question: "))+q);return b.join(" | ")}
 function aChips(list){document.querySelectorAll(".achips").forEach(e=>e.remove());if(!list||!list.length)return;const w=document.createElement("div");w.className="achips";list.slice(0,5).forEach(([lab,qq])=>{const b=document.createElement("button");b.type="button";b.textContent=lab;b.onclick=()=>ask(qq);w.appendChild(b)});msgs.appendChild(w);msgs.scrollTop=msgs.scrollHeight}
-const LIVECH=()=>L==="fa"?[["🧸 مثل بچه‌ها بگو","همین رو مثل بچه‌ها با یه مثال ساده توضیح بده"],["📘 کامل‌ترش کن","همین رو خیلی کامل و با جزئیات توضیح بده"],["💡 مثال بزن","برای همین یه مثال واقعی با عدد بزن"],["✂️ خلاصه‌اش","همین رو در دو سه خط خلاصه کن"]]:[["🧸 Like I'm 5","Explain that like I'm 5 with a simple example"],["📘 More detail","Explain that in full detail"],["💡 Example","Give a real example with numbers"],["✂️ Shorter","Summarise that in two or three lines"]];
+const LIVECH=()=>L==="fa"?[["🧸 مثل بچه‌ها بگو","همین رو مثل بچه‌ها با یه مثال ساده توضیح بده"],["📘 کامل‌ترش کن","همین رو خیلی کامل و با جزئیات توضیح بده"],["💡 مثال بزن","برای همین یه مثال واقعی با عدد بزن"],["✂️ خلاصه‌اش","همین رو در دو سه خط خلاصه کن"]]:[[TR("🧸 Like I'm 5"),TR("Explain that like I'm 5 with a simple example")],[TR("📘 More detail"),TR("Explain that in full detail")],[TR("💡 Example"),TR("Give a real example with numbers")],[TR("✂️ Shorter"),TR("Summarise that in two or three lines")]];
 function waBtn(d,q){const a=document.createElement("a");a.href=waLink(waSum(q));a.target="_blank";a.rel="noopener";a.textContent="\n→ "+s("waq");d.appendChild(a)}
 const fa2en=x=>x.replace(/[۰-۹]/g,c=>"۰۱۲۳۴۵۶۷۸۹".indexOf(c)).replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c));
 function budgetOf(q){const x=fa2en(q).toLowerCase().replace(/,/g,"");const m=x.match(/(\d{2,4})(\s*(k|هزار|تا|یورو|€))/)||x.match(/€\s*(\d{2,4})/);if(!m)return null;let n=+m[1];if(n<2000)n*=1000;return n>=30000&&n<=5e6?n:null}
@@ -446,26 +447,26 @@ let LCHIPS=[];
 function local(q){if(window.ETCAI){try{const r=ETCAI.reply(q,{P,L,RG,money,nf,rates:RATES,lead:LEAD,cur:CURP});LCHIPS=r.chips||[];return r.text}catch(e){console.warn("ETCAI",e)}}LCHIPS=[];return local0(q)}
 function local0(q){const x=q.toLowerCase(),fa=L==="fa";
  const has=(...w)=>w.some(k=>x.includes(k));const line=p=>`${p.code} · ${tx(p.name)} · ${tx(p.loc)} · ${p.min?money(p.min,"EUR"):s("ask")} · ${tx(p.gvL)}`;
- if(has("ترکیه","turk","استانبول","istanbul"))return fa?"این سایت مخصوص یونان است. برای املاک و اقامت ترکیه، در واتساپ با مشاور صحبت کنید تا سایت ترکیه را برایتان بفرستد.":"This site covers Greece only. For Turkey, message an advisor on WhatsApp for our Turkey website.";
- if(/(\+|00)?\d[\d\s-]{8,}/.test(fa2en(q)))return fa?"شمارهٔ شما در این گفتگو ذخیره نمی‌شود. لطفاً با دکمهٔ «ادامه در واتساپ» زیر همین پیام برای کارشناس بفرستید.":"Your number is not stored in this chat. Please send it to an advisor with the WhatsApp button below.";
- {const m=q.toUpperCase().match(/GR-?\s?(\d{3})/);if(m){const p=P.find(x=>x.code==="GR-"+m[1]);if(p)return line(p)+` · ${fa?"تحویل":"delivery"} ${tx(p.del)} · ${fa?"واحد موجود":"available"} ${nf(p.nAv)}`}}
+ if(has("ترکیه","turk","استانبول","istanbul"))return fa?"این سایت مخصوص یونان است. برای املاک و اقامت ترکیه، در واتساپ با مشاور صحبت کنید تا سایت ترکیه را برایتان بفرستد.":TR("This site covers Greece only. For Turkey, message an advisor on WhatsApp for our Turkey website.");
+ if(/(\+|00)?\d[\d\s-]{8,}/.test(fa2en(q)))return fa?"شمارهٔ شما در این گفتگو ذخیره نمی‌شود. لطفاً با دکمهٔ «ادامه در واتساپ» زیر همین پیام برای کارشناس بفرستید.":TR("Your number is not stored in this chat. Please send it to an advisor with the WhatsApp button below.");
+ {const m=q.toUpperCase().match(/GR-?\s?(\d{3})/);if(m){const p=P.find(x=>x.code==="GR-"+m[1]);if(p)return line(p)+` · ${fa?"تحویل":TR("delivery")} ${tx(p.del)} · ${fa?"واحد موجود":TR("available")} ${nf(p.nAv)}`}}
  const b=budgetOf(q);if(b){LEAD.budget=money(b,"EUR");const c=P.filter(p=>p.min&&p.nAv&&p.min<=b).sort((a,z)=>z.min-a.min).slice(0,3);
-  const gv=fa?(b>=800000?"این بودجه به حد گلدن ویزای آتن (۸۰۰ هزار یورو، یک ملک حداقل ۱۲۰ متر) می‌رسد.":b>=400000?"با این بودجه گلدن ویزا خارج از آتیکا/تسالونیکی (۴۰۰ هزار یورو) یا مسیر تبدیل کاربری ۲۵۰ هزار یورو ممکن است.":b>=250000?"با این بودجه گلدن ویزا فقط از مسیر تبدیل کاربری ۲۵۰ هزار یورو ممکن است؛ خرید ملک و گلدن ویزا دو موضوع جدا هستند.":"این بودجه به حداقل گلدن ویزا نمی‌رسد، اما خرید ملک ممکن است؛ خرید ملک و گلدن ویزا دو موضوع جدا هستند."):(b>=800000?"This budget reaches the Athens Golden Visa level (€800k, one property of 120 m²+).":b>=250000?"Golden Visa may be possible via the €250k conversion route or €400k outside Attica.":"This is below the Golden Visa minimum, but buying property is still possible.");
-  return gv+"\n"+(c.length?(fa?"گزینه‌های داخل بودجه:\n":"Options within budget:\n")+c.map(line).join("\n"):(fa?"پروژهٔ موجودی در این بودجه پیدا نشد؛ کارشناس گزینه‌های جدید را بررسی می‌کند.":"No listed project fits; an advisor can check new options."))}
- if(has("ارزان","cheap","کمترین","lowest")){const c=[...P].filter(p=>p.min&&p.nAv).sort((a,b)=>a.min-b.min).slice(0,3);return (fa?"ارزان‌ترین پروژه‌های دارای واحد موجود:\n":"Cheapest projects with available units:\n")+c.map(line).join("\n")}
- if(has("مالیات","tax","۲۰۲۷","2027"))return fa?"طبق قانون ۵۳۵۵/۲۰۲۶ یونان، از ۱ جولای ۲۰۲۷ مالیات انتقال ملک برای خریداران مقیم خارج از اتحادیه اروپا به ۱۵٪ می‌رسد. محاسبهٔ دقیق مالیات شما با متخصص مالیاتی است.":"Under Greek Law 5355/2026, from 1 July 2027 the transfer tax for buyers resident outside the EU rises to 15%. Your exact tax is checked by a tax specialist.";
- if(has("پدر","مادر","والدین","همسر","بچه","فرزند","parent","spouse","child","family","خانواده"))return fa?"در گلدن ویزای یونان همسر، فرزندان زیر ۲۱ سال و والدین هر دو زوج در همان پرونده اقامت می‌گیرند. برای بررسی مدارک خانواده، مشاورهٔ کارشناس اقامت پیشنهاد می‌شود.":"The Greek Golden Visa covers spouse, children under 21 and parents of both spouses. A residency advisor checks your family documents.";
- if(has("کار","work","job","شغل"))return fa?"گلدن ویزا به‌خودی‌خود مجوز استخدام عادی نیست. اگر هدف شما کار یا کسب‌وکار است، مسیر قانونی مناسب باید بررسی شود.":"The Golden Visa alone is not an ordinary work permit. If you want to work or run a business, the right legal route must be checked.";
- if(has("قسط","اقساط","instal","پیش","down"))return fa?"شرایط پرداخت مرحله‌ای به پروژه بستگی دارد و کارشناس فروش آن را تأیید می‌کند. توجه کنید برای گلدن ویزا پرداخت کامل قیمت لازم است و پیش‌پرداخت به‌تنهایی کافی نیست.":"Payment plans depend on the project and are confirmed by the sales advisor. For the Golden Visa the full price must be paid; a down payment alone is not enough.";
- if(has("تضمین","guarantee"))return fa?"تصمیم نهایی صدور اقامت با مراجع رسمی یونان است. کارشناسان ما پیش از خرید، شرایط پرونده و ملک را بررسی می‌کنند.":"The final residency decision is made by the Greek authorities. Our advisors check your file and the property before you buy.";
- if(has("مقایسه","compare","فرق","difference"))return fa?"در بخش «مقایسه» تا ۴ پروژه را کنار هم ببینید: قیمت، متراژ، قیمت هر متر، تحویل و وضعیت گلدن ویزا.":"In the Compare section you can put up to 4 projects side by side.";
- return fa?"گلدن ویزای یونان: ۸۰۰ هزار یورو در آتن/تسالونیکی و جزایر بزرگ، ۴۰۰ هزار یورو در سایر مناطق (یک ملک حداقل ۱۲۰ متر)، یا ۲۵۰ هزار یورو برای تبدیل کاربری. اقامت ۵ ساله برای همسر، فرزندان زیر ۲۱ سال و والدین. هدف شما بیشتر اقامت است، سرمایه‌گذاری یا هر دو؟":"Greek Golden Visa: €800k in Athens/Thessaloniki and big islands, €400k elsewhere (one property, 120 m²+), or €250k for conversions. A 5-year permit for spouse, children under 21 and parents. Is your goal residency, investment or both?"}
+  const gv=fa?(b>=800000?"این بودجه به حد گلدن ویزای آتن (۸۰۰ هزار یورو، یک ملک حداقل ۱۲۰ متر) می‌رسد.":b>=400000?"با این بودجه گلدن ویزا خارج از آتیکا/تسالونیکی (۴۰۰ هزار یورو) یا مسیر تبدیل کاربری ۲۵۰ هزار یورو ممکن است.":b>=250000?"با این بودجه گلدن ویزا فقط از مسیر تبدیل کاربری ۲۵۰ هزار یورو ممکن است؛ خرید ملک و گلدن ویزا دو موضوع جدا هستند.":"این بودجه به حداقل گلدن ویزا نمی‌رسد، اما خرید ملک ممکن است؛ خرید ملک و گلدن ویزا دو موضوع جدا هستند."):(b>=800000?TR("This budget reaches the Athens Golden Visa level (€800k, one property of 120 m²+)."):b>=250000?TR("Golden Visa may be possible via the €250k conversion route or €400k outside Attica."):TR("This is below the Golden Visa minimum, but buying property is still possible."));
+  return gv+"\n"+(c.length?(fa?"گزینه‌های داخل بودجه:\n":TR("Options within budget:\n"))+c.map(line).join("\n"):(fa?"پروژهٔ موجودی در این بودجه پیدا نشد؛ کارشناس گزینه‌های جدید را بررسی می‌کند.":TR("No listed project fits; an advisor can check new options.")))}
+ if(has("ارزان","cheap","کمترین","lowest")){const c=[...P].filter(p=>p.min&&p.nAv).sort((a,b)=>a.min-b.min).slice(0,3);return (fa?"ارزان‌ترین پروژه‌های دارای واحد موجود:\n":TR("Cheapest projects with available units:\n"))+c.map(line).join("\n")}
+ if(has("مالیات","tax","۲۰۲۷","2027"))return fa?"طبق قانون ۵۳۵۵/۲۰۲۶ یونان، از ۱ جولای ۲۰۲۷ مالیات انتقال ملک برای خریداران مقیم خارج از اتحادیه اروپا به ۱۵٪ می‌رسد. محاسبهٔ دقیق مالیات شما با متخصص مالیاتی است.":TR("Under Greek Law 5355/2026, from 1 July 2027 the transfer tax for buyers resident outside the EU rises to 15%. Your exact tax is checked by a tax specialist.");
+ if(has("پدر","مادر","والدین","همسر","بچه","فرزند","parent","spouse","child","family","خانواده"))return fa?"در گلدن ویزای یونان همسر، فرزندان زیر ۲۱ سال و والدین هر دو زوج در همان پرونده اقامت می‌گیرند. برای بررسی مدارک خانواده، مشاورهٔ کارشناس اقامت پیشنهاد می‌شود.":TR("The Greek Golden Visa covers spouse, children under 21 and parents of both spouses. A residency advisor checks your family documents.");
+ if(has("کار","work","job","شغل"))return fa?"گلدن ویزا به‌خودی‌خود مجوز استخدام عادی نیست. اگر هدف شما کار یا کسب‌وکار است، مسیر قانونی مناسب باید بررسی شود.":TR("The Golden Visa alone is not an ordinary work permit. If you want to work or run a business, the right legal route must be checked.");
+ if(has("قسط","اقساط","instal","پیش","down"))return fa?"شرایط پرداخت مرحله‌ای به پروژه بستگی دارد و کارشناس فروش آن را تأیید می‌کند. توجه کنید برای گلدن ویزا پرداخت کامل قیمت لازم است و پیش‌پرداخت به‌تنهایی کافی نیست.":TR("Payment plans depend on the project and are confirmed by the sales advisor. For the Golden Visa the full price must be paid; a down payment alone is not enough.");
+ if(has("تضمین","guarantee"))return fa?"تصمیم نهایی صدور اقامت با مراجع رسمی یونان است. کارشناسان ما پیش از خرید، شرایط پرونده و ملک را بررسی می‌کنند.":TR("The final residency decision is made by the Greek authorities. Our advisors check your file and the property before you buy.");
+ if(has("مقایسه","compare","فرق","difference"))return fa?"در بخش «مقایسه» تا ۴ پروژه را کنار هم ببینید: قیمت، متراژ، قیمت هر متر، تحویل و وضعیت گلدن ویزا.":TR("In the Compare section you can put up to 4 projects side by side.");
+ return fa?"گلدن ویزای یونان: ۸۰۰ هزار یورو در آتن/تسالونیکی و جزایر بزرگ، ۴۰۰ هزار یورو در سایر مناطق (یک ملک حداقل ۱۲۰ متر)، یا ۲۵۰ هزار یورو برای تبدیل کاربری. اقامت ۵ ساله برای همسر، فرزندان زیر ۲۱ سال و والدین. هدف شما بیشتر اقامت است، سرمایه‌گذاری یا هر دو؟":TR("Greek Golden Visa: €800k in Athens/Thessaloniki and big islands, €400k elsewhere (one property, 120 m²+), or €250k for conversions. A 5-year permit for spouse, children under 21 and parents. Is your goal residency, investment or both?")}
 let sampleP=null;const getS=()=>{if(!sampleP){try{sampleP=window.claude&&window.claude.use?window.claude.use("sample"):Promise.resolve(null)}catch(e){sampleP=Promise.resolve(null)}}return sampleP};
 setTimeout(getS,0);
 let busy=false;
-async function ask(q){if(!q.trim()||busy)return;busy=true;document.querySelectorAll(".achips").forEach(e=>e.remove());add("user",q);{const b=budgetOf(q);if(b)LEAD.budget=money(b,"EUR")}
- const q0=q.replace(/GR\s?-?\s?[\d۰-۹]{1,3}/gi,"");const qL=/[\u0600-\u06FF]/.test(q0)?"fa":/[a-z]/i.test(q0)?"en":L;const t0=Date.now(),d=think(qL);let sample=null;try{sample=await Promise.race([getS(),new Promise(r=>setTimeout(()=>r(null),8000))])}catch(e){}
- if(!sample){const L0=L;let ans;L=qL;try{ans=local(q)}finally{L=L0}await wait(Math.max(0,1300+Math.min(1500,ans.length*4)+Math.random()*500-(Date.now()-t0)));unthink(d);await typeOut(d,ans);waBtn(d,q);aiLog(q,ans);busy=false;aChips(LCHIPS);return}
+async function ask(q){if(!q.trim()||busy)return;busy=true;document.querySelectorAll(".achips").forEach(e=>e.remove());add("user",q);{const b=budgetOf(ETCI.q(q));if(b)LEAD.budget=money(b,"EUR")}
+ const q0=q.replace(/GR\s?-?\s?[\d۰-۹]{1,3}/gi,"");const qL=/[\u0600-\u06FF]/.test(q0)&&(ETCI.lg!=="ar"||/[پچژگ]/.test(q0))?"fa":/[a-z]/i.test(q0)?"en":L;const t0=Date.now(),d=think(qL);let sample=null;try{sample=await Promise.race([getS(),new Promise(r=>setTimeout(()=>r(null),8000))])}catch(e){}
+ if(!sample){let ans;const L0=L;if(ETCI.LANGS[ETCI.lg].d)await ETCI.load(ETCI.lg,true).catch(()=>{});L=qL;try{ans=local(qL==="fa"?q:ETCI.q(q))}finally{L=L0}await wait(Math.max(0,1300+Math.min(1500,ans.length*4)+Math.random()*500-(Date.now()-t0)));unthink(d);await typeOut(d,ans);waBtn(d,q);aiLog(q,ans);busy=false;aChips(LCHIPS);return}
  const sys=`${RULES}\n\nKNOWLEDGE (verified facts and our live project database; use ONLY this for facts and projects):\n${KB()}${window.ETCAI?"\n\nGUIDE (general topic notes, Dec 2026; estimates are labelled as such):\n"+ETCAI.guide():""}`;
  hist.push({role:"user",content:q});
  const conv=[{role:"user",content:sys+"\n\nVisitor: "+hist[0].content},...hist.slice(1)];
@@ -477,21 +478,21 @@ document.getElementById("cf").addEventListener("submit",e=>{e.preventDefault();c
 const AGOALS={fa:[["اقامت اروپا","هدفم دریافت اقامت اروپا برای خودم و خانواده است."],["سرمایه‌گذاری و درآمد یورویی","هدفم سرمایه‌گذاری و درآمد اجاره‌ای یورویی است."],["هر دو","هم اقامت می‌خواهم هم سرمایه‌گذاری."]],en:[["EU residency","My goal is European residency for me and my family."],["Investment & euro income","My goal is investment and euro rental income."],["Both","I want both residency and investment."]]};
 const SG={fa:["گلدن ویزا رو مثل بچه‌ها توضیح بده 🧸","مراحل گرفتن اقامت قدم به قدم","پدر و مادرم هم اقامت می‌گیرند؟","۲ خوابه نزدیک دریا تا ۵۰۰ هزار یورو","هزینه جانبی ملک ۳۰۰ هزار یورویی","مالیات جدید ۱۵٪ یونان یعنی چه؟","زندگی در آتن چقدر خرج داره؟","چه کارهایی می‌تونی بکنی؟"],
  en:["Explain the Golden Visa like I'm 5 🧸","Golden Visa steps, step by step","Do my parents get residency too?","2-bed near the sea up to €500k","Side costs for a €300k property","What does Greece's new 15% tax mean?","How much does living in Athens cost?","What can you do?"]};
-function sugg(){const g=AGOALS[L].map(([l,q])=>`<button class="gchip" data-g="${l}" data-q="${q}">${l}</button>`).join("");
- document.getElementById("sugg").innerHTML=`<div class="grow">${g}</div>`+SG[L].map(q=>`<button>${q}</button>`).join("");
+function sugg(){const g=AGOALS[L].map(a=>a.map(TR)).map(([l,q])=>`<button class="gchip" data-g="${l}" data-q="${q}">${l}</button>`).join("");
+ document.getElementById("sugg").innerHTML=`<div class="grow">${g}</div>`+SG[L].map(TR).map(q=>`<button>${q}</button>`).join("");
  document.querySelectorAll("#sugg button").forEach(b=>b.onclick=()=>{if(b.dataset.g)LEAD.goal=b.dataset.g;ask(b.dataset.q||b.textContent)})}
 document.getElementById("fab").onclick=()=>{location.hash="assistant";setTimeout(()=>document.getElementById("ci").focus(),400)};
-function askAboutP(){if(!PM)return;const c=PM.code;CURP=c;closeP();location.hash="assistant";setTimeout(()=>{const i=document.getElementById("ci");i.value=(L==="fa"?`دربارهٔ ${c} توضیح بده`:`Tell me about ${c}`);i.focus()},400)}
+function askAboutP(){if(!PM)return;const c=PM.code;CURP=c;closeP();location.hash="assistant";setTimeout(()=>{const i=document.getElementById("ci");i.value=(L==="fa"?`دربارهٔ ${c} توضیح بده`:TR(`Tell me about ${c}`));i.focus()},400)}
 
 /* language */
 function apply(){if(PSS&&USER&&ACC.sess()){const f=PSS;PSS=null;FL={...FL,...f};CAT="all";setTimeout(()=>{ssAdd(f);lists()},400)}try{if(NTOPEN)ntDraw();ntBadge()}catch(e){}
- previewLabels();const r=document.documentElement;r.lang=L;r.dir=L==="fa"?"rtl":"ltr";
+ previewLabels();const r=document.documentElement;r.lang=ETCI.LANGS[ETCI.lg].html||ETCI.lg;r.dir=ETCI.rtl?"rtl":"ltr";
  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
  document.querySelectorAll("[data-tp]").forEach(e=>e.placeholder=t(e.dataset.tp));
- document.getElementById("lang").textContent=L==="fa"?"EN":"فا";
- document.title=L==="fa"?"EuroTurk Capital | اقامت و املاک یونان":"EuroTurk Capital | Greek Golden Visa & property";
- {const cn=document.getElementById("canon");if(cn)cn.href="https://euroturkcapital.com/"+(L==="en"?"?lang=en":"");const ap=document.getElementById("allP");if(ap){ap.href=L==="en"?"p/en/":"p/";ap.textContent=L==="en"?"All projects (full list)":"فهرست کامل پروژه‌ها"}}
-  document.getElementById("wa").href=waLink(L==="fa"?"سلام، از سایت EuroTurk Capital پیام می‌دهم.":"Hi, I'm writing from the EuroTurk Capital website.");
+ lgBtn();
+ document.title=L==="fa"?"EuroTurk Capital | اقامت و املاک یونان":TR("EuroTurk Capital | Greek Golden Visa & property");
+ {const cn=document.getElementById("canon");if(cn)cn.href="https://euroturkcapital.com/"+(ETCI.query?"?"+ETCI.query:"");const ap=document.getElementById("allP");if(ap){ap.href="p/"+ETCI.path;ap.textContent=L==="en"?TR("All projects (full list)"):"فهرست کامل پروژه‌ها"}}
+  document.getElementById("wa").href=waLink(L==="fa"?"سلام، از سایت EuroTurk Capital پیام می‌دهم.":TR("Hi, I'm writing from the EuroTurk Capital website."));
  fbar();lists();compare();chipset("fGoal",["eu","inv"],"goal");chipset("fPar",["n","y"],"par");chipset("fSp",["y","n"],"sp");finder();fbar();csearch();clock();sugg();admBtn();slide(si);reveal();ext();acctBtn();if(!document.getElementById("drw").hidden)acct();
  if(!msgs.children.length||msgs.children.length===1){msgs.innerHTML="";add("a",s("hello"))}
 if(typeof hub==="function")hub();if(typeof support==="function")support();
@@ -499,12 +500,12 @@ if(typeof hub==="function")hub();if(typeof support==="function")support();
 }
 
 /* ===== round 3: family finder, calculators, wall, case tracker, guide, trust, build progress, favorites, rates ===== */
-const F=(a,b)=>{const o=SITE.t&&SITE.t.F&&SITE.t.F[a];if(o&&o[L])return ESC(o[L]);return L==="fa"?a:b};
+const F=(a,b)=>{const o=SITE.t&&SITE.t.F&&SITE.t.F[a];if(o){const v=o[ETCI.lg];if(v)return ESC(v)}return L==="fa"?a:TR(b)};
 const RATES={eurusd:1.10,eurtry:55.17,usdirt:288000,eurirt:316200};
 try{const r=SITE.rates||{};if(+r.eurirt>=10000)RATES.eurirt=+r.eurirt;if(+r.eurusd>0.5&&+r.eurusd<3)RATES.eurusd=+r.eurusd;RATES.usdirt=Math.round(RATES.eurirt/RATES.eurusd)}catch(e){}
 /* live rates every 2 minutes (js/rates.js); off only if the panel switch is off */
 try{if(window.ETCRATES&&!(SITE.rates&&SITE.rates.live===false))ETCRATES.start(RATES,()=>{try{clock()}catch(e){}try{if(CUR!=="EUR")compare()}catch(e){}})}catch(e){}
-const tmn=n=>{const bn=n>=1e9,v=Math.round(n/(bn?1e9:1e6)*10)/10;return L==="fa"?nf(v)+(bn?" میلیارد تومان":" میلیون تومان"):v.toLocaleString("en-US")+(bn?"bn toman":"M toman")};
+const tmn=n=>{const bn=n>=1e9,v=Math.round(n/(bn?1e9:1e6)*10)/10;return L==="fa"?nf(v)+(bn?" میلیارد تومان":" میلیون تومان"):v.toLocaleString("en-US")+(bn?TR("bn toman"):TR("M toman"))};
 function fam(b){
  const k1=Math.max(0,+document.getElementById("fK1").value||0),k2=Math.max(0,+document.getElementById("fK2").value||0),sp=FD.sp==="y",pa=FD.par==="y";
  const rows=[[F("متقاضی اصلی","Main applicant"),1]];
@@ -599,7 +600,7 @@ const DEMO={code:"ETC-1024",step:3};
 /* «پروندهٔ من» is switched off for now (Kian, 21 Dec); the code stays. Set MYCASE_ON=true to bring it back. */
 const MYCASE_ON=false;
 function caseUI(){
- document.querySelectorAll(".steps>div").forEach((d,i)=>{let t=d.querySelector("small.t");if(!t){t=document.createElement("small");t.className="t";d.appendChild(t)}t.textContent="⏱ "+STD[i][L==="fa"?0:1]});
+ document.querySelectorAll(".steps>div").forEach((d,i)=>{let t=d.querySelector("small.t");if(!t){t=document.createElement("small");t.className="t";d.appendChild(t)}t.textContent="⏱ "+TR(STD[i][L==="fa"?0:1])});
  const el=document.getElementById("mycase");
  if(!MYCASE_ON){el.style.display="none";el.innerHTML="";return}
  el.style.display="";
@@ -695,7 +696,7 @@ function build(){}
 /* live bar: rates */
 function ext(){about();reviews();annBar();costCalc();roiCalc();caseUI();wall();guide();trust();favbar();build();
 }
-function rates(){const t=RATES.live?` title="${F("نرخ زنده بازار آزاد، هر ۲ دقیقه به‌روز می‌شود","Live free-market rate, updated every 2 minutes")}"`:"",d=RATES.live?'<i class="rdot"></i>':"";return `<span class="rates"${t}>€1 = <b>$${RATES.eurusd.toFixed(2)}</b></span><span class="rates"${t}>${d}€1 ≈ <b>${L==="fa"?nf(RATES.eurirt):RATES.eurirt.toLocaleString("en-US")}</b> ${L==="fa"?"تومان":"toman"}</span>`}
+function rates(){const t=RATES.live?` title="${F("نرخ زنده بازار آزاد، هر ۲ دقیقه به‌روز می‌شود","Live free-market rate, updated every 2 minutes")}"`:"",d=RATES.live?'<i class="rdot"></i>':"";return `<span class="rates"${t}>€1 = <b>$${RATES.eurusd.toFixed(2)}</b></span><span class="rates"${t}>${d}€1 ≈ <b>${L==="fa"?nf(RATES.eurirt):RATES.eurirt.toLocaleString("en-US")}</b> ${L==="fa"?"تومان":TR("toman")}</span>`}
 
 /* ===== motion helpers ===== */
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -788,11 +789,11 @@ function form(u){const d=u||{name:"",phone:"",ctry:"both",goals:["res"],bud:4000
  ${u?`<div class="efs">${SEC("👤","y",F("اطلاعات شخصی","Personal details"))}`:`<label>${F("نام کاربری (انگلیسی، ۳ تا ۲۰ حرف)","Username (3–20 letters/numbers)")}<input id="uU" name="username" class="ltr" autocomplete="username" autocapitalize="off" spellcheck="false"></label>
  <label>${F("رمز عبور (حداقل ۸ کاراکتر، با حرف و عدد)","Password (8+ characters, letters and numbers)")}<span class="pw"><input id="uPw" name="new-password" type="password" class="ltr" autocomplete="new-password"><button type="button" class="eye" data-eye="uPw" aria-label="show password" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eo"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g><path class="es" d="M4 4l16 16"/></svg></button></span></label>`}
  <label>${F("نام و نام خانوادگی","Full name")}<input id="uN" name="name" value="${esc(d.name)}" autocomplete="name" required></label>
- <label>${F("جنسیت","Gender")}${u?` <small style="color:var(--mut);font-weight:400">${F("(اختیاری)","(optional)")}</small>`:""}</label><div class="chips sx" id="uSx" role="radiogroup">${[["m","آقا","Male"],["f","خانم","Female"]].map(g=>`<button type="button" class="chip ${d.g===g[0]?"on":""}" data-v="${g[0]}" role="radio" aria-checked="${d.g===g[0]}">${L==="fa"?g[1]:g[2]}</button>`).join("")}</div>
+ <label>${F("جنسیت","Gender")}${u?` <small style="color:var(--mut);font-weight:400">${F("(اختیاری)","(optional)")}</small>`:""}</label><div class="chips sx" id="uSx" role="radiogroup">${[["m","آقا","Male"],["f","خانم","Female"]].map(g=>`<button type="button" class="chip ${d.g===g[0]?"on":""}" data-v="${g[0]}" role="radio" aria-checked="${d.g===g[0]}">${L==="fa"?g[1]:TR(g[2])}</button>`).join("")}</div>
  <label>${F("شمارهٔ واتساپ","WhatsApp number")}<input id="uP" name="tel" type="tel" class="ltr" value="${esc(d.phone)}" placeholder="+98 912 …" autocomplete="tel"></label>
  ${u?`</div><div class="efs">${SEC("🎯","b",F("علایق و بودجه","Goals & budget"))}`:""}
- <label>${F("هدف شما (چند گزینه)","Your goals (pick any)")}</label><div class="chips" id="uG">${GOALS.map(g=>`<button type="button" class="chip ${(d.goals||[]).includes(g[0])?"on":""}" data-v="${g[0]}">${g[1][L==="fa"?0:1]}</button>`).join("")}</div>
- <label>${F("بودجه","Budget")}<select id="uB">${BUD.map(b=>`<option value="${b[0]}" ${+d.bud===b[0]?"selected":""}>${b[1][L==="fa"?0:1]}</option>`).join("")}</select></label>
+ <label>${F("هدف شما (چند گزینه)","Your goals (pick any)")}</label><div class="chips" id="uG">${GOALS.map(g=>`<button type="button" class="chip ${(d.goals||[]).includes(g[0])?"on":""}" data-v="${g[0]}">${TR(g[1][L==="fa"?0:1])}</button>`).join("")}</div>
+ <label>${F("بودجه","Budget")}<select id="uB">${BUD.map(b=>`<option value="${b[0]}" ${+d.bud===b[0]?"selected":""}>${TR(b[1][L==="fa"?0:1])}</option>`).join("")}</select></label>
  ${u?`</div>`:""}<p class="aerr" id="aErr" role="alert"></p>
  <button class="btn" id="uS" ${u?'type="button"':'type="submit"'}>${u?F("ذخیرهٔ تغییرات","Save changes"):F("ساخت حساب","Create account")}</button>${u?"":"</form>"}
  ${u?`<div class="efs eact">${SEC("🔐","g",F("حساب کاربری","Account"))}<button class="btn aoutB" id="uO" type="button">${F("خروج از حساب","Sign out")}</button><button class="btn ghost" id="uX">${F("حذف حساب","Delete account")}</button></div>`:""}
@@ -854,12 +855,12 @@ function acct(){try{profCheck()}catch(e){}const el=document.getElementById("drwC
  if(isAdm()&&!USER){admView(el);return}
  if(!USER||AT==="edit"){el.innerHTML=form(USER);bindForm();if(AT==="edit")AT="sug";return}
  const liked=P.filter(p=>FAV.includes(p.id)),sug=[...P].sort((a,b)=>score(b)-score(a)).filter(p=>score(p)>=5).slice(0,12);
- const goalsT=(USER.goals||[]).map(g=>GOALS.find(x=>x[0]===g)?.[1][L==="fa"?0:1]).filter(Boolean).join(L==="fa"?"، ":", ");
+ const goalsT=(USER.goals||[]).map(g=>TR(GOALS.find(x=>x[0]===g)?.[1][L==="fa"?0:1])).filter(Boolean).join(L==="fa"||ETCI.lg==="ar"?"، ":ETCI.lg==="zh"?"、":", ");
  const body=AT==="ss"?ssList():AT==="fav"?(liked.length?liked.map(p=>mini(p,"fav")).join(""):`<p class="note">${F("هنوز پروژه‌ای لایک نکرده‌اید. روی ♡ کارت‌ها بزنید.","No liked projects yet. Tap ♡ on a card.")}</p>`)
     :(sug.length?sug.map(p=>`<div class="mini">${p.img?`<img src="${p.img}" alt="">`:"<span></span>"}<div><b>${esc(tx(p.name))}</b><small>${p.code} · ${money(p.min,p.cur)} · ${F("امتیاز تناسب","match")} ${nf(score(p))}/${nf(8)}</small></div><a href="#greece" data-close>›</a></div>`).join(""):`<p class="note">${F("فعلاً پروژه‌ای با علایق شما جور نیست. بودجه یا کشور را تغییر دهید.","No project matches your interests yet. Try another budget or country.")}</p>`);
  const msg=F(`مشخصات من:\nهدف: ${goalsT}\nبودجه: ${(BUD.find(b=>b[0]===+USER.bud)||[0,["-","-"]])[1][0]}\nلایک‌شده‌ها: ${liked.map(p=>p.code).join("، ")||"-"}`,`My profile:\nGoals: ${goalsT}\nBudget: ${(BUD.find(b=>b[0]===+USER.bud)||[0,["-","-"]])[1][1]}\nLiked: ${liked.map(p=>p.code).join(", ")||"-"}`);
  el.innerHTML=`<h3 id="drwT">${F("حساب من","My account")}</h3>
- <div class="hello"><button class="aoutT" id="aOut2" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>${F("خروج","Sign out")}</button><b>${esc(USER.name)}</b> <small class="ltr">@${esc(ACC.sess())}</small><br><small class="ltr">${esc(USER.phone||"")}</small><br><small>${esc(goalsT)} · ${(BUD.find(b=>b[0]===+USER.bud)||[0,["-","-"]])[1][L==="fa"?0:1]}</small>${profPct()<100?`<button type="button" class="gnudge" data-at="edit"><span>${F("تکمیل پروفایل","Complete your profile")} · ${F(nf(profPct())+"٪",profPct()+"%")}</span><s><em style="width:${profPct()}%"></em></s></button>`:""}</div>
+ <div class="hello"><button class="aoutT" id="aOut2" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>${F("خروج","Sign out")}</button><b>${esc(USER.name)}</b> <small class="ltr">@${esc(ACC.sess())}</small><br><small class="ltr">${esc(USER.phone||"")}</small><br><small>${esc(goalsT)} · ${TR((BUD.find(b=>b[0]===+USER.bud)||[0,["-","-"]])[1][L==="fa"?0:1])}</small>${profPct()<100?`<button type="button" class="gnudge" data-at="edit"><span>${F("تکمیل پروفایل","Complete your profile")} · ${F(nf(profPct())+"٪",profPct()+"%")}</span><s><em style="width:${profPct()}%"></em></s></button>`:""}</div>
  <div class="ptab2"><button data-at="sug" class="${AT==="sug"?"on":""}">${F("برای شما","For you")} (${nf(sug.length)})</button><button data-at="fav" class="lkt ${AT==="fav"?"on":""}"><svg class="hrt ${liked.length?"hf":""}" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.7 3.7 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.3 0 5.5 3.2 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg><span>${F("لایک‌ها","Likes")}</span><i class="lkn">${nf(liked.length)}</i></button><button data-at="ss" class="${AT==="ss"?"on":""}">🔔 ${F("هشدارها","Alerts")}${SSL.length?` <i class="lkn">${nf(SSL.length)}</i>`:""}</button><button data-at="edit">${F("ویرایش","Edit")}</button></div>
  ${body}
  ${liked.length>1?`<button class="btn" id="aCmp">${F("مقایسهٔ لایک‌شده‌ها","Compare liked projects")}</button>`:""}
@@ -871,11 +872,24 @@ function acct(){try{profCheck()}catch(e){}const el=document.getElementById("drwC
  const c=document.getElementById("aCmp");if(c)c.onclick=()=>{sel=liked.map(p=>p.id).slice(-MAXC);saveSel();lists();compare();closeAcct();document.querySelector('[data-p="pp"]').click();document.getElementById("compare").scrollIntoView({behavior:"smooth"})}}
 document.addEventListener("click",e=>{if(e.target.closest("[data-fav]")&&!document.getElementById("drw").hidden)setTimeout(acct,0)});
 
-document.getElementById("lang").onclick=()=>{const nx=L==="fa"?"en":"fa";const doIt=()=>{L=nx;try{localStorage.setItem("etc_lang",L)}catch(e){}apply()};
- if(MO()||document.querySelector(".lgw")){doIt();return}
- const w=document.createElement("div");w.className="lgw "+(nx==="en"?"toEn":"toFa");w.innerHTML=`<i class="lgp1"></i><i class="lgp2"></i><div class="lgc"><img src="img/logo.jpg" alt=""><b>${nx==="en"?"English":"فارسی"}</b><small>${nx==="en"?"Switching language":"در حال تغییر زبان"}</small></div>`;document.body.appendChild(w);
- setTimeout(()=>{doIt();document.body.classList.add("lgin");window.scrollTo({top:scrollY})},560);
- setTimeout(()=>w.classList.add("go"),980);setTimeout(()=>{w.remove()},1650);setTimeout(()=>document.body.classList.remove("lgin"),2000)};
+/* language menu: flag-free list of languages; dictionaries are downloaded only when chosen */
+function lgBtn(){const b=document.getElementById("lang"),l=ETCI.LANGS[ETCI.lg];b.innerHTML=`<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><b>${l.s}</b>`;
+ b.setAttribute("aria-label","Language: "+l.n);b.title=l.n}
+async function setLang(nx,quick){if(!ETCI.LANGS[nx]||nx===ETCI.lg)return;
+ const doIt=()=>{ETCI.set(nx);L=ETCI.base;apply();if(ETCI.LANGS[nx].d)ETCI.load(nx,true).then(()=>{if(ETCI.lg===nx)apply()}).catch(()=>{})};
+ const rd=ETCI.load(nx);
+ if(quick||MO()||document.querySelector(".lgw")){try{await rd;doIt()}catch(e){toast(F("زبان بارگذاری نشد؛ دوباره امتحان کنید.","Couldn't load the language, please try again."))}return}
+ const o=ETCI.LANGS[nx],w=document.createElement("div");w.className="lgw "+(o.rtl?"toFa":"toEn");w.innerHTML=`<i class="lgp1"></i><i class="lgp2"></i><div class="lgc"><img src="img/logo.jpg" alt=""><b>${o.n}</b><small>${o.sw}</small></div>`;document.body.appendChild(w);
+ try{await Promise.all([rd,new Promise(r=>setTimeout(r,560))]);doIt();document.body.classList.add("lgin")}catch(e){toast(F("زبان بارگذاری نشد؛ دوباره امتحان کنید.","Couldn't load the language, please try again."))}
+ setTimeout(()=>w.classList.add("go"),420);setTimeout(()=>w.remove(),1090);setTimeout(()=>document.body.classList.remove("lgin"),1440)}
+(function(){const b=document.getElementById("lang"),m=document.createElement("div");m.className="lgm";m.id="lgm";m.hidden=true;m.setAttribute("role","menu");document.body.appendChild(m);b.setAttribute("aria-haspopup","menu");b.setAttribute("aria-expanded","false");
+ const shut=()=>{if(m.hidden)return;m.hidden=true;b.setAttribute("aria-expanded","false")};
+ b.onclick=()=>{if(!m.hidden){shut();return}
+  m.innerHTML=Object.entries(ETCI.LANGS).map(([k,l])=>`<button type="button" role="menuitemradio" aria-checked="${k===ETCI.lg}" data-lg="${k}" lang="${l.html||k}" dir="${l.rtl?"rtl":"ltr"}"><b>${l.n}</b><i>${k===ETCI.lg?"✓":""}</i></button>`).join("");
+  m.hidden=false;b.setAttribute("aria-expanded","true");const r=b.getBoundingClientRect(),W=m.offsetWidth;m.style.top=r.bottom+8+"px";m.style.left=Math.max(8,Math.min(innerWidth-W-8,r.left+r.width/2-W/2))+"px";m.querySelector("[aria-checked=true]").focus({preventScroll:true})};
+ m.onclick=e=>{const x=e.target.closest("[data-lg]");if(x){shut();setLang(x.dataset.lg)}};
+ m.onkeydown=e=>{const l=[...m.children],k=l.indexOf(document.activeElement);if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();l[(k+(e.key==="ArrowDown"?1:-1)+l.length)%l.length].focus()}};
+ document.addEventListener("click",e=>{if(!m.contains(e.target)&&!b.contains(e.target))shut()});addEventListener("scroll",shut,{passive:true});addEventListener("resize",shut);document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!m.hidden){shut();b.focus()}})})();
 /* reviews: visitors send, admin approves */
 let REV=[];
 let MYREV=null,MYREVU="";
@@ -892,7 +906,7 @@ function reviews(noFetch){const el=document.querySelector("#reviews .w");if(!el)
  document.getElementById("revF").onsubmit=async e=>{e.preventDefault();const n=document.getElementById("rvN").value.trim(),x=document.getElementById("rvT").value.trim();if(x.length<3)return;
   const nm=(n.replace(/@/g,"").trim()||(UN()||"")).slice(0,38),su=UN()?SU():"";
   try{await ETCDB.addComment({name:su?(nm+" @"+su).slice(0,60):nm,text:x,project:CURP||""});document.getElementById("rvT").value="";loadMyRev(true);toast(F("نظر شما ثبت شد و پس از تأیید منتشر می‌شود ✓","Thanks! Your review will appear after approval ✓"))}catch(er){toast(F("ارسال نشد، دوباره امتحان کنید.","Couldn't send, please try again."))}}}
-function annBar(){let b=document.getElementById("ann");const a=SITE.ann&&SITE.ann[L];if(!a){b&&b.remove();return}
+function annBar(){let b=document.getElementById("ann");const a=SITE.ann&&(SITE.ann[ETCI.lg]||SITE.ann[L]);if(!a){b&&b.remove();return}
  if(!b){b=document.createElement("div");b.id="ann";b.className="ann";document.body.insertBefore(b,document.body.firstChild.nextSibling)}b.textContent=a}
 (function(){if(!(SITE.heroAuto&&SITE.heroAuto.on)&&Array.isArray(SITE.hero)){const sl=document.querySelectorAll("#slides>div");SITE.hero.forEach((u,i)=>{if(u&&sl[i]&&/^(https?:|data:|img\/)/.test(u))HB(i,u)})}})();
 if(window.ETCDB){ETCDB.approvedComments().then(r=>{REV=r||[];reviews()});
@@ -908,11 +922,11 @@ function support(){const el=document.querySelector("#support .w");if(!el)return;
  <h2>${F("جواب سؤالتان را پیدا نکردید؟ تیکت بفرستید","Didn't find your answer? Send a ticket")}</h2>
  <p class="sub">${F("سؤال یا درخواستتان را بنویسید. کارشناسان EuroTurk Capital آن را بررسی می‌کنند و پاسخ را در واتساپ برایتان می‌فرستند.","Write your question or request. Our advisors review it and reply to you on WhatsApp.")}</p>
  <ul class="supl"><li>${F("پاسخ کارشناس واقعی، نه ربات","A real advisor replies, not a bot")}</li><li>${F("پاسخ مستقیم در واتساپ به شمارهٔ خودتان","Reply straight to your WhatsApp")}</li><li>${F("اطلاعات شما فقط برای پاسخ استفاده می‌شود","Your details are only used to reply")}</li></ul>
- ${mine.length?`<div class="supm"><b>${F("تیکت‌های شما","Your tickets")}</b>${mine.slice(-4).reverse().map(x=>`<div><span class="ltr">#${esc(x.tid)}</span> ${esc(x.sub)}<small>${new Date(x.t).toLocaleDateString(L==="fa"?"fa-IR":"en-GB")} · ${F("ارسال شد؛ پاسخ در واتساپ","Sent; reply on WhatsApp")}</small></div>`).join("")}</div>`:""}</div>
+ ${mine.length?`<div class="supm"><b>${F("تیکت‌های شما","Your tickets")}</b>${mine.slice(-4).reverse().map(x=>`<div><span class="ltr">#${esc(x.tid)}</span> ${esc(x.sub)}<small>${new Date(x.t).toLocaleDateString(LO())} · ${F("ارسال شد؛ پاسخ در واتساپ","Sent; reply on WhatsApp")}</small></div>`).join("")}</div>`:""}</div>
  <form class="supf box" id="tkF" novalidate>
   <div class="tkm" role="radiogroup" aria-label="${F("روش ارسال","How to send")}"><button type="button" class="on" data-tm="tk" role="radio" aria-checked="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v3a3 3 0 0 0 0 6v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a3 3 0 0 0 0-6z"/><path d="M13 5v2M13 11v2M13 17v2"/></svg><b>${F("ثبت تیکت","Send a ticket")}</b><small>${F("با شمارهٔ پیگیری؛ پاسخ را در واتساپ می‌گیرید","Get a tracking number; reply on WhatsApp")}</small></button><button type="button" data-tm="wa" role="radio" aria-checked="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg><b>${F("مستقیم در واتساپ","Straight to WhatsApp")}</b><small>${F("گفتگوی فوری با مشاور در واتساپ","Chat with an advisor right away")}</small></button></div>
   ${meChip()}<div class="two"><label ${UN()?"hidden":""}>${F("نام","Name")}<input id="tkN" autocomplete="name" value="${esc(UN())}" required></label><label ${UP()?"hidden data-me=\"1\"":""}>${F("شمارهٔ واتساپ","WhatsApp number")}<input id="tkP" type="tel" class="ltr" placeholder="+98 912 …" autocomplete="tel" value="${esc(UP())}" required></label></div>
-  <label>${F("موضوع","Subject")}<select id="tkS">${TSUB.map(s=>`<option value="${s[0]}">${L==="fa"?s[1]:s[2]}</option>`).join("")}</select></label>
+  <label>${F("موضوع","Subject")}<select id="tkS">${TSUB.map(s=>`<option value="${s[0]}">${L==="fa"?s[1]:TR(s[2])}</option>`).join("")}</select></label>
   <label id="tkPw" hidden>${F("کد پروژه","Project code")}<input id="tkC" class="ltr" placeholder="GR-002" value="${esc(CURP||"")}"></label>
   <label>${F("متن پیام","Message")}<textarea id="tkM" rows="5" maxlength="650" placeholder="${F("سؤال یا درخواستتان را کامل بنویسید…","Describe your question or request…")}" required></textarea></label>
   <p class="aerr" id="tkE" role="alert"></p>
@@ -927,7 +941,7 @@ function support(){const el=document.querySelector("#support .w");if(!el)return;
   if(TM!=="wa"&&needAcct({kind:"ticket",tm:TM,msg:document.getElementById("tkM").value,sub:sS.value,pc:(document.getElementById("tkC")||{}).value||""}))return;const n=document.getElementById("tkN").value.trim(),ph=document.getElementById("tkP").value.trim(),msg=document.getElementById("tkM").value.trim(),er=document.getElementById("tkE");
   if(TM==="wa"){if(msg.length<3){er.textContent=F("لطفاً متن پیام را بنویسید.","Please write your message.");return}
    const sub=TSUB.find(s=>s[0]===sS.value),pc=sS.value==="proj"?document.getElementById("tkC").value.trim():"";
-   const nn=UN()?"":n;const txt=(L==="fa"?`${UN()?"":"سلام"+(nn?"، "+nn+" هستم":"")+".\n"}موضوع: ${sub[1]}${pc?" ("+pc+")":""}\n${msg}`:`${UN()?"":"Hi"+(nn?", this is "+nn:"")+".\n"}Subject: ${sub[2]}${pc?" ("+pc+")":""}\n${msg}`);
+   const nn=UN()?"":n;const txt=(L==="fa"?`${UN()?"":"سلام"+(nn?"، "+nn+" هستم":"")+".\n"}موضوع: ${sub[1]}${pc?" ("+pc+")":""}\n${msg}`:`${UN()?"":TR(nn?`Hi, this is ${nn}.`:"Hi.")+"\n"}${TR("Subject:")} ${TR(sub[2])}${pc?" ("+pc+")":""}\n${msg}`);
    const a=document.createElement("a");a.href=waLink(txt);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();return}
   if(n.length<2){er.textContent=F("لطفاً نامتان را بنویسید.","Please enter your name.");return}
   if(fa2en(ph).replace(/\D/g,"").length<8){er.textContent=F("شمارهٔ واتساپ را درست وارد کنید تا بتوانیم پاسخ دهیم.","Enter a valid WhatsApp number so we can reply.");return}
@@ -937,13 +951,13 @@ function support(){const el=document.querySelector("#support .w");if(!el)return;
   const o={tid,g:(USER&&USER.g)||"",n:n.slice(0,60),ph:fa2en(ph).slice(0,30),sub:sub[1],p:sS.value==="proj"?document.getElementById("tkC").value.trim().slice(0,12):"",msg:msg.slice(0,650)};
   let u="";try{u=localStorage.getItem("etc_sess")||""}catch(x){}
   try{await ETCDB.addLead({src:"ticket",vid:window.ETCVID||"",dev:window.ETCDEV||"",usr:u,text:JSON.stringify(o)});
-   try{mine.push({tid,sub:L==="fa"?sub[1]:sub[2],t:Date.now()});localStorage.setItem("etc_tk",JSON.stringify(mine.slice(-10)))}catch(x){}
+   try{mine.push({tid,sub:L==="fa"?sub[1]:TR(sub[2]),t:Date.now()});localStorage.setItem("etc_tk",JSON.stringify(mine.slice(-10)))}catch(x){}
    support();const f=document.querySelector("#support .sup");const ok=document.createElement("div");ok.className="supok";ok.innerHTML=`<span>✓</span><b>${F("تیکت شما ثبت شد","Your ticket was sent")}</b><small>${F(`شمارهٔ پیگیری: #${tid} · پاسخ را در واتساپ دریافت می‌کنید.`,`Tracking number: #${tid}. We'll reply on WhatsApp.`)}</small>`;f.prepend(ok);burst();ok.scrollIntoView({block:"center",behavior:"smooth"})}
   catch(x){b.disabled=false;b.textContent=F("ارسال تیکت","Send ticket");er.textContent=F("ارسال نشد. اتصال اینترنت را بررسی کنید یا در واتساپ پیام دهید.","Couldn't send. Check your connection or message us on WhatsApp.")}}}
 
 /* ===== callback request («درخواست تماس»): phone call = ASAP or a chosen time; WhatsApp = we message you, or you message us ===== */
 function callReq(code,pre){pre=pre||{};const p=code?P.find(x=>x.code===code):null;document.querySelector(".cbm")?.remove();
- const days=[0,1,2,3].map(i=>{const d=new Date(Date.now()+i*864e5);return [i,i===0?F("امروز","Today"):i===1?F("فردا","Tomorrow"):d.toLocaleDateString(L==="fa"?"fa-IR":"en-GB",{weekday:"long",day:"numeric",month:"long"})]});
+ const days=[0,1,2,3].map(i=>{const d=new Date(Date.now()+i*864e5);return [i,i===0?F("امروز","Today"):i===1?F("فردا","Tomorrow"):d.toLocaleDateString(LO(),{weekday:"long",day:"numeric",month:"long"})]});
  const SL=[["9-12",F("۹ تا ۱۲ صبح","9am–12pm")],["12-15",F("۱۲ تا ۳ بعدازظهر","12–3pm")],["15-18",F("۳ تا ۶ عصر","3–6pm")],["18-21",F("۶ تا ۹ شب","6–9pm")]];
  const ov=document.body.style.overflow;const w=document.createElement("div");w.className="cbm";w.innerHTML=`<div class="cbbg" data-cbx></div><form class="cbp" role="dialog" aria-modal="true" aria-labelledby="cbT"><button type="button" class="cbx" data-cbx aria-label="close">✕</button>
  <h3 id="cbT">📞 ${F("درخواست تماس","Request a call")}</h3>${p?`<p class="cbpj"><span class="ltr">${p.code}</span> · ${esc(tx(p.name))}</p>`:""}
@@ -1046,9 +1060,9 @@ const ssOn=f=>!!(f.q||f.reg!=="all"||f.bud||f.gv!=="all"||f.st!=="all"||f.av);
 const ssKey=f=>SSK.map(k=>String(f[k]==null?"":f[k])).join("|").toLowerCase();
 const ssHas=f=>SSL.find(x=>ssKey(x.f)===ssKey(f));
 const ssMatch=f=>P.filter(p=>matchP(p,{...FL,...f},"all")).map(p=>p.code);
-function ssLab(f,l){const fa=(l||L)==="fa",a=[];if(f.reg!=="all"&&RG[f.reg])a.push(RG[f.reg][fa?0:1]);if(f.bud)a.push((fa?"تا ":"up to ")+"€"+(f.bud/1000)+"k");
- if(f.gv!=="all")a.push(fa?`گلدن ویزا ${f.gv==="800"?"۸۰۰":f.gv==="400"?"۴۰۰":"۲۵۰"} هزار`:`€${f.gv}k Golden Visa`);if(f.st!=="all")a.push(f.st==="ready"?(fa?"آمادهٔ تحویل":"ready"):(fa?"در حال ساخت":"under construction"));
- if(f.av)a.push(fa?"فقط واحد موجود":"available only");if(f.q)a.push("«"+f.q+"»");return a.join(" · ")||(fa?"همهٔ پروژه‌ها":"All projects")}
+function ssLab(f,l){const fa=(l||L)==="fa",a=[];if(f.reg!=="all"&&RG[f.reg])a.push(TR(RG[f.reg][fa?0:1]));if(f.bud)a.push((fa?"تا ":TR("up to "))+"€"+(f.bud/1000)+"k");
+ if(f.gv!=="all")a.push(fa?`گلدن ویزا ${f.gv==="800"?"۸۰۰":f.gv==="400"?"۴۰۰":"۲۵۰"} هزار`:TR(`€${f.gv}k Golden Visa`));if(f.st!=="all")a.push(f.st==="ready"?(fa?"آمادهٔ تحویل":TR("ready")):(fa?"در حال ساخت":TR("under construction")));
+ if(f.av)a.push(fa?"فقط واحد موجود":TR("available only"));if(f.q)a.push("«"+f.q+"»");return a.join(" · ")||(fa?"همهٔ پروژه‌ها":TR("All projects"))}
 function ssNew(x){const seen=new Set(x.seen||[]);return ssMatch(x.f).filter(c=>!seen.has(c))}
 function ssAdd(f){if(ssHas(f))return;if(SSL.length>=10){toast(F("حداکثر ۱۰ هشدار؛ یکی را از «حساب من» پاک کنید.","Up to 10 alerts; remove one in My account."));return}
  SSL=[...SSL,{id:Date.now().toString(36),f,seen:ssMatch(f),t:new Date().toISOString(),lab:{fa:ssLab(f,"fa"),en:ssLab(f,"en")}}];syncAcct();
@@ -1127,7 +1141,7 @@ function pageOf(id){if(!id||id==="top")return"home";if(PG[id])return id;for(cons
 function pgNav(){document.querySelectorAll("nav.m a,.mnav a").forEach(a=>{const h=a.getAttribute("href").slice(1);a.classList.toggle("cur",pageOf(h)===CURPG&&h!=="contact")});navInd()}
 function navInd(){const n=document.querySelector("nav.m"),i=n&&n.querySelector(".nind"),a=n&&n.querySelector("a.cur");if(!i)return;if(!a){i.style.opacity=0;return}i.style.opacity=1;const nr=n.getBoundingClientRect(),ar=a.getBoundingClientRect();i.style.width=ar.width+"px";i.style.transform=`translateX(${ar.left-nr.left-n.clientLeft+n.scrollLeft}px)`}
 addEventListener("resize",()=>navInd());try{document.fonts&&document.fonts.ready.then(()=>navInd())}catch(e){}setTimeout(()=>navInd(),1200);setTimeout(()=>navInd(),3000);addEventListener("scroll",()=>document.querySelector("header").classList.toggle("scr",scrollY>8),{passive:true});
-function pgCrumb(){document.querySelectorAll(".pghead").forEach(e=>e.remove());if(CURPG==="home")return;const s=document.getElementById(PG[CURPG][0]);if(!s)return;const w=s.querySelector(".w");if(!w)return;const d=document.createElement("div");d.className="pghead";d.innerHTML=`<a href="#top">${F("خانه","Home")}</a><span>${L==="fa"?"‹":"›"}</span><span>${F(...PGN[CURPG])}</span>`;w.prepend(d)}
+function pgCrumb(){document.querySelectorAll(".pghead").forEach(e=>e.remove());if(CURPG==="home")return;const s=document.getElementById(PG[CURPG][0]);if(!s)return;const w=s.querySelector(".w");if(!w)return;const d=document.createElement("div");d.className="pghead";d.innerHTML=`<a href="#top">${F("خانه","Home")}</a><span>${ETCI.rtl?"‹":"›"}</span><span>${F(...PGN[CURPG])}</span>`;w.prepend(d)}
 function route(first){const id=decodeURIComponent(location.hash.slice(1));
  if(id==="contact"){document.getElementById("contact").scrollIntoView({behavior:"smooth"});return}
  if(!id&&!first)return;
@@ -1155,11 +1169,11 @@ function hub(){const el=document.querySelector("#hub .w");if(!el)return;const ic
  const N={greece:PGN.greece,compare:PGN.compare,tools:PGN.tools,assistant:PGN.assistant,about:PGN.about,guide:["راهنمای رایگان","Free guide"]};
  const fe=sorted(P.filter(p=>p.nAv&&p.img)).slice(0,4);
  el.innerHTML=`<span class="flag" style="color:var(--gr)">${F("خدمات EuroTurk Capital","EuroTurk Capital services")}</span><h2>${F("اقامت اروپا و سرمایه‌گذاری در یونان، از همین‌جا شروع می‌شود","Your European residency and Greek investment start here")}</h2>
- <div class="hubg">${C.map(([k,c,d,g],i)=>`<a class="hubc" href="#${k}" style="--hc:${c};--i:${i}"><span class="hi">${ic(k)}</span><b>${F(...N[k])}</b><small>${d}</small><span class="go">${g} ${L==="fa"?"←":"→"}</span></a>`).join("")}</div>
+ <div class="hubg">${C.map(([k,c,d,g],i)=>`<a class="hubc" href="#${k}" style="--hc:${c};--i:${i}"><span class="hi">${ic(k)}</span><b>${F(...N[k])}</b><small>${d}</small><span class="go">${g} ${ETCI.rtl?"←":"→"}</span></a>`).join("")}</div>
  ${fe.length?`<div class="hubf"><div><span class="flag" style="color:var(--gr)">${F("پیشنهاد ویژه","Featured")}</span><h2>${F("پروژه‌های منتخب با واحد آمادهٔ فروش","Hand-picked projects with units ready to buy")}</h2></div><a class="btn b2" href="#greece" style="background:var(--navy);color:#fff">${F(`دیدن همهٔ ${nf(P.length)} پروژه`,`See all ${P.length} projects`)}</a></div><div class="grid">${fe.map(card).join("")}</div>`:""}`;
  if(CURPG)pgCrumb()}
 addEventListener("hashchange",()=>route());
-window.ETCX={apply:()=>apply(),SITE,KV,t,lang:()=>L,setLang:l=>{if(l==="fa"||l==="en"){L=l;apply()}},toast:m=>toast(m),slideIdx:()=>si};
+window.ETCX={apply:()=>apply(),sugg:()=>sugg(),SITE,KV,t,lang:()=>L,lg:()=>ETCI.lg,setLang:l=>setLang(l,true),toast:m=>toast(m),slideIdx:()=>si};
 const elx=id=>document.getElementById(id);
 if("IntersectionObserver" in window){
  const heroWatcher=new IntersectionObserver(([entry])=>document.body.classList.toggle("hero-visible",entry.isIntersecting));

@@ -533,7 +533,7 @@ function liteHTML(){return `<div class="lite box"><div class="lvempty"><div clas
 function liveHTML(){if(!can("texts"))return "";if(LITE())return liteHTML();return `<div class="lv">
  <div class="lvbar"><div class="lvpg" role="tablist" aria-label="صفحه">${LPG.map(([h,l,p],i)=>`<button data-lp="${h}" class="${i?"":"on"}" style="--i:${i}">${ic(p,17)}${l}</button>`).join("")}</div>
  <div class="lvsw"><div class="seg" id="lvM"><button data-m="1" class="on">${ic('<path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/>',16)}ویرایش</button><button data-m="0">${ic('<path d="M9 11V5a2 2 0 0 1 4 0v6M13 10V8a2 2 0 0 1 4 0v4M17 11a2 2 0 0 1 4 0v3a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3l-3-5a2 2 0 0 1 3.4-2L9 13"/>',16)}مرور</button></div>
- <div class="seg" id="lvL"><button data-l="fa" class="on">فارسی</button><button data-l="en">English</button></div>
+ <div class="seg" id="lvL"><button data-l="fa" class="on">فارسی</button><button data-l="en">English</button><button data-l="tr">Türkçe</button><button data-l="zh">中文</button><button data-l="ar">العربية</button></div>
  <div class="seg lvzm" id="lvZ"><button data-z="-1" aria-label="کوچک‌تر">−</button><b id="lvZv">۱۰۰٪</b><button data-z="1" aria-label="بزرگ‌تر">+</button></div><div class="seg lvdv" id="lvD"><button data-d="pc" class="${innerWidth<=860?"":"on"}" title="کامپیوتر" aria-label="نمای کامپیوتر">${ic('<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',17)}</button><button data-d="mob" class="${innerWidth<=860?"on":""}" title="موبایل" aria-label="نمای موبایل">${ic('<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/>',17)}</button></div></div></div>
  <div class="lvwrap"><div class="lvstage" id="lvS"><div class="lvdev" id="lvV"><div class="lvload" id="lvLd"><i></i><span>در حال باز کردن سایت…</span></div><iframe id="lvF" title="پیش‌نمایش زندهٔ سایت" src="${HOME}?embed=edit#top"></iframe></div></div>
  <aside class="lved" id="lvE"></aside></div></div>`}
@@ -549,19 +549,20 @@ function liveInit(m){m.querySelectorAll("[data-lo]").forEach(b=>b.onclick=()=>{t
   <h3>روی هر نوشته‌ای در سایت بزن</h3><p>نوشته‌هایی که قاب نقطه‌چین طلایی دارند قابل ویرایش‌اند. بزن رویش تا همین‌جا عوضش کنی؛ همین‌طور که تایپ می‌کنی، سایت کنارش عوض می‌شود.</p>
   <ul><li><i class="d1"></i>قاب طلایی: قابل ویرایش</li><li><i class="d2"></i>قاب سبز با ✓: قبلاً عوض شده</li><li><i class="d3"></i>برای رفتن بین صفحه‌ها، از دکمه‌های بالا یا حالت «مرور» استفاده کن</li></ul>
   <div class="lvst"><span><b id="lvN">${n==null?"…":nf(n)}</b>نوشتهٔ قابل ویرایش در این صفحه</span><span><b>${nf(nChg())}</b>نوشتهٔ تغییرکرده در کل سایت</span></div></div>`};
- const pick=x=>{PICK=x;const o=site().t||{},c=((o[x.kind]||{})[x.k])||{},was=!!(c.fa||c.en);
+ const pick=x=>{PICK=x;const o=site().t||{},c=((o[x.kind]||{})[x.k])||{},was=Object.keys(c).length>0,l3=x.l3||"";
   ED.innerHTML=`<div class="lvf"><div class="lvh"><span class="pill gold">${E(LSEC[x.sec]||x.sec||"متن")}</span>${was?`<span class="pill ok">تغییر کرده</span>`:""}<button class="lvx" data-lx aria-label="بستن">${svgI("x",18)}</button></div>
    <div class="lvo"><small>متن اصلی سایت</small><p>${E(x.fa||"—")}</p><p class="ltr">${E(x.en||"")}</p></div>
    <label>فارسی<textarea id="lvFa" rows="4">${E(c.fa||x.fa||"")}</textarea></label>
    <label>English<textarea id="lvEn" rows="3" class="ltr">${E(c.en||x.en||"")}</textarea></label>
+   ${l3?`<label>${{tr:"Türkçe",zh:"中文",ar:"العربية"}[l3]}<textarea id="lvL3" rows="3" ${l3==="ar"?"":'class="ltr"'}>${E(c[l3]||x.d3||"")}</textarea></label>`:""}
    <p class="lvhint"><span class="live"></span>پیش‌نمایش زنده است؛ تا «ذخیره» نزنی، روی سایت اصلی نمی‌رود.</p>
    <div class="lvbt"><button class="btn g" id="lvSv">${svgI("pen",16)}ذخیره روی سایت</button>${was?`<button class="btn r" id="lvRs">برگرداندن متن اصلی</button>`:""}<button class="btn" data-lx>لغو</button></div></div>`;
   ED.classList.remove("open");void ED.offsetWidth;ED.classList.add("open");
-  const fa=ED.querySelector("#lvFa"),en=ED.querySelector("#lvEn");
-  const val=()=>{const a=fa.value.trim(),b=en.value.trim(),v={};if(a&&a!==x.fa)v.fa=a;if(b&&b!==x.en)v.en=b;return v};
-  const withV=v=>{const o=tt();o[x.kind]=o[x.kind]||{};if(v.fa||v.en)o[x.kind][x.k]=v;else delete o[x.kind][x.k];return o};
-  let tm=null;const prev=()=>{clearTimeout(tm);tm=setTimeout(()=>post({type:"texts",t:withV(val())}),120)};fa.oninput=prev;en.oninput=prev;
-  (LANG==="en"?en:fa).focus();
+  const fa=ED.querySelector("#lvFa"),en=ED.querySelector("#lvEn"),t3=ED.querySelector("#lvL3");
+  const val=()=>{const a=fa.value.trim(),b=en.value.trim(),v={...c};delete v.fa;delete v.en;if(t3){const d=t3.value.trim();delete v[l3];if(d&&d!==x.d3)v[l3]=d}if(a&&a!==x.fa)v.fa=a;if(b&&b!==x.en)v.en=b;return v};
+  const withV=v=>{const o=tt();o[x.kind]=o[x.kind]||{};if(Object.keys(v).length)o[x.kind][x.k]=v;else delete o[x.kind][x.k];return o};
+  let tm=null;const prev=()=>{clearTimeout(tm);tm=setTimeout(()=>post({type:"texts",t:withV(val())}),120)};fa.oninput=prev;en.oninput=prev;if(t3)t3.oninput=prev;
+  (t3||(LANG==="en"?en:fa)).focus();
   ED.querySelectorAll("[data-lx]").forEach(b=>b.onclick=()=>{post({type:"texts",t:tt()});post({type:"sel",key:null});empty()});
   ED.querySelector("#lvSv").onclick=async e=>{const b=e.currentTarget;b.disabled=true;const o=withV(val());if(await saveKV("site",{...site(),t:o})){post({type:"texts",t:tt()});b.classList.add("done");b.innerHTML="✓ ذخیره شد";setTimeout(()=>{post({type:"sel",key:null});empty()},900)}else b.disabled=false};
   const rs=ED.querySelector("#lvRs");if(rs)rs.onclick=()=>ask("این نوشته به متن اصلی سایت برگردد؟",async()=>{if(await saveKV("site",{...site(),t:withV({})})){post({type:"texts",t:tt()});post({type:"sel",key:null});empty()}})};
@@ -609,12 +610,13 @@ V.content=async m=>{const st=site();
  const ov=()=>(site().t)||{t:{},F:{}};
  const draw=()=>{const q=m.querySelector("#tq").value.toLowerCase(),sc=ts.value,o=ov();
   const list=TXT.filter(x=>(!sc||x.sec===sc)&&(!q||(x.fa+" "+x.en).toLowerCase().includes(q))).slice(0,120);
-  m.querySelector("#tl").innerHTML=list.map((x,i)=>{const c=(o[x.kind]||{})[x.k]||{};return `<div class="it ${c.fa||c.en?"ch":""}" data-k="${E(x.k)}" data-kind="${x.kind}"><small>${E(SEC2[x.sec]||x.sec)}</small>
+  m.querySelector("#tl").innerHTML=list.map((x,i)=>{const c=(o[x.kind]||{})[x.k]||{};return `<div class="it ${Object.keys(c).length?"ch":""}" data-k="${E(x.k)}" data-kind="${x.kind}"><small>${E(SEC2[x.sec]||x.sec)}</small>
    <label>فارسی<textarea rows="2" data-l="fa" placeholder="${E(x.fa)}">${E(c.fa||"")}</textarea></label><label>English<textarea rows="2" class="ltr" data-l="en" placeholder="${E(x.en)}">${E(c.en||"")}</textarea></label></div>`}).join("")+(list.length===120?`<p style="color:var(--mut)">فقط ۱۲۰ مورد اول نشان داده شد؛ جستجو را دقیق‌تر کنید.</p>`:"")||`<div class="empty">موردی پیدا نشد</div>`};
  draw();m.querySelector("#tq").oninput=()=>{clearTimeout(V._t2);V._t2=setTimeout(draw,250)};ts.onchange=draw;
  m.querySelector("#tSave").onclick=async()=>{const o=JSON.parse(JSON.stringify(ov()));o.t=o.t||{};o.F=o.F||{};
   m.querySelectorAll("#tl .it").forEach(it=>{const k=it.dataset.k,kind=it.dataset.kind,fa=it.querySelector('[data-l="fa"]').value.trim(),en=it.querySelector('[data-l="en"]').value.trim();
-   if(fa||en)o[kind][k]={...(fa?{fa}:{}),...(en?{en}:{})};else delete o[kind][k]});
+   const v={...(o[kind]||{})[k]};delete v.fa;delete v.en;if(fa)v.fa=fa;if(en)v.en=en; // keeps the Turkish, Chinese and Arabic edits
+   if(Object.keys(v).length)(o[kind]=o[kind]||{})[k]=v;else if(o[kind])delete o[kind][k]});
   await saveKV("site",{...site(),t:o});draw()}};
 /* hero photos */
 V.media=m=>{const st=site(),def=["img/h-GR-001.jpg","img/h-GR-113.jpg","img/h-GR-069.jpg","img/h-GR-051.jpg"],h=st.hero||[];
