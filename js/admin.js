@@ -308,7 +308,15 @@ function rowsHTML(kind,list){
  return list.map(d=>`<div class="r ${kind==="d"?"dr":"fr"}"><input value="${E(d[0]||"")}" placeholder="عنوان"><${kind==="d"?"textarea rows=2":"input"} placeholder="متن" ${kind==="d"?"":`value="${E(d[1]||"")}"`}>${kind==="d"?E(d[1]||"")+"</textarea>":""}<button class="btn s r" data-rm type="button" aria-label="delete">${svgI("x",15)}</button></div>`).join("")}
 function readRows(box,kind){return [...box.querySelectorAll(".r")].map(r=>{const f=[...r.querySelectorAll("input,select,textarea")].map(x=>x.value);
  if(kind==="u")return [f[0],f[1]===""?null:+f[1],f[2]===""?null:+f[2],f[3]===""?null:+f[3],f[4],f[5]];return [f[0],f[1]]}).filter(r=>kind==="u"?r[0]||r[3]:r[0]||r[1])}
-function editP(p,isNew){p=JSON.parse(JSON.stringify(p));let imgs=[...(p.img||[])];
+/* 360° photos: known place names get their English by themselves (tr/zh/ar come from the site dictionaries) */
+const PNN={"سالن":"Living room","آشپزخانه":"Kitchen","اتاق خواب":"Bedroom","حمام":"Bathroom","بالکن":"Balcony","ورودی":"Entrance","تراس بام":"Roof terrace","نمای بیرون":"Outside","استخر":"Pool","لابی":"Lobby","پارکینگ":"Parking","حیاط":"Yard"};
+let T360=null;
+const load360=()=>T360||(T360=new Promise((ok,no)=>{const x=document.createElement("script");x.src=document.querySelector("link[data-t360]").getAttribute("href");x.onload=()=>ok();x.onerror=()=>{T360=null;x.remove();no(new Error("فایل نمایشگر باز نشد"))};document.head.appendChild(x)}));
+/* only a full 360° picture is 2:1; a normal photo is refused so it can never pass for a real 360° view */
+function pano360(f){return new Promise((res,rej)=>{const im=new Image(),u=URL.createObjectURL(f);im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error("این عکس باز نشد"))};
+ im.onload=()=>{const w=im.naturalWidth,h=im.naturalHeight;if(Math.abs(w/h-2)>.03||w<2000){URL.revokeObjectURL(u);rej(new Error(Math.abs(w/h-2)>.03?"این عکس ۳۶۰ کامل نیست (عرضش باید دقیقاً دو برابر ارتفاعش باشد)":"کیفیت این عکس کم است (حداقل عرض ۲۰۰۰ پیکسل)"));return}
+  const c=document.createElement("canvas");c.width=Math.min(4096,w);c.height=c.width/2;c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(new File([b],"pano.jpg",{type:"image/jpeg"})):rej(new Error("این عکس آماده نشد")),"image/jpeg",.84)};im.src=u})}
+function editP(p,isNew){p=JSON.parse(JSON.stringify(p));let imgs=[...(p.img||[])],panos=(p.pano||[]).map(x=>({...x,h:[...(x.h||[])]}));
  openM(`<h3>${isNew?"افزودن پروژهٔ جدید":"ویرایش "+E(p.code)}</h3>
  <p style="color:#ffd77a;margin:0">⚠️ قانون سایت: نام واقعی پروژه، نام سازنده، آدرس یا خیابان را وارد نکنید. فقط نام عمومی و منطقه.</p>
  <div class="fg"><label>کد<input id="fC" class="ltr" value="${E(p.code)}" ${isNew?"":"readonly"}></label><label>نام عمومی (فارسی)<input id="fFa" value="${E(p.fa)}"></label><label>نوع (انگلیسی)<input id="fEn" class="ltr" value="${E(p.en)}"></label>
@@ -323,6 +331,12 @@ function editP(p,isNew){p=JSON.parse(JSON.stringify(p));let imgs=[...(p.img||[])
  <div><h3>عکس‌ها</h3><p style="color:var(--mut);margin:4px 0">اولین عکس، عکس اصلی کارت است. با فلش‌ها ترتیب را عوض کنید.</p><div class="ph" id="fPh"></div>
  <label class="drop" id="fDrop">＋ برای آپلود عکس کلیک کنید یا عکس‌ها را اینجا بکشید<input type="file" id="fFile" accept="image/jpeg,image/png,image/webp" multiple hidden></label>
  <div class="imp"><button class="btn s" type="button" id="fGd">📁 انتخاب از Google Drive</button><button class="btn s" type="button" id="fUrl">🔗 از لینک عکس</button></div></div>
+ <div><h3>نمای ۳۶۰ درجه</h3><p style="color:var(--mut);margin:4px 0">همهٔ پروژه‌ها خودکار یک نمای دورتادور از عکس‌های بالا دارند. برای ۳۶۰ واقعی، از هر محل (سالن، آشپزخانه، بالکن…) یک عکس ۳۶۰ با نسبت ۲ به ۱ اضافه کنید، یا لینک تور آماده را بگذارید.</p>
+ <div class="pn" id="fPn"></div><label class="drop">＋ آپلود عکس ۳۶۰ (خروجی دوربین ۳۶۰ یا اپ گوشی)<input type="file" id="fPf" accept="image/jpeg,image/png,image/webp" multiple hidden></label>
+ <div class="imp"><button class="btn s" type="button" id="fPe">🚪 گذاشتن در بین محل‌ها و پیش‌نمایش</button></div>
+ <datalist id="pnL">${Object.keys(PNN).map(x=>`<option value="${x}">`).join("")}</datalist>
+ <label style="display:grid;gap:4px;color:var(--mut);font-size:13px;margin-top:8px">لینک تور مجازی آماده (Matterport، Kuula و مثل آن)<input id="fTr" class="ltr" value="${E(p.tour||"")}" placeholder="https://my.matterport.com/show/?m=…"></label>
+ <small style="color:#ffd77a">⚠️ اول تور را کامل ببینید: نام پروژه، نام سازنده یا آدرس نباید داخلش باشد.</small></div>
  <div><h3>واحدها</h3><div class="rows" id="fU">${rowsHTML("u",p.u||[])}</div><button class="btn s" type="button" data-add="u">＋ واحد</button></div>
  <div><h3>مشخصات کوتاه</h3><div class="rows" id="fF">${rowsHTML("f",p.facts||[])}</div><button class="btn s" type="button" data-add="f">＋ مشخصه</button></div>
  <div><h3>متن توضیحات</h3><div class="rows" id="fD">${rowsHTML("d",p.desc||[])}</div><button class="btn s" type="button" data-add="d">＋ پاراگراف</button></div>
@@ -337,16 +351,23 @@ function editP(p,isNew){p=JSON.parse(JSON.stringify(p));let imgs=[...(p.img||[])
  mp.querySelector("#fUrl").onclick=async()=>{const f=await urlPick();if(f.length)await up(f)};
  mp.querySelector("#fFile").onchange=e=>up([...e.target.files]);
  const dr=mp.querySelector("#fDrop");dr.ondragover=e=>{e.preventDefault();dr.classList.add("on")};dr.ondragleave=()=>dr.classList.remove("on");dr.ondrop=e=>{e.preventDefault();dr.classList.remove("on");up([...e.dataTransfer.files])};
+ const pn=mp.querySelector("#fPn"),drawPn=()=>{pn.innerHTML=panos.map((x,i)=>`<div class="pnr"><img src="${E(x.u)}" alt=""><input list="pnL" data-pn="${i}" value="${E(x.n||"")}" placeholder="نام محل، مثلاً سالن"><input class="ltr" data-pg="${i}" value="${E(x.e||"")}" placeholder="English name"><small>${nf((x.h||[]).length)} در</small><button class="btn s" type="button" data-pv="${i}" aria-label="بالا">↑</button><button class="btn s r" type="button" data-pd="${i}">حذف</button></div>`).join("")};drawPn();
+ pn.oninput=e=>{const d=e.target.dataset;if(d.pn!=null){const x=panos[+d.pn];x.n=e.target.value.trim();if(PNN[x.n]){x.e=PNN[x.n];pn.querySelector(`[data-pg="${d.pn}"]`).value=x.e}}else if(d.pg!=null)panos[+d.pg].e=e.target.value.trim()};
+ pn.onclick=e=>{const d=e.target.closest("[data-pd]"),v=e.target.closest("[data-pv]");if(d){const x=panos.splice(+d.dataset.pd,1)[0];panos.forEach(q=>q.h=q.h.filter(h=>h.t!==x.id));drawPn()}else if(v&&+v.dataset.pv){const i=+v.dataset.pv;[panos[i-1],panos[i]]=[panos[i],panos[i-1]];drawPn()}};
+ mp.querySelector("#fPf").onchange=async e=>{const fs=[...e.target.files];e.target.value="";for(const f of fs){try{const g=await pano360(f);toast("در حال آپلود…");const u=await DB.upload(g,"projects/"+p.code+"/360");panos.push({id:Math.random().toString(36).slice(2,8),n:"محل "+nf(panos.length+1),e:"Place "+(panos.length+1),u,y:0,h:[]});drawPn()}catch(x){toast(x.message)}}};
+ mp.querySelector("#fPe").onclick=async()=>{if(!panos.length){toast("اول حداقل یک عکس ۳۶۰ اضافه کنید");return}try{await load360();ETC360.open({code:p.code,title:"چیدن درهای نمای ۳۶۰",panos,edit:true,F:a=>a,name:x=>x.n||x.e,onClose:drawPn})}catch(x){toast(x.message)}};
  mp.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{const k=b.dataset.add,box=mp.querySelector(k==="u"?"#fU":k==="f"?"#fF":"#fD");box.insertAdjacentHTML("beforeend",rowsHTML(k,[k==="u"?["آپارتمان",1,null,null,"av",""]:["",""]]))});
  mp.addEventListener("click",e=>{const r=e.target.closest("[data-rm]");if(r)r.closest(".r").remove()});
  const rs=mp.querySelector("#fReset");if(rs)rs.onclick=()=>ask("همهٔ ویرایش‌های این پروژه پاک شود و نسخهٔ اصلی برگردد؟",async()=>{const o=pov();delete o.edit[p.code];await saveKV("pov",o);closeM();render()});
  mp.querySelector("#fSave").onclick=async()=>{const g=id=>mp.querySelector(id).value.trim();const code=g("#fC").toUpperCase();
+  let tour=g("#fTr");const fr=/<iframe[^>]+src=["']([^"']+)/i.exec(tour);if(fr)tour=fr[1].replace(/&amp;/g,"&");
+  if(tour){try{const u=new URL(tour);if(u.protocol!=="https:"||u.host===location.host)throw 0;tour=u.href}catch(x){toast("لینک تور درست نیست؛ باید با https شروع شود");return}}
   if(!/^GR-\d{3}$/.test(code)){toast("کد باید مثل GR-120 باشد");return}if(!g("#fFa")){toast("نام عمومی را بنویسید");return}
   if(isNew&&projects().some(x=>x.code===code)){toast("این کد قبلاً وجود دارد");return}
   const u=readRows(mp.querySelector("#fU"),"u"),beds=[...new Set(u.map(x=>x[1]).filter(x=>x!=null))].sort((a,b)=>a-b);
   const rec={code,fa:g("#fFa"),en:g("#fEn")||"Apartments",area:g("#fAr"),areaEn:g("#fAe"),reg:g("#fRg"),min:+g("#fMin")||0,max:+g("#fMax")||+g("#fMin")||0,stage:g("#fSt")||null,del:g("#fDl"),delEn:g("#fDe"),
    gv:{...(p.gv||{}),t:g("#fGt"),m:+g("#fGm")||null,l:g("#fGl")||GVT[g("#fGt")],x:g("#fGx")},img:imgs,u,beds,nAv:u.filter(x=>x[4]==="av").length,
-   facts:readRows(mp.querySelector("#fF"),"f"),desc:readRows(mp.querySelector("#fD"),"d"),goals:p.goals||["invest"]};
+   pano:panos,tour,facts:readRows(mp.querySelector("#fF"),"f"),desc:readRows(mp.querySelector("#fD"),"d"),goals:p.goals||["invest"]};
   const o=pov();o.edit=o.edit||{};o.add=o.add||[];
   if(BASE.some(b=>b.code===code))o.edit[code]=rec;else{o.add=o.add.filter(x=>x.code!==code);o.add.push(rec)}
   if(JSON.stringify(o).length>4.5e6&&!DB.cloud){toast("حافظهٔ پیش‌نمایش پر است؛ عکس‌های کمتری اضافه کنید");return}
