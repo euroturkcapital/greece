@@ -76,7 +76,8 @@
 .nearby button span{min-width:0;overflow-wrap:anywhere}
 @media(max-height:540px){#tour .brief{inset-inline-end:66px}}
 @media(max-width:900px){
- body.hero-visible #fab{visibility:hidden;pointer-events:none}
+ /* the corner button is the only way to the assistant on phones, so it stays above the install banner */
+ body:has(>.inst) #fab{bottom:calc(222px + env(safe-area-inset-bottom))}
  .hero::after{background:linear-gradient(0deg,#061632fa 0%,#061632ce 43%,#06163280 76%,#0616324d)}
  .hero p{color:#fff;text-shadow:0 1px 5px #0006}
  .hero .kick{background:#05183170}
