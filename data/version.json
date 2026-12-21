@@ -1,15 +1,27 @@
 {
- "v": "20261221.220343",
- "t": "2026-12-21T22:03:43+00:00",
+ "v": "20261221.222213",
+ "t": "2026-12-21T22:22:13+00:00",
  "fa": [
-  "نمای ۳۶۰ حالا تمام‌صفحه و طبیعی است: داخل عکس می‌چرخی، جلو می‌روی و از یک اتاق به بعدی می‌روی",
-  "بخش جدای «نمای ۳۶۰ درجه» برای ۲۵ پروژه‌ای که عکس داخلی مناسب دارند؛ بقیه دکمهٔ ۳۶۰ ندارند"
+  "لحن دستیار هوشمند رسمی و در سطح سرمایه‌گذار شد",
+  "دکمهٔ «خلاصهٔ مدیریتی» اضافه شد"
  ],
  "en": [
-  "The 360° view is now full screen and natural: look around inside the photo, step forward, go from room to room",
-  "A separate 360° section for the 25 projects with suitable inside photos; the others have no 360° button"
+  "The AI assistant now speaks in a formal, investor-level tone",
+  "New \"Executive summary\" button"
  ],
  "log": [
+  {
+   "v": "20261221.222213",
+   "t": "2026-12-21T22:22:13+00:00",
+   "fa": [
+    "لحن دستیار هوشمند رسمی و در سطح سرمایه‌گذار شد",
+    "دکمهٔ «خلاصهٔ مدیریتی» اضافه شد"
+   ],
+   "en": [
+    "The AI assistant now speaks in a formal, investor-level tone",
+    "New \"Executive summary\" button"
+   ]
+  },
   {
    "v": "20261221.220343",
    "t": "2026-12-21T22:03:43+00:00",
@@ -108,18 +120,6 @@
    ],
    "en": [
     "Updated GR-081 Ilioupoli and GR-005 Glyfada from the new Drive files (delivery, reserved/sold)"
-   ]
-  },
-  {
-   "v": "20261220.200947",
-   "t": "2026-12-20T20:09:47+00:00",
-   "fa": [
-    "مقایسه از نو: هر دسته‌ای رو بزنی خودت پروژه‌هاش رو انتخاب می‌کنی (دیگه خودکار ۳ تا انتخاب نمی‌کنه)",
-    "مقایسهٔ دسته‌بندی‌شده با جمع‌بندی، امتیاز و «چی برات مهم‌تره؟»"
-   ],
-   "en": [
-    "Compare rebuilt: tapping a group now lets you pick its projects yourself (no more automatic 3)",
-    "Grouped comparison with a summary, score and “What matters most?”"
    ]
   }
  ]

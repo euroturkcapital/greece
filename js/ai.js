@@ -1,8 +1,9 @@
 /* EuroTurk Capital site assistant: answer engine that works with no server and no API key.
    ETCAI.reply(question, ctx) -> {text, chips:[[label, query], ...]}
    ctx = {P, L, RG, money, nf, rates:{eurusd,eurirt}, lead, cur}
-   It understands the topic (js/ai-kb.js), the STYLE the visitor asks for (like a child, simple, short, complete,
+   It understands the topic (js/ai-kb.js), the STYLE the visitor asks for (executive summary, simple, short, complete,
    step by step, with an example, pros and cons), follow-ups ("simpler", "more", "I didn't get it"),
+   Tone: an advisor speaking to a private investor. No emoji, no slang, no childish comparisons.
    project searches (budget, area, bedrooms, ready/off-plan, Golden Visa), project details, comparisons,
    purchase-cost and rent estimates and currency conversion. */
 (function(){
@@ -25,7 +26,7 @@ function pick(key,arr){if(!arr.length)return"";let i=Math.floor(Math.random()*ar
 const FW={"صفر":0,"یک":1,"یه":1,"دو":2,"سه":3,"چهار":4,"پنج":5,"شش":6,"شیش":6,"هفت":7,"هشت":8,"نه":9,"ده":10};
 function norm(s){return String(s||"").toLowerCase()
  .replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d))
- .replace(/ي/g,"ی").replace(/ى/g,"ی").replace(/ك/g,"ک").replace(/[ۀة]/g,"ه").replace(/[أإآ]/g,"ا").replace(/ؤ/g,"و")
+ .replace(/ي/g,"ی").replace(/ى/g,"ی").replace(/ك/g,"ک").replace(/\u0654/g,"").replace(/[ۀة]/g,"ه").replace(/[أإآ]/g,"ا").replace(/ؤ/g,"و")
  .replace(/[ً-ْٰ]/g,"").replace(/[‌‏‎]/g," ").replace(/ـ/g,"")
  .replace(/[؟?!.,،:;«»"'()\[\]{}…]/g," ").replace(/\s+/g," ").trim()}
 const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
@@ -33,14 +34,15 @@ const RX={};
 function kre(k){if(RX[k])return RX[k];const n=norm(k),lat=/^[a-z0-9+$€% -]+$/.test(n);let r;
  if(lat)r=new RegExp("(^|[^a-z0-9])"+reEsc(n)+(n.length<=3?"($|[^a-z0-9])":""));
  else if(n.replace(/ /g,"").length<=3)r=new RegExp("(^| )"+reEsc(n)+"(ها|های|ی|م|ت|ش|مو|رو|و|شو)?($| )");
- else r=new RegExp("(^| )"+reEsc(n));
+ else r=new RegExp("(^| )"+reEsc(n)+(n==="دریا"?"(?!فت)":""));   // "دریا" (sea) must not match "دریافت" (receive)
  return RX[k]=r}
+const noEmo=x=>String(x||"").replace(/(?![↔⚖♡])[\p{Extended_Pictographic}\p{Regional_Indicator}][\uFE0F\u200D]* ?/gu,"").trim();
 const has=(qn,...ws)=>ws.some(w=>kre(w).test(qn));
 
 /* ---------- style detection ---------- */
 const ST={
- kid:["مثل بچه","مثل بچه ها","برای بچه","به بچه","بچه گونه","کودکانه","کودک","به بچم","برای بچم","بچم بفهمه","بچه بفهمه","بچه هم بفهمه","که بچه","مثل یه بچه","مثل یک بچه","پنج ساله","5 ساله","۵ ساله","شش ساله","ده ساله","مثل قصه","قصه","داستان","با تمثیل","تمثیل","با مثال ساده","eli5","like i'm 5","like im 5","like a child","to a child","for a kid","for kids","story"],
- simple:["ساده","زبون ساده","زبان ساده","خودمونی","عامیانه","راحت بگو","سادش کن","ساده تر","ساده‌تر","نفهمیدم","متوجه نشدم","یعنی چی","یعنی چه","سخته","گیج شدم","simple","simpler","plain","easy words","i don't understand","didn't get","what does that mean","confused"],
+ exec:["خلاصه مدیریتی","جمع بندی مدیریتی","نگاه سرمایه گذار","از نگاه سرمایه گذار","executive summary","executive brief","investor view","investor's view"],
+ simple:["مثل بچه","مثل بچه ها","برای بچه","به بچه","بچه گونه","کودکانه","کودک","به بچم","برای بچم","بچم بفهمه","بچه بفهمه","بچه هم بفهمه","که بچه","مثل یه بچه","مثل یک بچه","پنج ساله","5 ساله","۵ ساله","شش ساله","ده ساله","مثل قصه","قصه","داستان","با تمثیل","تمثیل","با مثال ساده","eli5","like i'm 5","like im 5","like a child","to a child","for a kid","for kids","story","ساده","زبون ساده","زبان ساده","خودمونی","عامیانه","راحت بگو","سادش کن","ساده تر","ساده‌تر","نفهمیدم","متوجه نشدم","یعنی چی","یعنی چه","سخته","گیج شدم","simple","simpler","plain","easy words","i don't understand","didn't get","what does that mean","confused"],
  short:["خلاصه","کوتاه","مختصر","یه خط","یک خط","یک جمله","یه جمله","در یک کلمه","فقط بگو","tl dr","tldr","short","brief","summary","in one line","quick answer"],
  full:["کامل","مفصل","با جزئیات","جزئیات","دقیق","همه چی","همه چیز","بیشتر توضیح","توضیح بیشتر","کاملتر","کامل تر","بازش کن","باز کن","ریز","detail","detailed","full","complete","everything","explain more","more detail","in depth","elaborate"],
  steps:["قدم به قدم","مرحله به مرحله","مرحله ای","گام به گام","مراحلش","مراحل","step by step","steps","stepwise"],
@@ -48,9 +50,9 @@ const ST={
  pros:["مزایا","معایب","مزیت","عیب","خوبی","بدی","خوبیاش","بدیاش","نقاط قوت","نقاط ضعف","فایده","ضرر","pros","cons","advantages","disadvantages","benefits","downsides"]};
 function styleOf(qn){
  if(has(qn,"یه جور دیگه","یک جور دیگر","جور دیگه","طور دیگه","another way","differently","rephrase"))return"other";
- for(const k of ["kid","steps","pros","example","short","full","simple"])if(has(qn,...ST[k]))return k;
+ for(const k of ["exec","steps","pros","example","short","full","simple"])if(has(qn,...ST[k]))return k;
  return null}
-function stripStyle(qn){let s=" "+qn+" ";const tk=new Set(KB().flatMap(t=>t.k.map(norm)));for(const k of Object.values(ST).flat().concat(["یه جور دیگه","جور دیگه","توضیح بده","توضیح بدید","توضیح بدین","توضیحش بده","توضیح","بگو","بگید","برام","برامون","لطفا","explain","tell me","please"]).map(norm).filter(k=>!tk.has(k)).sort((a,b)=>b.length-a.length))s=s.split(" "+k+" ").join(" ").replace(new RegExp(" "+reEsc(k)+"(ها|ی)? ","g")," ");return s.replace(/\s+/g," ").trim()}
+function stripStyle(qn){let s=" "+qn+" ";const tk=new Set(KB().flatMap(t=>t.k.map(norm)));for(const k of Object.values(ST).flat().concat(["یه جور دیگه","جور دیگه","توضیح بده","توضیح بدید","توضیح بدین","توضیح دهید","این موضوع","توضیحش بده","توضیح","بگو","بگید","برام","برامون","لطفا","explain","tell me","please"]).map(norm).filter(k=>!tk.has(k)).sort((a,b)=>b.length-a.length))s=s.split(" "+k+" ").join(" ").replace(new RegExp(" "+reEsc(k)+"(ها|ی)? ","g")," ");return s.replace(/\s+/g," ").trim()}
 const FOLLOW=["توضیح بده","توضیح","بگو","بیشتر","ادامه","چرا","چطور","یعنی","اینو","این رو","اینا","همینو","همین رو","دوباره","explain","tell me","more","why","again","this","that"];
 
 /* ---------- money parsing ---------- */
@@ -81,54 +83,52 @@ function topicScores(qn){const sc=[];
   const hit=t.k.filter(k=>kre(k).test(qn)).map(norm);for(const k of new Set(hit))if(!hit.some(o=>o!==k&&o.includes(k)))s+=1+k.replace(/ /g,"").length/6;
   s*=WT[t.id]||1;if(s>=1)sc.push([t,s])}
  return sc.sort((a,b)=>b[1]-a[1])}
-const sents=x=>x.split(/(?<=[.!؟?])\s|(?<=[。！？])/);
 const byId=id=>KB().find(t=>t.id===id);
 const bul=(arr,n)=>arr.slice(0,n).map(p=>"• "+X(p)).join("\n");
 const num=(arr,n)=>arr.slice(0,n).map((p,i)=>(FA?nf(i+1):i+1)+". "+X(p)).join("\n");
 
 const OPEN={
- normal:[["",""],["خب، ","Sure. "],["سؤال خوبیه. ","Good question. "],["کوتاه و روشن بگویم: ","Here it is plainly: "],["",""]],
- kid:[["باشه، خیلی ساده و مثل قصه می‌گم 🧸\n\n","OK, super simple, like a story 🧸\n\n"],["بذار مثل یه بازی توضیح بدم 🎈\n\n","Let me explain it like a game 🎈\n\n"],["یه مثال بچگونه بزنم 🙂\n\n","Here's a kid-friendly picture 🙂\n\n"],["مثل وقتی برای یه بچهٔ ۸ ساله تعریف می‌کنی 🌟\n\n","As if telling an 8-year-old 🌟\n\n"]],
- simple:[["به زبان ساده:\n","In simple words:\n"],["خیلی ساده بگم:\n","Put simply:\n"],["بی‌اصطلاح و ساده:\n","Without jargon:\n"]],
- short:[["خلاصه: ","In short: "],["در یک جمله: ","In one line: "],["کوتاهش: ","Short version: "]],
- full:[["📘 توضیح کامل: ","📘 Full explanation: "],["📘 همه‌چیز دربارهٔ «","📘 Everything about \""]],
- steps:[["قدم‌به‌قدم 👣\n","Step by step 👣\n"],["مرحله به مرحله:\n","Stage by stage:\n"]],
- example:[["یک مثال واقعی بزنم:\n","A real example:\n"],["با مثال روشن‌تر است:\n","An example makes it clearer:\n"]],
- pros:[["خوبی‌ها و بدی‌ها را کنار هم بگذاریم ⚖️\n","Let's weigh the pros and cons ⚖️\n"]]};
-const CLOSE=[["",""],["\n\nاگر بخواهید، ساده‌تر یا کامل‌تر هم توضیح می‌دهم.","\n\nI can make it simpler or more detailed if you like."],["",""],["\n\nسؤال دیگری هم دارید؟","\n\nAnything else?"],["",""]];
+ exec:[["خلاصهٔ مدیریتی: ","Executive summary: "]],
+ simple:[["به زبان روشن:\n","In plain terms:\n"],["بدون اصطلاحات حقوقی:\n","Without legal jargon:\n"]],
+ short:[["به‌اختصار: ","In brief: "],["در یک جمله: ","In one sentence: "]],
+ steps:[["مراحل به ترتیب اجرا:\n","The process, in order:\n"],["روند کار، مرحله به مرحله:\n","The process, stage by stage:\n"]],
+ example:[["یک نمونهٔ عملی:\n","A practical example:\n"]],
+ pros:[["ارزیابی مزایا و محدودیت‌ها:\n","Advantages and limitations:\n"]]};
+const CLOSE=[["",""],["\n\nدر صورت تمایل، جزئیات بیشتری ارائه می‌کنم.","\n\nI can provide further detail on request."],["",""]];
 
 function renderTopic(t,style,second){
  const ttl=X(t.t);let o="";
- if(style==="kid"){o=X(pick("okid",OPEN.kid))+X(t.kid)+"\n\n"+T("👨‍👩‍👧 به زبان بزرگ‌ترها: ","👨‍👩‍👧 For grown-ups: ")+X(t.sum)}
- else if(style==="simple"){o=X(pick("osim",OPEN.simple))+X(t.sum)+"\n\n"+bul(t.pts,3)+"\n\n"+T("یک تصویر ساده: ","A simple picture: ")+sents(X(t.kid))[0]}
+ if(style==="exec"){o=X(pick("oxc",OPEN.exec))+X(t.sum)+"\n\n"+T("نکات تعیین‌کننده:\n","Key considerations:\n")+bul(t.pts,3);
+  if(t.pro&&t.pro[0])o+="\n\n"+T("مزیت اصلی: ","Main advantage: ")+X(t.pro[0]);
+  if(t.con&&t.con[0])o+=(t.pro&&t.pro[0]?"\n":"\n\n")+T("محدودیت اصلی: ","Main limitation: ")+X(t.con[0]);
+  o+="\n\n"+T("گام بعدی: ","Next step: ")+X(t.next)}
+ else if(style==="simple"){o=X(pick("osim",OPEN.simple))+X(t.sum)+"\n\n"+bul(t.pts,3)}
  else if(style==="short"){o=X(pick("osh",OPEN.short))+X(t.sum)}
- else if(style==="steps"){const st=t.steps||t.pts;o=X(pick("ost",OPEN.steps))+"«"+ttl+"»\n\n"+num(st,st.length)+(t.steps&&t.pts?"\n\n"+T("نکته‌ها:\n","Notes:\n")+bul(t.pts,3):"")+"\n\n"+X(t.next)}
- else if(style==="example"){o=X(pick("oex",OPEN.example))+(t.ex?X(t.ex):X(t.kid))+"\n\n"+T("قاعدهٔ کلی: ","The general rule: ")+X(t.sum)}
- else if(style==="pros"){if(t.pro||t.con){o=X(pick("opr",OPEN.pros))+"«"+ttl+"»\n\n"+T("✅ خوبی‌ها:\n","✅ Pros:\n")+bul(t.pro||[],9)+"\n\n"+T("⚠️ محدودیت‌ها:\n","⚠️ Cons:\n")+bul(t.con||[],9)+"\n\n"+X(t.next)}
-  else o=X(t.sum)+"\n\n"+T("نکته‌های مهمش:\n","Key points:\n")+bul(t.pts,5)+"\n\n"+X(t.next)}
+ else if(style==="steps"&&t.steps){const st=t.steps;o=X(pick("ost",OPEN.steps))+"«"+ttl+"»\n\n"+num(st,st.length)+(t.steps&&t.pts?"\n\n"+T("نکته‌ها:\n","Notes:\n")+bul(t.pts,3):"")+"\n\n"+X(t.next)}
+ else if(style==="example"&&t.ex){o=X(pick("oex",OPEN.example))+X(t.ex)+"\n\n"+T("قاعدهٔ کلی: ","The general rule: ")+X(t.sum)}
+ else if(style==="pros"){if(t.pro||t.con){o=X(pick("opr",OPEN.pros))+"«"+ttl+"»\n\n"+T("مزایا:\n","Advantages:\n")+bul(t.pro||[],9)+"\n\n"+T("محدودیت‌ها:\n","Limitations:\n")+bul(t.con||[],9)+"\n\n"+X(t.next)}
+  else o=X(t.sum)+"\n\n"+T("نکته‌های مهم:\n","Key points:\n")+bul(t.pts,5)+"\n\n"+X(t.next)}
  else if(style==="full"){
-  o="📘 "+ttl+"\n\n"+X(t.sum)+"\n\n"+T("🔎 نکته‌های مهم:\n","🔎 Key points:\n")+num(t.pts,t.pts.length);
-  if(t.steps)o+="\n\n"+T("👣 مراحل:\n","👣 Steps:\n")+num(t.steps,t.steps.length);
-  if(t.ex)o+="\n\n"+T("💡 مثال: ","💡 Example: ")+X(t.ex).replace(/^(مثلاً|Example|Örnek|例如|مثال)[:：،]?\s*/,"");
-  if(t.pro)o+="\n\n"+T("✅ خوبی‌ها: ","✅ Pros: ")+t.pro.map(X).join(T("، ",", "));
-  if(t.con)o+="\n"+T("⚠️ محدودیت‌ها: ","⚠️ Cons: ")+t.con.map(X).join(T("، ",", "));
-  o+="\n\n🧒 "+T("اگر بخواهید به یک بچه توضیحش بدهید: ","If you had to explain it to a child: ")+sents(X(t.kid)).slice(0,2).join(" ");
-  o+="\n\n➡️ "+X(t.next);
+  o=""+ttl+"\n\n"+X(t.sum)+"\n\n"+T("نکته‌های مهم:\n","Key points:\n")+num(t.pts,t.pts.length);
+  if(t.steps)o+="\n\n"+T("مراحل:\n","Steps:\n")+num(t.steps,t.steps.length);
+  if(t.ex)o+="\n\n"+T("مثال: ","Example: ")+X(t.ex).replace(/^(مثلاً|Example|Örnek|例如|مثال)[:：،]?\s*/,"");
+  if(t.pro)o+="\n\n"+T("مزایا: ","Advantages: ")+t.pro.map(X).join(T("، ",", "));
+  if(t.con)o+="\n"+T("محدودیت‌ها: ","Limitations: ")+t.con.map(X).join(T("، ",", "));
+  o+="\n\n"+T("گام بعدی: ","Next step: ")+X(t.next);
   const rel=(t.rel||[]).map(byId).filter(Boolean).slice(0,3);if(rel.length)o+="\n\n"+T("موضوع‌های مرتبط: ","Related: ")+rel.map(r=>"«"+X(r.t)+"»").join(T("، ",", "));
-  o+="\n\n"+T("🗓 اطلاعات تا دسامبر ۲۰۲۶؛ پیش از تصمیم نهایی با کارشناس تأیید کنید.","🗓 Information as of December 2026; confirm with an advisor before deciding.")}
+  o+="\n\n"+T("اطلاعات تا دسامبر ۲۰۲۶؛ پیش از تصمیم نهایی با کارشناس تأیید کنید.","Information as of December 2026; confirm with an advisor before deciding.")}
  else{
-  o=(second?"— "+ttl+"\n":X(pick("onr",OPEN.normal)))+X(t.sum)+"\n\n"+bul(t.pts,second?3:4);
-  if(!second&&t.ex&&Math.random()<.5)o+="\n\n"+T("💡 مثلاً: ","💡 For example: ")+X(t.ex).replace(/^مثلاً[:،]?\s*/,"");
+  o=(second?"— "+ttl+"\n":"")+X(t.sum)+"\n\n"+bul(t.pts,second?3:4);
+  if(!second&&t.ex&&Math.random()<.5)o+="\n\n"+T("مثلاً: ","For example: ")+X(t.ex).replace(/^مثلاً[:،]?\s*/,"");
   if(!second)o+="\n\n"+X(t.next)}
  return o}
 
 function topicChips(t,style){const c=[];
- if(style!=="kid")c.push([T("🧸 مثل بچه‌ها توضیح بده","🧸 Explain like I'm 5"),T("مثل بچه‌ها توضیح بده","explain like I'm 5")]);
- if(style!=="full")c.push([T("📘 کامل‌ترش کن","📘 More detail"),T("کامل‌تر توضیح بده","explain in full detail")]);
- if(t.steps&&style!=="steps")c.push([T("👣 قدم‌به‌قدم","👣 Step by step"),T("قدم به قدم بگو","step by step")]);
- else if(t.ex&&style!=="example"&&style!=="full")c.push([T("💡 مثال بزن","💡 Give an example"),T("یه مثال بزن","give an example")]);
- if((t.pro||t.con)&&style!=="pros"&&c.length<4)c.push([T("⚖️ مزایا و معایب","⚖️ Pros and cons"),T("مزایا و معایبش","pros and cons")]);
- if(style!=="short"&&style!=="kid"&&c.length<4)c.push([T("✂️ خلاصه‌اش","✂️ Shorter"),T("خلاصه بگو","short version")]);
+ if(style!=="exec")c.push([T("خلاصهٔ مدیریتی","Executive summary"),T("خلاصهٔ مدیریتی این موضوع","executive summary")]);
+ if(style!=="full")c.push([T("شرح کامل","Full detail"),T("با جزئیات کامل توضیح دهید","explain in full detail")]);
+ if(t.steps&&style!=="steps")c.push([T("مراحل اجرا","Step by step"),T("قدم به قدم توضیح دهید","step by step")]);
+ else if(t.ex&&style!=="example"&&style!=="full")c.push([T("نمونهٔ عملی","Practical example"),T("یک مثال بزنید","give an example")]);
+ if((t.pro||t.con)&&style!=="pros"&&c.length<4)c.push([T("مزایا و محدودیت‌ها","Pros and cons"),T("مزایا و معایب این موضوع","pros and cons")]);
  const rel=(t.rel||[]).map(byId).filter(Boolean);if(rel[0])c.push(["→ "+X(rel[0].t),X(rel[0].t)]);
  return c.slice(0,5)}
 
@@ -139,9 +139,8 @@ const fd=x=>FA?String(x).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]):String(x);
 const delv=p=>{const d=X(p.del);return /اماده|آماده|ready/i.test(FA?d:p.del.en)?"":T("، تحویل ",", delivery ")+d};
 const stg=p=>p.stage==="ready"?T("آماده تحویل","ready"):p.stage==="build"?T("در حال ساخت","under construction"):T("نامشخص","unknown");
 const pPrice=p=>p.min?(p.max&&p.max!==p.min?T(`از ${eur(p.min)} تا ${eur(p.max)}`,`from ${eur(p.min)} to ${eur(p.max)}`):eur(p.min)):T("قیمت در استعلام","price on request");
-function pLine(p,i,kid){
- if(kid)return`🏠 ${p.code}: ${T("یه خونه تو ","a home in ")}${pLoc(p).split(/[،,]/)[0]}${p.min?T("، از "," from ")+eurW(p.min):""}${T("، "+(p.stage==="ready"?"همین الان آماده‌ست":"داره ساخته می‌شه"),", "+(p.stage==="ready"?"ready now":"still being built"))}${p.nAv?T("، "+nf(p.nAv)+" تا واحد خالی داره",", "+p.nAv+" free units"):""}.`;
- return`${i!=null?(FA?nf(i+1):i+1)+") ":""}${p.code} · ${pName(p)} · ${pLoc(p)}\n   💶 ${pPrice(p)}${p.ppm?T(" · هر متر ≈ "," · ≈ ")+eur(p.ppm)+T(""," /m²"):""} · 🛏 ${fd(p.beds)} · 📐 ${X(p.size)}\n   🏗 ${stg(p)}${delv(p)} · ${T("واحد موجود","Available")}: ${nf(p.nAv)}/${nf(p.nU)}\n   🛂 ${X(p.gvL)}`}
+function pLine(p,i){
+ return`${i!=null?(FA?nf(i+1):i+1)+") ":""}${p.code} · ${pName(p)} · ${pLoc(p)}\n   ${T("قیمت","Price")}: ${pPrice(p)}${p.ppm?T(" · هر متر ≈ "," · ≈ ")+eur(p.ppm)+T(""," /m²"):""} · ${T("خواب","Bedrooms")}: ${fd(p.beds)} · ${T("متراژ","Size")}: ${X(p.size)}\n   ${T("وضعیت","Status")}: ${stg(p)}${delv(p)} · ${T("واحد موجود","Available")}: ${nf(p.nAv)}/${nf(p.nU)}\n   ${X(p.gvL)}`}
 const REG={riviera:["ریویرا","کنار دریا","نزدیک دریا","ساحل","لب دریا","دریا","riviera","seaside","near the sea","by the sea","beach","sea view"],center:["مرکز آتن","مرکز شهر","وسط شهر","مرکز","centre","center","downtown","city centre"],north:["شمال آتن","شمال","north"],south:["جنوب آتن","جنوب","south"],piraeus:["پیرئوس","پیرائوس","پیره","piraeus","pireas"],west:["غرب آتن","غرب","west"],east:["شرق آتیکا","شرق آتن","شرق","east"],thess:["تسالونیکی","تسالونیک","سالونیک","thessaloniki","salonica","saloniki"],other:["جزیره","جزایر","island","islands","شهرستان"]};
 let AIX=null;
 function areaIdx(){if(AIX)return AIX;AIX=[];const seen=new Set();
@@ -187,64 +186,64 @@ function search(f){let r=P().filter(p=>p.nAv||p.stage);
  r.sort(so[f.sort]||(f.hi?(a,b)=>inb(a)-inb(b)||av(a)-av(b)||(b.min||0)-(a.min||0):(a,b)=>av(a)-av(b)||(a.min||9e9)-(b.min||9e9)));
  return r}
 function gvNote(b){if(!b)return"";
- return b>=800000?T("✅ این بودجه به حد گلدن ویزای آتن و تسالونیکی (۸۰۰ هزار یورو، یک ملک حداقل ۱۲۰ متر) می‌رسد.","✅ This budget reaches the Athens/Thessaloniki Golden Visa level (€800k, one property of 120 m²+).")
- :b>=400000?T("🟡 با این بودجه گلدن ویزا خارج از آتیکا و تسالونیکی (۴۰۰ هزار) یا از مسیر تبدیل کاربری ۲۵۰ هزار یورویی ممکن است؛ در آتن از مسیر عادی نه.","🟡 Golden Visa is possible outside Attica/Thessaloniki (€400k) or via the €250k conversion route; not on the normal Athens route.")
- :b>=250000?T("🟡 با این بودجه گلدن ویزا فقط از مسیر تبدیل کاربری ۲۵۰ هزار یورویی ممکن است. خرید ملک و گلدن ویزا دو موضوع جدا هستند.","🟡 With this budget the Golden Visa is only possible via the €250k conversion route. Buying and the Golden Visa are separate things.")
- :T("ℹ️ این بودجه به حداقل گلدن ویزا نمی‌رسد، ولی خرید ملک برای سرمایه‌گذاری و اجاره کاملاً ممکن است.","ℹ️ This is below the Golden Visa minimum, but buying for investment and rental is entirely possible.")}
+ return b>=800000?T("این بودجه به حد گلدن ویزای آتن و تسالونیکی (۸۰۰ هزار یورو، یک ملک حداقل ۱۲۰ متر) می‌رسد.","This budget reaches the Athens/Thessaloniki Golden Visa level (€800k, one property of 120 m²+).")
+ :b>=400000?T("با این بودجه گلدن ویزا خارج از آتیکا و تسالونیکی (۴۰۰ هزار) یا از مسیر تبدیل کاربری ۲۵۰ هزار یورویی ممکن است؛ در آتن از مسیر عادی نه.","Golden Visa is possible outside Attica/Thessaloniki (€400k) or via the €250k conversion route; not on the normal Athens route.")
+ :b>=250000?T("با این بودجه گلدن ویزا فقط از مسیر تبدیل کاربری ۲۵۰ هزار یورویی ممکن است. خرید ملک و گلدن ویزا دو موضوع جدا هستند.","With this budget the Golden Visa is only possible via the €250k conversion route. Buying and the Golden Visa are separate things.")
+ :T("این بودجه به حداقل گلدن ویزا نمی‌رسد، ولی خرید ملک برای سرمایه‌گذاری و اجاره کاملاً ممکن است.","This is below the Golden Visa minimum, but buying for investment and rental is entirely possible.")}
 function fDesc(f){const b=[];if(f.hi)b.push(T("تا ","up to ")+eur(f.hi));if(f.lo)b.push(T("از ","from ")+eur(f.lo));if(f.beds!=null)b.push(f.beds?T(nf(f.beds)+" خواب",f.beds+" bed"):T("استودیو","studio"));if(f.area)b.push(f.area);else if(f.reg)b.push(X(C.RG[f.reg]||["",""]));if(f.stage)b.push(f.stage==="ready"?T("آماده تحویل","ready"):T("در حال ساخت","off-plan"));if(f.gvv)b.push(T("گلدن ویزای تأییدشده","verified Golden Visa"));else if(f.gv)b.push(T("گلدن ویزا","Golden Visa"));if(f.goal==="rent")b.push(T("مناسب اجاره","for rental"));return b.join(T("، ",", "))}
 function listAnswer(f,style,page){
  const all=search(f),n=f.n||(style==="full"?5:3),st=(page||0)*n,show=all.slice(st,st+n);
  M.last={type:"list",f};M.list={f,all,n};M.page=page||0;
- const kid=style==="kid",d=fDesc(f);let o="";
+ const d=fDesc(f);let o="";
  if(!all.length){
-  o=T(`با این شرایط (${d||"همه"}) پروژهٔ موجودی در سایت پیدا نکردم 🙏`,`I found no listed project matching (${d||"all"}) 🙏`);
+  o=T(`با این شرایط (${d||"همه"}) در حال حاضر پروژهٔ موجودی در سایت ثبت نشده است.`,`No listed project currently matches (${d||"all"}).`);
   const near=search({...f,hi:f.hi?f.hi*1.25:undefined,area:undefined,reg:f.area?f.reg:undefined,beds:undefined}).slice(0,3);
-  if(near.length)o+="\n\n"+T("نزدیک‌ترین گزینه‌ها:\n","Closest options:\n")+near.map((p,i)=>pLine(p,i,kid)).join("\n");
-  o+="\n\n"+T("کارشناس ما فایل‌های جدیدی دارد که هنوز روی سایت نیامده؛ از «ادامه در واتساپ» بپرسید.","Our advisors have new listings not yet on the site; ask via \"Continue on WhatsApp\".");
+  if(near.length)o+="\n\n"+T("نزدیک‌ترین گزینه‌ها:\n","Closest options:\n")+near.map((p,i)=>pLine(p,i)).join("\n\n");
+  o+="\n\n"+T("کارشناسان ما به فایل‌های جدیدی دسترسی دارند که هنوز در سایت منتشر نشده است؛ از طریق «ادامه در واتساپ» استعلام بگیرید.","Our advisors have new listings not yet on the site; ask via \"Continue on WhatsApp\".");
   if(f.hi)o="\n"+o,o=gvNote(f.hi)+o;
-  return {text:o,chips:[[T("پروژه‌های ارزان‌تر","Cheaper projects"),T("ارزان‌ترین پروژه‌ها","cheapest projects")],[T("همهٔ مناطق","All areas"),T("پروژه‌های آماده تحویل","ready projects")]]}}
- if(!show.length)return{text:T("همهٔ گزینه‌ها را نشان دادم ✅ می‌خواهید شرط‌ها را عوض کنیم (منطقه، بودجه، تعداد خواب)؟","That's all of them ✅ Want to change the filters (area, budget, bedrooms)?"),chips:[]};
+  return {text:o,chips:[[T("گزینه‌های اقتصادی‌تر","Lower-priced options"),T("ارزان‌ترین پروژه‌ها","cheapest projects")],[T("همهٔ مناطق","All areas"),T("پروژه‌های آماده تحویل","ready projects")]]}}
+ if(!show.length)return{text:T("همهٔ گزینه‌های منطبق ارائه شد. در صورت تمایل، معیارها (منطقه، بودجه، تعداد خواب) را تغییر دهید تا جستجو را گسترش دهیم.","All matching options have been shown. You can adjust the criteria (area, budget, bedrooms) to widen the search."),chips:[]};
  if(page)o=T(`${nf(st+1)} تا ${nf(st+show.length)} از ${nf(all.length)} گزینه:\n\n`,`${st+1}–${st+show.length} of ${all.length}:\n\n`);
- else{if(f.hi)o=gvNote(f.hi)+"\n\n";o+=kid?T("چند تا خونهٔ خوب برات پیدا کردم 🏡:\n\n","I found some nice homes for you 🏡:\n\n"):T(`${nf(all.length)} پروژه${d?" ("+d+")":""} پیدا شد. ${all.length>show.length?"بهترین‌هایش":"اینها هستند"}:\n\n`,`${all.length} project${all.length>1?"s":""} found${d?" ("+d+")":""}. ${all.length>show.length?"Top picks":"Here they are"}:\n\n`)}
- o+=show.map((p,i)=>pLine(p,st+i,kid)).join(kid?"\n":"\n\n");
- if(style==="full"||f.hi){const why=show.map(p=>{const r=[];if(f.hi&&p.min){const d=Math.round((f.hi-p.min)/1000);r.push(d>0?T(nf(d)+" هزار یورو زیر بودجه",d+"k under budget"):d<0?T(nf(-d)+" هزار یورو بالاتر از بودجه (شاید با تخفیف)",(-d)+"k over budget (maybe negotiable)"):T("دقیقاً در حد بودجه","right at budget"))}if(p.stage==="ready")r.push(T("آماده","ready now"));if(p.res==="yes")r.push(T("گلدن ویزای تأییدشده","verified GV"));return r.length?p.code+": "+r.join(T("، ",", ")):""}).filter(Boolean);if(why.length&&!kid)o+="\n\n"+T("چرا این‌ها؟\n","Why these?\n")+why.join("\n")}
- o+="\n\n"+T("📷 عکس‌ها و جدول واحدها: کد را در صفحهٔ «پروژه‌ها» جستجو کنید. موجودی نهایی را کارشناس تأیید می‌کند.","📷 Photos and unit tables: search the code on the Projects page. Final availability is confirmed by an advisor.");
- const ch=[];if(all.length>st+show.length)ch.push([T("➕ گزینه‌های بیشتر","➕ More options"),T("بیشتر نشون بده","show more")]);
- if(show.length>=2)ch.push([T("⚖️ مقایسهٔ این‌ها","⚖️ Compare these"),show.slice(0,3).map(p=>p.code).join(T(" و "," and "))+T(" رو مقایسه کن"," compare")]);
- ch.push([T("📋 جزئیات ","📋 Details of ")+show[0].code,show[0].code+T(" رو کامل توضیح بده"," in full detail")]);
- if(!f.stage)ch.push([T("🔑 فقط آماده تحویل","🔑 Ready only"),T("فقط آماده تحویل","ready ones only")]);
- if(!kid)ch.push([T("🧸 مثل بچه‌ها بگو","🧸 Say it like I'm 5"),T("مثل بچه‌ها توضیح بده","explain like I'm 5")]);
+ else{if(f.hi)o=gvNote(f.hi)+"\n\n";o+=T(`${nf(all.length)} پروژه${d?" ("+d+")":""} با معیارهای شما یافت شد. ${all.length>show.length?"گزینه‌های برتر":"فهرست"}:\n\n`,`${all.length} project${all.length>1?"s":""} found${d?" ("+d+")":""}. ${all.length>show.length?"Top picks":"Here they are"}:\n\n`)}
+ o+=show.map((p,i)=>pLine(p,st+i)).join("\n\n");
+ if(style==="full"||f.hi){const why=show.map(p=>{const r=[];if(f.hi&&p.min){const d=Math.round((f.hi-p.min)/1000);r.push(d>0?T(nf(d)+" هزار یورو زیر بودجه",d+"k under budget"):d<0?T(nf(-d)+" هزار یورو بالاتر از بودجه (احتمالاً قابل مذاکره)",(-d)+"k over budget (possibly negotiable)"):T("دقیقاً در حد بودجه","right at budget"))}if(p.stage==="ready")r.push(T("آماده","ready now"));if(p.res==="yes")r.push(T("گلدن ویزای تأییدشده","verified GV"));return r.length?p.code+": "+r.join(T("، ",", ")):""}).filter(Boolean);if(why.length)o+="\n\n"+T("دلیل انتخاب:\n","Why these options:\n")+why.join("\n")}
+ o+="\n\n"+T("عکس‌ها و جدول واحدها: کد را در صفحهٔ «پروژه‌ها» جستجو کنید. موجودی نهایی را کارشناس تأیید می‌کند.","Photos and unit tables: search the code on the Projects page. Final availability is confirmed by an advisor.");
+ const ch=[];if(all.length>st+show.length)ch.push([T("گزینه‌های بیشتر","More options"),T("گزینه‌های بیشتر","show more")]);
+ if(show.length>=2)ch.push([T("مقایسهٔ این‌ها","Compare these"),show.slice(0,3).map(p=>p.code).join(T(" و "," and "))+T(" را مقایسه کنید"," compare")]);
+ ch.push([T("جزئیات ","Details of ")+show[0].code,show[0].code+T(" با جزئیات کامل"," in full detail")]);
+ if(!f.stage)ch.push([T("فقط آماده تحویل","Ready only"),T("فقط آماده تحویل","ready ones only")]);
  return {text:o,chips:ch.slice(0,5)}}
 
 function projAnswer(p,style){M.last={type:"proj",codes:[p.code]};
- const kid=style==="kid";let o;
+ let o;
  const units=(p.units||[]).filter(u=>u[4]==="av"&&u[3]).sort((a,b)=>a[3]-b[3]);
- if(kid){o=`${X(pick("okid",OPEN.kid))}${p.code} ${T("یه ساختمونه تو","is a building in")} ${pLoc(p).split(/[،,]/)[0]} 🏢. ${p.stage==="ready"?T("ساختش تموم شده و آماده‌ست","It's finished and ready"):T("هنوز دارن می‌سازنش و "+X(p.del)+" تموم می‌شه","They're still building it; done by "+X(p.del))}. ${p.min?T("ارزون‌ترین خونه‌اش "+eurW(p.min)+"ه، یعنی حدود "+tmn(p.min)+".","Its cheapest home is "+eur(p.min)+", about "+tmn(p.min)+"."):""} ${p.nAv?T("الان "+nf(p.nAv)+" تا خونهٔ خالی داره که می‌شه خرید.","Right now "+p.nAv+" homes are free to buy."):T("فعلاً خونهٔ خالیِ اعلام‌شده نداره.","No free homes listed right now.")} ${p.res==="yes"?T("و با خریدنش می‌شه کارت اقامت هم گرفت 🪪 (برای واحدهای منتخب).","And buying it can bring a residence card 🪪 (selected units)."):p.res==="claim"?T("سازنده می‌گه با خریدنش کارت اقامت هم می‌دن، ولی وکیل باید چک کنه 🔍.","The builder says it can bring a residence card, but a lawyer must check 🔍."):T("هنوز معلوم نیست برای کارت اقامت مناسبه یا نه.","It's not yet clear if it works for a residence card.")}`;
-  return{text:o,chips:[[T("📘 جزئیات کامل","📘 Full details"),p.code+T(" رو کامل توضیح بده"," full details")],[T("💰 هزینهٔ جانبی‌اش","💰 Its side costs"),T("هزینه جانبی ","side costs ")+(p.min?Math.round(p.min/1000)+T(" هزار یورو","k euro"):"")]]}}
- if(style==="short")return{text:pLine(p,null,false),chips:[[T("📘 جزئیات کامل","📘 Full details"),p.code+T(" کامل"," full details")]]};
- o=`🏢 ${p.code} · ${pName(p)}\n📍 ${pLoc(p)}\n💶 ${pPrice(p)}${p.min?" ("+T("حدود ","about ")+tmn(p.min)+")":""}${p.ppm?"\n📏 "+T("قیمت هر متر از ","Price per m² from ")+eur(p.ppm):""}\n🛏 ${T("خواب","Bedrooms")}: ${fd(p.beds)} · 📐 ${X(p.size)}\n🏗 ${stg(p)} · ${T("تحویل","Delivery")}: ${X(p.del)}\n🔑 ${T("واحد موجود","Available units")}: ${nf(p.nAv)} ${T("از","of")} ${nf(p.nU)}\n🛂 ${X(p.gvL)}${p.energy?"\n⚡ "+T("ردهٔ انرژی","Energy class")+": "+p.energy:""}`;
- if(units.length)o+="\n\n"+T("ارزان‌ترین واحدهای موجود:\n","Cheapest available units:\n")+units.slice(0,style==="full"?6:3).map(u=>`• ${FA?u[0]:TR("Unit")}${u[1]!=null?" · "+(u[1]?T(nf(u[1])+" خواب",u[1]+" bed"):T("استودیو","studio")):""}${u[2]?" · "+nf(u[2])+T(" متر"," m²"):""} · ${eur(u[3])}${u[5]&&FA?" · "+u[5]:""}`).join("\n");
- if(FA&&p.gvX)o+="\n\n🛂 "+p.gvX+(p.gvS?" "+p.gvS:"");
- if(style==="full"&&FA&&p.desc&&p.desc.length)o+="\n\n"+p.desc.filter(d=>d[1]&&!/قیمت/.test(d[0])).slice(0,6).map(d=>`${d[0]}: ${d[1]}`).join("\n");
- if(p.min&&(style==="full"||style==="example")){const c=costRows(p.min,1,false),tot=c.reduce((a,r)=>a+r[1],0);o+="\n\n"+T("💰 هزینهٔ جانبی تقریبی برای ارزان‌ترین واحد: ","💰 Approx. side costs for the cheapest unit: ")+eur(tot)+T(" (پیش از جولای ۲۰۲۷)"," (before July 2027)")}
- if(p.res==="claim")o+="\n\n"+T("⚠️ «به گفتهٔ سازنده» یعنی EuroTurk هنوز تأیید نکرده؛ پیش از خرید وکیل باید تأیید کند.","⚠️ \"Per developer\" means EuroTurk hasn't verified it yet; a lawyer must confirm before buying.");
- o+="\n\n"+T("📷 برای عکس‌ها، پلان واحدها و مقایسه، "+p.code+" را در صفحهٔ «پروژه‌ها» باز کنید.","📷 Open "+p.code+" on the Projects page for photos, units and comparison.");
- return{text:o,chips:[[T("🧸 مثل بچه‌ها بگو","🧸 Like I'm 5"),T("مثل بچه‌ها توضیح بده","explain like I'm 5")],style==="full"?null:[T("📘 کامل‌تر","📘 More detail"),T("کامل‌تر توضیح بده","explain in full detail")],[T("💰 هزینهٔ جانبی","💰 Side costs"),p.min?T("هزینه جانبی ","side costs ")+Math.round(p.min/1000)+T(" هزار یورو","k euro"):T("هزینه‌های جانبی","side costs")],[T("🔎 پروژه‌های مشابه","🔎 Similar projects"),T("پروژه‌های ","projects in ")+X(C.RG[p.reg]||["",""])+(p.min?T(" تا "," up to ")+Math.round(p.min*1.2/1000)+T(" هزار یورو","k euro"):"")]].filter(Boolean)}}
+ if(style==="exec"||style==="short"){const S=[`${p.code}: ${pName(p)}${T("، ",", ")}${pLoc(p)}.`,
+   p.min?T(`قیمت ورود ${eur(p.min)} (حدود ${tmn(p.min)}) است.`,`Entry price: ${eur(p.min)} (about ${tmn(p.min)}).`):T("قیمت از طریق استعلام اعلام می‌شود.","Price is available on request."),
+   p.stage==="ready"?T("پروژه تکمیل شده و آمادهٔ تحویل است.","The project is completed and ready for handover."):T(`زمان تحویل اعلام‌شده: ${X(p.del)}.`,`Announced delivery: ${X(p.del)}.`),
+   p.nAv?T(`${nf(p.nAv)} واحد برای خرید موجود است.`,`${p.nAv} units are available for purchase.`):T("در حال حاضر واحد موجودی اعلام نشده است.","No units are currently listed as available."),
+   p.res==="yes"?T("مسیر گلدن ویزا برای واحدهای منتخب بررسی و تأیید شده است.","The Golden Visa route has been verified for selected units."):p.res==="claim"?T("به گفتهٔ سازنده، پروژه واجد شرایط گلدن ویزاست؛ تأیید وکیل پیش از خرید ضروری است.","The developer states that the project qualifies for the Golden Visa; a lawyer must confirm this before purchase."):T("واجد شرایط بودن برای گلدن ویزا هنوز در حال بررسی است.","Golden Visa eligibility is still under review.")];
+  o=X(OPEN.exec[0])+"\n"+S.map(x=>"• "+x).join("\n");
+  return{text:o,chips:[[T("جزئیات کامل","Full details"),p.code+T(" با جزئیات کامل"," full details")],p.min?[T("هزینه‌های جانبی","Side costs"),T("هزینه جانبی ","side costs ")+Math.round(p.min/1000)+T(" هزار یورو","k euro")]:null]}}
+ o=`${p.code} · ${pName(p)}\n${T("منطقه","Area")}: ${pLoc(p)}\n${T("قیمت","Price")}: ${pPrice(p)}${p.min?" ("+T("حدود ","about ")+tmn(p.min)+")":""}${p.ppm?"\n"+T("قیمت هر متر از ","Price per m² from ")+eur(p.ppm):""}\n${T("خواب","Bedrooms")}: ${fd(p.beds)} · ${T("متراژ","Size")}: ${X(p.size)}\n${T("وضعیت","Status")}: ${stg(p)} · ${T("تحویل","Delivery")}: ${X(p.del)}\n${T("واحد موجود","Available units")}: ${nf(p.nAv)} ${T("از","of")} ${nf(p.nU)}\n${X(p.gvL)}${p.energy?"\n"+T("ردهٔ انرژی","Energy class")+": "+p.energy:""}`;
+ if(units.length)o+="\n\n"+T("مناسب‌ترین واحدهای موجود از نظر قیمت:\n","Cheapest available units:\n")+units.slice(0,style==="full"?6:3).map(u=>`• ${FA?u[0]:TR("Unit")}${u[1]!=null?" · "+(u[1]?T(nf(u[1])+" خواب",u[1]+" bed"):T("استودیو","studio")):""}${u[2]?" · "+nf(u[2])+T(" متر"," m²"):""} · ${eur(u[3])}${u[5]&&FA?" · "+u[5]:""}`).join("\n");
+ if(FA&&p.gvX)o+="\n\n"+p.gvX+(p.gvS?" "+p.gvS:"");
+ if(style==="full"&&FA&&p.desc&&p.desc.length)o+="\n\n"+p.desc.filter(d=>d[1]&&!/قیمت/.test(d[0])).slice(0,6).map(d=>d.map(noEmo)).map(d=>(d[0]?d[0]+": ":"")+d[1]).join("\n");
+ if(p.min&&(style==="full"||style==="example")){const c=costRows(p.min,1,false),tot=c.reduce((a,r)=>a+r[1],0);o+="\n\n"+T("هزینهٔ جانبی تقریبی برای ارزان‌ترین واحد: ","Approx. side costs for the cheapest unit: ")+eur(tot)+T(" (پیش از جولای ۲۰۲۷)"," (before July 2027)")}
+ if(p.res==="claim")o+="\n\n"+T("«به گفتهٔ سازنده» یعنی EuroTurk هنوز تأیید نکرده؛ پیش از خرید وکیل باید تأیید کند.","\"Per developer\" means EuroTurk hasn't verified it yet; a lawyer must confirm before buying.");
+ o+="\n\n"+T("برای عکس‌ها، پلان واحدها و مقایسه، "+p.code+" را در صفحهٔ «پروژه‌ها» باز کنید.","Open "+p.code+" on the Projects page for photos, units and comparison.");
+ return{text:o,chips:[[T("خلاصهٔ مدیریتی","Executive summary"),T("خلاصهٔ مدیریتی این موضوع","executive summary")],style==="full"?null:[T("شرح کامل","Full detail"),T("با جزئیات کامل توضیح دهید","explain in full detail")],[T("هزینه‌های جانبی","Side costs"),p.min?T("هزینه جانبی ","side costs ")+Math.round(p.min/1000)+T(" هزار یورو","k euro"):T("هزینه‌های جانبی","side costs")],[T("پروژه‌های مشابه","Similar projects"),T("پروژه‌های ","projects in ")+X(C.RG[p.reg]||["",""])+(p.min?T(" تا "," up to ")+Math.round(p.min*1.2/1000)+T(" هزار یورو","k euro"):"")]].filter(Boolean)}}
 
 function compareAnswer(ps,style){M.last={type:"cmp",codes:ps.map(p=>p.code)};
- const kid=style==="kid";
  const best=(f,lo)=>{const v=ps.filter(p=>f(p)!=null&&f(p)>0);if(!v.length)return null;return v.sort((a,b)=>lo?f(a)-f(b):f(b)-f(a))[0]};
  const ch=best(p=>p.min,1),pp=best(p=>p.ppm,1),bg=best(p=>p.sz&&p.sz[1],0),av=best(p=>p.nAv,0),rd=ps.find(p=>p.stage==="ready"),gv=ps.find(p=>p.res==="yes");
- if(kid){let o=T("بیا این خونه‌ها رو مثل مسابقه کنار هم بذاریم 🏁\n\n","Let's line these homes up like a race 🏁\n\n");
-  if(ch)o+=T(`💰 ارزون‌ترین: ${ch.code}\n`,`💰 Cheapest: ${ch.code}\n`);if(bg)o+=T(`📐 بزرگ‌ترین: ${bg.code}\n`,`📐 Biggest: ${bg.code}\n`);if(rd)o+=T(`🔑 همین الان آماده: ${rd.code}\n`,`🔑 Ready now: ${rd.code}\n`);if(gv)o+=T(`🪪 کارت اقامتش مطمئن‌تره: ${gv.code}\n`,`🪪 Safest for a residence card: ${gv.code}\n`);if(av)o+=T(`🏠 بیشترین خونهٔ خالی: ${av.code}\n`,`🏠 Most free homes: ${av.code}\n`);
-  o+=T("\nهیچ‌کدوم «بهترین» برای همه نیست؛ بستگی داره تو چی بیشتر دوست داری.","\nNone is \"best\" for everyone; it depends what you like most.");return{text:o,chips:[[T("📊 جدول کامل","📊 Full table"),ps.map(p=>p.code).join(T(" و "," and "))+T(" رو کامل مقایسه کن"," compare in full")]]}}
+ const v=[];if(ch)v.push(T("پایین‌ترین قیمت ورود: ","Lowest entry price: ")+ch.code);if(pp)v.push(T("پایین‌ترین قیمت هر متر: ","Best price per m²: ")+pp.code);if(bg&&ps.every(p=>p.sz&&p.sz[1]))v.push(T("بیشترین متراژ: ","Largest size: ")+bg.code);if(av)v.push(T("بیشترین واحد موجود: ","Most available units: ")+av.code);if(rd)v.push(T("آماده تحویل: ","Ready now: ")+rd.code);if(gv)v.push(T("گلدن ویزای تأییدشده: ","Verified Golden Visa: ")+gv.code);
+ if(style==="exec"||style==="short")return{text:X(OPEN.exec[0])+ps.map(p=>p.code).join(T(" و "," and "))+"\n\n"+v.map(x=>"• "+x).join("\n")+T("\n\nانتخاب نهایی به اولویت شما بستگی دارد: اقامت، بازده اجاره یا سکونت شخصی.","\n\nThe right choice depends on your priority: residency, rental yield or personal use."),chips:[[T("مقایسهٔ کامل","Full comparison"),ps.map(p=>p.code).join(T(" و "," and "))+T(" مقایسه کامل"," compare in full")]]};
  const row=(lab,f)=>lab+"\n"+ps.map(p=>"   "+p.code+": "+f(p)).join("\n");
- let o=T("⚖️ مقایسهٔ ","⚖️ Comparing ")+ps.map(p=>p.code).join(T(" و "," and "))+"\n\n"+[
-  row(T("📍 منطقه","📍 Area"),pLoc),row(T("💶 قیمت","💶 Price"),pPrice),row(T("📏 هر متر از","📏 Per m² from"),p=>p.ppm?eur(p.ppm):"—"),row(T("📐 متراژ","📐 Size"),p=>X(p.size)),row(T("🛏 خواب","🛏 Bedrooms"),p=>fd(p.beds)),row(T("🏗 مرحله و تحویل","🏗 Stage & delivery"),p=>stg(p)+T("، ",", ")+X(p.del)),row(T("🔑 واحد موجود","🔑 Available"),p=>nf(p.nAv)+"/"+nf(p.nU)),row(T("🛂 گلدن ویزا","🛂 Golden Visa"),p=>X(p.gvL).replace(/^(گلدن ویزا|Golden Visa|黄金签证|الإقامة الذهبية)[:：]\s*/,""))].join("\n\n");
- const v=[];if(ch)v.push(T("ارزان‌ترین ورود: ","Lowest entry price: ")+ch.code);if(pp)v.push(T("ارزان‌ترین قیمت هر متر: ","Best price per m²: ")+pp.code);if(rd)v.push(T("آماده تحویل: ","Ready now: ")+rd.code);if(gv)v.push(T("گلدن ویزای تأییدشده: ","Verified Golden Visa: ")+gv.code);
- if(v.length)o+="\n\n"+T("🏁 جمع‌بندی:\n","🏁 Summary:\n")+v.map(x=>"• "+x).join("\n");
+ let o=T("مقایسهٔ ","Comparing ")+ps.map(p=>p.code).join(T(" و "," and "))+"\n\n"+[
+  row(T("منطقه","Area"),pLoc),row(T("قیمت","Price"),pPrice),row(T("هر متر از","Per m² from"),p=>p.ppm?eur(p.ppm):"—"),row(T("متراژ","Size"),p=>X(p.size)),row(T("خواب","Bedrooms"),p=>fd(p.beds)),row(T("مرحله و تحویل","Stage & delivery"),p=>stg(p)+T("، ",", ")+X(p.del)),row(T("واحد موجود","Available"),p=>nf(p.nAv)+"/"+nf(p.nU)),row(T("گلدن ویزا","Golden Visa"),p=>X(p.gvL).replace(/^(گلدن ویزا|Golden Visa|黄金签证|الإقامة الذهبية)[:：]\s*/,""))].join("\n\n");
+ if(v.length)o+="\n\n"+T("جمع‌بندی:\n","Summary:\n")+v.map(x=>"• "+x).join("\n");
  o+="\n\n"+T("برای مقایسهٔ تصویری، این‌ها را با ⚖ در صفحهٔ «مقایسه» کنار هم بگذارید.","For a visual comparison, add them with ⚖ on the Compare page.");
- return{text:o,chips:[[T("🧸 مثل بچه‌ها","🧸 Like I'm 5"),T("مثل بچه‌ها توضیح بده","explain like I'm 5")],...ps.slice(0,2).map(p=>[T("📋 ","📋 ")+p.code,p.code+T(" رو کامل توضیح بده"," in full detail")])]}}
+ return{text:o,chips:[[T("خلاصهٔ مدیریتی","Executive summary"),T("خلاصهٔ مدیریتی این موضوع","executive summary")],...ps.slice(0,2).map(p=>[T("","")+p.code,p.code+T(" با جزئیات کامل"," in full detail")])]}}
 
 /* ---------- calculators ---------- */
 function costRows(pe,n,after){n=Math.max(1,n||1);return[
@@ -254,49 +253,47 @@ function costRows(pe,n,after){n=Math.max(1,n||1);return[
 function costAnswer(pe,qn,style){M.last={type:"cost",v:pe};
  const n=(()=>{const m=qn.match(/(\d{1,2}) ?(نفر|نفره|people|persons)/);return m?+m[1]:1})();
  const r1=costRows(pe,n,false),r2=costRows(pe,n,true),t1=r1.reduce((a,r)=>a+r[1],0),t2=r2.reduce((a,r)=>a+r[1],0);
- if(style==="kid")return{text:T(`🧮 فرض کن یه خونهٔ ${eurW(pe)}یی می‌خری. علاوه بر خود خونه، باید حدود ${eurW(t1)} هم برای مالیات و وکیل و دفترخونه بدی؛ یعنی از هر ۱۰۰ یورو، تقریباً ${nf(Math.round(t1/pe*100))} یوروی اضافه. اگه بعد از تابستون ۲۰۲۷ بخری، این عدد می‌شه حدود ${eurW(t2)} 😮. پس زودتر خریدن ارزون‌تره!`,`🧮 Say you buy a ${eur(pe)} home. On top of it you pay about ${eur(t1)} for tax, lawyer and notary: about ${Math.round(t1/pe*100)} extra euros for every 100. Buy after summer 2027 and it becomes about ${eur(t2)} 😮. So buying earlier is cheaper!`),chips:[[T("📘 ریز کامل","📘 Full breakdown"),T("هزینه جانبی کامل ","full side costs ")+Math.round(pe/1000)+T(" هزار یورو","k euro")]]};
- if(style==="simple"||style==="short")return{text:T(`🧮 خلاصه و ساده: روی ملک ${eurW(pe)}یی، حدود ${eurW(t1)} هزینهٔ جانبی میاد (یعنی تقریباً ${nf(Math.round(t1/pe*100))}٪ روی قیمت). پس کلاً حدود ${eurW(pe+t1)} لازم دارید، یعنی نزدیک ${tmn(pe+t1)}.\n\nاگر سند بعد از ۱ جولای ۲۰۲۷ امضا شود، هزینهٔ جانبی می‌شود حدود ${eurW(t2)}؛ پس زودتر خریدن به‌صرفه‌تر است.`,`🧮 Simply put: a ${eur(pe)} property comes with about ${eur(t1)} in side costs (about ${Math.round(t1/pe*100)}% on top), so about ${eur(pe+t1)} in total, roughly ${tmn(pe+t1)}.\n\nIf the deed is signed after 1 July 2027, side costs become about ${eur(t2)}, so buying earlier is cheaper.`),chips:[[T("📘 ریز کامل","📘 Full breakdown"),T("هزینه جانبی کامل ","full side costs ")+Math.round(pe/1000)+T(" هزار یورو","k euro")],[T("🧸 مثل بچه‌ها","🧸 Like I'm 5"),T("مثل بچه‌ها توضیح بده","explain like I'm 5")]]};
- let o=T(`🧮 هزینه‌های جانبی تقریبی برای ملک ${eur(pe)} (${nf(n)} نفر در پرونده):\n\n`,`🧮 Approximate side costs for a ${eur(pe)} property (${n} on the file):\n\n`)+r1.map(r=>"• "+r[0]+": "+eur(r[1])).join("\n")+
+ if(style==="simple"||style==="short"||style==="exec")return{text:T(`به‌طور خلاصه: هزینه‌های جانبی یک ملک ${eurW(pe)}یی حدود ${eurW(t1)} (تقریباً ${nf(Math.round(t1/pe*100))}٪ قیمت) است. بنابراین کل سرمایهٔ مورد نیاز حدود ${eurW(pe+t1)}، معادل ${tmn(pe+t1)}، خواهد بود.\n\nدر صورت امضای سند پس از ۱ جولای ۲۰۲۷، هزینه‌های جانبی به حدود ${eurW(t2)} می‌رسد؛ از این رو تکمیل خرید پیش از این تاریخ از نظر مالی به‌صرفه‌تر است.`,`In summary: side costs for a ${eur(pe)} property are about ${eur(t1)} (roughly ${Math.round(t1/pe*100)}% of the price), so the total capital required is about ${eur(pe+t1)}, equivalent to ${tmn(pe+t1)}.\n\nIf the deed is signed after 1 July 2027, side costs rise to about ${eur(t2)}; completing the purchase before that date is therefore more cost-effective.`),chips:[[T("ریز کامل","Full breakdown"),T("هزینه جانبی کامل ","full side costs ")+Math.round(pe/1000)+T(" هزار یورو","k euro")]]};
+ let o=T(`هزینه‌های جانبی تقریبی برای ملک ${eur(pe)} (${nf(n)} نفر در پرونده):\n\n`,`Approximate side costs for a ${eur(pe)} property (${n} on the file):\n\n`)+r1.map(r=>"• "+r[0]+": "+eur(r[1])).join("\n")+
   T(`\n\nجمع هزینهٔ جانبی: ${eur(t1)} (حدود ${nf((t1/pe*100).toFixed(1))}٪)\nجمع کل با ملک: ${eur(pe+t1)} ≈ ${tmn(pe+t1)} ≈ ${usd(pe+t1)}`,`\n\nSide costs total: ${eur(t1)} (about ${(t1/pe*100).toFixed(1)}%)\nGrand total: ${eur(pe+t1)} ≈ ${tmn(pe+t1)} ≈ ${usd(pe+t1)}`)+
-  T(`\n\n⚠️ اگر سند بعد از ۱ جولای ۲۰۲۷ امضا شود (خریدار غیراروپایی): جمع هزینهٔ جانبی حدود ${eur(t2)}؛ یعنی ${eur(t2-t1)} بیشتر.`,`\n\n⚠️ If the deed is signed after 1 July 2027 (non-EU buyer): side costs about ${eur(t2)}, i.e. ${eur(t2-t1)} more.`)+
+  T(`\n\nاگر سند بعد از ۱ جولای ۲۰۲۷ امضا شود (خریدار غیراروپایی): جمع هزینهٔ جانبی حدود ${eur(t2)}؛ یعنی ${eur(t2-t1)} بیشتر.`,`\n\nIf the deed is signed after 1 July 2027 (non-EU buyer): side costs about ${eur(t2)}, i.e. ${eur(t2-t1)} more.`)+
   "\n\n"+gvNote(pe)+T("\n\nاین‌ها تخمین‌اند؛ نوسازهای مشمول مالیات بر ارزش افزوده و هزینهٔ دقیق را وکیل تأیید می‌کند. برای تعداد نفرات بنویسید مثلاً «۴ نفر».","\n\nThese are estimates; VAT new builds and exact fees are confirmed by the lawyer. Add the family size, e.g. \"4 people\".");
- return{text:o,chips:[[T("🧸 ساده‌اش کن","🧸 Make it simple"),T("مثل بچه‌ها توضیح بده","explain like I'm 5")],[T("🏠 پروژه‌های این بودجه","🏠 Projects at this budget"),T("پروژه تا ","projects up to ")+Math.round(pe*1.05/1000)+T(" هزار یورو","k euro")],[T("📈 درآمد اجاره‌اش","📈 Its rental income"),T("اجاره ملک ","rent for ")+Math.round(pe/1000)+T(" هزار یورو","k euro")]]}}
+ return{text:o,chips:[[T("خلاصهٔ مدیریتی","Executive summary"),T("خلاصهٔ مدیریتی این موضوع","executive summary")],[T("پروژه‌های این بودجه","Projects at this budget"),T("پروژه تا ","projects up to ")+Math.round(pe*1.05/1000)+T(" هزار یورو","k euro")],[T("درآمد اجاره‌اش","Its rental income"),T("اجاره ملک ","rent for ")+Math.round(pe/1000)+T(" هزار یورو","k euro")]]}}
 function rentAnswer(pe,style){M.last={type:"rent",v:pe};
  const lo=pe*.03,hi=pe*.05,mid=pe*.04;
- if(style==="kid")return{text:T(`🍏 اگه یه خونهٔ ${eurW(pe)}یی بخری و بدی دست یه خانواده که توش زندگی کنن، هر ماه حدود ${nf(Math.round(lo/12))} تا ${nf(Math.round(hi/12))} یورو بهت می‌دن. البته یه کم ازش مالیات و خرج ساختمونه، و هیچ‌کس قول نمی‌ده همیشه همین‌قدر باشه.`,`🍏 If you buy a ${eur(pe)} home and let a family live there, they'd pay you about ${eur(lo/12)}–${eur(hi/12)} a month. Some goes to tax and building costs, and nobody can promise it stays the same.`),chips:[]};
- if(style==="simple"||style==="short")return{text:T(`📈 خلاصه: ملک ${eurW(pe)}یی اگر بلندمدت اجاره داده شود، معمولاً ماهی حدود ${nf(Math.round(lo/12))} تا ${nf(Math.round(hi/12))} یورو اجاره می‌آورد (تخمین، قبل از مالیات و هزینه‌ها). Airbnb برای ملک گلدن ویزا ممنوع است.`,`📈 In short: a ${eur(pe)} property let long-term usually brings about ${eur(lo/12)}–${eur(hi/12)} a month (estimate, before tax and costs). Airbnb is banned for Golden Visa property.`),chips:[[T("📘 کامل","📘 Full"),T("اجاره ملک ","rent for ")+Math.round(pe/1000)+T(" هزار یورو کامل","k euro in full detail")]]};
- const o=T(`📈 تخمین درآمد اجارهٔ بلندمدت برای ملک ${eur(pe)}:\n\n• بازده ناخالص ۳ تا ۵٪ ← سالانه ${eur(lo)} تا ${eur(hi)}\n• ماهانه حدود ${eur(lo/12)} تا ${eur(hi/12)} (≈ ${tmn(lo/12)} تا ${tmn(hi/12)})\n• با ۴٪: ماهی حدود ${eur(mid/12)}\n\nاز این عدد مالیات اجاره (پلکانی، از ۱۵٪)، ENFIA، شارژ و ماه‌های خالی کم می‌شود؛ خالص معمولاً ۲۰ تا ۳۰٪ کمتر است.\n\n⚠️ تخمین بازار است، نه تضمین. اجارهٔ کوتاه‌مدت (Airbnb) برای ملک گلدن ویزا ممنوع است.`,`📈 Long-term rental estimate for a ${eur(pe)} property:\n\n• Gross yield 3–5% → ${eur(lo)}–${eur(hi)} a year\n• About ${eur(lo/12)}–${eur(hi/12)} a month (≈ ${tmn(lo/12)}–${tmn(hi/12)})\n• At 4%: about ${eur(mid/12)} a month\n\nRental tax (progressive, from 15%), ENFIA, charges and empty months come off; net is usually 20–30% lower.\n\n⚠️ A market estimate, not a promise. Short-term rental (Airbnb) is banned for Golden Visa property.`);
- return{text:o,chips:[[T("🧸 مثل بچه‌ها","🧸 Like I'm 5"),T("مثل بچه‌ها توضیح بده","explain like I'm 5")],[T("🏠 پروژه‌های مناسب اجاره","🏠 Projects for rental"),T("پروژه مناسب اجاره تا ","rental projects up to ")+Math.round(pe*1.05/1000)+T(" هزار یورو","k euro")]]}}
+ if(style==="simple"||style==="short"||style==="exec")return{text:T(`به‌طور خلاصه: درآمد اجارهٔ بلندمدت یک ملک ${eurW(pe)}یی معمولاً حدود ${nf(Math.round(lo/12))} تا ${nf(Math.round(hi/12))} یورو در ماه برآورد می‌شود (پیش از کسر مالیات و هزینه‌ها). اجارهٔ کوتاه‌مدت (Airbnb) برای ملک گلدن ویزا مجاز نیست.`,`In summary: long-term rental income for a ${eur(pe)} property is typically estimated at ${eur(lo/12)}–${eur(hi/12)} a month (before tax and costs). Short-term rental (Airbnb) is not permitted for Golden Visa property.`),chips:[[T("شرح کامل","Full detail"),T("اجاره ملک ","rent for ")+Math.round(pe/1000)+T(" هزار یورو کامل","k euro in full detail")]]};
+ const o=T(`تخمین درآمد اجارهٔ بلندمدت برای ملک ${eur(pe)}:\n\n• بازده ناخالص ۳ تا ۵٪ ← سالانه ${eur(lo)} تا ${eur(hi)}\n• ماهانه حدود ${eur(lo/12)} تا ${eur(hi/12)} (≈ ${tmn(lo/12)} تا ${tmn(hi/12)})\n• با ۴٪: ماهی حدود ${eur(mid/12)}\n\nاز این عدد مالیات اجاره (پلکانی، از ۱۵٪)، ENFIA، شارژ و ماه‌های خالی کم می‌شود؛ خالص معمولاً ۲۰ تا ۳۰٪ کمتر است.\n\nتخمین بازار است، نه تضمین. اجارهٔ کوتاه‌مدت (Airbnb) برای ملک گلدن ویزا ممنوع است.`,`Long-term rental estimate for a ${eur(pe)} property:\n\n• Gross yield 3–5% → ${eur(lo)}–${eur(hi)} a year\n• About ${eur(lo/12)}–${eur(hi/12)} a month (≈ ${tmn(lo/12)}–${tmn(hi/12)})\n• At 4%: about ${eur(mid/12)} a month\n\nRental tax (progressive, from 15%), ENFIA, charges and empty months come off; net is usually 20–30% lower.\n\nA market estimate, not a promise. Short-term rental (Airbnb) is banned for Golden Visa property.`);
+ return{text:o,chips:[[T("خلاصهٔ مدیریتی","Executive summary"),T("خلاصهٔ مدیریتی این موضوع","executive summary")],[T("پروژه‌های مناسب اجاره","Projects for rental"),T("پروژه مناسب اجاره تا ","rental projects up to ")+Math.round(pe*1.05/1000)+T(" هزار یورو","k euro")]]}}
 function fxAnswer(a){const e=eurOf(a);
- const lines=[a.c!=="EUR"?"€ "+T("یورو","euro")+": "+eur(e):null,a.c!=="IRT"?"🇮🇷 "+T("تومان","toman")+": "+tmn(e):null,a.c!=="USD"?"$ "+T("دلار","dollar")+": "+usd(e):null].filter(Boolean);
- return{text:T(`💱 ${a.c==="EUR"?eur(a.v):a.c==="USD"?"$"+Math.round(a.v).toLocaleString("en-US"):tmn(e)} برابر است با:\n`,`💱 ${a.c==="EUR"?eur(a.v):a.c==="USD"?"$"+Math.round(a.v).toLocaleString("en-US"):tmn(e)} equals:\n`)+lines.join("\n")+T(`\n\n${C.rates.live?"نرخ زنده بازار آزاد (هر ۲ دقیقه به‌روز می‌شود)":"نرخ مرجع سایت (زنده نیست)"}: هر یورو ≈ ${nf(Math.round(C.rates.eurirt||316200))} تومان و ${fd(C.rates.eurusd||1.1)} دلار. نرخ واقعی را هنگام انتقال از صرافی بپرسید.`,`\n\n${C.rates.live?"Live free-market rate (updated every 2 minutes)":"Site reference rate (not live)"}: €1 ≈ ${Math.round(C.rates.eurirt||316200).toLocaleString("en-US")} toman and $${C.rates.eurusd||1.1}. Ask your exchange for the real rate when transferring.`),
-  chips:e>=50000?[[T("🏠 پروژه‌های این بودجه","🏠 Projects at this budget"),T("پروژه تا ","projects up to ")+Math.round(e/1000)+T(" هزار یورو","k euro")]]:[]}}
+ const lines=[a.c!=="EUR"?"€ "+T("یورو","euro")+": "+eur(e):null,a.c!=="IRT"?""+T("تومان","toman")+": "+tmn(e):null,a.c!=="USD"?"$ "+T("دلار","dollar")+": "+usd(e):null].filter(Boolean);
+ return{text:T(`${a.c==="EUR"?eur(a.v):a.c==="USD"?"$"+Math.round(a.v).toLocaleString("en-US"):tmn(e)} برابر است با:\n`,`${a.c==="EUR"?eur(a.v):a.c==="USD"?"$"+Math.round(a.v).toLocaleString("en-US"):tmn(e)} equals:\n`)+lines.join("\n")+T(`\n\n${C.rates.live?"نرخ زنده بازار آزاد (هر ۲ دقیقه به‌روز می‌شود)":"نرخ مرجع سایت (زنده نیست)"}: هر یورو ≈ ${nf(Math.round(C.rates.eurirt||316200))} تومان و ${fd(C.rates.eurusd||1.1)} دلار. نرخ واقعی را هنگام انتقال از صرافی بپرسید.`,`\n\n${C.rates.live?"Live free-market rate (updated every 2 minutes)":"Site reference rate (not live)"}: €1 ≈ ${Math.round(C.rates.eurirt||316200).toLocaleString("en-US")} toman and $${C.rates.eurusd||1.1}. Ask your exchange for the real rate when transferring.`),
+  chips:e>=50000?[[T("پروژه‌های این بودجه","Projects at this budget"),T("پروژه تا ","projects up to ")+Math.round(e/1000)+T(" هزار یورو","k euro")]]:[]}}
 
 /* ---------- small talk ---------- */
-const MENU=()=>T("کارهایی که از من برمی‌آید:\n• توضیح گلدن ویزا، خانواده، مدارک، مالیات، اجاره، مدرسه، زندگی در یونان و ...\n• هر توضیحی را به چند شکل: «مثل بچه‌ها»، «ساده»، «خلاصه»، «کامل»، «قدم‌به‌قدم»، «با مثال»، «مزایا و معایب»\n• پیدا کردن پروژه با بودجه، منطقه، تعداد خواب، آماده یا در حال ساخت\n• توضیح کامل یک پروژه با کد GR و مقایسهٔ چند پروژه\n• حساب هزینهٔ جانبی، درآمد اجاره و تبدیل یورو به تومان\n\nمثلاً بنویسید: «گلدن ویزا رو مثل بچه‌ها توضیح بده» یا «۲ خوابه نزدیک دریا تا ۴۰۰ هزار».","What I can do:\n• Explain the Golden Visa, family, documents, tax, rental, schools, living in Greece...\n• Any answer in several styles: \"like I'm 5\", \"simple\", \"short\", \"full detail\", \"step by step\", \"with an example\", \"pros and cons\"\n• Find projects by budget, area, bedrooms, ready or off-plan\n• Full details of a project by GR code and comparisons\n• Side costs, rental income and euro↔toman conversion\n\nTry: \"explain the Golden Visa like I'm 5\" or \"2-bed near the sea up to 400k\".");
-const MCHIPS=()=>[[T("🧸 گلدن ویزا مثل بچه‌ها","🧸 Golden Visa like I'm 5"),T("گلدن ویزا رو مثل بچه‌ها توضیح بده","explain the golden visa like I'm 5")],[T("👣 مراحل قدم‌به‌قدم","👣 Steps"),T("مراحل گرفتن اقامت قدم به قدم","golden visa steps step by step")],[T("🏠 پروژه تا ۴۰۰ هزار","🏠 Projects up to 400k"),T("پروژه تا ۴۰۰ هزار یورو","projects up to 400k euro")],[T("💰 هزینهٔ جانبی ۳۰۰ هزار","💰 Side costs for 300k"),T("هزینه جانبی ۳۰۰ هزار یورو","side costs 300k euro")]];
+const MENU=()=>T("زمینه‌هایی که می‌توانم در آن‌ها به شما کمک کنم:\n• گلدن ویزا، شرایط خانواده، مدارک، مالیات، اجاره، تحصیل و زندگی در یونان\n• معرفی پروژه بر اساس بودجه، منطقه، تعداد خواب و زمان تحویل\n• بررسی کامل هر پروژه با کد GR و مقایسهٔ چند پروژه\n• برآورد هزینه‌های جانبی، درآمد اجاره و تبدیل یورو به تومان\n\nپاسخ‌ها را می‌توانید به‌صورت «خلاصهٔ مدیریتی»، «شرح کامل»، «مرحله به مرحله» یا «مزایا و معایب» درخواست کنید.\n\nنمونه: «خلاصهٔ مدیریتی گلدن ویزا» یا «پروژه‌های ریویرای آتن تا ۸۰۰ هزار یورو».","I can assist you with:\n• The Golden Visa, family eligibility, documents, tax, rental, education and living in Greece\n• Selecting projects by budget, area, bedrooms and delivery date\n• A full review of any project by GR code, and comparisons between projects\n• Estimates of side costs and rental income, and euro↔toman conversion\n\nYou can ask for an \"executive summary\", \"full detail\", \"step by step\" or \"pros and cons\".\n\nFor example: \"executive summary of the Golden Visa\" or \"Athens Riviera projects up to 800k\".");
+const MCHIPS=()=>[[T("خلاصهٔ مدیریتی گلدن ویزا","Golden Visa executive summary"),T("خلاصهٔ مدیریتی گلدن ویزا","executive summary of the golden visa")],[T("مراحل دریافت اقامت","Residency process"),T("مراحل گرفتن اقامت قدم به قدم","golden visa steps step by step")],[T("پروژه‌ها تا ۸۰۰ هزار یورو","Projects up to €800k"),T("پروژه تا ۸۰۰ هزار یورو","projects up to 800k euro")],[T("هزینه‌های جانبی ۵۰۰ هزار یورو","Side costs for €500k"),T("هزینه جانبی ۵۰۰ هزار یورو","side costs 500k euro")]];
 function small(qn){
  const words=qn.split(" ").length;
  if(words<=4&&has(qn,"سلام","درود","هلو","سلام علیکم","وقت بخیر","صبح بخیر","عصر بخیر","شب بخیر","hi","hello","hey","salam","good morning","good evening")){M.greeted=true;
-  return{text:X(pick("hi",[[ "سلام، خوش آمدید 🌿 من دستیار EuroTurk Capital هستم. هدف شما بیشتر اقامت اروپاست، سرمایه‌گذاری و درآمد یورویی، یا هر دو؟","Hello and welcome 🌿 I'm the EuroTurk Capital assistant. Is your goal mainly European residency, investment and euro income, or both?"],["سلام! خوشحالم که اینجایید 😊 هر سؤالی دربارهٔ ملک و اقامت یونان دارید بپرسید؛ می‌توانم ساده، کامل یا حتی مثل قصه توضیح بدهم.","Hi! Glad you're here 😊 Ask anything about Greek property and residency; I can explain simply, in full, or even like a story."],["درود 🙂 برای شروع بگویید دنبال چه هستید: اقامت خانواده، درآمد اجاره، یا یک خانه برای زندگی؟","Hello 🙂 To start, what are you after: family residency, rental income, or a home to live in?"]])),chips:[[T("اقامت اروپا","EU residency"),T("هدفم اقامت اروپا برای خانواده است","my goal is EU residency for my family")],[T("درآمد یورویی","Euro income"),T("هدفم سرمایه‌گذاری و درآمد اجاره است","my goal is investment and rental income")],[T("هر دو","Both"),T("هم اقامت می‌خواهم هم سرمایه‌گذاری","I want both residency and investment")],[T("چه کارهایی بلدی؟","What can you do?"),T("چه کارهایی می‌تونی بکنی","what can you do")]]}}
+  return{text:X(pick("hi",[[ "سلام، به EuroTurk Capital خوش آمدید. هدف اصلی شما دریافت اقامت اروپاست، سرمایه‌گذاری و درآمد یورویی، یا هر دو؟","Welcome to EuroTurk Capital. Is your primary objective European residency, investment and euro income, or both?"],["سلام و وقت بخیر. دربارهٔ خرید ملک، سرمایه‌گذاری و اقامت یونان در خدمت شما هستم. مایلید از کدام موضوع شروع کنیم؟","Good day. I am at your service for property, investment and residency in Greece. Where would you like to begin?"]])),chips:[[T("اقامت اروپا","EU residency"),T("هدفم اقامت اروپا برای خانواده است","my goal is EU residency for my family")],[T("درآمد یورویی","Euro income"),T("هدفم سرمایه‌گذاری و درآمد اجاره است","my goal is investment and rental income")],[T("هر دو","Both"),T("هم اقامت می‌خواهم هم سرمایه‌گذاری","I want both residency and investment")],[T("راهنمای خدمات","How I can help"),T("راهنمای خدمات","what can you do")]]}}
  if(words<=6&&has(qn,"مرسی","ممنون","ممنونم","سپاس","تشکر","دمت گرم","دستت درد نکنه","thanks","thank you","thx","merci","mamnoon")){
-  return{text:X(pick("ty",[["خواهش می‌کنم 🌸 هر وقت سؤال دیگری داشتید در خدمتم.","You're welcome 🌸 Ask any time."],["قربان شما 🙏 اگر خواستید یکی از پروژه‌ها را کامل بررسی کنیم، کدش را بفرستید.","My pleasure 🙏 Send a project code if you'd like a full review."],["خوشحالم که مفید بود 😊 برای قدم بعدی می‌توانید با «ادامه در واتساپ» با کارشناس صحبت کنید.","Glad it helped 😊 For the next step you can talk to an advisor via WhatsApp."]])),chips:[]}}
- if(words<=6&&has(qn,"خداحافظ","بای","فعلا","bye","goodbye","see you"))return{text:T("خدانگهدار 👋 موفق باشید؛ هر وقت برگشتید، همین‌جا هستم.","Goodbye 👋 I'll be right here when you're back."),chips:[]};
+  return{text:X(pick("ty",[["خواهش می‌کنم. در خدمت شما هستم.","You are most welcome. I remain at your service."],["خواهش می‌کنم. برای بررسی دقیق‌تر هر پروژه، کد آن را ارسال کنید.","You are welcome. For a full review of any project, please send its code."],["خواهش می‌کنم. برای گام بعدی می‌توانید از طریق «ادامه در واتساپ» با کارشناس ما گفتگو کنید.","You are welcome. For the next step, you can speak with an advisor via WhatsApp."]])),chips:[]}}
+ if(words<=6&&has(qn,"خداحافظ","بای","فعلا","bye","goodbye","see you"))return{text:T("از گفتگو با شما سپاسگزارم. هر زمان نیاز داشتید، در خدمت شما هستم.","Thank you for your time. I remain at your service whenever you need assistance."),chips:[]};
  if(has(qn,"تو کی هستی","تو کی","شما ربات","ربات","هوش مصنوعی","ادمی","آدمی","انسانی","are you human","are you a bot","are you ai","who are you","your name","اسمت"))
-  return{text:T("من دستیار هوشمند سایت EuroTurk Capital هستم 🤖؛ آدم نیستم ولی اطلاعات سایت، پروژه‌ها و قوانین گلدن ویزای یونان را می‌دانم. برای تصمیم نهایی، کارشناسان واقعی ما در واتساپ هستند.\n\n","I'm the EuroTurk Capital site assistant 🤖; not a human, but I know the site, our projects and the Greek Golden Visa rules. Real advisors are on WhatsApp for final decisions.\n\n")+MENU(),chips:MCHIPS()};
- if(has(qn,"چیکار میتونی","چه کار میتونی","چه کارهایی","چی بلدی","کمک","راهنما","راهنمایی","منو","help","what can you do","menu","options"))return{text:MENU(),chips:MCHIPS()};
+  return{text:T("من دستیار هوشمند (هوش مصنوعی) EuroTurk Capital هستم و بر اساس اطلاعات پروژه‌ها و قوانین گلدن ویزای یونان پاسخ می‌دهم. برای تصمیم نهایی، کارشناسان ما در واتساپ پاسخگوی شما هستند.\n\n","I am the EuroTurk Capital AI assistant. My answers are based on our project data and the Greek Golden Visa rules. For final decisions, our advisors are available on WhatsApp.\n\n")+MENU(),chips:MCHIPS()};
+ if(has(qn,"چیکار میتونی","چه کار میتونی","چه کارهایی","چی بلدی","کمک","راهنما","راهنمایی","راهنمای خدمات","منو","help","what can you do","menu","options"))return{text:MENU(),chips:MCHIPS()};
  return null}
 
 /* ---------- main ---------- */
 function reply(q,ctx){C=ctx||{};FA=(C.L||"fa")==="fa";M.turns++;
- const qn=norm(q);if(!qn)return{text:T("سؤالتان را بنویسید 🙂","Type your question 🙂"),chips:MCHIPS()};
+ const qn=norm(q);if(!qn)return{text:T("لطفاً سؤال خود را بنویسید.","Please type your question."),chips:MCHIPS()};
  let style=styleOf(qn);
- if(style==="other"){const order=["kid","example","steps","simple","full","pros"];style=order[(order.indexOf(M.style)+1)%order.length]}
+ if(style==="other"){const order=["exec","example","steps","simple","full","pros"];style=order[(order.indexOf(M.style)+1)%order.length]}
  const st=style||"normal";
  const out=(r,s)=>{M.style=s||st;r.chips=(r.chips||[]).filter(Boolean);return r};
- if(/(\+|00)?\d[\d\s-]{8,}\d/.test(qn.replace(/gr ?-? ?\d{3}/g,""))&&!amounts(qn).length)return out({text:T("📵 شمارهٔ شما در این گفتگو ذخیره نمی‌شود. لطفاً با دکمهٔ «ادامه در واتساپ» زیر همین پیام برای کارشناس بفرستید تا تماس بگیرند.","📵 Your number isn't stored in this chat. Please send it to an advisor with the WhatsApp button below."),chips:[]});
+ if(/(\+|00)?\d[\d\s-]{8,}\d/.test(qn.replace(/gr ?-? ?\d{3}/g,""))&&!amounts(qn).length)return out({text:T("شمارهٔ شما در این گفتگو ذخیره نمی‌شود. لطفاً با دکمهٔ «ادامه در واتساپ» زیر همین پیام برای کارشناس بفرستید تا تماس بگیرند.","Your number isn't stored in this chat. Please send it to an advisor with the WhatsApp button below."),chips:[]});
  const sm=small(qn);if(sm)return out(sm,"normal");
- if(has(qn,"ترکیه","turkey","turk","استانبول","istanbul","انتالیا","antalya","ازمیر","izmir"))return out({text:T("🇹🇷 این سایت فقط مخصوص یونان است. برای املاک و اقامت ترکیه، در واتساپ پیام بدهید تا سایت ترکیهٔ شرکت را برایتان بفرستند.\n\nاگر بین یونان و ترکیه مرددید، فرق اصلی این است که کارت اقامت یونان سفر بدون ویزا در شینگن را ممکن می‌کند.","🇹🇷 This site covers Greece only. For Turkish property and residency, message us on WhatsApp for the company's Turkey website.\n\nIf you're torn between the two: a Greek residence card allows visa-free Schengen travel."),chips:[[T("یونان در مقایسه با کشورهای دیگر","Greece vs other countries"),X(byId("compare_c").t)]]});
+ if(has(qn,"ترکیه","turkey","turk","استانبول","istanbul","انتالیا","antalya","ازمیر","izmir"))return out({text:T("این سایت فقط مخصوص یونان است. برای املاک و اقامت ترکیه، در واتساپ پیام بدهید تا سایت ترکیهٔ شرکت را برایتان بفرستند.\n\nتفاوت اصلی دو کشور این است که کارت اقامت یونان سفر بدون ویزا در شینگن را ممکن می‌کند.","This site covers Greece only. For Turkish property and residency, message us on WhatsApp for the company's Turkey website.\n\nThe main difference: a Greek residence card allows visa-free Schengen travel."),chips:[[T("یونان در مقایسه با کشورهای دیگر","Greece vs other countries"),X(byId("compare_c").t)]]});
  // project codes
  const codes=[...new Set((q.toUpperCase().replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).match(/GR\s?-?\s?\d{1,3}/g)||[]).map(c=>"GR-"+c.replace(/\D/g,"").padStart(3,"0")))];
  if(codes.length){const ps=codes.map(c=>P().find(p=>p.code===c)).filter(Boolean),miss=codes.filter(c=>!P().some(p=>p.code===c));
@@ -320,10 +317,10 @@ function reply(q,ctx){C=ctx||{};FA=(C.L||"fa")==="fa";M.turns++;
  if(wantList&&(fk.length||f.sort||has(qn,...LW))&&!has(qn,"مدارک","documents"))return out(listAnswer(f,st,0));
  // knowledge topics
  const qt=stripStyle(qn),sc=qt?topicScores(qt):[];
- if(sc.length){const t=sc[0][0];M.last={type:"topic",ids:[t.id]};let txt=renderTopic(t,st);
+ if(sc.length){let t=sc[0][0];if(st==="steps"&&t.id==="gv")t=byId("steps");M.last={type:"topic",ids:[t.id]};let txt=renderTopic(t,st);
   if(st==="normal"&&sc[1]&&sc[1][1]>=Math.max(2.5,sc[0][1]*.8)&&sc[1][0].id!==t.id){txt+="\n\n"+renderTopic(sc[1][0],"normal",true);M.last.ids.push(sc[1][0].id)}
   if(st==="normal")txt+=X(pick("cl",CLOSE));
-  if(f.hi&&st!=="kid"){const r=search(f).slice(0,2);if(r.length)txt+="\n\n"+T("🏠 با بودجهٔ شما، مثلاً:\n","🏠 Within your budget, e.g.:\n")+r.map(p=>pLine(p,null,false)).join("\n\n")}
+  if(f.hi){const r=search(f).slice(0,2);if(r.length)txt+="\n\n"+T("گزینه‌های متناسب با بودجهٔ شما:\n","Options within your budget:\n")+r.map(p=>pLine(p,null)).join("\n\n")}
   return out({text:txt,chips:topicChips(t,st)})}
  // follow-up on the last answer with a new style
  if((style||has(qn,...FOLLOW))&&M.last){const L0=M.last;
@@ -333,11 +330,11 @@ function reply(q,ctx){C=ctx||{};FA=(C.L||"fa")==="fa";M.turns++;
   if(L0.type==="list")return out(listAnswer(L0.f,st,0));
   if(L0.type==="cost")return out(costAnswer(L0.v,qn,st));
   if(L0.type==="rent")return out(rentAnswer(L0.v,st))}
- if(style&&!M.last){const t=byId("gv");M.last={type:"topic",ids:["gv"]};return out({text:T("دربارهٔ چه موضوعی؟ فعلاً گلدن ویزا را همین‌طوری توضیح می‌دهم:\n\n","About which topic? Meanwhile, here's the Golden Visa that way:\n\n")+renderTopic(t,st),chips:topicChips(t,st)})}
+ if(style&&!M.last){const t=byId("gv");M.last={type:"topic",ids:["gv"]};return out({text:T("موضوع مورد نظر مشخص نشده است؛ برای شروع، گلدن ویزای یونان:\n\n","No topic was specified; to begin, here is the Greek Golden Visa:\n\n")+renderTopic(t,st),chips:topicChips(t,st)})}
  // area or filters only
  if(fk.length)return out(listAnswer(f,st,0));
  // fallback
- return out({text:X(pick("fb",[["این سؤال را دقیق متوجه نشدم 🤔 می‌شود کمی بازترش کنید؟ مثلاً بپرسید دربارهٔ اقامت، هزینه‌ها، اجاره، مدرسه یا یک پروژهٔ مشخص (با کد GR).","I didn't quite get that 🤔 Could you rephrase? For example ask about residency, costs, rental, schools or a project (by GR code)."],["برای این مورد جواب آماده‌ای ندارم و نمی‌خواهم حدس بزنم 🙏 برای اینکه اطلاعات دقیق و تأییدشده بگیرید، کارشناس مربوط باید بررسی کند؛ دکمهٔ «ادامه در واتساپ» زیر همین پیام است.","I don't have a ready answer for that and won't guess 🙏 An advisor can give you verified information; the WhatsApp button is right below."],["هوم، این یکی را نگرفتم 🙂 من دربارهٔ ملک و اقامت یونان، پروژه‌های سایت، هزینه‌ها و زندگی در یونان می‌دانم. یکی از پیشنهادهای زیر را امتحان کنید یا سؤال را جور دیگری بنویسید.","Hmm, I didn't catch that 🙂 I know about Greek property and residency, our projects, costs and life in Greece. Try a suggestion below or rephrase."]])),chips:MCHIPS()},"normal")}
+ return out({text:X(pick("fb",[["لطفاً سؤال خود را کمی دقیق‌تر بیان کنید؛ برای مثال دربارهٔ اقامت، هزینه‌ها، اجاره، تحصیل یا یک پروژهٔ مشخص (با کد GR).","Could you please make your question more specific? For example residency, costs, rental, education or a particular project (by GR code)."],["برای این مورد اطلاعات تأییدشده‌ای در اختیار ندارم. برای دریافت پاسخ دقیق، از طریق «ادامه در واتساپ» با کارشناس مربوط در ارتباط باشید.","I do not hold verified information on this point. For an accurate answer, please contact the relevant advisor using the WhatsApp button below."]])),chips:MCHIPS()},"normal")}
 
 /* a compact guide for the live AI (used in the Claude preview) */
 function guide(){return KB().map(t=>t.id+": "+t.sum[1]+" | "+t.pts.map(p=>p[1]).join(" | ")).join("\n")}
