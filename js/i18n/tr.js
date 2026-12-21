@@ -295,7 +295,7 @@ s:{
 "New-build Athens projects with lower entry prices suit long-term rental. On their own they do not qualify for the Golden Visa. Check returns in the Calculators section.":"Giriş fiyatı düşük yeni Atina projeleri uzun dönem kiralamaya uygundur. Tek başlarına Golden Visa sağlamazlar. Getiriyi Hesaplayıcılar bölümünde görün.",
 "Our suggestion":"Önerimiz",
 "Tap a project to add it to the comparison.":"Karşılaştırmaya eklemek için bir projeye dokunun.",
-"GR-001 · Athens Riviera luxury residences":"GR-001 · Atina Rivierası'nda lüks konutlar",
+"GR-057 · Luxury lofts, Glyfada":"GR-057 · Glyfada'da lüks loft daireler",
 "GR-113 · Garden maisonettes & sea-view flats, Glyfada":"GR-113 · Bahçeli mezonetler ve deniz manzaralı daireler, Glyfada",
 "GR-069 · Luxury residence, Voula":"GR-069 · Lüks konut, Voula",
 "GR-051 · Luxury villas, Nea Erythraia":"GR-051 · Lüks villalar, Nea Erythraia",

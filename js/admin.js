@@ -531,7 +531,7 @@ async function drivePick(){const g=GD();if(!g.key||!g.client){toast("اول در
 function urlPick(){return new Promise(res=>{openM(`<h3>🔗 افزودن عکس از لینک</h3><p style="color:var(--mut)">لینک مستقیم عکس (با .jpg یا .png) را بچسبانید. هر خط یک لینک.</p><textarea id="uL" class="ltr" rows="4" style="width:100%" placeholder="https://…/photo.jpg"></textarea><div class="tools"><button class="btn g" id="uGo">افزودن</button><button class="btn" data-close>انصراف</button></div>`);
  mp.querySelector("#uGo").onclick=async()=>{const L=mp.querySelector("#uL").value.split(/\s+/).filter(u=>/^https:\/\//.test(u));closeM();const out=[];
   for(const u of L){try{const r=await fetch(u);if(!r.ok)throw 0;const b=await r.blob();if(!/^image\//.test(b.type))throw 0;out.push(new File([b],u.split("/").pop().split("?")[0]||"link.jpg",{type:b.type}))}catch(e){toast("این لینک دانلود نشد (سایت اجازه نمی‌دهد یا عکس نیست). عکس را ذخیره و آپلود کنید.")}}res(out)}})}
-function shrink(f){return new Promise(res=>{const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const s=Math.min(1,1600/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
+function shrink(f,max=1600){return new Promise(res=>{const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
  c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>res(b?new File([b],f.name.replace(/\.\w+$/,"")+".jpg",{type:"image/jpeg"}):f),"image/jpeg",.82)};im.onerror=()=>res(f);im.src=u})}
 
 
@@ -641,7 +641,7 @@ V.content=async m=>{const st=site();
    if(Object.keys(v).length)(o[kind]=o[kind]||{})[k]=v;else if(o[kind])delete o[kind][k]});
   await saveKV("site",{...site(),t:o});draw()}};
 /* hero photos */
-V.media=m=>{const st=site(),def=["img/h-GR-001.jpg","img/h-GR-113.jpg","img/h-GR-069.jpg","img/h-GR-051.jpg"],h=st.hero||[];
+V.media=m=>{const st=site(),def=["img/hero/GR-057.webp","img/hero/GR-113.webp","img/hero/GR-069.webp","img/hero/GR-051.webp"],h=st.hero||[];
  m.innerHTML=head("عکس‌های صفحهٔ اول")+`<p style="color:var(--mut)">چهار عکس بزرگ اسلایدر بالای سایت. عکس‌های پروژه‌ها از بخش «پروژه‌ها» ← ویرایش عوض می‌شوند.</p>
  <div class="box" style="margin:0 0 14px"><h3>🔄 عوض شدن خودکار عکس‌ها</h3>
  <label class="pgrp" style="font-size:15px;white-space:normal;flex-wrap:wrap;line-height:1.9"><input type="checkbox" id="haOn" ${st.heroAuto&&st.heroAuto.on?"checked":""}> روشن: هر <select id="haD" style="width:auto;min-height:36px">${[1,2,3,7].map(d=>`<option value="${d}" ${(+(st.heroAuto&&st.heroAuto.days)||2)===d?"selected":""}>${nf(d)} روز</option>`).join("")}</select> یک‌بار، ۴ عکس از پروژه‌های قشنگ و کامل سایت خودکار انتخاب می‌شود</label>
@@ -651,9 +651,9 @@ V.media=m=>{const st=site(),def=["img/h-GR-001.jpg","img/h-GR-113.jpg","img/h-GR
  <div class="pfil"><input id="gdK" class="ltr" placeholder="API key (AIza…)" value="${E((site().gdrive||{}).key||"")}"><input id="gdC" class="ltr" placeholder="OAuth Client ID (…apps.googleusercontent.com)" value="${E((site().gdrive||{}).client||"")}"><button class="btn s g" id="gdS">ذخیره</button></div></div>
  <div class="hero4" style="${st.heroAuto&&st.heroAuto.on?"opacity:.45":""}">${def.map((d,i)=>`<figure><img src="${E(h[i]||d)}" alt=""><div class="tools"><label class="btn s g">جایگزینی<input type="file" accept="image/*" data-hi="${i}" hidden></label><button class="btn s" data-hg="${i}">📁 از Drive</button>${h[i]?`<button class="btn s r" data-hr="${i}">برگرداندن عکس اصلی</button>`:""}</div></figure>`).join("")}</div>`;
  bindReload(m);
- m.querySelectorAll("[data-hi]").forEach(x=>x.onchange=async()=>{const f=x.files[0];if(!f)return;toast("در حال آپلود…");try{const u=await DB.upload(await shrink(f),"hero");const a=[...(site().hero||[])];a[+x.dataset.hi]=u;await saveKV("site",{...site(),hero:a});V.media(m)}catch(e){toast("آپلود نشد: "+e.message)}});
+ m.querySelectorAll("[data-hi]").forEach(x=>x.onchange=async()=>{const f=x.files[0];if(!f)return;toast("در حال آپلود…");try{const u=await DB.upload(await shrink(f,2240),"hero");const a=[...(site().hero||[])];a[+x.dataset.hi]=u;await saveKV("site",{...site(),hero:a});V.media(m)}catch(e){toast("آپلود نشد: "+e.message)}});
  m.querySelectorAll("[data-hr]").forEach(b=>b.onclick=async()=>{const a=[...(site().hero||[])];a[+b.dataset.hr]=null;await saveKV("site",{...site(),hero:a});V.media(m)});
- const hup=async(i,f)=>{toast("در حال آپلود…");try{const u=await DB.upload(await shrink(f),"hero");const a=[...(site().hero||[])];a[i]=u;await saveKV("site",{...site(),hero:a});V.media(m);bindReload(m)}catch(e){toast("آپلود نشد: "+e.message)}};
+ const hup=async(i,f)=>{toast("در حال آپلود…");try{const u=await DB.upload(await shrink(f,2240),"hero");const a=[...(site().hero||[])];a[i]=u;await saveKV("site",{...site(),hero:a});V.media(m);bindReload(m)}catch(e){toast("آپلود نشد: "+e.message)}};
  m.querySelectorAll("[data-hg]").forEach(b=>b.onclick=async()=>{try{const f=await drivePick();if(f[0])await hup(+b.dataset.hg,f[0])}catch(e){toast("Google Drive: "+e.message)}});
  m.querySelector("#gdS").onclick=async()=>{const k=m.querySelector("#gdK").value.trim(),c=m.querySelector("#gdC").value.trim();if(k&&!/^AIza/.test(k)){toast("API key باید با AIza شروع شود");return}if(c&&!/\.apps\.googleusercontent\.com$/.test(c)){toast("Client ID باید به apps.googleusercontent.com ختم شود");return}await saveKV("site",{...site(),gdrive:{key:k,client:c}});V.media(m);bindReload(m)};
  const ha=async()=>{await saveKV("site",{...site(),heroAuto:{on:m.querySelector("#haOn").checked,days:+m.querySelector("#haD").value}});V.media(m);bindReload(m)};m.querySelector("#haOn").onchange=ha;m.querySelector("#haD").onchange=ha};

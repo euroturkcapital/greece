@@ -296,7 +296,7 @@ s:{
 "New-build Athens projects with lower entry prices suit long-term rental. On their own they do not qualify for the Golden Visa. Check returns in the Calculators section.":"入门价较低的雅典新房适合长期出租，但单独不符合黄金签证条件。回报请见“计算器”。",
 "Our suggestion":"我们的建议",
 "Tap a project to add it to the comparison.":"点击项目即可加入对比。",
-"GR-001 · Athens Riviera luxury residences":"GR-001 · 雅典里维埃拉豪华公寓",
+"GR-057 · Luxury lofts, Glyfada":"GR-057 · 格利法达豪华阁楼公寓",
 "GR-113 · Garden maisonettes & sea-view flats, Glyfada":"GR-113 · 格利法达花园复式与海景公寓",
 "GR-069 · Luxury residence, Voula":"GR-069 · 沃拉豪华住宅",
 "GR-051 · Luxury villas, Nea Erythraia":"GR-051 · 新埃里特雷亚豪华别墅",
