@@ -67,7 +67,7 @@ const PALL=(window.GRD||[]).map(d=>{
  const reg=RG[d.reg]||RG.other;
  const gm=d.gv.m,res=d.gv.t==="ok"?"yes":d.gv.t==="claim"?"claim":"dev";
  const IP=x=>/^(https?:|data:)/.test(x)?x:ETCW("img/p/"+x);
- return {id:d.code,c:"gr",code:d.code,img:d.img[0]?IP(d.img[0]):"",imgs:d.img.map(IP),
+ return {id:d.code,c:"gr",code:d.code,img:d.img[0]?IP(d.img[0]):"",imgs:d.img.map(IP),panos:(Array.isArray(d.pano)?d.pano:[]).filter(x=>x&&/^(https:|data:image\/)/.test(x.u)),tour:/^https:\/\//.test(d.tour||"")?d.tour:"",
   name:{fa:d.fa,en:d.en+" · "+d.areaEn.replace(/^(Athens|East Attica) /,"")},
   loc:{fa:d.area.includes(reg[0])||d.area.includes("تسالونیکی")?d.area:d.area+"، "+reg[0],en:d.areaEn},
   reg:d.reg,cur:"EUR",min:d.min||0,max:d.max||d.min||0,rp:cheap?cheap[3]:(d.min||0),rs:cheap?cheap[2]:null,
@@ -99,10 +99,20 @@ FAV=FAV.filter(id=>P.some(p=>p.id===id));
 const SAVED=[];
 let FL={q:"",reg:"all",bud:0,gv:"all",st:"all",av:false,sort:"rec"},SHOW=12;
 function waP(p){return waLink(F(`سلام، دربارهٔ پروژهٔ ${p.code} (${p.name.fa}) اطلاعات کامل می‌خواهم.`,`Hi, I'd like full details on project ${p.code} (${p.name.en}).`))}
+/* 360° view: js/tour360.js is downloaded only when someone opens it */
+const I360='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12c0 2.2-4 4-9 4s-9-1.8-9-4 4-4 9-4c2.6 0 5 .5 6.6 1.3"/><path d="m19.5 5.5.2 4-4 .3"/></svg>';
+const real360=p=>!!(p.panos.length||p.tour);
+const b360=p=>`<button class="b360${real360(p)?" real":""}" data-v360="${p.id}" aria-label="${F("نمای ۳۶۰ درجه","360° view")} ${p.code}">${I360}<span class="ltr">360°</span></button>`;
+let L360=null;
+function load360(){return L360||(L360=new Promise((ok,no)=>{const x=document.createElement("script");x.src=document.querySelector("link[data-t360]").getAttribute("href");x.onload=()=>ok();x.onerror=()=>{L360=null;x.remove();no()};document.head.appendChild(x)}))}
+async function open360(id){const p=P.find(x=>x.id===id);if(!p)return;try{await load360()}catch(e){toast(F("نمای ۳۶۰ باز نشد. اینترنت را چک کنید و دوباره بزنید.","The 360° view did not open. Check your connection and try again."));return}
+ const facts=p.facts.map(f=>[TL(f[0]),TL(f[1])]).filter(f=>f[0]&&f[1]).slice(0,3);
+ ETC360.open({code:p.code,title:tx(p.name),sub:p.code+" · "+tx(p.loc),imgs:p.imgs,panos:p.panos,tour:p.tour,F,wa:waP(p),name:x=>L==="fa"?x.n:x.e?TR(x.e):x.n,
+  info:[{t:tx(p.name),rows:[[F("منطقه","Area"),tx(p.loc)],[F("قیمت از","Price from"),p.min?money(p.min,"EUR"):s("ask")],[F("تحویل","Handover"),tx(p.del)]]},...(facts.length?[{t:F("مشخصات پروژه","Project facts"),rows:facts}]:[])]})}
 function card(p,i=0){const on=sel.includes(p.id),fv=FAV.includes(p.id);
  return `<article class="card" style="--c:var(--gr);--i:${i%12}"><div class="cov" data-open="${p.id}" role="button" tabindex="0" aria-label="${esc(tx(p.name))}"><img src="${p.img}" alt="${esc(tx(p.name)+" · "+tx(p.loc)+" · "+p.code)}" loading="lazy"><span class="code">${p.code}</span>
  <div class="cico"><button class="heart ${fv?"on":""}" data-fav="${p.id}" aria-label="${F("لایک","Like")}" aria-pressed="${fv}" title="${F("لایک","Like")}">${fv?"♥":"♡"}</button><button class="cmpb ${on?"on":""}" data-cmp="${p.id}" aria-label="${F("مقایسه","Compare")}" aria-pressed="${on}" title="${on?F("حذف از مقایسه","Remove from compare"):F("افزودن به مقایسه","Add to compare")}">${SCALE}</button></div>
- ${p.imgs.length>1?`<span class="nimg">${nf(p.imgs.length)} ${F("عکس","photos")}</span>`:""}${SSNEW.has(p.code)?`<span class="ssnew">${F("جدید","New")}</span>`:""}${USER&&score(p)>=5?`<span class="foru">${F("مناسب شما","For you")}</span>`:""}</div>
+ ${p.imgs.length>1?`<span class="nimg">${nf(p.imgs.length)} ${F("عکس","photos")}</span>`:""}${b360(p)}${SSNEW.has(p.code)?`<span class="ssnew">${F("جدید","New")}</span>`:""}${USER&&score(p)>=5?`<span class="foru">${F("مناسب شما","For you")}</span>`:""}</div>
  <div class="cb"><h3>${window.SHLW&&SHLW.has(p.code)?`<a href="p/${p.code}/${ETCI.path}" data-open="${p.id}" class="cnm">${esc(tx(p.name))}</a>`:esc(tx(p.name))}</h3><div class="loc">${esc(tx(p.loc))}</div>
  <div class="pr ltr" style="text-align:start">${price(p)}</div>
  <div class="tags">${resTag(p)}<span class="tag">${esc(tx(p.del))}</span>${p.nAv?`<span class="tag avt">${nf(p.nAv)} ${F("واحد موجود","available")}</span>`:""}</div>
@@ -298,12 +308,12 @@ function shareP(c,btn){const p=P.find(x=>x.code===c);if(!p)return;const u=shareU
 function closeP(){pUrl("");const m=document.getElementById("pm");shut(m,420);document.body.style.overflow=""}
 function pmRender(){const p=PM;if(!p)return;const fv=FAV.includes(p.id),on=sel.includes(p.id);
  const us=p.units.filter(u=>PMF==="all"||u[4]===PMF);
- document.getElementById("pmC").innerHTML=`<div class="pmg"><div class="pmm"><img src="${p.imgs[PMI]}" alt="${esc(tx(p.name))}">${p.imgs.length>1?`<button class="pmn prev" data-pi="${(PMI-1+p.imgs.length)%p.imgs.length}" aria-label="prev">‹</button><button class="pmn next" data-pi="${(PMI+1)%p.imgs.length}" aria-label="next">›</button><span class="pmc ltr">${PMI+1} / ${p.imgs.length}</span>`:""}</div>
+ document.getElementById("pmC").innerHTML=`<div class="pmg"><div class="pmm"><img src="${p.imgs[PMI]}" alt="${esc(tx(p.name))}">${p.imgs.length>1?`<button class="pmn prev" data-pi="${(PMI-1+p.imgs.length)%p.imgs.length}" aria-label="prev">‹</button><button class="pmn next" data-pi="${(PMI+1)%p.imgs.length}" aria-label="next">›</button><span class="pmc ltr">${PMI+1} / ${p.imgs.length}</span>`:""}${b360(p)}</div>
  ${p.imgs.length>1?`<div class="pmt">${p.imgs.map((x,i)=>`<button data-pi="${i}" class="${i===PMI?"on":""}"><img src="${x}" alt="${esc(tx(p.name)+" · "+p.code+" ("+(i+1)+")")}"></button>`).join("")}</div>`:""}</div>
  <div class="pmb"><span class="code ltr">${p.code}</span><h3 id="pmT">${esc(tx(p.name))}</h3><div class="loc">${esc(tx(p.loc))}</div>
  <div class="pr ltr" style="text-align:start">${price(p)}</div>
  <div class="tags">${resTag(p)}${stTag(p)}<span class="tag">${esc(tx(p.del))}</span>${p.nAv?`<span class="tag avt">${nf(p.nAv)} ${F("واحد موجود از","available of")} ${nf(p.nU)}</span>`:""}</div>
- <div class="pmacts"><button class="heart2 ${fv?"on":""}" data-fav="${p.id}">${fv?"♥":"♡"} ${F("لایک","Like")}</button><button class="cmp2 ${on?"on":""}" data-cmp="${p.id}">${SCALE} ${on?F("در مقایسه","In comparison"):F("مقایسه","Compare")}</button><a class="btn bwa" target="_blank" rel="noopener" href="${waP(p)}">${F("درخواست اطلاعات کامل","Request full details")}</a><button class="btn askai" data-askai>✦ ${F("از دستیار بپرس","Ask the AI")}</button><button class="shr2" data-call="${p.code}">📞 ${F("درخواست تماس","Request a call")}</button><button class="shr2" data-share="${p.code}">🔗 ${F("اشتراک‌گذاری","Share")}</button></div>
+ <div class="pmacts"><button class="v360b" data-v360="${p.id}">${I360} ${F("نمای ۳۶۰ درجه","360° view")}</button><button class="heart2 ${fv?"on":""}" data-fav="${p.id}">${fv?"♥":"♡"} ${F("لایک","Like")}</button><button class="cmp2 ${on?"on":""}" data-cmp="${p.id}">${SCALE} ${on?F("در مقایسه","In comparison"):F("مقایسه","Compare")}</button><a class="btn bwa" target="_blank" rel="noopener" href="${waP(p)}">${F("درخواست اطلاعات کامل","Request full details")}</a><button class="btn askai" data-askai>✦ ${F("از دستیار بپرس","Ask the AI")}</button><button class="shr2" data-call="${p.code}">📞 ${F("درخواست تماس","Request a call")}</button><button class="shr2" data-share="${p.code}">🔗 ${F("اشتراک‌گذاری","Share")}</button></div>
  ${similarPanel(p)}
  ${p.facts.length?`<div class="pmf">${p.facts.filter(f=>TL(f[0])&&TL(f[1])).map(f=>`<div><small>${esc(TL(f[0]))}</small><b>${esc(TL(f[1]))}</b></div>`).join("")}</div>`:""}
  ${p.units.length?`<h4>${F("واحدها","Units")}</h4><div class="ufil">${[["all",F("همه","All"),p.nU],["av",TR(UST.av[L==="fa"?0:1]),p.nAv],["rs",TR(UST.rs[L==="fa"?0:1]),p.nRs],["inq",TR(UST.inq[L==="fa"?0:1]),p.units.filter(u=>u[4]==="inq").length]].filter(f=>f[0]==="all"||f[2]).map(f=>`<button class="${PMF===f[0]?"on":""}" data-uf="${f[0]}">${f[1]} · ${nf(f[2])}</button>`).join("")}</div>
@@ -312,7 +322,7 @@ function pmRender(){const p=PM;if(!p)return;const fv=FAV.includes(p.id),on=sel.i
  ${p.desc.length&&L==="fa"?`<div class="pmd">${p.desc.filter(d=>d[0]!=="🏡").map(d=>`<div><b>${esc(d[0])}</b><p>${esc(d[1])}</p></div>`).join("")}</div>`:""}
  <p class="note">${F("نام پروژه، سازنده و نشانی دقیق پس از مشاوره و به‌صورت خصوصی ارائه می‌شود. قیمت‌ها و موجودی را پیش از تصمیم با مشاور تأیید کنید.","The project name, developer and exact address are shared privately after a consultation. Confirm prices and availability with an advisor before deciding.")}</p></div>`;
  replay(document.querySelector(".pmm"),"swap")}
-document.addEventListener("click",e=>{const o=e.target.closest("[data-open]");if(o&&!e.target.closest("[data-fav],[data-cmp]")){e.preventDefault();openP(o.dataset.open);return}
+document.addEventListener("click",e=>{const v=e.target.closest("[data-v360]");if(v){e.preventDefault();open360(v.dataset.v360);return}const o=e.target.closest("[data-open]");if(o&&!e.target.closest("[data-fav],[data-cmp]")){e.preventDefault();openP(o.dataset.open);return}
  const pi=e.target.closest("[data-pi]");if(pi){PMI=+pi.dataset.pi;pmRender();return}
  const uf=e.target.closest("[data-uf]");if(uf){PMF=uf.dataset.uf;pmRender();return}
  if(e.target.closest("[data-askai]")){askAboutP();return}
