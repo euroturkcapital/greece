@@ -1,13 +1,23 @@
 {
- "v": "20261221.232817",
- "t": "2026-12-21T23:28:17+00:00",
+ "v": "20261221.234902",
+ "t": "2026-12-21T23:49:02+00:00",
  "fa": [
-  "عکس‌های اول سایت با نسخهٔ اصلی و باکیفیت جایگزین شدند"
+  "دستیار هوشمند از منو برداشته شد؛ از دکمهٔ گوشهٔ سایت در دسترس است"
  ],
  "en": [
-  "Home page photos replaced with sharp full-size originals"
+  "AI assistant removed from the menu; open it from the corner button"
  ],
  "log": [
+  {
+   "v": "20261221.234902",
+   "t": "2026-12-21T23:49:02+00:00",
+   "fa": [
+    "دستیار هوشمند از منو برداشته شد؛ از دکمهٔ گوشهٔ سایت در دسترس است"
+   ],
+   "en": [
+    "AI assistant removed from the menu; open it from the corner button"
+   ]
+  },
   {
    "v": "20261221.232817",
    "t": "2026-12-21T23:28:17+00:00",
@@ -108,16 +118,6 @@
    ],
    "en": [
     "The «My case» tracker is switched off for now"
-   ]
-  },
-  {
-   "v": "20261221.115457",
-   "t": "2026-12-21T11:54:57+00:00",
-   "fa": [
-    "دکمه‌های واتساپ حالا مستقیم واتساپ رو باز می‌کنن، بدون فرم ثبت‌نام"
-   ],
-   "en": [
-    "WhatsApp buttons now open WhatsApp straight away, no sign-up form"
    ]
   }
  ]

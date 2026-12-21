@@ -1201,10 +1201,6 @@ document.querySelector('nav.m a[href="#contact"]').addEventListener("click",e=>{
 if("IntersectionObserver" in window){let seen=false;new IntersectionObserver(([en])=>{if(!en.isIntersecting&&seen)setCt(false);seen=en.isIntersecting}).observe(document.getElementById("contact"))}
 window.ETCX={apply:()=>apply(),sugg:()=>sugg(),SITE,KV,t,lang:()=>L,lg:()=>ETCI.lg,setLang:l=>setLang(l,true),toast:m=>toast(m),slideIdx:()=>si};
 const elx=id=>document.getElementById(id);
-if("IntersectionObserver" in window){
- const heroWatcher=new IntersectionObserver(([entry])=>document.body.classList.toggle("hero-visible",entry.isIntersecting));
- heroWatcher.observe(elx("top"))
-}
 const vsym=(d,size=21)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const filmIcon=vsym('<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 9h18M8 3l4 6m2-6 4 6M10 12l5 3-5 3Z"/>');
 function setAppearance(mode){
