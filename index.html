@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl" data-theme="dark">
 <head>
-<meta name="etc-build" content="20261221.214215">
+<meta name="etc-build" content="20261221.220343">
 <meta charset="utf-8">
 <script>try{if(localStorage.getItem("gr_theme")==="light")document.documentElement.dataset.theme="light"}catch{}
 /* site photos are served as WebP (smaller); if a .webp is missing the photo falls back to its .jpg */
@@ -15,7 +15,7 @@ addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"&&!t.datase
 <meta property="og:type" content="website"><meta property="og:site_name" content="EuroTurk Capital"><meta property="og:title" content="EuroTurk Capital | اقامت و املاک یونان">
 <meta property="og:description" content="گلدن ویزا و خرید ملک در یونان؛ پروژه‌های بررسی‌شده با قیمت و واحدهای موجود."><meta property="og:url" content="https://euroturkcapital.com/">
 <link rel="canonical" id="canon" href="https://euroturkcapital.com/"><link rel="alternate" hreflang="fa" href="https://euroturkcapital.com/"><link rel="alternate" hreflang="en" href="https://euroturkcapital.com/?lang=en"><link rel="alternate" hreflang="tr" href="https://euroturkcapital.com/?lang=tr"><link rel="alternate" hreflang="zh-Hans" href="https://euroturkcapital.com/?lang=zh"><link rel="alternate" hreflang="ar" href="https://euroturkcapital.com/?lang=ar">
-<link data-i18n="tr" href="js/i18n/tr.js?v=0fb37d87f7"><link data-i18n="tr-ai" href="js/i18n/tr-ai.js?v=2a2bedf8e0"><link data-i18n="zh" href="js/i18n/zh.js?v=7be2f2ee03"><link data-i18n="zh-ai" href="js/i18n/zh-ai.js?v=6f8f5c154c"><link data-i18n="ar" href="js/i18n/ar.js?v=dd65d5516e"><link data-i18n="ar-ai" href="js/i18n/ar-ai.js?v=681107b6a3"><link rel="alternate" hreflang="x-default" href="https://euroturkcapital.com/">
+<link data-i18n="tr" href="js/i18n/tr.js?v=88233e5e06"><link data-i18n="tr-ai" href="js/i18n/tr-ai.js?v=2a2bedf8e0"><link data-i18n="zh" href="js/i18n/zh.js?v=f291995fa8"><link data-i18n="zh-ai" href="js/i18n/zh-ai.js?v=6f8f5c154c"><link data-i18n="ar" href="js/i18n/ar.js?v=0f62fa28b2"><link data-i18n="ar-ai" href="js/i18n/ar-ai.js?v=681107b6a3"><link rel="alternate" hreflang="x-default" href="https://euroturkcapital.com/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "RealEstateAgent", "@id": "https://euroturkcapital.com/#org", "name": "EuroTurk Capital", "alternateName": ["یوروترک کپیتال", "یورو ترک کپیتال", "EuroTurk"], "url": "https://euroturkcapital.com/", "logo": "https://euroturkcapital.com/img/app512.png", "image": "https://euroturkcapital.com/img/app512.png", "telephone": "+905555256752", "areaServed": ["Athens", "Greece"], "knowsLanguage": ["fa", "en"], "sameAs": ["https://www.instagram.com/euroturkcapital/"]}, {"@type": "WebSite", "@id": "https://euroturkcapital.com/#site", "name": "EuroTurk Capital", "alternateName": ["یوروترک کپیتال", "یورو ترک کپیتال", "EuroTurk"], "url": "https://euroturkcapital.com/", "inLanguage": ["fa", "en"], "publisher": {"@id": "https://euroturkcapital.com/#org"}}]}</script>
 <meta property="og:image" content="https://euroturkcapital.com/img/app512.png"><meta name="twitter:card" content="summary">
 
@@ -884,8 +884,14 @@ body.cmp-in .ctray{opacity:0;pointer-events:none;transform:translateY(20px)}.ctr
 /* 360° button on the photos and in the project sheet */
 .b360{position:absolute;inset-block-end:10px;left:50%;transform:translateX(-50%);z-index:3;min-height:40px;border-radius:99px;border:1px solid rgba(255,255,255,.55);background:rgba(6,22,47,.72);color:#fff;font:inherit;font-size:14px;font-weight:800;padding:0 13px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
 .cov .b360 svg{position:static;width:19px;height:19px;opacity:1}
-.b360.real{background:#f3c24f;color:#0b1f4b;border-color:#f3c24f}.b360:focus-visible{outline:3px solid #f3c24f;outline-offset:2px}
+.b360:focus-visible{outline:3px solid #f3c24f;outline-offset:2px}
 .pmacts .v360b{background:#f3c24f;color:#0b1f4b;border-color:#f3c24f}
+.g360{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:20px}@media(max-width:1000px){.g360{grid-template-columns:1fr 1fr}}@media(max-width:640px){.g360{grid-template-columns:1fr}}
+.c360{border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.c360b{position:relative;display:block;width:100%;aspect-ratio:3/2;padding:0;border:0;cursor:pointer;overflow:hidden;background:var(--alt);font:inherit}.c360b img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s var(--ease)}
+.c360b:focus-visible{outline:3px solid #f3c24f;outline-offset:-3px}@media(hover:hover){.c360b:hover img{transform:scale(1.08)}}@media(prefers-reduced-motion:reduce){.c360b img{transition:none}}
+.c360g{position:absolute;inset-block-end:12px;inset-inline-start:12px;display:inline-flex;align-items:center;gap:7px;background:#f3c24f;color:#0b1f4b;font-weight:800;font-size:14px;border-radius:99px;padding:9px 15px}
+.c360t{padding:14px 16px 16px;display:grid;gap:8px}.c360t b{display:block;font-size:16px}.c360t small{color:var(--mut);font-size:13px}.c360t .pr{font-size:18px;font-weight:900;text-align:start}
 /* project sheet */
 .pm{position:fixed;inset:0;z-index:70;display:grid;place-items:center}
 .pm[hidden]{display:none}
@@ -1052,7 +1058,7 @@ p.sub{font-size:17px;line-height:1.9}
 }
 </style>
 
-<link data-t360 href="js/tour360.js?v=a942c6c0d3"><link rel="stylesheet" href="discovery.css?v=619ea715e1">
+<link data-t360 href="js/tour360.js?v=088fabe008"><link rel="stylesheet" href="discovery.css?v=619ea715e1">
 </head>
 <body class="boot">
 <div class="pre" id="pre" aria-hidden="true"><div class="prei"><div class="pring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" class="pr1"/><circle cx="60" cy="60" r="54" class="pr2"/></svg><div class="pmono"><img src="img/logo-s.webp" alt=""></div><span class="porb o1"></span><span class="porb o2"></span></div>
@@ -1111,6 +1117,7 @@ p.sub{font-size:17px;line-height:1.9}
 </div></section>
 
 
+<section id="view360" class="ctry gr"><div class="w"></div></section>
 <section id="compare"><div class="w">
  <span class="flag" style="color:var(--gr)" data-t="cF">ابزار مقایسه</span>
  <h2 data-t="cH">پروژه‌ها را کنار هم ببینید</h2>
@@ -1202,6 +1209,7 @@ p.sub{font-size:17px;line-height:1.9}
 <script src="js/i18n.js?v=b6b9c4de7b"></script>
 <script>/* saved language: get its dictionary before the page draws */(function(){var l=window.ETCI&&ETCI.lg;if(l&&ETCI.LANGS[l].d){document.write('<script src="'+ETCI.url(l)+'"><\/script>');addEventListener("load",function(){ETCI.load(l,true).then(function(){window.ETCX&&ETCX.lg()===l&&ETCX.sugg()}).catch(function(){})})}})()</script>
 <script src="data/projects.js?v=0108075ee4"></script>
+<script src="data/view360.js?v=193a2223fb"></script>
 <script src="js/cfg.js?v=51b84bc5a4"></script>
 <script src="js/db.js?v=0e0a9ff44e"></script>
 <script src="js/sec.js?v=14c21c59da"></script>
@@ -1209,7 +1217,7 @@ p.sub{font-size:17px;line-height:1.9}
 <script src="js/ai-kb.js?v=4f69f39dae" defer></script>
 <script src="js/ai.js?v=a79a852dcf" defer></script>
 <script src="js/rates.js?v=8af43e6ceb"></script>
-<script src="js/main.js?v=fb5965b2fe"></script>
+<script src="js/main.js?v=6a15b791d8"></script>
 <script>
 /* installable app: service worker + install guide */
 (function(){if("serviceWorker" in navigator&&location.protocol==="https:"&&!/claude/.test(location.hostname)){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}

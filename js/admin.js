@@ -331,7 +331,8 @@ function editP(p,isNew){p=JSON.parse(JSON.stringify(p));let imgs=[...(p.img||[])
  <div><h3>عکس‌ها</h3><p style="color:var(--mut);margin:4px 0">اولین عکس، عکس اصلی کارت است. با فلش‌ها ترتیب را عوض کنید.</p><div class="ph" id="fPh"></div>
  <label class="drop" id="fDrop">＋ برای آپلود عکس کلیک کنید یا عکس‌ها را اینجا بکشید<input type="file" id="fFile" accept="image/jpeg,image/png,image/webp" multiple hidden></label>
  <div class="imp"><button class="btn s" type="button" id="fGd">📁 انتخاب از Google Drive</button><button class="btn s" type="button" id="fUrl">🔗 از لینک عکس</button></div></div>
- <div><h3>نمای ۳۶۰ درجه</h3><p style="color:var(--mut);margin:4px 0">همهٔ پروژه‌ها خودکار یک نمای دورتادور از عکس‌های بالا دارند. برای ۳۶۰ واقعی، از هر محل (سالن، آشپزخانه، بالکن…) یک عکس ۳۶۰ با نسبت ۲ به ۱ اضافه کنید، یا لینک تور آماده را بگذارید.</p>
+ <div><h3>نمای ۳۶۰ درجه</h3><p style="color:var(--mut);margin:4px 0">${(window.GRD_360||{})[p.code]?"این پروژه عکس داخلی مناسب دارد و نمای ۳۶۰ برایش روشن است. ":"این پروژه عکس داخلی مناسب ندارد و دکمهٔ ۳۶۰ رویش نیست. "}برای ۳۶۰ واقعی، از هر محل (سالن، آشپزخانه، بالکن…) یک عکس ۳۶۰ با نسبت ۲ به ۱ اضافه کنید، یا لینک تور آماده را بگذارید.</p>
+ ${(window.GRD_360||{})[p.code]?`<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="fV3" style="width:auto" ${p.no360?"":"checked"}> نمای ۳۶۰ از روی عکس‌ها روشن باشد</label>`:""}
  <div class="pn" id="fPn"></div><label class="drop">＋ آپلود عکس ۳۶۰ (خروجی دوربین ۳۶۰ یا اپ گوشی)<input type="file" id="fPf" accept="image/jpeg,image/png,image/webp" multiple hidden></label>
  <div class="imp"><button class="btn s" type="button" id="fPe">🚪 گذاشتن در بین محل‌ها و پیش‌نمایش</button></div>
  <datalist id="pnL">${Object.keys(PNN).map(x=>`<option value="${x}">`).join("")}</datalist>
@@ -367,7 +368,7 @@ function editP(p,isNew){p=JSON.parse(JSON.stringify(p));let imgs=[...(p.img||[])
   const u=readRows(mp.querySelector("#fU"),"u"),beds=[...new Set(u.map(x=>x[1]).filter(x=>x!=null))].sort((a,b)=>a-b);
   const rec={code,fa:g("#fFa"),en:g("#fEn")||"Apartments",area:g("#fAr"),areaEn:g("#fAe"),reg:g("#fRg"),min:+g("#fMin")||0,max:+g("#fMax")||+g("#fMin")||0,stage:g("#fSt")||null,del:g("#fDl"),delEn:g("#fDe"),
    gv:{...(p.gv||{}),t:g("#fGt"),m:+g("#fGm")||null,l:g("#fGl")||GVT[g("#fGt")],x:g("#fGx")},img:imgs,u,beds,nAv:u.filter(x=>x[4]==="av").length,
-   pano:panos,tour,facts:readRows(mp.querySelector("#fF"),"f"),desc:readRows(mp.querySelector("#fD"),"d"),goals:p.goals||["invest"]};
+   pano:panos,tour,no360:!!(mp.querySelector("#fV3")&&!mp.querySelector("#fV3").checked),facts:readRows(mp.querySelector("#fF"),"f"),desc:readRows(mp.querySelector("#fD"),"d"),goals:p.goals||["invest"]};
   const o=pov();o.edit=o.edit||{};o.add=o.add||[];
   if(BASE.some(b=>b.code===code))o.edit[code]=rec;else{o.add=o.add.filter(x=>x.code!==code);o.add.push(rec)}
   if(JSON.stringify(o).length>4.5e6&&!DB.cloud){toast("حافظهٔ پیش‌نمایش پر است؛ عکس‌های کمتری اضافه کنید");return}

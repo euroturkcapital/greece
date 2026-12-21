@@ -1,15 +1,27 @@
 {
- "v": "20261221.214215",
- "t": "2026-12-21T21:42:15+00:00",
+ "v": "20261221.220343",
+ "t": "2026-12-21T22:03:43+00:00",
  "fa": [
-  "نمای ۳۶۰ درجه برای همهٔ پروژه‌ها: بچرخ، برو داخل عکس‌ها و بین محل‌ها جابه‌جا شو",
-  "پنل: آپلود عکس ۳۶۰ واقعی، گذاشتن در بین اتاق‌ها و لینک تور مجازی"
+  "نمای ۳۶۰ حالا تمام‌صفحه و طبیعی است: داخل عکس می‌چرخی، جلو می‌روی و از یک اتاق به بعدی می‌روی",
+  "بخش جدای «نمای ۳۶۰ درجه» برای ۲۵ پروژه‌ای که عکس داخلی مناسب دارند؛ بقیه دکمهٔ ۳۶۰ ندارند"
  ],
  "en": [
-  "360° view for every project: turn around, walk into the photos and move between places",
-  "Panel: upload real 360° photos, link rooms with doors, or add a virtual tour link"
+  "The 360° view is now full screen and natural: look around inside the photo, step forward, go from room to room",
+  "A separate 360° section for the 25 projects with suitable inside photos; the others have no 360° button"
  ],
  "log": [
+  {
+   "v": "20261221.220343",
+   "t": "2026-12-21T22:03:43+00:00",
+   "fa": [
+    "نمای ۳۶۰ حالا تمام‌صفحه و طبیعی است: داخل عکس می‌چرخی، جلو می‌روی و از یک اتاق به بعدی می‌روی",
+    "بخش جدای «نمای ۳۶۰ درجه» برای ۲۵ پروژه‌ای که عکس داخلی مناسب دارند؛ بقیه دکمهٔ ۳۶۰ ندارند"
+   ],
+   "en": [
+    "The 360° view is now full screen and natural: look around inside the photo, step forward, go from room to room",
+    "A separate 360° section for the 25 projects with suitable inside photos; the others have no 360° button"
+   ]
+  },
   {
    "v": "20261221.214215",
    "t": "2026-12-21T21:42:15+00:00",

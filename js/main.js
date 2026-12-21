@@ -67,7 +67,7 @@ const PALL=(window.GRD||[]).map(d=>{
  const reg=RG[d.reg]||RG.other;
  const gm=d.gv.m,res=d.gv.t==="ok"?"yes":d.gv.t==="claim"?"claim":"dev";
  const IP=x=>/^(https?:|data:)/.test(x)?x:ETCW("img/p/"+x);
- return {id:d.code,c:"gr",code:d.code,img:d.img[0]?IP(d.img[0]):"",imgs:d.img.map(IP),panos:(Array.isArray(d.pano)?d.pano:[]).filter(x=>x&&/^(https:|data:image\/)/.test(x.u)),tour:/^https:\/\//.test(d.tour||"")?d.tour:"",
+ return {id:d.code,c:"gr",code:d.code,img:d.img[0]?IP(d.img[0]):"",imgs:d.img.map(IP),panos:(Array.isArray(d.pano)?d.pano:[]).filter(x=>x&&/^(https:|data:image\/)/.test(x.u)),tour:/^https:\/\//.test(d.tour||"")?d.tour:"",rooms:d.no360?[]:((window.GRD_360||{})[d.code]||[]).map(([n,e])=>({u:`img/v/${d.code}_${n}.webp`,d:`img/v/${d.code}_${n}d.webp`,th:`img/p/${d.code}_${n}.webp`,e})),
   name:{fa:d.fa,en:d.en+" · "+d.areaEn.replace(/^(Athens|East Attica) /,"")},
   loc:{fa:d.area.includes(reg[0])||d.area.includes("تسالونیکی")?d.area:d.area+"، "+reg[0],en:d.areaEn},
   reg:d.reg,cur:"EUR",min:d.min||0,max:d.max||d.min||0,rp:cheap?cheap[3]:(d.min||0),rs:cheap?cheap[2]:null,
@@ -101,14 +101,22 @@ let FL={q:"",reg:"all",bud:0,gv:"all",st:"all",av:false,sort:"rec"},SHOW=12;
 function waP(p){return waLink(F(`سلام، دربارهٔ پروژهٔ ${p.code} (${p.name.fa}) اطلاعات کامل می‌خواهم.`,`Hi, I'd like full details on project ${p.code} (${p.name.en}).`))}
 /* 360° view: js/tour360.js is downloaded only when someone opens it */
 const I360='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12c0 2.2-4 4-9 4s-9-1.8-9-4 4-4 9-4c2.6 0 5 .5 6.6 1.3"/><path d="m19.5 5.5.2 4-4 .3"/></svg>';
-const real360=p=>!!(p.panos.length||p.tour);
-const b360=p=>`<button class="b360${real360(p)?" real":""}" data-v360="${p.id}" aria-label="${F("نمای ۳۶۰ درجه","360° view")} ${p.code}">${I360}<span class="ltr">360°</span></button>`;
+/* Only projects whose photos suit it (data/view360.js), or with real 360° photos / a tour from the panel */
+const has360=p=>!!(p.panos.length||p.tour||p.rooms.length);
+const b360=p=>has360(p)?`<button class="b360" data-v360="${p.id}" aria-label="${F("نمای ۳۶۰ درجه","360° view")} ${p.code}">${I360}<span class="ltr">360°</span></button>`:"";
+/* the places as a card: big photo of the inside, names of the places */
+function card360(p,i=0){const pl=p.panos.length?p.panos.map(nm360):p.rooms.map(nm360),im=p.rooms.length?p.rooms[0].u:p.img;
+ return `<article class="c360" style="--i:${i%12}"><button data-v360="${p.id}" class="c360b"><img src="${im}" alt="${esc(tx(p.name)+" · "+p.code)}" loading="lazy"><span class="c360g">${I360} ${F("داخل خانه را ببینید","Step inside")}</span></button>
+ <div class="c360t"><div><b>${esc(tx(p.name))}</b><small>${p.code} · ${esc(tx(p.loc))}</small></div><div class="pr ltr">${price(p)}</div><small class="c360p">${pl.map(esc).join(" · ")}</small><button class="cbtn" data-open="${p.id}">${F("عکس‌ها و جزئیات","Photos & details")}</button></div></article>`}
+const NM360={"Living room":"سالن","Kitchen":"آشپزخانه","Bedroom":"اتاق خواب","Bathroom":"حمام","Roof terrace":"تراس","Pool":"استخر","Living room, another view":"سالن، نمای دیگر","Bedroom, another view":"اتاق خواب، نمای دیگر"};
+const nm360=x=>L==="fa"?x.n||NM360[x.e]||x.e:x.e?TR(x.e):x.n;
+const P360=()=>sorted(P.filter(has360)).sort((a,b)=>(b.panos.length>0)-(a.panos.length>0));
+function view360(){const el=document.querySelector("#view360 .w");if(!el)return;const A=P360();
+ el.innerHTML=`<span class="flag" style="color:var(--gr)">${F("نمای ۳۶۰ درجه","360° view")}</span><h2>${F("انگار همان‌جا ایستاده‌اید","As if you were standing there")}</h2><p class="sub">${F("پروژه‌هایی که می‌شود داخلشان را تمام‌صفحه دید: بچرخید، جلو بروید و از یک اتاق به اتاق بعدی بروید.","Projects you can see from the inside, full screen: look around, step forward and go from room to room.")}</p><div class="g360">${A.map(card360).join("")}</div>`}
 let L360=null;
 function load360(){return L360||(L360=new Promise((ok,no)=>{const x=document.createElement("script");x.src=document.querySelector("link[data-t360]").getAttribute("href");x.onload=()=>ok();x.onerror=()=>{L360=null;x.remove();no()};document.head.appendChild(x)}))}
 async function open360(id){const p=P.find(x=>x.id===id);if(!p)return;try{await load360()}catch(e){toast(F("نمای ۳۶۰ باز نشد. اینترنت را چک کنید و دوباره بزنید.","The 360° view did not open. Check your connection and try again."));return}
- const facts=p.facts.map(f=>[TL(f[0]),TL(f[1])]).filter(f=>f[0]&&f[1]).slice(0,3);
- ETC360.open({code:p.code,title:tx(p.name),sub:p.code+" · "+tx(p.loc),imgs:p.imgs,panos:p.panos,tour:p.tour,F,wa:waP(p),name:x=>L==="fa"?x.n:x.e?TR(x.e):x.n,
-  info:[{t:tx(p.name),rows:[[F("منطقه","Area"),tx(p.loc)],[F("قیمت از","Price from"),p.min?money(p.min,"EUR"):s("ask")],[F("تحویل","Handover"),tx(p.del)]]},...(facts.length?[{t:F("مشخصات پروژه","Project facts"),rows:facts}]:[])]})}
+ ETC360.open({code:p.code,title:tx(p.name),sub:p.code+" · "+tx(p.loc),rooms:p.rooms,panos:p.panos,tour:p.tour,F,wa:waP(p),name:nm360})}
 function card(p,i=0){const on=sel.includes(p.id),fv=FAV.includes(p.id);
  return `<article class="card" style="--c:var(--gr);--i:${i%12}"><div class="cov" data-open="${p.id}" role="button" tabindex="0" aria-label="${esc(tx(p.name))}"><img src="${p.img}" alt="${esc(tx(p.name)+" · "+tx(p.loc)+" · "+p.code)}" loading="lazy"><span class="code">${p.code}</span>
  <div class="cico"><button class="heart ${fv?"on":""}" data-fav="${p.id}" aria-label="${F("لایک","Like")}" aria-pressed="${fv}" title="${F("لایک","Like")}">${fv?"♥":"♡"}</button><button class="cmpb ${on?"on":""}" data-cmp="${p.id}" aria-label="${F("مقایسه","Compare")}" aria-pressed="${on}" title="${on?F("حذف از مقایسه","Remove from compare"):F("افزودن به مقایسه","Add to compare")}">${SCALE}</button></div>
@@ -128,6 +136,7 @@ function matchP(p,f=FL,cat=CAT){const q=f.q.trim().toLowerCase();
  if(cat==="foru"&&score(p)<5)return false;
  if(cat==="inv"&&!(p.min&&p.min<=300000))return false;
  if(cat==="avail"&&p.nAv<3)return false;
+ if(cat==="v360"&&!has360(p))return false;
  if(cat==="lux"&&!(p.min>=700000))return false;
  return true}
 function sorted(a){const k=FL.sort,z=x=>x||9e9;
@@ -313,7 +322,7 @@ function pmRender(){const p=PM;if(!p)return;const fv=FAV.includes(p.id),on=sel.i
  <div class="pmb"><span class="code ltr">${p.code}</span><h3 id="pmT">${esc(tx(p.name))}</h3><div class="loc">${esc(tx(p.loc))}</div>
  <div class="pr ltr" style="text-align:start">${price(p)}</div>
  <div class="tags">${resTag(p)}${stTag(p)}<span class="tag">${esc(tx(p.del))}</span>${p.nAv?`<span class="tag avt">${nf(p.nAv)} ${F("واحد موجود از","available of")} ${nf(p.nU)}</span>`:""}</div>
- <div class="pmacts"><button class="v360b" data-v360="${p.id}">${I360} ${F("نمای ۳۶۰ درجه","360° view")}</button><button class="heart2 ${fv?"on":""}" data-fav="${p.id}">${fv?"♥":"♡"} ${F("لایک","Like")}</button><button class="cmp2 ${on?"on":""}" data-cmp="${p.id}">${SCALE} ${on?F("در مقایسه","In comparison"):F("مقایسه","Compare")}</button><a class="btn bwa" target="_blank" rel="noopener" href="${waP(p)}">${F("درخواست اطلاعات کامل","Request full details")}</a><button class="btn askai" data-askai>✦ ${F("از دستیار بپرس","Ask the AI")}</button><button class="shr2" data-call="${p.code}">📞 ${F("درخواست تماس","Request a call")}</button><button class="shr2" data-share="${p.code}">🔗 ${F("اشتراک‌گذاری","Share")}</button></div>
+ <div class="pmacts">${has360(p)?`<button class="v360b" data-v360="${p.id}">${I360} ${F("نمای ۳۶۰ درجه","360° view")}</button>`:""}<button class="heart2 ${fv?"on":""}" data-fav="${p.id}">${fv?"♥":"♡"} ${F("لایک","Like")}</button><button class="cmp2 ${on?"on":""}" data-cmp="${p.id}">${SCALE} ${on?F("در مقایسه","In comparison"):F("مقایسه","Compare")}</button><a class="btn bwa" target="_blank" rel="noopener" href="${waP(p)}">${F("درخواست اطلاعات کامل","Request full details")}</a><button class="btn askai" data-askai>✦ ${F("از دستیار بپرس","Ask the AI")}</button><button class="shr2" data-call="${p.code}">📞 ${F("درخواست تماس","Request a call")}</button><button class="shr2" data-share="${p.code}">🔗 ${F("اشتراک‌گذاری","Share")}</button></div>
  ${similarPanel(p)}
  ${p.facts.length?`<div class="pmf">${p.facts.filter(f=>TL(f[0])&&TL(f[1])).map(f=>`<div><small>${esc(TL(f[0]))}</small><b>${esc(TL(f[1]))}</b></div>`).join("")}</div>`:""}
  ${p.units.length?`<h4>${F("واحدها","Units")}</h4><div class="ufil">${[["all",F("همه","All"),p.nU],["av",TR(UST.av[L==="fa"?0:1]),p.nAv],["rs",TR(UST.rs[L==="fa"?0:1]),p.nRs],["inq",TR(UST.inq[L==="fa"?0:1]),p.units.filter(u=>u[4]==="inq").length]].filter(f=>f[0]==="all"||f[2]).map(f=>`<button class="${PMF===f[0]?"on":""}" data-uf="${f[0]}">${f[1]} · ${nf(f[2])}</button>`).join("")}</div>
@@ -728,7 +737,7 @@ function score(p){if(!USER)return 0;let sc=0;const e=eur(p);
  if((USER.goals||[]).includes("res")&&p.gvMin&&p.res!=="dev"&&p.gvMin<=USER.bud)sc+=1;if(p.nAv)sc+=1;
  if((USER.goals||[]).includes("live")&&p.c==="gr")sc+=1;
  if(FAV.includes(p.id))sc+=1;return sc}
-function cats(){const el=document.getElementById("cats");const c=[["all",F("همه","All")],...(USER?[["foru",F("پیشنهاد برای شما","Picked for you")]]:[]),["inv",F("سرمایه‌گذاری تا ۳۰۰ هزار","Investment up to €300k")],["avail",F("واحد موجود زیاد","Plenty available")],["lux",F("لوکس از ۷۰۰ هزار","Luxury €700k+")],["fav",F("♥ لایک‌شده","♥ Liked")]];
+function cats(){const el=document.getElementById("cats");const c=[["all",F("همه","All")],...(USER?[["foru",F("پیشنهاد برای شما","Picked for you")]]:[]),["inv",F("سرمایه‌گذاری تا ۳۰۰ هزار","Investment up to €300k")],["avail",F("واحد موجود زیاد","Plenty available")],["lux",F("لوکس از ۷۰۰ هزار","Luxury €700k+")],["v360",F("نمای ۳۶۰ درجه","360° view")],["fav",F("♥ لایک‌شده","♥ Liked")]];
  el.innerHTML=c.map(x=>`<button class="${CAT===x[0]?"on":""}" data-cat="${x[0]}">${x[1]}</button>`).join("")}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(b){CAT=b.dataset.cat;SHOW=12;lists()}});
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1143,8 +1152,8 @@ function welcome(kind){document.querySelectorAll(".wlc").forEach(x=>x.remove());
  let tm=setTimeout(bye,MO()?3500:5200);const cc=d.querySelector(".wlc-c");cc.addEventListener("pointerenter",e=>{if(e.pointerType!=="mouse")return;clearTimeout(tm);d.classList.add("hold")});cc.addEventListener("pointerleave",e=>{if(e.pointerType!=="mouse")return;clearTimeout(tm);tm=setTimeout(bye,2500)});
  if(!MO())burst()}
 /* ===== multi-page router (hash) ===== */
-const PG={home:["top","hub","process","guide","reviews"],greece:["greece"],compare:["compare"],tools:["tools"],assistant:["assistant","support"],about:["about","trust","wall","reviews"]};
-const PGN={greece:["پروژه‌ها","Projects"],compare:["مقایسه","Compare"],tools:["ماشین‌حساب","Calculators"],assistant:["دستیار هوشمند","AI assistant"],about:["درباره ما","About us"]};
+const PG={home:["top","hub","process","guide","reviews"],greece:["greece"],compare:["compare"],view360:["view360"],tools:["tools"],assistant:["assistant","support"],about:["about","trust","wall","reviews"]};
+const PGN={greece:["پروژه‌ها","Projects"],compare:["مقایسه","Compare"],view360:["نمای ۳۶۰ درجه","360° view"],tools:["ماشین‌حساب","Calculators"],assistant:["دستیار هوشمند","AI assistant"],about:["درباره ما","About us"]};
 const SECS=[...document.querySelectorAll("body>section[id]")];
 let CURPG=null;
 function pageOf(id){if(!id||id==="top")return"home";if(PG[id])return id;for(const k in PG)if(PG[k].includes(id))return k;return null}
@@ -1177,10 +1186,12 @@ function hub(){const el=document.querySelector("#hub .w");if(!el)return;const ic
   ["about","#e04848",F("همراه فارسی‌زبان شما در یونان؛ از اولین مشاوره تا دریافت کارت اقامت.","Your Persian-speaking partner in Greece, from the first call to your residence card."),F("آشنایی با ما","Meet us")],
   ["guide","#0ea5b7",F("هرآنچه پیش از گرفتن گلدن ویزای یونان باید بدانید، در یک راهنمای رایگان.","Everything to know before your Greek Golden Visa, in one free guide."),F("دریافت رایگان","Get it free")]];
  const N={greece:PGN.greece,compare:PGN.compare,tools:PGN.tools,assistant:PGN.assistant,about:PGN.about,guide:["راهنمای رایگان","Free guide"]};
- const fe=sorted(P.filter(p=>p.nAv&&p.img)).slice(0,4);
+ const fe=sorted(P.filter(p=>p.nAv&&p.img)).slice(0,4),v3=P360();
  el.innerHTML=`<span class="flag" style="color:var(--gr)">${F("خدمات EuroTurk Capital","EuroTurk Capital services")}</span><h2>${F("اقامت اروپا و سرمایه‌گذاری در یونان، از همین‌جا شروع می‌شود","Your European residency and Greek investment start here")}</h2>
  <div class="hubg">${C.map(([k,c,d,g],i)=>`<a class="hubc" href="#${k}" style="--hc:${c};--i:${i}"><span class="hi">${ic(k)}</span><b>${F(...N[k])}</b><small>${d}</small><span class="go">${g} ${ETCI.rtl?"←":"→"}</span></a>`).join("")}</div>
- ${fe.length?`<div class="hubf"><div><span class="flag" style="color:var(--gr)">${F("پیشنهاد ویژه","Featured")}</span><h2>${F("پروژه‌های منتخب با واحد آمادهٔ فروش","Hand-picked projects with units ready to buy")}</h2></div><a class="btn b2" href="#greece" style="background:var(--navy);color:#fff">${F(`دیدن همهٔ ${nf(P.length)} پروژه`,`See all ${P.length} projects`)}</a></div><div class="grid">${fe.map(card).join("")}</div>`:""}`;
+ ${fe.length?`<div class="hubf"><div><span class="flag" style="color:var(--gr)">${F("پیشنهاد ویژه","Featured")}</span><h2>${F("پروژه‌های منتخب با واحد آمادهٔ فروش","Hand-picked projects with units ready to buy")}</h2></div><a class="btn b2" href="#greece" style="background:var(--navy);color:#fff">${F(`دیدن همهٔ ${nf(P.length)} پروژه`,`See all ${P.length} projects`)}</a></div><div class="grid">${fe.map(card).join("")}</div>`:""}
+ ${v3.length?`<div class="hubf"><div><span class="flag" style="color:var(--gr)">${F("نمای ۳۶۰ درجه","360° view")}</span><h2>${F("داخل خانه‌ها را از همین‌جا ببینید","See inside the homes from right here")}</h2></div><a class="btn b2" href="#view360" style="background:var(--navy);color:#fff">${F(`همهٔ ${nf(v3.length)} پروژهٔ ۳۶۰ درجه`,`All ${v3.length} projects with 360° view`)}</a></div><div class="g360">${v3.slice(0,3).map(card360).join("")}</div>`:""}`;
+ view360();
  if(CURPG)pgCrumb()}
 addEventListener("hashchange",()=>route());
 window.ETCX={apply:()=>apply(),sugg:()=>sugg(),SITE,KV,t,lang:()=>L,lg:()=>ETCI.lg,setLang:l=>setLang(l,true),toast:m=>toast(m),slideIdx:()=>si};
