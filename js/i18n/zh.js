@@ -101,6 +101,8 @@ s:{
 "Send":"发送",
 "Talk to an advisor":"与顾问沟通",
 "Persian-speaking advice on Athens property and the Greek Golden Visa.":"雅典房产与希腊黄金签证咨询。",
+"Tehran office":"德黑兰办公室",
+"Athens office":"雅典办公室",
 "Chat on WhatsApp":"WhatsApp 聊天",
 "Request a call":"请给我回电",
 "WhatsApp:":"WhatsApp：",
