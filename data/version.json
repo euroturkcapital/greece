@@ -1,13 +1,23 @@
 {
- "v": "20261222.163807",
- "t": "2026-12-22T16:38:07+00:00",
+ "v": "20261222.164329",
+ "t": "2026-12-22T16:43:29+00:00",
  "fa": [
-  "آدرس دفتر تهران و آتن در پایین سایت و صفحهٔ تماس"
+  "دستیار هوشمند نشانی دفتر تهران و آتن را می‌گوید"
  ],
  "en": [
-  "Tehran and Athens office addresses in the footer and on the contact page"
+  "The assistant now gives the Tehran and Athens office addresses"
  ],
  "log": [
+  {
+   "v": "20261222.164329",
+   "t": "2026-12-22T16:43:29+00:00",
+   "fa": [
+    "دستیار هوشمند نشانی دفتر تهران و آتن را می‌گوید"
+   ],
+   "en": [
+    "The assistant now gives the Tehran and Athens office addresses"
+   ]
+  },
   {
    "v": "20261222.163807",
    "t": "2026-12-22T16:38:07+00:00",
@@ -108,16 +118,6 @@
    ],
    "en": [
     "The last box on every page keeps its space above the footer, even when a browser add-on removes spacing"
-   ]
-  },
-  {
-   "v": "20261222.154417",
-   "t": "2026-12-22T15:44:17+00:00",
-   "fa": [
-    "شعار و متن تازهٔ صفحهٔ اول: قدم‌به‌قدم همراه شما، از اولین مشاوره تا خرید ملک"
-   ],
-   "en": [
-    "New home page slogan and text: with you step by step, from first consultation to purchase"
    ]
   }
  ]
