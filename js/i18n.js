@@ -10,6 +10,8 @@ const DICT={};                                   // lang -> {s:{en:text}, w:[[en
 const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
 const I={LANGS,lg:"fa",
  get rtl(){return !!LANGS[I.lg].rtl},get base(){return I.lg==="fa"?"fa":"en"},get loc(){return LANGS[I.lg].loc},
+ /* right-to-left languages: a euro or dollar amount after Persian/Arabic words would flip ("250,000€"); an invisible mark keeps "€250,000" */
+ bd(x){return I.rtl&&typeof x==="string"?x.replace(/(^|[^\u200e])([€$]\d)/g,"$1\u200e$2"):x},
  get path(){return I.lg==="fa"?"":I.lg+"/"},get query(){return I.lg==="fa"?"":"lang="+I.lg},
  /* called by the dictionary files */
  add(l,d){const o=DICT[l]=DICT[l]||{s:{},w:[],q:[]};Object.assign(o.s,d.s||{});if(d.w)o.w=o.w.concat(d.w);if(d.q)o.q=o.q.concat(d.q);o.c=o.p=o.qs=null},

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl" data-theme="light">
 <head>
-<meta name="etc-build" content="20261222.193601">
+<meta name="etc-build" content="20261222.193845">
 <meta charset="utf-8">
 <script>/* weak phone/computer or very slow line → html.lite: the same page, without blurs and endless motion (rules at "lite" in the CSS).
    Known at once from the device, otherwise measured during the first scroll and remembered for a week. ?lite=1 / ?lite=0 to test. */
@@ -31,7 +31,7 @@ addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"&&t.srcset)
 <meta property="og:type" content="website"><meta property="og:site_name" content="EuroTurk Capital"><meta property="og:title" content="EuroTurk Capital | اقامت و املاک یونان">
 <meta property="og:description" content="گلدن ویزا و خرید ملک در یونان؛ پروژه‌های بررسی‌شده با قیمت و واحدهای موجود."><meta property="og:url" content="https://euroturkcapital.com/">
 <link rel="canonical" id="canon" href="https://euroturkcapital.com/"><link rel="alternate" hreflang="fa" href="https://euroturkcapital.com/"><link rel="alternate" hreflang="en" href="https://euroturkcapital.com/?lang=en"><link rel="alternate" hreflang="tr" href="https://euroturkcapital.com/?lang=tr"><link rel="alternate" hreflang="zh-Hans" href="https://euroturkcapital.com/?lang=zh"><link rel="alternate" hreflang="ar" href="https://euroturkcapital.com/?lang=ar">
-<link rel="preload" as="script" data-js="main" href="js/main.js?v=0965bd8a89"><link data-js="edit" href="js/edit.js?v=f040809c43"><link data-ai="kb" href="js/ai-kb.js?v=36cb08c1c4"><link data-ai="en" href="js/ai.js?v=ac77268557"><link data-ai="data" href="js/ai-fa-data.js?v=a14d31e663"><link data-ai="engine" href="js/ai-fa.js?v=882ab81b4b"><link data-i18n="tr" href="js/i18n/tr.js?v=acdff6df51"><link data-i18n="tr-ai" href="js/i18n/tr-ai.js?v=02ead8f365"><link data-i18n="zh" href="js/i18n/zh.js?v=68c8953e5d"><link data-i18n="zh-ai" href="js/i18n/zh-ai.js?v=c92839c84d"><link data-i18n="ar" href="js/i18n/ar.js?v=49e5ef5a7e"><link data-i18n="ar-ai" href="js/i18n/ar-ai.js?v=29fb284b14"><link rel="alternate" hreflang="x-default" href="https://euroturkcapital.com/">
+<link rel="preload" as="script" data-js="main" href="js/main.js?v=c2d9da7c8f"><link data-js="edit" href="js/edit.js?v=f040809c43"><link data-ai="kb" href="js/ai-kb.js?v=36cb08c1c4"><link data-ai="en" href="js/ai.js?v=92e86cfe25"><link data-ai="data" href="js/ai-fa-data.js?v=a14d31e663"><link data-ai="engine" href="js/ai-fa.js?v=882ab81b4b"><link data-i18n="tr" href="js/i18n/tr.js?v=acdff6df51"><link data-i18n="tr-ai" href="js/i18n/tr-ai.js?v=02ead8f365"><link data-i18n="zh" href="js/i18n/zh.js?v=68c8953e5d"><link data-i18n="zh-ai" href="js/i18n/zh-ai.js?v=c92839c84d"><link data-i18n="ar" href="js/i18n/ar.js?v=49e5ef5a7e"><link data-i18n="ar-ai" href="js/i18n/ar-ai.js?v=f651211b8e"><link rel="alternate" hreflang="x-default" href="https://euroturkcapital.com/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "RealEstateAgent", "@id": "https://euroturkcapital.com/#org", "name": "EuroTurk Capital", "alternateName": ["EuroTurkCapital", "Euro Turk Capital", "یوروتورک کپیتال", "یوروترک کپیتال", "یورو ترک کپیتال", "یورو تورک کپیتال"], "url": "https://euroturkcapital.com/", "logo": "https://euroturkcapital.com/img/app512.png", "image": "https://euroturkcapital.com/img/app512.png", "telephone": "+905555256752", "description": "Persian-speaking advisors for buying property in Greece and the Greek Golden Visa: project selection and comparison, purchase coordination, the residence file with partner lawyers and after-sales follow-up.", "knowsAbout": ["Greek Golden Visa", "Property in Athens", "Buying property in Greece", "گلدن ویزای یونان", "خرید ملک در یونان"], "areaServed": ["Athens", "Greece"], "knowsLanguage": ["fa", "en", "tr", "zh", "ar"], "sameAs": ["https://www.instagram.com/euroturkcapital/"]}, {"@type": "WebSite", "@id": "https://euroturkcapital.com/#site", "name": "EuroTurk Capital", "alternateName": ["EuroTurkCapital", "Euro Turk Capital", "یوروتورک کپیتال", "یوروترک کپیتال", "یورو ترک کپیتال", "یورو تورک کپیتال"], "url": "https://euroturkcapital.com/", "inLanguage": ["fa", "en", "tr", "zh-Hans", "ar"], "publisher": {"@id": "https://euroturkcapital.com/#org"}}]}</script>
 <meta property="og:image" content="https://euroturkcapital.com/img/app512.png"><meta name="twitter:card" content="summary">
 
@@ -70,7 +70,8 @@ h2{font-size:clamp(28px,4.2vw,44px);font-weight:900}
 .sub{color:var(--mut);max-width:68ch;margin:10px 0 0}
 /* "html body" keeps the space between a page's last box and the footer when a browser add-on injects a plain reset (section,footer{padding:0}) */
 html body section{padding:72px 0}
-.ltr{direction:ltr;unicode-bidi:isolate}
+/* a left-to-right piece (price, code, phone) stands on the page's own side: right in Persian/Arabic, left elsewhere */
+.ltr{direction:ltr;unicode-bidi:isolate;text-align:-webkit-match-parent;text-align:match-parent}
 
 /* top bar + header */
 .clock{background:var(--navy2);color:#c9d8f2;font-size:13px}
@@ -240,7 +241,7 @@ input[type=range]{width:100%;accent-color:var(--gr)}
 .pinfo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:10px}
 @media(max-width:760px){.pinfo{grid-template-columns:1fr}}
 .unit{border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);text-align:start;color:#fff;min-height:44px}
-.unit b{display:block;font-size:17px;direction:ltr;text-align:start}
+.unit b{display:block;font-size:17px;direction:ltr;text-align:-webkit-match-parent;text-align:match-parent}
 .unit small{color:#b9cbe9;font-size:12.5px;display:block}
 .unit.av{background:#fff;color:var(--navy);border-color:#fff}
 .unit.av small{color:#3a5480}
@@ -697,12 +698,12 @@ section.in-view .sub{animation:popIn .7s var(--ease) .08s both}
 .calc label{display:grid;gap:6px;font-weight:700;font-size:14px;margin-bottom:12px}
 .ctab{width:100%;border-collapse:collapse;font-size:14px}
 .ctab th,.ctab td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
-.ctab td.n{direction:ltr;unicode-bidi:isolate;text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ctab th.n{text-align:right}[dir=rtl] .ctab td.n:last-child{font-variant-numeric:normal}.ctab td.n{direction:ltr;unicode-bidi:isolate;text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
 .ctab tr.sub td{font-weight:800;background:color-mix(in srgb,var(--gr) 8%,transparent)}
 .ctab tr.tot td{font-weight:900;font-size:16px;border-top:2px solid var(--ink)}
 .ctab small{display:block;color:var(--mut);font-size:12px}
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
-.kpis div{background:var(--alt);border-radius:14px;padding:14px}.kpis b{display:block;font-size:22px;direction:ltr;unicode-bidi:isolate;text-align:start}.kpis small{color:var(--mut)}
+.kpis div{background:var(--alt);border-radius:14px;padding:14px}.kpis b{display:block;font-size:22px;direction:ltr;unicode-bidi:isolate;text-align:-webkit-match-parent;text-align:match-parent}.kpis small{color:var(--mut)}
 .vbars{display:grid;gap:10px;margin-top:8px}
 .vbars div{display:grid;grid-template-columns:150px 1fr 110px;gap:10px;align-items:center;font-size:14px}
 .vbars i{display:block;height:22px;border-radius:8px}
@@ -975,7 +976,7 @@ button.fab:not(.open){bottom:90px}body.has-tray button.fab:not(.open){bottom:164
 .c360b{position:relative;display:block;width:100%;aspect-ratio:3/2;padding:0;border:0;cursor:pointer;overflow:hidden;background:var(--alt);font:inherit}.c360b img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s var(--ease)}
 .c360b:focus-visible{outline:3px solid #f3c24f;outline-offset:-3px}@media(hover:hover){.c360b:hover img{transform:scale(1.08)}}@media(prefers-reduced-motion:reduce){.c360b img{transition:none}}
 .c360g{position:absolute;inset-block-end:12px;inset-inline-start:12px;display:inline-flex;align-items:center;gap:7px;background:#f3c24f;color:#0b1f4b;font-weight:800;font-size:14px;border-radius:99px;padding:9px 15px}
-.c360t{padding:14px 16px 16px;display:grid;gap:8px}.c360t b{display:block;font-size:16px}.c360t small{color:var(--mut);font-size:13px}.c360t .pr{font-size:18px;font-weight:900;text-align:start}
+.c360t{padding:14px 16px 16px;display:grid;gap:8px}.c360t b{display:block;font-size:16px}.c360t small{color:var(--mut);font-size:13px}.c360t .pr{font-size:18px;font-weight:900}
 /* project sheet */
 .pm{position:fixed;inset:0;z-index:70;display:grid;place-items:center}
 .pm[hidden]{display:none}
@@ -985,8 +986,8 @@ button.fab:not(.open){bottom:90px}body.has-tray button.fab:not(.open){bottom:164
 .pmg{position:sticky;top:0;align-self:start;padding:12px}
 .pmm{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:var(--alt)}.pmm img{width:100%;height:100%;object-fit:cover}
 .pmn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#06162f;font-size:24px;cursor:pointer}
-.pmn.prev{left:10px}.pmn.next{right:10px}
-.pmc{position:absolute;bottom:10px;left:10px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;border-radius:8px;padding:2px 8px}
+.pmn.prev{inset-inline-start:10px}.pmn.next{inset-inline-end:10px}
+[dir=rtl] .pmc{left:auto;right:10px}.pmc{position:absolute;bottom:10px;left:10px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;border-radius:8px;padding:2px 8px}
 .pmt{display:flex;gap:6px;overflow-x:auto;margin-top:8px}.pmt button{flex:none;width:72px;height:54px;border-radius:10px;overflow:hidden;border:2px solid transparent;padding:0;cursor:pointer;background:none;opacity:.7}.pmt button.on{border-color:var(--gr);opacity:1}.pmt img{width:100%;height:100%;object-fit:cover}
 .pmb{padding:22px 20px 26px}.pmb h3{margin:6px 0 4px;font-size:22px}.pmb .code{background:var(--alt);border-radius:8px;padding:2px 8px;font-size:13px}.pmb .loc{color:var(--mut)}
 .pmb .pr{font-size:24px;font-weight:900;margin:10px 0}
@@ -1038,7 +1039,7 @@ p.sub{font-size:17px;line-height:1.9}
  table.ctab td{border:0;padding:2px 0}
  table.ctab td:first-child{grid-column:1/-1;font-weight:700;font-size:15px}
  table.ctab td small{display:block;font-weight:400}
- table.ctab td.n{text-align:start;font-size:14px;white-space:normal}
+ table.ctab td.n{text-align:-webkit-match-parent;text-align:match-parent;font-size:14px;white-space:normal}
  table.ctab tr.sub td{font-weight:800;background:color-mix(in srgb,var(--gr) 8%,transparent)}
 .ctab tr.tot td{border:0}
  table.ctab tr.tot{border-top:2px solid var(--ink);border-bottom:0}
@@ -1086,7 +1087,7 @@ p.sub{font-size:17px;line-height:1.9}
 .pkp.on{border-color:var(--gr);box-shadow:0 0 0 2px color-mix(in srgb,var(--gr) 35%,transparent)}
 .pki{position:relative;height:120px;cursor:pointer}.pki img{width:100%;height:100%;object-fit:cover;display:block}
 .pkr{position:absolute;top:8px;inset-inline-start:8px;background:#14935a;color:#fff;font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 9px}
-.pkb{padding:10px 12px 6px;display:flex;flex-direction:column;gap:2px;flex:1}.pkb b{font-size:15px;direction:ltr;text-align:start}.pkb span{font-size:13px}.pkb small{font-size:12px;color:var(--mut)}
+.pkb{padding:10px 12px 6px;display:flex;flex-direction:column;gap:2px;flex:1}.pkb b{font-size:15px;direction:ltr;text-align:-webkit-match-parent;text-align:match-parent}.pkb span{font-size:13px}.pkb small{font-size:12px;color:var(--mut)}
 .pka{margin:6px 10px 10px;min-height:42px;border-radius:12px;border:1.5px solid var(--gr);background:transparent;color:var(--gr);font:inherit;font-weight:800;cursor:pointer}
 .pka .a2{display:none}.pka.on{background:var(--gr);color:#fff}.pka.on .a1{display:none}.pka.on .a2{display:inline}
 .pkg.full .pka:not(.on){opacity:.45}
@@ -1305,7 +1306,7 @@ p.sub{font-size:17px;line-height:1.9}
 <div class="topline"><div class="segments"></div><div class="toprow"><button id="tourClose" aria-label="بستن">✕</button><span class="pos"></span><button id="tourPause"></button></div></div>
 <div class="rail"><button id="tourPrev" aria-label="پروژه قبلی"><svg width="23" height="23" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
 <button id="tourNext" aria-label="پروژه بعدی"><svg width="23" height="23" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div></dialog>
-<script src="js/i18n.js?v=b6b9c4de7b"></script>
+<script src="js/i18n.js?v=607e75d8f2"></script>
 <script>/* saved language: get its dictionary before the page draws */(function(){var l=window.ETCI&&ETCI.lg;if(l&&ETCI.LANGS[l].d){document.write('<script src="'+ETCI.url(l)+'"><\/script>');}})()</script>
 <script src="data/projects.js?v=0108075ee4"></script>
 <script src="data/view360.js?v=193a2223fb"></script>

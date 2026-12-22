@@ -129,7 +129,7 @@ function topicChips(t,style){const c=[];
  if(t.steps&&style!=="steps")c.push([T("مراحل اجرا","Step by step"),T("قدم به قدم توضیح دهید","step by step")]);
  else if(t.ex&&style!=="example"&&style!=="full")c.push([T("نمونهٔ عملی","Practical example"),T("یک مثال بزنید","give an example")]);
  if((t.pro||t.con)&&style!=="pros"&&c.length<4)c.push([T("مزایا و محدودیت‌ها","Pros and cons"),T("مزایا و معایب این موضوع","pros and cons")]);
- const rel=(t.rel||[]).map(byId).filter(Boolean);if(rel[0])c.push(["→ "+X(rel[0].t),X(rel[0].t)]);
+ const rel=(t.rel||[]).map(byId).filter(Boolean);if(rel[0])c.push([(window.ETCI&&ETCI.rtl?"← ":"→ ")+X(rel[0].t),X(rel[0].t)]);
  return c.slice(0,5)}
 
 /* ---------- projects ---------- */
