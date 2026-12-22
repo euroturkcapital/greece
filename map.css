@@ -88,3 +88,21 @@
 .lite #map .mr3{display:none}
 @media(prefers-reduced-motion:reduce){#map .mpin.on::after{animation:none}}
 /* projects page button and the «on the map» link in a project's sheet live in index.html */
+/* street map (js/mapgl.js) */
+#map .mgl{position:absolute;inset:0;z-index:0}
+#map .mgl .maplibregl-canvas{outline:0}
+#map .gl .msvgw,#map .gl .mhint{display:none}
+#map .gl .mstage{cursor:auto;background:light-dark(#a7d2ec,#08131f)}
+#map .m3d{display:none!important}
+#map .gl .m3d{display:grid!important;font:800 12.5px/1 system-ui,sans-serif!important;letter-spacing:.02em}
+#map .gl .m3d.on{background:var(--gr);color:#fff}
+#map .mgo{display:none}#map .gl .mgo{display:inline}
+#map .matt{pointer-events:auto;background:color-mix(in srgb,var(--mpanel) 80%,transparent);padding:1px 6px;border-radius:6px}
+html #map .matt a{color:inherit;text-decoration:none}
+html #map .matt a:hover{text-decoration:underline}
+#map .mcomp{transition:transform .2s}
+#map .gl .mlb{color:light-dark(#3f3a31,#d3dae4);text-shadow:0 0 3px light-dark(#fffdf8,#0e1522),0 0 3px light-dark(#fffdf8,#0e1522),0 0 6px light-dark(#fffdf8,#0e1522)}
+#map .gl .mlb-s{color:light-dark(#3d6f93,#7fa9cc)}
+#map .mlb-l{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:3px 8px 3px 6px;border-radius:99px;background:color-mix(in srgb,var(--mpanel) 88%,transparent);box-shadow:0 2px 8px -3px rgba(10,31,68,.4);text-shadow:none!important;color:var(--ink)!important}
+#map .mlb-l i{width:9px;height:9px;border-radius:50%;background:#c99a2e;box-shadow:0 0 0 2px color-mix(in srgb,#c99a2e 30%,transparent);flex:none}
+#map .maplibregl-cooperative-gesture-screen{font-family:inherit;font-size:15px;z-index:4}

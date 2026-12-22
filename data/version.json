@@ -1,14 +1,27 @@
 {
- "v": "20261222.192000",
- "t": "2026-12-22T19:20:00+00:00",
+ "v": "20261222.193845",
+ "t": "2026-12-22T19:38:45+00:00",
  "fa": [
-  "در فارسی و عربی همه‌چیز از راست چیده می‌شود: قیمت‌ها، کد پروژه‌ها، فلش عکس‌ها و مبلغ‌های تومان",
-  "در انگلیسی، ترکی و چینی همه‌چیز از چپ است"
+  "نقشهٔ واقعی: خیابون‌ها با اسم، ساختمون‌ها (سه‌بعدی)، پارک و دریا، آکروپولیس و جاهای معروف، شب و روز",
+  "همهٔ داده‌ها روی خود سایت، بدون سرویس خارجی"
  ],
  "en": [
-  "Every language follows its own direction: Persian and Arabic from the right, English, Turkish and Chinese from the left"
+  "Real street map: named streets, buildings (3D), parks and sea, Acropolis and landmarks, day and night",
+  "All map data served from our own site, no outside map service"
  ],
  "log": [
+  {
+   "v": "20261222.193845",
+   "t": "2026-12-22T19:38:45+00:00",
+   "fa": [
+    "نقشهٔ واقعی: خیابون‌ها با اسم، ساختمون‌ها (سه‌بعدی)، پارک و دریا، آکروپولیس و جاهای معروف، شب و روز",
+    "همهٔ داده‌ها روی خود سایت، بدون سرویس خارجی"
+   ],
+   "en": [
+    "Real street map: named streets, buildings (3D), parks and sea, Acropolis and landmarks, day and night",
+    "All map data served from our own site, no outside map service"
+   ]
+  },
   {
    "v": "20261222.192000",
    "t": "2026-12-22T19:20:00+00:00",
