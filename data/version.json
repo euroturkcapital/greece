@@ -1,19 +1,23 @@
 {
- "v": "20261222.155716",
- "t": "2026-12-22T15:57:16+00:00",
+ "v": "20261222.160214",
+ "t": "2026-12-22T16:02:14+00:00",
  "fa": [
-  "گلدن ویزا از ۲۵۰ هزار یورو در آتن و شرط ۱۲۰ متر روشن‌تر شد",
-  "زمان تقریبی کارت اقامت: ۳ تا ۶ ماه",
-  "ماشین‌حساب هزینه از ۲۵۰ هزار یورو شروع می‌شود",
-  "راهنمای PDF به‌روز شد"
+  "پایین صفحه خلوت‌تر شد: شمارهٔ واتساپ فقط روی دکمهٔ سبز است"
  ],
  "en": [
-  "The €250k route in Athens and the 120 m² rule are explained more clearly",
-  "Approximate residence card time: 3–6 months",
-  "Cost calculator starts at €250,000",
-  "PDF guide updated"
+  "Simpler footer: the WhatsApp number is on the green button only"
  ],
  "log": [
+  {
+   "v": "20261222.160214",
+   "t": "2026-12-22T16:02:14+00:00",
+   "fa": [
+    "پایین صفحه خلوت‌تر شد: شمارهٔ واتساپ فقط روی دکمهٔ سبز است"
+   ],
+   "en": [
+    "Simpler footer: the WhatsApp number is on the green button only"
+   ]
+  },
   {
    "v": "20261222.155716",
    "t": "2026-12-22T15:57:16+00:00",
@@ -112,16 +116,6 @@
    ],
    "en": [
     "Our services button on the home page"
-   ]
-  },
-  {
-   "v": "20261222.135811",
-   "t": "2026-12-22T13:58:11+00:00",
-   "fa": [
-    "صفحهٔ «خدمات ما» به منوی بالا اضافه شد"
-   ],
-   "en": [
-    "New Services page in the top menu"
    ]
   }
  ]
