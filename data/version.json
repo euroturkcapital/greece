@@ -1,13 +1,23 @@
 {
- "v": "20261222.012114",
- "t": "2026-12-22T01:21:14+00:00",
+ "v": "20261222.012243",
+ "t": "2026-12-22T01:22:43+00:00",
  "fa": [
-  "صفحهٔ لودینگ کمی طولانی‌تر شد"
+  "نوشته‌های صفحهٔ لودینگ زودتر می‌آیند تا راحت خوانده شوند"
  ],
  "en": [
-  "The loading screen stays a little longer"
+  "The loading screen text appears earlier, so it is easy to read"
  ],
  "log": [
+  {
+   "v": "20261222.012243",
+   "t": "2026-12-22T01:22:43+00:00",
+   "fa": [
+    "نوشته‌های صفحهٔ لودینگ زودتر می‌آیند تا راحت خوانده شوند"
+   ],
+   "en": [
+    "The loading screen text appears earlier, so it is easy to read"
+   ]
+  },
   {
    "v": "20261222.012114",
    "t": "2026-12-22T01:21:14+00:00",
@@ -102,16 +112,6 @@
    ],
    "en": [
     "Contact us now lights up in the menu with its icon, like the other items"
-   ]
-  },
-  {
-   "v": "20261221.231510",
-   "t": "2026-12-21T23:15:10+00:00",
-   "fa": [
-    "منوی بالای سایت: «درباره ما» کنار «تماس با ما»"
-   ],
-   "en": [
-    "Top menu: About us now sits next to Contact us"
    ]
   }
  ]
