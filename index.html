@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl" data-theme="dark">
 <head>
-<meta name="etc-build" content="20261222.154417">
+<meta name="etc-build" content="20261222.154852">
 <meta charset="utf-8">
 <script>/* weak phone/computer or very slow line → html.lite: the same page, without blurs and endless motion (rules at "lite" in the CSS).
    Known at once from the device, otherwise measured during the first scroll and remembered for a week. ?lite=1 / ?lite=0 to test. */
@@ -54,14 +54,15 @@ html[dir=rtl],[dir=rtl]{direction:rtl}html[dir=ltr],[dir=ltr]{direction:ltr}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Estedad,Tahoma,system-ui,sans-serif;overflow-x:clip}
-a{color:inherit}button,input,select{font:inherit}
+html a{color:inherit}button,input,select{font:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--gr);outline-offset:2px}
 .w{max-width:1240px;margin:0 auto;padding:0 18px}
 h1,h2,h3{line-height:1.15;margin:0}
 h2{font-size:clamp(28px,4.2vw,44px);font-weight:900}
 .sub{color:var(--mut);max-width:68ch;margin:10px 0 0}
-section{padding:72px 0}
+/* "html body" keeps the space between a page's last box and the footer when a browser add-on injects a plain reset (section,footer{padding:0}) */
+html body section{padding:72px 0}
 .ltr{direction:ltr;unicode-bidi:isolate}
 
 /* top bar + header */
@@ -302,7 +303,7 @@ input[type=range]{width:100%;accent-color:var(--gr)}
 
 .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
-footer{background:var(--navy2);color:#c9d8f2;padding:48px 0 30px}
+html body footer{background:var(--navy2);color:#c9d8f2;padding:48px 0 30px}
 footer .w{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px}
 footer h2{color:#fff;font-size:30px}
 footer .flk a{display:block;width:fit-content;padding:5px 0;color:#c9d8f2!important;text-decoration:none}footer .flk a:hover,footer .flk a:focus-visible{color:#fff!important;text-decoration:underline}
