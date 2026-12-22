@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl" data-theme="dark">
 <head>
-<meta name="etc-build" content="20261222.161432">
+<meta name="etc-build" content="20261222.161808">
 <meta charset="utf-8">
 <script>/* weak phone/computer or very slow line → html.lite: the same page, without blurs and endless motion (rules at "lite" in the CSS).
    Known at once from the device, otherwise measured during the first scroll and remembered for a week. ?lite=1 / ?lite=0 to test. */
@@ -24,6 +24,8 @@ addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"&&t.srcset)
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* a phone that asks for the computer version (Safari "Request Desktop Website", Chrome "Desktop site") says it is a computer, but iPhones keep the phone width: give the page a computer width */
+(function(){var N=navigator,s=screen;if(/Macintosh|X11; Linux/.test(N.userAgent)&&N.maxTouchPoints>1&&Math.min(s.width,s.height)<600){var D=document.documentElement;document.querySelector("meta[name=viewport]").content="width=1280";D.classList.add("desk");D.style.webkitTextSizeAdjust=D.style.textSizeAdjust="100%"}})()</script>
 <title>EuroTurk Capital | اقامت و املاک یونان</title>
 <meta name="description" content="EuroTurk Capital: مشاور اقامت، گلدن ویزا و خرید ملک در یونان. پروژه‌های بررسی‌شده با قیمت و واحدهای موجود.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="EuroTurk Capital"><meta property="og:title" content="EuroTurk Capital | اقامت و املاک یونان">
