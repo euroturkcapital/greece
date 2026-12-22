@@ -1,13 +1,39 @@
 {
- "v": "20261222.183256",
- "t": "2026-12-22T18:32:56+00:00",
+ "v": "20261222.185904",
+ "t": "2026-12-22T18:59:04+00:00",
  "fa": [
-  "سایت به‌صورت پیش‌فرض در حالت روز باز می‌شود"
+  "نقشهٔ پروژه‌ها برگشت با طراحی تازه: نقشهٔ خودمان، بدون سرویس نقشهٔ خارجی",
+  "پروژه‌ها فقط در حد محله روی نقشه‌اند، با لیست محله‌ها و نمای کل یونان"
  ],
  "en": [
-  "The site opens in day mode by default"
+  "Projects map is back with a new design: our own drawn map, no outside map service",
+  "Projects shown at neighbourhood level only, with an area list and an all-Greece view"
  ],
  "log": [
+  {
+   "v": "20261222.185904",
+   "t": "2026-12-22T18:59:04+00:00",
+   "fa": [
+    "نقشهٔ پروژه‌ها برگشت با طراحی تازه: نقشهٔ خودمان، بدون سرویس نقشهٔ خارجی",
+    "پروژه‌ها فقط در حد محله روی نقشه‌اند، با لیست محله‌ها و نمای کل یونان"
+   ],
+   "en": [
+    "Projects map is back with a new design: our own drawn map, no outside map service",
+    "Projects shown at neighbourhood level only, with an area list and an all-Greece view"
+   ]
+  },
+  {
+   "v": "20261222.185858",
+   "t": "2026-12-22T18:58:58+00:00",
+   "fa": [
+    "نقشهٔ پروژه‌ها برگشت با طراحی تازه: نقشهٔ خودمان، بدون سرویس نقشهٔ خارجی",
+    "پروژه‌ها فقط در حد محله روی نقشه‌اند، با لیست محله‌ها و نمای کل یونان"
+   ],
+   "en": [
+    "Projects map is back with a new design: our own drawn map, no outside map service",
+    "Projects shown at neighbourhood level only, with an area list and an all-Greece view"
+   ]
+  },
   {
    "v": "20261222.183256",
    "t": "2026-12-22T18:32:56+00:00",
@@ -92,32 +118,6 @@
    "en": [
     "Purchase and Golden Visa costs updated: the calculator lists every item",
     "PDF guide with the full cost table"
-   ]
-  },
-  {
-   "v": "20261222.160214",
-   "t": "2026-12-22T16:02:14+00:00",
-   "fa": [
-    "پایین صفحه خلوت‌تر شد: شمارهٔ واتساپ فقط روی دکمهٔ سبز است"
-   ],
-   "en": [
-    "Simpler footer: the WhatsApp number is on the green button only"
-   ]
-  },
-  {
-   "v": "20261222.155716",
-   "t": "2026-12-22T15:57:16+00:00",
-   "fa": [
-    "گلدن ویزا از ۲۵۰ هزار یورو در آتن و شرط ۱۲۰ متر روشن‌تر شد",
-    "زمان تقریبی کارت اقامت: ۳ تا ۶ ماه",
-    "ماشین‌حساب هزینه از ۲۵۰ هزار یورو شروع می‌شود",
-    "راهنمای PDF به‌روز شد"
-   ],
-   "en": [
-    "The €250k route in Athens and the 120 m² rule are explained more clearly",
-    "Approximate residence card time: 3–6 months",
-    "Cost calculator starts at €250,000",
-    "PDF guide updated"
    ]
   }
  ]

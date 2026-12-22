@@ -1,6 +1,29 @@
 /* Turkish texts, keyed by the English text. Read js/i18n.js first. */
 ETCI.add("tr",{
 s:{
+"{0} more projects elsewhere in Greece":"Yunanistan'ın başka şehirlerinde {0} proje daha",
+"All Greece":"Tüm Yunanistan",
+"Areas":"Semtler",
+"Athens & Attica":"Atina ve Attika",
+"Click the map first to zoom with the wheel":"Tekerlekle yakınlaştırmak için önce haritaya tıklayın",
+"Locations are approximate, at neighbourhood level, not exact addresses. Each project's full address is given during your consultation.":"Konumlar yaklaşıktır, semt düzeyindedir, tam adres değildir. Her projenin tam adresi danışma görüşmesinde verilir.",
+"Map":"Harita",
+"No projects match this filter.":"Bu filtreye uyan proje yok.",
+"On the map":"Haritada",
+"Only with available units":"Sadece müsait dairesi olanlar",
+"Projects map":"Proje haritası",
+"Projects on the map":"Projeler haritada",
+"Reset view":"İlk görünüm",
+"Tap a circle to see the projects in that area. The number shows how many projects it has.":"O semtteki projeleri görmek için bir daireye dokunun. Sayı, kaç proje olduğunu gösterir.",
+"The map did not open. Check your connection and open the page again.":"Harita açılmadı. Bağlantınızı kontrol edip sayfayı yeniden açın.",
+"Use two fingers to move and zoom the map":"Haritayı kaydırmak ve yakınlaştırmak için iki parmak kullanın",
+"Which neighbourhoods are our projects in?":"Projelerimiz hangi semtlerde?",
+"Zoom in":"Yakınlaştır",
+"Zoom out":"Uzaklaştır",
+"areas":"semt",
+"from ":"",
+"projects in":"proje,",
+"projects in this area":"proje bu semtte",
 "Services":"Hizmetler",
 "Work out cost and return":"Maliyet ve getiriyi hesapla",
 "Investment advice in Greece":"Yunanistan'da yatırım danışmanlığı",
@@ -965,6 +988,7 @@ s:{
 },
 /* project data, word by word */
 w:[
+["Pedion tou Areos","Pedion tou Areos"],
 ["Athens Historic Center / Syntagma","Atina, Tarihi Merkez / Syntagma"],
 ["Athens Central Athens","Atina Merkez"],
 ["East Attica Pikermi (Rafina)","Doğu Attika, Pikermi (Rafina)"],
