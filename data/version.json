@@ -1,13 +1,23 @@
 {
- "v": "20261222.130637",
- "t": "2026-12-22T13:06:37+00:00",
+ "v": "20261222.135811",
+ "t": "2026-12-22T13:58:11+00:00",
  "fa": [
-  "متن فارسی روی همهٔ مرورگرها راست‌به‌چپ و با وزن درست فونت نشان داده می‌شود"
+  "صفحهٔ «خدمات ما» به منوی بالا اضافه شد"
  ],
  "en": [
-  "Persian text keeps its right-to-left layout and font weights in every browser"
+  "New Services page in the top menu"
  ],
  "log": [
+  {
+   "v": "20261222.135811",
+   "t": "2026-12-22T13:58:11+00:00",
+   "fa": [
+    "صفحهٔ «خدمات ما» به منوی بالا اضافه شد"
+   ],
+   "en": [
+    "New Services page in the top menu"
+   ]
+  },
   {
    "v": "20261222.130637",
    "t": "2026-12-22T13:06:37+00:00",
@@ -98,26 +108,6 @@
    ],
    "en": [
     "New loading screen: a Greek temple, islands and sea draw themselves while the logo rises like the sun"
-   ]
-  },
-  {
-   "v": "20261222.011409",
-   "t": "2026-12-22T01:14:09+00:00",
-   "fa": [
-    "دکمه‌ی هوش مصنوعی بالا رفت و واتساپ زیر آن قرار گرفت"
-   ],
-   "en": [
-    "The AI button is now on top, with WhatsApp under it"
-   ]
-  },
-  {
-   "v": "20261222.010930",
-   "t": "2026-12-22T01:09:30+00:00",
-   "fa": [
-    "پیام‌های هوش مصنوعی را می‌شود با موس بالا و پایین کشید"
-   ],
-   "en": [
-    "The assistant's messages can be dragged up and down with the mouse"
    ]
   }
  ]
