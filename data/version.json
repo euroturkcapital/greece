@@ -1,15 +1,27 @@
 {
- "v": "20261222.185904",
- "t": "2026-12-22T18:59:04+00:00",
+ "v": "20261222.193601",
+ "t": "2026-12-22T19:36:01+00:00",
  "fa": [
-  "نقشهٔ پروژه‌ها برگشت با طراحی تازه: نقشهٔ خودمان، بدون سرویس نقشهٔ خارجی",
-  "پروژه‌ها فقط در حد محله روی نقشه‌اند، با لیست محله‌ها و نمای کل یونان"
+  "نقشهٔ واقعی: خیابون‌ها با اسم، ساختمون‌ها (سه‌بعدی)، پارک و دریا، آکروپولیس و جاهای معروف، شب و روز",
+  "همهٔ داده‌ها روی خود سایت، بدون سرویس خارجی"
  ],
  "en": [
-  "Projects map is back with a new design: our own drawn map, no outside map service",
-  "Projects shown at neighbourhood level only, with an area list and an all-Greece view"
+  "Real street map: named streets, buildings (3D), parks and sea, Acropolis and landmarks, day and night",
+  "All map data served from our own site, no outside map service"
  ],
  "log": [
+  {
+   "v": "20261222.193601",
+   "t": "2026-12-22T19:36:01+00:00",
+   "fa": [
+    "نقشهٔ واقعی: خیابون‌ها با اسم، ساختمون‌ها (سه‌بعدی)، پارک و دریا، آکروپولیس و جاهای معروف، شب و روز",
+    "همهٔ داده‌ها روی خود سایت، بدون سرویس خارجی"
+   ],
+   "en": [
+    "Real street map: named streets, buildings (3D), parks and sea, Acropolis and landmarks, day and night",
+    "All map data served from our own site, no outside map service"
+   ]
+  },
   {
    "v": "20261222.185904",
    "t": "2026-12-22T18:59:04+00:00",
@@ -106,18 +118,6 @@
    "en": [
     "Links on the all-projects and guide pages are readable in every browser",
     "These pages have the light / dark button too"
-   ]
-  },
-  {
-   "v": "20261222.160446",
-   "t": "2026-12-22T16:04:46+00:00",
-   "fa": [
-    "هزینه‌های خرید و گلدن ویزا دقیق‌تر شد: ماشین‌حساب با ریز همهٔ قلم‌ها",
-    "راهنمای PDF با جدول کامل هزینه‌ها"
-   ],
-   "en": [
-    "Purchase and Golden Visa costs updated: the calculator lists every item",
-    "PDF guide with the full cost table"
    ]
   }
  ]

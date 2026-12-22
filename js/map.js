@@ -70,8 +70,17 @@ G:[[37.98,23.73,"آتن","Athens","Atina","雅典","أثينا","c"],[40.64,22.9
  [35.24,24.9,"کرت","Crete","Girit","克里特岛","كريت","i"],[37.4,25.4,"دریای اژه","Aegean Sea","Ege Denizi","爱琴海","بحر إيجة","s"],[38.2,19.9,"دریای ایونی","Ionian Sea","İyon Denizi","爱奥尼亚海","البحر الأيوني","s"]]};
 const LI={fa:2,en:3,tr:4,zh:5,ar:6};
 const ATT=[37.6,23.3,38.3,24.15];/* what counts as "Athens and Attica" */
+/* famous places shown on the street map when zoomed in (real positions) */
+const LM=[[37.9715,23.7262,"آکروپولیس","Acropolis","Akropolis","雅典卫城","الأكروبوليس"],[37.9685,23.7286,"موزهٔ آکروپولیس","Acropolis Museum","Akropolis Müzesi","卫城博物馆","متحف الأكروبوليس"],
+ [37.9747,23.7224,"آگورای باستانی","Ancient Agora","Antik Agora","古市集","الأغورا القديمة"],[37.9693,23.7331,"معبد زئوس المپی","Temple of Olympian Zeus","Olimpiyos Zeus Tapınağı","奥林匹亚宙斯神庙","معبد زيوس الأولمبي"],
+ [37.9756,23.7368,"مجلس یونان","Parliament","Parlamento","议会大厦","البرلمان"],[37.9733,23.7377,"باغ ملی","National Garden","Ulusal Bahçe","国家花园","الحديقة الوطنية"],
+ [37.9683,23.7411,"استادیوم پاناتنایک","Panathenaic Stadium","Panatinaiko Stadı","帕纳辛纳克体育场","الملعب الباناثينايكي"],[37.9819,23.7431,"تپهٔ لیکاویتوس","Lycabettus Hill","Likabettus Tepesi","利卡维多斯山","تلة ليكابيتوس"],
+ [37.9399,23.6913,"مرکز فرهنگی نیارخوس","Niarchos Cultural Center","Niarchos Kültür Merkezi","尼亚科斯文化中心","مركز نياركوس الثقافي"],[37.9405,23.6350,"بندر پیرائوس","Port of Piraeus","Pire Limanı","比雷埃夫斯港","ميناء بيرايوس"],
+ [37.9364,23.9445,"فرودگاه آتن","Athens Airport","Atina Havalimanı","雅典机场","مطار أثينا"],[38.0362,23.7877,"استادیوم المپیک","Olympic Stadium","Olimpiyat Stadı","奥林匹克体育场","الملعب الأولمبي"],
+ [37.9310,23.6830,"مارینا فلیسووس","Flisvos Marina","Flisvos Marina","弗利斯沃斯码头","مرسى فليسفوس"],[37.8146,23.7798,"دریاچهٔ ولیاگمنی","Lake Vouliagmeni","Vuliagmeni Gölü","武里亚格梅尼湖","بحيرة فولياغميني"],
+ [40.6264,22.9484,"برج سفید","White Tower","Beyaz Kule","白塔","البرج الأبيض"],[40.6324,22.9408,"میدان آریستوتلوس","Aristotelous Square","Aristotelous Meydanı","亚里士多德广场","ساحة أرسطو"],[40.6333,22.9529,"روتوندا","Rotunda","Rotunda","圆形大厅","الروتوندا"]];
 
-let X=null,EL=null,MODE="A",V=null,REG="all",AV=false,SEL=null,ALL=[],GROUPS=[],CL=[],ANI=0,ACT=false;
+let X=null,EL=null,MODE="A",V=null,REG="all",AV=false,SEL=null,ALL=[],GROUPS=[],CL=[],ANI=0,ACT=false,GL=null,GLT=0;
 const E=s=>X.esc(String(s==null?"":s));
 const F=(a,b)=>X.F(a,b);
 const lg=()=>X.lg();
@@ -79,6 +88,10 @@ const hName=h=>lg()==="fa"?h[4]:X.TR(h[5]);
 const rName=r=>F(...(X.RG[r]||X.RG.other));
 const inAtt=(la,lo)=>la>ATT[0]&&la<ATT[2]&&lo>ATT[1]&&lo<ATT[3];
 function pr(la,lo,m){const g=GEO[m||MODE];return[(lo-g.lon0)*Math.cos(g.lat0*Math.PI/180)*111.32,(g.top-la)*110.57]}
+function ll(x,y){const g=GEO[MODE];return[g.top-y/110.57,x/(Math.cos(g.lat0*Math.PI/180)*111.32)+g.lon0]}
+/* where a place is on screen, in px from the map's top-left (street map or drawn map) */
+function pxOf(la,lo){if(GL)return GL.project(la,lo);const[W]=box(),k=W/V.w,[x,y]=pr(la,lo);return[(x-V.x)*k,(y-V.y)*k]}
+function syncV(){if(!GL)return;const[n,w,s,e]=GL.bounds(),[x0,y0]=pr(n,w),[x1,y1]=pr(s,e);V={x:x0,y:y0,w:Math.max(.05,x1-x0),h:Math.max(.05,y1-y0)}}
 
 function hoodOf(p){
  const en=String(p.loc&&p.loc.en||"").toLowerCase(),fa=String(p.loc&&p.loc.fa||"");
@@ -100,7 +113,7 @@ function build(){
 const box=()=>{const r=EL.stage.getBoundingClientRect();return[Math.max(1,r.width),Math.max(1,r.height)]};
 function fitV(x0,y0,x1,y1,pad){const[W,H]=box();pad=pad==null?.12:pad;let w=Math.max(x1-x0,MODE==="A"?3:60),h=Math.max(y1-y0,MODE==="A"?3:60);const cx=(x0+x1)/2,cy=(y0+y1)/2;w*=1+pad*2;h*=1+pad*2;
  if(w/h>W/H)h=w*H/W;else w=h*W/H;return clampV({x:cx-w/2,y:cy-h/2,w,h})}
-function clampV(v){const g=GEO[MODE],[W,H]=box(),maxW=g.w*(MODE==="A"?1:1.05),minW=MODE==="A"?5:120;
+function clampV(v){if(GL)return v;const g=GEO[MODE],[W,H]=box(),maxW=g.w*(MODE==="A"?1:1.05),minW=MODE==="A"?5:120;
  let w=Math.min(Math.max(v.w,minW),maxW),h=w*H/W;if(h>g.h*1.25){h=g.h*1.25;w=h*W/H}
  let cx=v.x+v.w/2,cy=v.y+v.h/2;cx=Math.min(Math.max(cx,w/2-g.w*.05),g.w*1.05-w/2);cy=Math.min(Math.max(cy,h/2-g.h*.05),g.h*1.05-h/2);
  if(w>g.w*1.1)cx=g.w/2;if(h>g.h*1.1)cy=g.h/2;return{x:cx-w/2,y:cy-h/2,w,h}}
@@ -109,10 +122,11 @@ function home(){const g=GROUPS.length?GROUPS:null;if(MODE==="A")return g?ptsV(g.
  return fitV(0,0,GEO.G.w,GEO.G.h,0)}
 const slow=()=>X.mo()||document.documentElement.classList.contains("lite");
 function go(nv,anim){nv=clampV(nv);cancelAnimationFrame(ANI);
+ if(GL){const[n,w]=ll(nv.x,nv.y),[s,e]=ll(nv.x+nv.w,nv.y+nv.h);GL.fit(n,w,s,e,anim&&!!V);return}
  if(!V||!anim||slow()){V=nv;paint(true);return}
  const a=V,t0=performance.now(),D=480,e=t=>1-Math.pow(1-t,3);
  const st=t=>{const k=e(Math.min(1,(t-t0)/D));V={x:a.x+(nv.x-a.x)*k,y:a.y+(nv.y-a.y)*k,w:a.w+(nv.w-a.w)*k,h:a.h+(nv.h-a.h)*k};paint(k>=1);if(k<1)ANI=requestAnimationFrame(st)};ANI=requestAnimationFrame(st)}
-function zoomAt(f,px,py){const[W,H]=box();if(px==null){px=W/2;py=H/2}const mx=V.x+px/W*V.w,my=V.y+py/H*V.h,w=V.w*f,h=V.h*f;go({x:mx-px/W*w,y:my-py/H*h,w,h},true)}
+function zoomAt(f,px,py){if(GL){GL.zoomBy(-Math.log2(f),px,py);return}const[W,H]=box();if(px==null){px=W/2;py=H/2}const mx=V.x+px/W*V.w,my=V.y+py/H*V.h,w=V.w*f,h=V.h*f;go({x:mx-px/W*w,y:my-py/H*h,w,h},true)}
 
 /* ---------- drawing ---------- */
 function svgBase(){const g=GEO[MODE];
@@ -131,12 +145,12 @@ function halos(){const gEl=EL.svg.querySelector(".mhalo");if(!gEl)return;
 function selMark(){const s=EL.svg.querySelector(".msel");if(!s)return;const g=SEL&&GROUPS.find(x=>x.h[0]===SEL);if(!g){s.innerHTML="";return}
  const[x,y]=pr(g.h[2],g.h[3]),r=MODE==="A"?.75:9;s.innerHTML=`<circle cx="${x}" cy="${y}" r="${r}" class="mselc" style="--pc:${RCOL[g.reg]||RCOL.other}"/>`}
 const pSize=n=>n>=12?50:n>=6?44:n>=3?39:34;
-function cluster(){const[W]=box(),k=W/V.w,gap=W<560?6:10;
- CL=GROUPS.map(g=>{const[x,y]=pr(g.h[2],g.h[3]);return{gs:[g],n:g.ps.length,x,y}});
+function cluster(){const[W]=box(),gap=W<560?6:10,k=1;
+ CL=GROUPS.map(g=>{const[x,y]=pxOf(g.h[2],g.h[3]);return{gs:[g],n:g.ps.length,x,y,la:g.h[2],lo:g.h[3]}});
  /* merge any two circles that would touch on screen, until none do */
  for(let again=true;again;){again=false;
   for(let i=0;i<CL.length&&!again;i++)for(let j=i+1;j<CL.length;j++){const a=CL[i],b=CL[j],d=Math.hypot(a.x-b.x,a.y-b.y)*k;
-   if(d<(pSize(a.n)+pSize(b.n))/2+gap){const n=a.n+b.n;a.x=(a.x*a.n+b.x*b.n)/n;a.y=(a.y*a.n+b.y*b.n)/n;a.n=n;a.gs=a.gs.concat(b.gs);CL.splice(j,1);again=true;break}}}
+   if(d<(pSize(a.n)+pSize(b.n))/2+gap){const n=a.n+b.n;a.x=(a.x*a.n+b.x*b.n)/n;a.y=(a.y*a.n+b.y*b.n)/n;a.la=(a.la*a.n+b.la*b.n)/n;a.lo=(a.lo*a.n+b.lo*b.n)/n;a.n=n;a.gs=a.gs.concat(b.gs);CL.splice(j,1);again=true;break}}}
  CL.sort((a,b)=>a.n-b.n)}
 function pinsHtml(){const one=c=>c.gs.length===1;
  return CL.map((c,i)=>{const g=c.gs[0],regs=[...new Set(c.gs.map(x=>x.reg))],col=regs.length===1?RCOL[regs[0]]||RCOL.other:"var(--navy)",on=c.gs.some(x=>x.h[0]===SEL),s=pSize(c.n);
@@ -144,13 +158,15 @@ function pinsHtml(){const one=c=>c.gs.length===1;
   const lab=`${nm}: ${X.nf(c.n)} ${F("پروژه","projects")}`;
   return `<button type="button" class="mpin${one(c)?"":" mcl"}${on?" on":""}" data-ci="${i}" style="--pc:${col};--s:${s}px" aria-label="${E(lab)}" title="${E(lab)}"><b>${X.nf(c.n)}</b>${one(c)?`<span class="mpn">${E(hName(g.h))}</span>`:""}</button>`}).join("")}
 function labelsHtml(){const k=lg(),i=LI[k]||3,[W]=box(),z=W/V.w;
- return (PLACES[MODE]||[]).filter(p=>p[7]!=="t"||(MODE==="A"?z>9&&z<=55:true)).map(p=>`<span class="mlb mlb-${p[7]}" data-la="${p[0]}" data-lo="${p[1]}">${E(p[i])}</span>`).join("")}
-function place(){const[W,H]=box(),k=W/V.w;
- EL.pins.querySelectorAll(".mpin").forEach(b=>{const c=CL[+b.dataset.ci];if(!c)return;const sx=(c.x-V.x)*k,sy=(c.y-V.y)*k;b.style.transform=`translate(${sx.toFixed(1)}px,${sy.toFixed(1)}px) translate(-50%,-50%)`;b.hidden=sx<-30||sy<-30||sx>W+30||sy>H+30});
- EL.lbls.querySelectorAll(".mlb").forEach(l=>{const[x,y]=pr(+l.dataset.la,+l.dataset.lo),sx=(x-V.x)*k,sy=(y-V.y)*k;const dy=MODE==="G"&&/mlb-[ct]/.test(l.className)?30:0;l.style.transform=`translate(${sx.toFixed(1)}px,${(sy+dy).toFixed(1)}px) translate(-50%,-50%)`;l.hidden=sx<0||sy<0||sx>W||sy>H})}
+ const pl=(PLACES[MODE]||[]).filter(p=>GL?(p[7]==="s"?z<60:p[7]==="c"?z<40:z>9&&z<=55):(p[7]!=="t"||(MODE==="A"?z>9&&z<=55:true)));
+ const lm=GL&&z>40?LM.map(p=>[...p.slice(0,7),"l"]):[];
+ return pl.concat(lm).map(p=>`<span class="mlb mlb-${p[7]}" data-la="${p[0]}" data-lo="${p[1]}">${p[7]==="l"?'<i aria-hidden="true"></i>':""}${E(p[k==="fa"?2:i])}</span>`).join("")}
+function place(){const[W,H]=box();
+ EL.pins.querySelectorAll(".mpin").forEach(b=>{const c=CL[+b.dataset.ci];if(!c)return;const[sx,sy]=pxOf(c.la,c.lo);b.style.transform=`translate(${sx.toFixed(1)}px,${sy.toFixed(1)}px) translate(-50%,-50%)`;b.hidden=sx<-30||sy<-30||sx>W+30||sy>H+30});
+ EL.lbls.querySelectorAll(".mlb").forEach(l=>{const[sx,sy]=pxOf(+l.dataset.la,+l.dataset.lo);const dy=MODE==="G"&&/mlb-[ct]/.test(l.className)?(GL?38:30):/mlb-l/.test(l.className)?-2:0;l.style.transform=`translate(${sx.toFixed(1)}px,${(sy+dy).toFixed(1)}px) translate(-50%,-50%)`;l.hidden=sx<0||sy<0||sx>W||sy>H})}
 function scaleBar(){const[W]=box(),k=W/V.w,want=110/k,steps=[.5,1,2,5,10,20,50,100,200];const km=steps.find(s=>s>=want*.6)||200;
  EL.scale.innerHTML=`<i style="width:${Math.round(km*k)}px"></i><span class="ltr">${km<1?km*1000+" m":km+" km"}</span>`}
-function paint(full){if(!V||!EL)return;EL.svg.setAttribute("viewBox",`${V.x} ${V.y} ${V.w} ${V.h}`);EL.svg.style.setProperty("--u",(V.w/box()[0]).toFixed(5));
+function paint(full){if(!V||!EL)return;if(!GL){EL.svg.setAttribute("viewBox",`${V.x} ${V.y} ${V.w} ${V.h}`);EL.svg.style.setProperty("--u",(V.w/box()[0]).toFixed(5))}
  if(full){cluster();EL.pins.innerHTML=pinsHtml();EL.lbls.innerHTML=labelsHtml();scaleBar();EL.wrap.classList.toggle("zin",box()[0]/V.w>(MODE==="A"?55:3))}
  place()}
 
@@ -168,12 +184,12 @@ function outBtn(){const o=MODE==="A"?ALL.filter(g=>!inAtt(g.h[2],g.h[3])):[],n=o
  EL.out.hidden=!n;if(n)EL.out.innerHTML=`<span class="mgr"></span><span>${F(`${X.nf(n)} پروژهٔ دیگر در شهرهای دیگر یونان`,`${n} more projects elsewhere in Greece`)}</span><b>${X.rtl()?"←":"→"}</b>`}
 
 /* ---------- actions ---------- */
-function setMode(m,fitTo){MODE=m;EL.svgw.innerHTML=svgBase();EL.svg=EL.svgw.firstElementChild;build();halos();selMark();bar();outBtn();V=null;go(fitTo||home())}
+function setMode(m,fitTo){const had=!!(GL&&V);MODE=m;EL.svgw.innerHTML=svgBase();EL.svg=EL.svgw.firstElementChild;build();halos();selMark();bar();outBtn();if(!GL)V=null;else syncV();go(fitTo||home(),had)}
 function refresh(refit){build();halos();selMark();side();outBtn();if(refit)go(home(),true);else paint(true)}
 function pick(id,from){SEL=id;const g=ALL.find(x=>x.h[0]===id);if(!g)return refresh();
  const want=inAtt(g.h[2],g.h[3])?"A":"G";
  if(want!==MODE){MODE=want;setMode(want,null)}
- build();selMark();side();outBtn();const[x,y]=pr(g.h[2],g.h[3]),r=MODE==="A"?3.2:60;go(fitV(x-r,y-r,x+r,y+r,0),true);
+ build();selMark();side();outBtn();const[x,y]=pr(g.h[2],g.h[3]),r=MODE==="A"?(GL?.95:3.2):(GL?.95:60);go(fitV(x-r,y-r,x+r,y+r,0),true);
  if(from==="map"&&X.narrow())EL.side.scrollIntoView({behavior:slow()?"auto":"smooth",block:"nearest"})}
 function clickPin(c){if(MODE==="G"&&c.gs.every(g=>inAtt(g.h[2],g.h[3]))){setMode("A");return}if(c.gs.length===1)return pick(c.gs[0].h[0],"map");
  const pts=c.gs.map(g=>[g.h[2],g.h[3]]);const nv=ptsV(pts,.35);
@@ -187,12 +203,12 @@ function wire(){
   if(t.hasAttribute("data-mback")){SEL=null;refresh(true);return}
   if(t.dataset.mreg){REG=t.dataset.mreg;SEL=null;bar();refresh(true);return}
   if(t.dataset.mmode){if(t.dataset.mmode!==MODE){SEL=null;setMode(t.dataset.mmode)}return}
-  if(t.dataset.mz){const z=t.dataset.mz;if(z==="home"){go(home(),true)}else zoomAt(z==="in"?.6:1/.6);return}
+  if(t.dataset.mz){const z=t.dataset.mz;if(z==="3d"){if(GL){const on=!GL.is3();GL.set3(on);t.setAttribute("aria-pressed",on);t.classList.toggle("on",on)}return}if(z==="home"){if(GL&&GL.is3()){GL.set3(false);const b=EL.root.querySelector('[data-mz="3d"]');if(b){b.classList.remove("on");b.setAttribute("aria-pressed","false")}}go(home(),true)}else zoomAt(z==="in"?.6:1/.6);return}
   if(t===EL.out){SEL=null;setMode("G");return}});
  EL.root.addEventListener("change",e=>{if(e.target.matches("[data-mav]")){AV=e.target.checked;refresh(true)}});
  /* pan: mouse drag; touch: two fingers (one finger keeps scrolling the page) */
  const st=EL.stage,P=new Map();let last=null,moved=0;
- st.addEventListener("pointerdown",e=>{if(e.target.closest(".mpin,.mzb"))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0;if(e.pointerType==="mouse"||P.size===2){try{st.setPointerCapture(e.pointerId)}catch(_){}}last=null});
+ st.addEventListener("pointerdown",e=>{if(GL||e.target.closest(".mpin,.mzb"))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0;if(e.pointerType==="mouse"||P.size===2){try{st.setPointerCapture(e.pointerId)}catch(_){}}last=null});
  st.addEventListener("pointermove",e=>{if(!P.has(e.pointerId)||!V)return;const p0=P.get(e.pointerId);
   if(e.pointerType==="mouse"&&e.buttons&1&&P.size===1){const[W]=box(),k=V.w/W,dx=e.clientX-p0.x,dy=e.clientY-p0.y;moved+=Math.abs(dx)+Math.abs(dy);P.set(e.pointerId,{x:e.clientX,y:e.clientY});V=clampV({...V,x:V.x-dx*k,y:V.y-dy*k});EL.wrap.classList.add("drag");paint(false);return}
   P.set(e.pointerId,{x:e.clientX,y:e.clientY});if(P.size!==2)return;
@@ -200,30 +216,48 @@ function wire(){
   if(last){const[W,H]=box(),f=last.d/d,mx=V.x+last.cx/W*V.w,my=V.y+last.cy/H*V.h,w=V.w*f,h=V.h*f;V=clampV({x:mx-cx/W*w,y:my-cy/H*h,w,h});paint(false)}last={cx,cy,d}});
  const up=e=>{if(!P.has(e.pointerId))return;P.delete(e.pointerId);if(P.size<2){if(last||EL.wrap.classList.contains("drag"))paint(true);last=null}EL.wrap.classList.remove("drag")};
  st.addEventListener("pointerup",up);st.addEventListener("pointercancel",up);
- st.addEventListener("dblclick",e=>{if(e.target.closest(".mpin,.mzb"))return;const r=st.getBoundingClientRect();zoomAt(.5,e.clientX-r.left,e.clientY-r.top)});
- st.addEventListener("click",e=>{if(!e.target.closest(".mpin,.mzb")&&moved<4){ACT=true;EL.wrap.classList.add("act")}});
- st.addEventListener("wheel",e=>{if(!ACT&&!e.ctrlKey){EL.hint.classList.add("show");clearTimeout(EL.ht);EL.ht=setTimeout(()=>EL.hint.classList.remove("show"),1400);return}e.preventDefault();const r=st.getBoundingClientRect(),[W,H]=box(),f=Math.exp(e.deltaY*.0022),px=e.clientX-r.left,py=e.clientY-r.top,mx=V.x+px/W*V.w,my=V.y+py/H*V.h,w=V.w*f,h=V.h*f;V=clampV({x:mx-px/W*w,y:my-py/H*h,w,h});paint(false);clearTimeout(EL.wt);EL.wt=setTimeout(()=>paint(true),140)},{passive:false});
+ st.addEventListener("dblclick",e=>{if(GL||e.target.closest(".mpin,.mzb"))return;const r=st.getBoundingClientRect();zoomAt(.5,e.clientX-r.left,e.clientY-r.top)});
+ st.addEventListener("click",e=>{if(GL)return;if(!e.target.closest(".mpin,.mzb")&&moved<4){ACT=true;EL.wrap.classList.add("act")}});
+ st.addEventListener("wheel",e=>{if(GL)return;if(!ACT&&!e.ctrlKey){EL.hint.classList.add("show");clearTimeout(EL.ht);EL.ht=setTimeout(()=>EL.hint.classList.remove("show"),1400);return}e.preventDefault();const r=st.getBoundingClientRect(),[W,H]=box(),f=Math.exp(e.deltaY*.0022),px=e.clientX-r.left,py=e.clientY-r.top,mx=V.x+px/W*V.w,my=V.y+py/H*V.h,w=V.w*f,h=V.h*f;V=clampV({x:mx-px/W*w,y:my-py/H*h,w,h});paint(false);clearTimeout(EL.wt);EL.wt=setTimeout(()=>paint(true),140)},{passive:false});
  st.addEventListener("mouseleave",()=>{ACT=false;EL.wrap.classList.remove("act")});
- let rt=0;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{if(V&&EL&&EL.root.isConnected){V=clampV(V);paint(true)}},120)});
+ let rt=0;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{if(V&&EL&&EL.root.isConnected){if(GL){GL.resize();syncV()}V=clampV(V);paint(true)}},120)});
 }
-function skeleton(){const w=document.querySelector("#map .w");if(!w)return false;
+function skeleton(){const w=document.querySelector("#map .w");if(!w)return false;stopGL();
  w.innerHTML=`<span class="flag" style="color:var(--gr)">${F("نقشهٔ پروژه‌ها","Projects map")}</span><h2>${F("پروژه‌ها در کدام محله‌ها هستند؟","Which neighbourhoods are our projects in?")}</h2>
  <p class="sub">${F("روی هر دایره بزنید تا پروژه‌های آن محله را ببینید. عدد داخل دایره تعداد پروژه‌هاست.","Tap a circle to see the projects in that area. The number shows how many projects it has.")}</p>
  <div class="mbar"></div>
- <div class="mwrap"><div class="mcardm"><div class="mstage"><div class="msvgw"></div><div class="mlbls" aria-hidden="true"></div><div class="mpins"></div>
-  <div class="mzb" role="group"><button type="button" data-mz="in" aria-label="${F("بزرگ‌نمایی","Zoom in")}">+</button><button type="button" data-mz="out" aria-label="${F("کوچک‌نمایی","Zoom out")}">−</button><button type="button" data-mz="home" aria-label="${F("نمای اول","Reset view")}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+ <div class="mwrap"><div class="mcardm"><div class="mstage"><div class="mgl"></div><div class="msvgw"></div><div class="mlbls" aria-hidden="true"></div><div class="mpins"></div>
+  <div class="mzb" role="group"><button type="button" data-mz="in" aria-label="${F("بزرگ‌نمایی","Zoom in")}">+</button><button type="button" data-mz="out" aria-label="${F("کوچک‌نمایی","Zoom out")}">−</button><button type="button" data-mz="3d" class="m3d" aria-pressed="false" aria-label="${F("نمای سه‌بعدی ساختمان‌ها","3D buildings")}" title="${F("نمای سه‌بعدی ساختمان‌ها","3D buildings")}">3D</button><button type="button" data-mz="home" aria-label="${F("نمای اول","Reset view")}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
   <svg class="mcomp" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18"/><path d="M20 5l5 15h-10z" class="n"/><path d="M20 35l-5-15h10z"/><text x="20" y="13.5">N</text></svg>
   <div class="mscale" aria-hidden="true"></div><div class="mhint">${F("برای زوم، اول روی نقشه کلیک کنید","Click the map first to zoom with the wheel")}</div>
-  <small class="matt">© OpenStreetMap</small></div>
+  <small class="matt"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a><span class="mgo"> · <a href="https://overturemaps.org/" target="_blank" rel="noopener">Overture Maps</a></span></small></div>
   <button type="button" class="mout" hidden></button></div>
   <div class="mside" aria-live="polite"></div></div>
  <p class="mnote">${F("موقعیت‌ها تقریبی و در حد محله‌اند، نه آدرس دقیق. آدرس کامل هر پروژه در مشاوره گفته می‌شود.","Locations are approximate, at neighbourhood level, not exact addresses. Each project's full address is given during your consultation.")}</p>`;
  const q=s=>w.querySelector(s);EL={root:w,bar:q(".mbar"),wrap:q(".mcardm"),stage:q(".mstage"),svgw:q(".msvgw"),svg:null,lbls:q(".mlbls"),pins:q(".mpins"),scale:q(".mscale"),hint:q(".mhint"),out:q(".mout"),side:q(".mside")};
  if(X.narrow())EL.hint.textContent=F("با دو انگشت نقشه را جابه‌جا و بزرگ کنید","Use two fingers to move and zoom the map");
  return true}
+/* ---------- street map (js/mapgl.js): replaces the drawn map once it is ready; the drawn map stays if it can't open ---------- */
+let GEN=0;
+function stopGL(){GEN++;if(GL){try{GL.remove()}catch(e){}}GL=null;GLT=0}
+function compass(){const c=EL&&EL.root.querySelector(".mcomp");if(c)c.style.transform=GL&&GL.bearing()?`rotate(${-GL.bearing()}deg)`:""}
+function startGL(){if(GL||GLT||!EL)return;const l=document.querySelector("link[data-mapgl]");if(!l)return;GLT=1;const gen=GEN;
+ const run=()=>{if(gen!==GEN||!window.ETC_MAPGL||!ETC_MAPGL.ok()||!V)return;
+  const el=EL.stage.querySelector(".mgl"),[n,w]=ll(V.x,V.y),[s,e]=ll(V.x+V.w,V.y+V.h);let api=null,ready=false;
+  const on=()=>{if(gen!==GEN||!api||!ready)return;GL=api;EL.wrap.classList.add("gl");syncV();paint(true);compass()};
+  ETC_MAPGL.create(el,{lite:document.documentElement.classList.contains("lite"),dark:()=>document.documentElement.dataset.theme==="dark",bounds:[[w,s],[e,n]],
+   texts:{"CooperativeGesturesHandler.WindowsHelpText":F("برای زوم، Ctrl را نگه دارید و چرخ موس را بچرخانید","Hold Ctrl and scroll to zoom the map"),
+    "CooperativeGesturesHandler.MacHelpText":F("برای زوم، ⌘ را نگه دارید و اسکرول کنید","Hold ⌘ and scroll to zoom the map"),
+    "CooperativeGesturesHandler.MobileHelpText":F("با دو انگشت نقشه را جابه‌جا و بزرگ کنید","Use two fingers to move and zoom the map")},
+   onReady:()=>{ready=true;on()},
+   onMove:()=>{if(gen!==GEN||!GL)return;syncV();place();scaleBar();compass()},
+   onMoveEnd:()=>{if(gen!==GEN||!GL)return;syncV();paint(true)},
+   onFail:()=>{if(gen!==GEN)return;GL=null;EL.wrap.classList.remove("gl");V=null;go(home())}
+  }).then(a=>{if(gen!==GEN){a.remove();return}api=a;on()}).catch(e=>{console.warn("street map",e)})};
+ if(window.ETC_MAPGL)run();else{const sc=document.createElement("script");sc.src=l.getAttribute("href");sc.onload=run;document.head.appendChild(sc)}}
 let BUILT=false,LG=null;
 function init(x){X=x;
- if(!BUILT||!EL||!EL.root.isConnected||LG!==lg()){if(!skeleton())return;BUILT=true;LG=lg();wire();setMode(MODE,null);side();return}
+ if(!BUILT||!EL||!EL.root.isConnected||LG!==lg()){if(!skeleton())return;BUILT=true;LG=lg();wire();setMode(MODE,null);side();startGL();return}
  refresh(false);requestAnimationFrame(()=>{if(V){V=clampV(V);paint(true)}})}
 function focusCode(code){const p=X&&X.P.find(q=>q.code===code);if(!p)return;if(REG!=="all"||AV){REG="all";AV=false;bar()}build();pick(hoodOf(p)[0])}
 window.ETC_MAP={init,redraw:()=>{if(X){BUILT=false;if(document.body.dataset.page==="map")init(X)}},focusCode};
