@@ -1,15 +1,23 @@
 {
- "v": "20261222.154134",
- "t": "2026-12-22T15:41:34+00:00",
+ "v": "20261222.154417",
+ "t": "2026-12-22T15:44:17+00:00",
  "fa": [
-  "باکس «با مشاور صحبت کنید» فقط دکمهٔ واتساپ دارد",
-  "لینک‌های پایین صفحه هرکدام در یک سطر هستند و خواناتر شده‌اند"
+  "شعار و متن تازهٔ صفحهٔ اول: قدم‌به‌قدم همراه شما، از اولین مشاوره تا خرید ملک"
  ],
  "en": [
-  "The «Talk to an advisor» box has only the WhatsApp button",
-  "Footer links are one per line and easier to read"
+  "New home page slogan and text: with you step by step, from first consultation to purchase"
  ],
  "log": [
+  {
+   "v": "20261222.154417",
+   "t": "2026-12-22T15:44:17+00:00",
+   "fa": [
+    "شعار و متن تازهٔ صفحهٔ اول: قدم‌به‌قدم همراه شما، از اولین مشاوره تا خرید ملک"
+   ],
+   "en": [
+    "New home page slogan and text: with you step by step, from first consultation to purchase"
+   ]
+  },
   {
    "v": "20261222.154134",
    "t": "2026-12-22T15:41:34+00:00",
@@ -97,20 +105,6 @@
   {
    "v": "20261222.121226",
    "t": "2026-12-22T12:12:26+00:00",
-   "fa": [
-    "سایت سبک‌تر شد: روی گوشی و کامپیوتر ضعیف و اینترنت کند هم راحت باز می‌شود",
-    "عکس‌های فهرست پروژه‌ها کم‌حجم‌تر، با همان کیفیت",
-    "بار اول، صفحه دیگر دوبار ساخته نمی‌شود"
-   ],
-   "en": [
-    "Lighter site: opens easily on weak phones, old computers and slow connections",
-    "Project list photos are smaller with the same quality",
-    "The first visit no longer builds the page twice"
-   ]
-  },
-  {
-   "v": "20261222.120208",
-   "t": "2026-12-22T12:02:08+00:00",
    "fa": [
     "سایت سبک‌تر شد: روی گوشی و کامپیوتر ضعیف و اینترنت کند هم راحت باز می‌شود",
     "عکس‌های فهرست پروژه‌ها کم‌حجم‌تر، با همان کیفیت",
