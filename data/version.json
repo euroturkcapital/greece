@@ -1,13 +1,23 @@
 {
- "v": "20261222.010930",
- "t": "2026-12-22T01:09:30+00:00",
+ "v": "20261222.011535",
+ "t": "2026-12-22T01:15:35+00:00",
  "fa": [
-  "پیام‌های هوش مصنوعی را می‌شود با موس بالا و پایین کشید"
+  "صفحهٔ لودینگ تازه: معبد یونانی، جزیره‌ها و دریا کشیده می‌شوند و لوگو مثل خورشید بالا می‌آید"
  ],
  "en": [
-  "The assistant's messages can be dragged up and down with the mouse"
+  "New loading screen: a Greek temple, islands and sea draw themselves while the logo rises like the sun"
  ],
  "log": [
+  {
+   "v": "20261222.011535",
+   "t": "2026-12-22T01:15:35+00:00",
+   "fa": [
+    "صفحهٔ لودینگ تازه: معبد یونانی، جزیره‌ها و دریا کشیده می‌شوند و لوگو مثل خورشید بالا می‌آید"
+   ],
+   "en": [
+    "New loading screen: a Greek temple, islands and sea draw themselves while the logo rises like the sun"
+   ]
+  },
   {
    "v": "20261222.010930",
    "t": "2026-12-22T01:09:30+00:00",
@@ -108,18 +118,6 @@
    "en": [
     "The AI assistant now speaks in a formal, investor-level tone",
     "New \"Executive summary\" button"
-   ]
-  },
-  {
-   "v": "20261221.220343",
-   "t": "2026-12-21T22:03:43+00:00",
-   "fa": [
-    "نمای ۳۶۰ حالا تمام‌صفحه و طبیعی است: داخل عکس می‌چرخی، جلو می‌روی و از یک اتاق به بعدی می‌روی",
-    "بخش جدای «نمای ۳۶۰ درجه» برای ۲۵ پروژه‌ای که عکس داخلی مناسب دارند؛ بقیه دکمهٔ ۳۶۰ ندارند"
-   ],
-   "en": [
-    "The 360° view is now full screen and natural: look around inside the photo, step forward, go from room to room",
-    "A separate 360° section for the 25 projects with suitable inside photos; the others have no 360° button"
    ]
   }
  ]
