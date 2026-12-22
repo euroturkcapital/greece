@@ -1,15 +1,39 @@
 {
- "v": "20261222.160446",
- "t": "2026-12-22T16:04:46+00:00",
+ "v": "20261222.161255",
+ "t": "2026-12-22T16:12:55+00:00",
  "fa": [
-  "هزینه‌های خرید و گلدن ویزا دقیق‌تر شد: ماشین‌حساب با ریز همهٔ قلم‌ها",
-  "راهنمای PDF با جدول کامل هزینه‌ها"
+  "فیلتر و مقایسهٔ پروژه‌ها داخل همان صفحهٔ «همهٔ پروژه‌ها» انجام می‌شود",
+  "دکمهٔ «بازگشت به پروژه‌ها» در صفحهٔ هر پروژه"
  ],
  "en": [
-  "Purchase and Golden Visa costs updated: the calculator lists every item",
-  "PDF guide with the full cost table"
+  "Filter and compare projects on the all-projects page itself",
+  "A «Back to projects» button on every project page"
  ],
  "log": [
+  {
+   "v": "20261222.161255",
+   "t": "2026-12-22T16:12:55+00:00",
+   "fa": [
+    "فیلتر و مقایسهٔ پروژه‌ها داخل همان صفحهٔ «همهٔ پروژه‌ها» انجام می‌شود",
+    "دکمهٔ «بازگشت به پروژه‌ها» در صفحهٔ هر پروژه"
+   ],
+   "en": [
+    "Filter and compare projects on the all-projects page itself",
+    "A «Back to projects» button on every project page"
+   ]
+  },
+  {
+   "v": "20261222.160828",
+   "t": "2026-12-22T16:08:28+00:00",
+   "fa": [
+    "لینک‌های صفحهٔ همهٔ پروژه‌ها و صفحه‌های راهنما در همهٔ مرورگرها خوانا هستند",
+    "دکمهٔ حالت روشن و تاریک به این صفحه‌ها هم اضافه شد"
+   ],
+   "en": [
+    "Links on the all-projects and guide pages are readable in every browser",
+    "These pages have the light / dark button too"
+   ]
+  },
   {
    "v": "20261222.160446",
    "t": "2026-12-22T16:04:46+00:00",
@@ -100,26 +124,6 @@
    "en": [
     "Reviews go live right away, without waiting for approval",
     "Reviews stay on the site when a user account is deleted"
-   ]
-  },
-  {
-   "v": "20261222.143502",
-   "t": "2026-12-22T14:35:02+00:00",
-   "fa": [
-    "نمونهٔ نظرات از سایت برداشته شد"
-   ],
-   "en": [
-    "Sample reviews removed"
-   ]
-  },
-  {
-   "v": "20261222.142405",
-   "t": "2026-12-22T14:24:05+00:00",
-   "fa": [
-    "دکمهٔ «دستیار هوشمند» به صفحهٔ اول اضافه شد"
-   ],
-   "en": [
-    "AI assistant button on the home page"
    ]
   }
  ]
