@@ -1,7 +1,7 @@
 /* Only public files within this app's scope belong in the offline cache.
    V = the site's code (bump it when the shell changes). Photos and the font live in their own
    cache (IMGC) that survives a new version, so returning visitors don't download every photo again. */
-const V="etc-v28",IMGC="etc-img-1",SHELL=["./","index.html","img/logo.jpg","img/icon64.png","img/app192.png"];
+const V="etc-v29",IMGC="etc-img-1",SHELL=["./","index.html","img/logo.jpg","img/icon64.png","img/app192.png"];
 self.addEventListener("install",e=>{
  e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).catch(()=>{}));
  self.skipWaiting()
@@ -23,14 +23,20 @@ self.addEventListener("fetch",e=>{
  if(u.search&&(!asset||!/^\?v=[\w.-]{1,48}$/.test(u.search)))return;
  if(/^js\/(?:admin|edit)\.js$/i.test(path))return;
  const media=/^(?:img|fonts)\//i.test(path)&&!u.search;
- /* photos, font and versioned files (?v=…): show the saved copy at once and refresh it quietly in the background */
+ /* photos, font and versioned files (?v=…): show the saved copy at once. ?v= is the hash of the file, so a saved copy is never old
+    and nothing is downloaded again; a photo is checked again in the background after a day. */
  if(media||u.search){
   e.respondWith((async()=>{
    const c=await caches.open(media?IMGC:V).catch(()=>null);
    const hit=c&&await c.match(r).catch(()=>null);
-   const net=fetch(r).then(async res=>{if(c&&okRes(res))await c.put(r,res.clone()).catch(()=>{});return res});
-   if(hit){e.waitUntil(net.catch(()=>{}));return hit}
-   return net
+   const net=async()=>{const res=await fetch(r);
+    if(c&&okRes(res)){const copy=res.clone();e.waitUntil((async()=>{
+     if(u.search)for(const k of await c.keys(r,{ignoreSearch:true}))if(k.url!==r.url)await c.delete(k);/* the version before this one */
+     await c.put(r,copy)})().catch(()=>{}))}
+    return res};
+   if(!hit)return net();
+   if(media&&!(Date.now()-Date.parse(hit.headers.get("date"))<864e5))e.waitUntil(net().catch(()=>{}));
+   return hit
   })());
   return
  }

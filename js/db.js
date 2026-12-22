@@ -46,6 +46,8 @@ const rpc=(fn,p,kind)=>req("/rest/v1/rpc/"+fn,{method:"POST",body:{p},kind});
 const KVK="etc_kv";
 function kvCache(){return LS.get(KVK,{})}
 async function kvRefresh(){if(!cloud)return kvCache();const rows=await req("/rest/v1/site_kv?select=k,v");const o={};(rows||[]).forEach(r=>o[r.k]=r.v);LS.set(KVK,o);return o}
+/* same content? (the database may return the rows in another order, which is not a change) */
+const kvSame=(a,b)=>[...new Set([...Object.keys(a),...Object.keys(b)])].every(k=>JSON.stringify(a[k])===JSON.stringify(b[k]));
 async function kvSet(k,v){const o=kvCache();o[k]=v;if(cloud){await req("/rest/v1/site_kv?on_conflict=k",{method:"POST",kind:"adm",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:[{k,v,updated_at:new Date().toISOString()}]})}LS.set(KVK,o);return o}
 
 /* ---------- visitor writes ---------- */
@@ -200,6 +202,6 @@ function can(p){if(!cloud)return true;const o=currentRole();return !!o&&(o.owner
 function isOwner(){return !cloud||currentRole()?.owner===true}
 async function removeAdmin(uid){return req("/rest/v1/rpc/remove_admin",{method:"POST",kind:"adm",body:{p_uid:uid}})}
 async function adminPassword(pw){if(!cloud)return {err:"local"};try{await req("/auth/v1/user",{method:"PUT",kind:"adm",body:{password:pw}});return {ok:true}}catch(e){return {err:e.message}}}
-window.ETCDB={ipBlocks,unblockIp,myTickets,adminFeed,myPerms,can,isOwner,setAdminPerms,adminEmail:()=>SS.get("etc_admmail",""),cloud,adminPassword,admins,addAdmin,removeAdmin,inClaude,kvCache,kvRefresh,kvSet,logVisit,addLead,addComment,approvedComments,myComments,deleteMyComment,adminLogin,adminLogout,list,update,remove,clear,upload,delMedia,
+window.ETCDB={ipBlocks,unblockIp,myTickets,adminFeed,myPerms,can,isOwner,setAdminPerms,adminEmail:()=>SS.get("etc_admmail",""),cloud,adminPassword,admins,addAdmin,removeAdmin,inClaude,kvCache,kvRefresh,kvSame,kvSet,logVisit,addLead,addComment,approvedComments,myComments,deleteMyComment,adminLogin,adminLogout,list,update,remove,clear,upload,delMedia,
  userSignup,userLogin,userSave,userTouch,userDelete,userLogout,hasUserSess:()=>!!sess("usr")};
 })();
