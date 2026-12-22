@@ -1004,15 +1004,17 @@ function starBind(){const f=document.getElementById("rvS");if(!f)return;let cur=
 function reviews(noFetch){const el=document.querySelector("#reviews .w");if(!el)return;if(!noFetch)loadMyRev();const MINE=new Set((MYREV||[]).map(r=>String(r.id)));
  el.innerHTML=`<span class="flag" style="color:var(--gr)">${F("نظرات مشتریان","Client reviews")}</span><h2>${F("نظر شما برای ما مهم است","Your opinion matters to us")}</h2>
  <div class="revl">${REV.length?REV.map(r=>`<figure class="rev">${starRow(r.stars)}<blockquote>${ESC(r.text)}</blockquote><figcaption>${(()=>{const m=String(r.name||"").match(/^(.*?)\s*@([A-Za-z0-9._]{3,20})$/);const nm=m?m[1]:(r.name||F("مشتری","Client"));return `<span class="rvav sm">${ESC(String(nm).trim().charAt(0)||"★")}</span><span class="rvwho"><b>${ESC(nm)}</b>${m?`<small class="ltr">@${ESC(m[2])}</small>`:""}</span>`})()}${r.project?`<span class="rvp">${ESC(r.project)}</span>`:""}</figcaption></figure>`).join(""):`<p class="sub">${F("هنوز نظری منتشر نشده است. اولین نفر باشید.","No reviews published yet. Be the first.")}</p>`}</div>
- <form class="revf" id="revF">${UN()?`<label class="rvdn"><span class="rvav">${esc(UN().charAt(0))}</span><span class="rvl"><small>${F("نام نمایشی شما","Your display name")}</small><input id="rvN" maxlength="40" value="${esc(UN())}" autocomplete="name" aria-label="${F("نام نمایشی شما","Your display name")}">${SU()?`<small class="ltr rvid">@${esc(SU())}</small>`:""}</span><span class="rvpen" aria-hidden="true">✎</span></label>`:`<input id="rvN" maxlength="60" placeholder="${F("نام شما","Your name")}" autocomplete="name">`}${starPick()}<textarea id="rvT" maxlength="1000" rows="3" placeholder="${F("تجربه یا نظرتان را بنویسید…","Write your experience or opinion…")}" required></textarea>
+ <form class="revf" id="revF">${!rvUser()?`<p class="rvnote">${F("برای ثبت نظر باید وارد حساب خود شوید یا ثبت‌نام کنید.","To post a review, sign in or create an account.")}</p>`:UN()?`<label class="rvdn"><span class="rvav">${esc(UN().charAt(0))}</span><span class="rvl"><small>${F("نام نمایشی شما","Your display name")}</small><input id="rvN" maxlength="40" value="${esc(UN())}" autocomplete="name" aria-label="${F("نام نمایشی شما","Your display name")}">${SU()?`<small class="ltr rvid">@${esc(SU())}</small>`:""}</span><span class="rvpen" aria-hidden="true">✎</span></label>`:`<input id="rvN" maxlength="60" placeholder="${F("نام شما","Your name")}" autocomplete="name">`}${starPick()}<textarea id="rvT" maxlength="1000" rows="3" placeholder="${F("تجربه یا نظرتان را بنویسید…","Write your experience or opinion…")}" required></textarea>
  <button class="btn" type="submit">${F("ارسال نظر","Send review")}</button></form>
  `;
  starBind();
- document.getElementById("revF").onsubmit=async e=>{e.preventDefault();const n=document.getElementById("rvN").value.trim(),x=document.getElementById("rvT").value.trim();if(x.length<3)return;
+ document.getElementById("revF").onsubmit=async e=>{e.preventDefault();const n=((document.getElementById("rvN")||{}).value||"").trim(),x=document.getElementById("rvT").value.trim();if(x.length<3)return;
   const nm=(n.replace(/@/g,"").trim()||(UN()||"")).slice(0,38),su=UN()?SU():"",st=starN((document.querySelector("#rvS input:checked")||{}).value);
+  if(!rvUser()){rvGate({msg:x,st});return}
+  const was=new Set(REV.map(r=>String(r.id)));
   try{await ETCDB.addComment({...(st?{stars:st}:{}),name:su?(nm+" @"+su).slice(0,60):nm,text:x,project:CURP||""});document.getElementById("rvT").value="";loadMyRev(true);
-   const now=await ETCDB.approvedComments(),live=now.some(r=>r.text===x);if(now.length){REV=now;reviews(true)}
-   toast(live?F("نظر شما منتشر شد ✓","Your review is live ✓"):F("نظر شما ثبت شد ✓","Your review was sent ✓"))}catch(er){toast(F("ارسال نشد، دوباره امتحان کنید.","Couldn't send, please try again."))}}}
+   const now=await ETCDB.approvedComments(),live=now.some(r=>!was.has(String(r.id)));if(now.length){REV=now;reviews(true)}
+   toast(live?F("نظر شما منتشر شد ✓","Your review is live ✓"):F("نظر شما ثبت شد ✓","Your review was sent ✓"))}catch(er){if(er&&(er.status===401||er.status===403)){rvGate({msg:x,st});return}toast(F("ارسال نشد، دوباره امتحان کنید.","Couldn't send, please try again."))}}}
 function annBar(){let b=document.getElementById("ann");const a=SITE.ann&&(SITE.ann[ETCI.lg]||SITE.ann[L]);if(!a){b&&b.remove();return}
  if(!b){b=document.createElement("div");b.id="ann";b.className="ann";document.body.insertBefore(b,document.body.firstChild.nextSibling)}b.textContent=a}
 (function(){if(!(SITE.heroAuto&&SITE.heroAuto.on)&&Array.isArray(SITE.hero)){const sl=document.querySelectorAll("#slides>div");SITE.hero.forEach((u,i)=>{if(u&&sl[i]&&/^(https?:|data:|img\/)/.test(u))HB(i,u)})}})();
@@ -1188,14 +1190,20 @@ function needAcct(act){if(gateOK())return false;
  PEND={hash:location.hash||"#top",y:scrollY,...act};
  if(ACC.sess()&&USER){AT="edit"}else AMODE="up";
  openAcct();setTimeout(()=>{const i=document.getElementById(ACC.sess()&&USER?"uP":"uU");i&&i.focus({preventScroll:true})},450);return true}
-function pendNote(){if(!PEND)return"";const ed=!!(ACC.sess()&&USER);
+/* a review needs an account, but not a phone number */
+const rvUser=()=>{try{if(window.ETCSEC&&ETCSEC.adminOn())return true}catch(e){}return !!(ACC.sess()&&USER&&(!ETCDB.cloud||ETCDB.hasUserSess()))};
+function rvGate(d){const old=!!(ACC.sess()&&USER);PEND={kind:"review",hash:location.hash||"#top",y:scrollY,...d};if(old)logout();AMODE=old?"in":"up";
+ openAcct();setTimeout(()=>{const i=document.getElementById(old?"lU":"uU");i&&i.focus({preventScroll:true})},450)}
+function pendNote(){if(!PEND)return"";if(PEND.kind==="review")return `<div class="gnote"><b>${F("برای ثبت نظر، اول وارد شوید","Sign in to post your review")}</b><span>${F("فقط کاربران ثبت‌نام‌شده می‌توانند نظر بدهند. نوشتهٔ شما نگه داشته می‌شود و بعد از ورود یا ثبت‌نام به همان‌جا برمی‌گردید.","Only registered users can post a review. Your text is kept, and you'll go straight back to it after signing in or signing up.")}</span></div>`;const ed=!!(ACC.sess()&&USER);
  return `<div class="gnote"><b>${ed?F("فقط یک قدم مانده","Just one step left"):F("برای ارسال درخواست، اول وارد شوید","Sign in to send your request")}</b><span>${ed?F("شمارهٔ واتساپ خود را وارد و ذخیره کنید تا کارشناس بتواند به شما پاسخ دهد. بعد مستقیم به همان صفحه برمی‌گردید.","Add and save your WhatsApp number so an advisor can reply. You'll go straight back to where you were."):F("ساخت حساب کمتر از یک دقیقه طول می‌کشد. شمارهٔ واتساپ را وارد کنید تا کارشناس به شما پاسخ دهد. بعد از ثبت‌نام، مستقیم به همان صفحه برمی‌گردید تا درخواستتان را بفرستید.","It takes under a minute. Add your WhatsApp number so an advisor can reply. After signing up you'll go straight back to send your request.")}</span></div>`}
 function resumePend(){if(!PEND||!ACC.sess())return;
- if(!hasPh()){AT="edit";const dw=document.getElementById("drw");if(dw.hidden||dw.classList.contains("out"))openAcct();else acct();setTimeout(()=>aerr(F("لطفاً شمارهٔ واتساپ را وارد کنید تا درخواستتان ارسال شود.","Please add your WhatsApp number to send your request.")),120);return}
+ if(PEND.kind!=="review"&&!hasPh()){AT="edit";const dw=document.getElementById("drw");if(dw.hidden||dw.classList.contains("out"))openAcct();else acct();setTimeout(()=>aerr(F("لطفاً شمارهٔ واتساپ را وارد کنید تا درخواستتان ارسال شود.","Please add your WhatsApp number to send your request.")),120);return}
  const pd=PEND;PEND=null;closeAcct();
  if((location.hash||"#top")!==pd.hash)location.hash=pd.hash;
  setTimeout(()=>{
   if(pd.kind==="call"){callReq(pd.code,pd);return}
+  if(pd.kind==="review"){const f=document.getElementById("revF");if(f){document.getElementById("rvT").value=pd.msg||"";const x=pd.st&&document.querySelector(`#rvS input[value="${pd.st}"]`);if(x&&!x.checked)x.click();
+   f.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>{const b=f.querySelector("button[type=submit]");b&&(b.classList.add("gpulse"),b.focus({preventScroll:true}))},700)}return}
   if(pd.kind==="ticket"){const f=document.getElementById("tkF");if(f){const m=document.getElementById("tkM");if(m&&pd.msg)m.value=pd.msg;const sS=document.getElementById("tkS");if(sS&&pd.sub){sS.value=pd.sub;sS.onchange&&sS.onchange()}const c=document.getElementById("tkC");if(c&&pd.pc)c.value=pd.pc;f.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>{const b=document.getElementById("tkB");b&&(b.classList.add("gpulse"),b.focus({preventScroll:true}))},700)}return}
   scrollTo({top:pd.y,behavior:"smooth"});
   let txt="";try{txt=decodeURIComponent((pd.href.split("text=")[1]||"").replace(/\+/g," "))}catch(e){}
