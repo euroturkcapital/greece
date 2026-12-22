@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl" data-theme="dark">
 <head>
-<meta name="etc-build" content="20261222.121226">
+<meta name="etc-build" content="20261222.130637">
 <meta charset="utf-8">
 <script>/* weak phone/computer or very slow line → html.lite: the same page, without blurs and endless motion (rules at "lite" in the CSS).
    Known at once from the device, otherwise measured during the first scroll and remembered for a week. ?lite=1 / ?lite=0 to test. */
@@ -41,6 +41,11 @@ addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"&&t.srcset)
 <link rel="preload" href="img/hero/GR-057-m.webp" as="image" fetchpriority="high" media="(max-width:500px)">
 <link rel="preload" href="fonts/estedad.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:Estedad;src:url(fonts/estedad.woff2) format("woff2");font-weight:100 900;font-display:swap}</style>
 <style>
+/* the page's own direction and weights, said out loud: some browser add-ons inject a rule like *{direction:ltr;font-weight:normal},
+   which turned the Persian text left-to-right and the headline thin. Must stay the FIRST rules: everything below still wins. */
+html :where(:not(bdi,[dir=auto])){direction:inherit;font-weight:inherit}html bdi{font-weight:inherit}
+b,strong{font-weight:bolder}h1,h2,h3,h4,h5,h6,th{font-weight:bold}textarea,option{font-weight:400}
+html[dir=rtl],[dir=rtl]{direction:rtl}html[dir=ltr],[dir=ltr]{direction:ltr}
 :root{color-scheme:light dark;
  --bg:light-dark(#ffffff,#06162f);--alt:light-dark(#eef3fa,#0a2148);--ink:light-dark(#0a1f44,#eaf1fb);--mut:light-dark(#4b5f80,#9fb2d0);
  --navy:#0b2a5b;--navy2:#071c40;--gr:#1d6fd8;--tr:#e30a17;--gold:#ffffff;--line:light-dark(#d5e0ef,#1c3666);--card:light-dark(#ffffff,#0c2550);--ok:#14935a;--warn:#c77700}
