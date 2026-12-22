@@ -1,13 +1,23 @@
 {
- "v": "20261222.142405",
- "t": "2026-12-22T14:24:05+00:00",
+ "v": "20261222.143027",
+ "t": "2026-12-22T14:30:27+00:00",
  "fa": [
-  "دکمهٔ «دستیار هوشمند» به صفحهٔ اول اضافه شد"
+  "نمونهٔ طرح نظرات مشتریان اضافه شد"
  ],
  "en": [
-  "AI assistant button on the home page"
+  "Sample design for the client reviews section"
  ],
  "log": [
+  {
+   "v": "20261222.143027",
+   "t": "2026-12-22T14:30:27+00:00",
+   "fa": [
+    "نمونهٔ طرح نظرات مشتریان اضافه شد"
+   ],
+   "en": [
+    "Sample design for the client reviews section"
+   ]
+  },
   {
    "v": "20261222.142405",
    "t": "2026-12-22T14:24:05+00:00",
@@ -108,16 +118,6 @@
    ],
    "en": [
     "The loading screen text appears earlier, so it is easy to read"
-   ]
-  },
-  {
-   "v": "20261222.012114",
-   "t": "2026-12-22T01:21:14+00:00",
-   "fa": [
-    "صفحهٔ لودینگ کمی طولانی‌تر شد"
-   ],
-   "en": [
-    "The loading screen stays a little longer"
    ]
   }
  ]

@@ -1,6 +1,16 @@
 /* Arabic texts, keyed by the English text. Read js/i18n.js first. */
 ETCI.add("ar",{
 s:{
+"The comments below are samples that only show how this section looks. They are not from real clients.":"التعليقات أدناه نماذج لعرض شكل هذا القسم فقط، وليست من عملاء حقيقيين.",
+"Sample":"نموذج",
+"Client name":"اسم العميل",
+"The explanations were simple and clear. They answered every question patiently and never rushed me to decide.":"كانت الشروحات بسيطة وواضحة. أجابوا عن كل أسئلتي بصبر ولم يستعجلوني في القرار.",
+"The document list was tidy and I knew exactly where to start.":"كانت قائمة المستندات مرتبة وعرفت تمامًا من أين أبدأ.",
+"Project selection":"التعريف بالمشاريع",
+"Being able to see the projects side by side helped me a lot.":"ساعدني كثيرًا أن أرى المشاريع جنبًا إلى جنب.",
+"Cost calculator":"حاسبة التكاليف",
+"I saw all the costs in one place without asking around. I wish I had found it sooner.":"رأيت كل التكاليف في مكان واحد دون أن أسأل أحدًا. ليتني وجدتها من قبل.",
+"Responsive, organised and friendly.":"متابعة وتنظيم وتعامل لطيف.",
 "Services":"خدماتنا",
 "Work out cost and return":"احسب التكلفة والعائد",
 "Investment advice in Greece":"استشارات الاستثمار في اليونان",
