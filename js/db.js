@@ -55,7 +55,7 @@ const push=(k,row,cap)=>{const a=LS.get(k,[]);a.push(row);LS.set(k,a.slice(-cap)
 let nid=Date.now();
 async function logVisit(p){if(cloud){try{await rpc("log_visit",p)}catch(e){}}else push("etc_log",{id:++nid,t:new Date().toISOString(),...p,ip:""},2000)}
 async function addLead(p){if(cloud){try{await rpc("add_lead",p,sess("usr")?"usr":undefined)}catch(e){try{await rpc("add_lead",p)}catch(e2){}}}else push("etc_leads",{id:++nid,t:new Date().toISOString(),...p,st:"new",ip:""},1000)}
-async function addComment(p){if(cloud){await rpc("add_comment",p,sess("usr")?"usr":undefined)}else push("etc_comments",{id:++nid,t:new Date().toISOString(),...p,approved:false,ip:""},500)}
+async function addComment(p){if(cloud){await rpc("add_comment",p,sess("usr")?"usr":"adm")}else push("etc_comments",{id:++nid,t:new Date().toISOString(),...p,approved:false,ip:""},500)}
 async function myComments(){if(!cloud)return null;if(!sess("usr"))return {err:"nosess"};try{const r=await rpc("my_comments",{},"usr");return Array.isArray(r)?r:{err:"bad"}}catch(e){console.warn("my_comments",e);return {err:e.status===401||e.status===403?"auth":"rpc",msg:e.message}}}
 async function deleteMyComment(id){if(!cloud||!sess("usr"))return false;try{return !!(await rpc("delete_my_comment",{id},"usr"))}catch(e){return false}}
 /* stars (1-5, or empty) need reviews-stars.sql in the database. Until it is run, the "stars" column is missing (400):
