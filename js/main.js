@@ -491,13 +491,16 @@ async function askFa(q,d,t0){await aiFaLoad();if(!AIF)return false;let r;try{r=A
  await wait(Math.max(0,650-(Date.now()-t0)));unthink(d);d.classList.add("h");d.dir="rtl";d.innerHTML=r.h;aChips(r.chips);
  const u=d.previousElementSibling;msgs.scrollTop=d.offsetHeight>msgs.clientHeight-70&&u?u.offsetTop-msgs.offsetTop-10:msgs.scrollHeight;
  aiLog((r.miss?"❓ بی‌پاسخ: ":"")+AIF.mask(q),d.textContent);return true}
-/* suggestion row: drag it with the mouse, or turn the wheel over it (touch already scrolls it) */
-{const w=document.getElementById("sugg");let x0=0,s0=0,on=false,moved=false;
- w.addEventListener("pointerdown",e=>{moved=false;if(e.pointerType!=="mouse"||e.button)return;on=true;x0=e.clientX;s0=w.scrollLeft});
- addEventListener("pointermove",e=>{if(!on)return;const d=e.clientX-x0;if(!moved&&Math.abs(d)<6)return;moved=true;w.classList.add("drag");w.scrollLeft=s0-d});
+/* drag a list with the mouse, sideways or up and down; touch already scrolls it. The click that ends a drag is ignored. */
+function grab(w){let x0=0,y0=0,s0=0,t0=0,on=false,moved=false;
+ w.addEventListener("pointerdown",e=>{moved=false;if(e.pointerType!=="mouse"||e.button)return;const r=w.getBoundingClientRect();if(w.scrollHeight>w.clientHeight&&w.offsetWidth-w.clientWidth>4&&(e.clientX<r.left+w.clientLeft||e.clientX>r.left+w.clientLeft+w.clientWidth))return;on=true;x0=e.clientX;y0=e.clientY;s0=w.scrollLeft;t0=w.scrollTop});
+ addEventListener("pointermove",e=>{if(!on)return;const dx=e.clientX-x0,dy=e.clientY-y0;if(!moved&&Math.max(Math.abs(dx),Math.abs(dy))<6)return;if(!moved){moved=true;w.classList.add("drag")}const g=getSelection();if(g&&!g.isCollapsed)g.removeAllRanges();w.scrollLeft=s0-dx;w.scrollTop=t0-dy});
  const end=()=>{on=false;w.classList.remove("drag")};addEventListener("pointerup",end);addEventListener("pointercancel",end);addEventListener("blur",end);
- w.addEventListener("click",e=>{if(moved){moved=false;e.preventDefault();e.stopPropagation()}},true);
- w.addEventListener("wheel",e=>{if(Math.abs(e.deltaY)<=Math.abs(e.deltaX)||w.scrollWidth<=w.clientWidth)return;e.preventDefault();w.scrollLeft+=e.deltaY*(getComputedStyle(w).direction==="rtl"?-1:1)},{passive:false})}
+ w.addEventListener("dragstart",e=>e.preventDefault());
+ w.addEventListener("click",e=>{if(moved){moved=false;e.preventDefault();e.stopPropagation()}},true)}
+/* the wheel moves a sideways row */
+function wheelX(w){w.addEventListener("wheel",e=>{if(Math.abs(e.deltaY)<=Math.abs(e.deltaX)||w.scrollWidth<=w.clientWidth)return;e.preventDefault();w.scrollLeft+=e.deltaY*(getComputedStyle(w).direction==="rtl"?-1:1)},{passive:false})}
+{const w=document.getElementById("sugg");grab(w);wheelX(w);grab(msgs)}
 /* the panel: opens over the page the visitor is on */
 let AIBACK=false;
 function aiPanel(on,focus){const a=document.getElementById("aip"),f=document.getElementById("fab");if(on===a.classList.contains("on"))return;a.classList.toggle("on",on);a.inert=!on;f.classList.toggle("open",on);f.classList.remove("hide");f.setAttribute("aria-expanded",on);document.body.classList.toggle("aion",on);
