@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl" data-theme="dark">
 <head>
-<meta name="etc-build" content="20261221.234902">
+<meta name="etc-build" content="20261222.004858">
 <meta charset="utf-8">
 <script>try{if(localStorage.getItem("gr_theme")==="light")document.documentElement.dataset.theme="light"}catch{}
 /* site photos are served as WebP (smaller); if a .webp is missing the photo falls back to its .jpg */
@@ -15,7 +15,7 @@ addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"&&!t.datase
 <meta property="og:type" content="website"><meta property="og:site_name" content="EuroTurk Capital"><meta property="og:title" content="EuroTurk Capital | اقامت و املاک یونان">
 <meta property="og:description" content="گلدن ویزا و خرید ملک در یونان؛ پروژه‌های بررسی‌شده با قیمت و واحدهای موجود."><meta property="og:url" content="https://euroturkcapital.com/">
 <link rel="canonical" id="canon" href="https://euroturkcapital.com/"><link rel="alternate" hreflang="fa" href="https://euroturkcapital.com/"><link rel="alternate" hreflang="en" href="https://euroturkcapital.com/?lang=en"><link rel="alternate" hreflang="tr" href="https://euroturkcapital.com/?lang=tr"><link rel="alternate" hreflang="zh-Hans" href="https://euroturkcapital.com/?lang=zh"><link rel="alternate" hreflang="ar" href="https://euroturkcapital.com/?lang=ar">
-<link data-i18n="tr" href="js/i18n/tr.js?v=8a249b5af7"><link data-i18n="tr-ai" href="js/i18n/tr-ai.js?v=a9e38b47ed"><link data-i18n="zh" href="js/i18n/zh.js?v=c7846724cb"><link data-i18n="zh-ai" href="js/i18n/zh-ai.js?v=1145406aee"><link data-i18n="ar" href="js/i18n/ar.js?v=5ea9a6f4d1"><link data-i18n="ar-ai" href="js/i18n/ar-ai.js?v=87e257b6e4"><link rel="alternate" hreflang="x-default" href="https://euroturkcapital.com/">
+<link data-ai="data" href="js/ai-fa-data.js?v=9eabe14ec4"><link data-ai="engine" href="js/ai-fa.js?v=8a5f281f21"><link data-i18n="tr" href="js/i18n/tr.js?v=9d83bd5952"><link data-i18n="tr-ai" href="js/i18n/tr-ai.js?v=457b7035bf"><link data-i18n="zh" href="js/i18n/zh.js?v=8a39235ff6"><link data-i18n="zh-ai" href="js/i18n/zh-ai.js?v=8f0888455a"><link data-i18n="ar" href="js/i18n/ar.js?v=dff11ee042"><link data-i18n="ar-ai" href="js/i18n/ar-ai.js?v=e4fde00e74"><link rel="alternate" hreflang="x-default" href="https://euroturkcapital.com/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "RealEstateAgent", "@id": "https://euroturkcapital.com/#org", "name": "EuroTurk Capital", "alternateName": ["EuroTurkCapital", "Euro Turk Capital", "یوروتورک کپیتال", "یوروترک کپیتال", "یورو ترک کپیتال", "یورو تورک کپیتال"], "url": "https://euroturkcapital.com/", "logo": "https://euroturkcapital.com/img/app512.png", "image": "https://euroturkcapital.com/img/app512.png", "telephone": "+905555256752", "description": "Persian-speaking advisors for buying property in Greece and the Greek Golden Visa: project selection and comparison, purchase coordination, the residence file with partner lawyers and after-sales follow-up.", "knowsAbout": ["Greek Golden Visa", "Property in Athens", "Buying property in Greece", "گلدن ویزای یونان", "خرید ملک در یونان"], "areaServed": ["Athens", "Greece"], "knowsLanguage": ["fa", "en", "tr", "zh", "ar"], "sameAs": ["https://www.instagram.com/euroturkcapital/"]}, {"@type": "WebSite", "@id": "https://euroturkcapital.com/#site", "name": "EuroTurk Capital", "alternateName": ["EuroTurkCapital", "Euro Turk Capital", "یوروتورک کپیتال", "یوروترک کپیتال", "یورو ترک کپیتال", "یورو تورک کپیتال"], "url": "https://euroturkcapital.com/", "inLanguage": ["fa", "en", "tr", "zh-Hans", "ar"], "publisher": {"@id": "https://euroturkcapital.com/#org"}}]}</script>
 <meta property="og:image" content="https://euroturkcapital.com/img/app512.png"><meta name="twitter:card" content="summary">
 
@@ -238,18 +238,26 @@ input[type=range]{width:100%;accent-color:var(--gr)}
 @media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
 
 /* assistant */
-#assistant{background:var(--alt)}
-.chat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:22px;margin-top:24px;align-items:start}
-@media(max-width:860px){.chat{grid-template-columns:1fr}}
-.cwin{background:var(--card);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;height:560px;overflow:hidden}
-.msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
-.msg{max-width:88%;padding:10px 14px;border-radius:14px;white-space:pre-wrap;font-size:15.5px}
-.msg.u{align-self:flex-end;background:var(--navy);color:#fff;border-end-end-radius:4px}
-.msg.a{align-self:flex-start;background:var(--alt);border-end-start-radius:4px}
-.msg.a a{color:var(--gr);font-weight:700}
-.achips{display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start;max-width:92%;margin-top:-4px;animation:thIn .35s ease-out}
-.achips button{border:1px solid rgba(201,162,74,.55);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;line-height:1.4}
-.achips button:hover{background:rgba(201,162,74,.14)}
+.aip{position:fixed;z-index:68;bottom:98px;inset-inline-start:22px;width:min(410px,calc(100vw - 28px));height:min(640px,calc(100vh - 130px));display:flex;flex-direction:column;overflow:hidden;border-radius:24px;background:var(--card);border:1px solid rgba(201,162,74,.45);box-shadow:0 30px 80px -18px rgba(3,14,44,.6),0 6px 20px rgba(3,14,44,.18);transform:translateY(18px) scale(.96);transform-origin:bottom right;opacity:0;visibility:hidden;transition:transform .32s cubic-bezier(.2,.9,.3,1),opacity .25s,visibility .32s}
+[dir=ltr] .aip{transform-origin:bottom left}
+.aip.on{transform:none;opacity:1;visibility:visible}
+.aih{display:flex;align-items:center;gap:11px;padding:13px 14px;color:#fff;background:linear-gradient(120deg,#071c40,#0f3a80);border-bottom:2px solid #c9a24a}
+.ait{flex:1;min-width:0;line-height:1.5}.ait b{display:block;font-size:16px}.ait small{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#c9d8f2}.ait small::before{content:"";width:7px;height:7px;border-radius:50%;background:#35d07f}
+.aih a,.aih button{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:15px;cursor:pointer}
+.aih a:hover,.aih button:hover{background:rgba(255,255,255,.24)}
+.msgs{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px 14px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:90%;padding:10px 14px;border-radius:16px;white-space:pre-wrap;font-size:15px;line-height:1.85;overflow-wrap:anywhere}
+.msg.h{white-space:normal}
+.msg.u{align-self:flex-end;background:linear-gradient(135deg,#2478e0,#1250b0);color:#fff;border-end-end-radius:4px}
+.msg.a{align-self:flex-start;background:light-dark(#eef3fb,#17417f);border-end-start-radius:4px}
+.msg.a a{color:light-dark(#1455bd,#8fc0ff);font-weight:700}
+.msg.a p{margin:0 0 8px}.msg.a>:last-child{margin-bottom:0}
+.msg.a .ai-core{padding-inline-start:10px;border-inline-start:2px solid #c9a24a}
+.msg.a .ai-urg{padding:8px 10px;border-radius:12px;background:light-dark(#fdeceb,#4a1a24);color:light-dark(#8f1118,#ffd2d2)}
+.msg.a .ai-q{font-weight:800}.msg.a *+.ai-q{margin-top:14px}
+.ai-l{margin:0 0 8px;padding:0;list-style:none}.ai-l li{padding:7px 0;border-bottom:1px solid var(--line);line-height:1.75}.ai-l li:last-child{border:0}
+.ai-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.msg.a .ai-act a{padding:7px 15px;border-radius:999px;font-size:13.5px;text-decoration:none}.msg.a .ai-act .b1{background:#0b7a43;color:#fff}.msg.a .ai-act .b2{border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.ai-tb{width:100%;border-collapse:collapse;font-size:13.5px;margin-bottom:8px}.ai-tb th,.ai-tb td{padding:7px 4px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}.ai-tb th{font-weight:700}
 .msg.think{display:flex;align-items:center;gap:12px;padding:12px 16px;background:linear-gradient(110deg,var(--alt) 30%,rgba(201,162,74,.18) 50%,var(--alt) 70%);background-size:220% 100%;animation:thSh 1.6s linear infinite;border:1px solid rgba(201,162,74,.35)}
 @keyframes thSh{0%{background-position:120% 0}100%{background-position:-120% 0}}
 .th-orb{position:relative;width:30px;height:30px;flex:none;border-radius:50%;background:conic-gradient(from 0deg,#1e5bd8,#c9a24a,#e04848,#1e5bd8);animation:thSp 1.4s linear infinite;box-shadow:0 0 14px rgba(201,162,74,.65)}
@@ -260,18 +268,17 @@ input[type=range]{width:100%;accent-color:var(--gr)}
 @keyframes thDt{0%,80%,100%{transform:translateY(0);opacity:.35}40%{transform:translateY(-5px);opacity:1}}
 .msg.typ::after{content:"▍";color:#c9a24a;animation:thCr .8s steps(1) infinite;margin-inline-start:2px}@keyframes thCr{50%{opacity:0}}
 .msg.a.pop{animation:thIn .35s ease-out}@keyframes thIn{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
-.ai-src{display:block;font-size:11.5px;opacity:.55;margin-top:6px}
+.ai-src{display:block;font-size:12px;line-height:1.7;color:var(--mut);margin-top:8px}
 @media(prefers-reduced-motion:reduce){.msg.think,.th-orb,.th-orb::after,.th-dt i{animation:none}}
-.cin{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
-.cin input{flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line);padding:8px 14px;font-size:16px;background:var(--bg);color:var(--ink)}
-.cin button{min-width:84px;border-radius:12px;border:0;background:var(--navy);color:#fff;font-weight:800}
-:root[data-theme=dark] .cin button{background:var(--gr)}
-.sugg{display:flex;flex-direction:column;gap:8px}
+.cin{display:flex;gap:8px;padding:10px 12px 12px;border-top:1px solid var(--line)}
+.cin input{flex:1;min-width:0;min-height:46px;border-radius:999px;border:1px solid var(--line);padding:8px 14px;font-size:16px;background:var(--bg);color:var(--ink)}
+.cin button{width:46px;height:46px;flex:none;display:grid;place-items:center;padding:0;border-radius:50%;border:0;background:linear-gradient(145deg,#2f86ea,#0f3a80);color:#fff;cursor:pointer}
+[dir=rtl] .cin button svg{transform:scaleX(-1)}
+.sugg{display:flex;gap:7px;overflow-x:auto;padding:4px 14px 10px;scrollbar-width:none}.sugg::-webkit-scrollbar{display:none}.sugg:empty{display:none}
 .askai{background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;border:0}
-.sugg .grow{display:flex;gap:8px;flex-wrap:wrap}.sugg .gchip{flex:1;min-width:120px;text-align:center;background:linear-gradient(135deg,#1d4ed8,#0f2a55);color:#fff;border:0}
-.sugg button{text-align:start;min-height:46px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
-.fab{position:fixed;bottom:22px;inset-inline-start:22px;z-index:35;width:60px;height:60px;border-radius:50%;border:0;background:var(--tr);color:#fff;font-weight:900;box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:15px}
-@media(max-width:900px){.fab{bottom:calc(92px + env(safe-area-inset-bottom));z-index:45;width:54px;height:54px;inset-inline-start:16px}}
+.sugg button{flex:none;padding:7px 14px;min-height:38px;border-radius:999px;border:1px solid rgba(201,162,74,.6);background:var(--card);color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;white-space:nowrap;cursor:pointer}.sugg button:hover{background:rgba(201,162,74,.16)}
+.fab{position:fixed;bottom:22px;inset-inline-start:22px;z-index:69;width:64px;height:64px}
+@media(max-width:900px){.fab{bottom:calc(92px + env(safe-area-inset-bottom));z-index:45;width:58px;height:58px;inset-inline-start:14px}}
 
 .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
@@ -843,15 +850,20 @@ body.cmp-in .ctray{opacity:0;pointer-events:none;transform:translateY(20px)}.ctr
 .atabs{display:flex;background:var(--alt);border-radius:12px;padding:4px;margin:6px 0 12px}.atabs button{flex:1;min-height:42px;border:0;border-radius:9px;background:transparent;font:inherit;font-weight:800;color:var(--mut);cursor:pointer}.atabs button.on{background:var(--card);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08)}
 .pw{display:flex;align-items:center;gap:6px}.pw input{flex:1}.eye{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer}
 .eye{display:inline-grid;place-items:center;color:var(--mut,#6b7a99);transition:color .25s,background .25s,transform .2s}.eye:hover{color:var(--ink,#0b1f4b)}.eye:active{transform:scale(.92)}.eye .es{stroke-dasharray:23;stroke-dashoffset:0;transition:stroke-dashoffset .35s cubic-bezier(.4,1.4,.5,1)}.eye.on .es{stroke-dashoffset:23}.eye.on{color:#c99a2e}.eye .eo{transform-origin:12px 12px}.eye.blink .eo{animation:eblink .35s ease}@keyframes eblink{40%{transform:scaleY(.1)}} .aerr{color:#c0151f;font-size:14px;min-height:1em;margin:6px 0}.uname{background:var(--alt);border-radius:10px;padding:8px 12px;font-weight:700;margin-bottom:8px}
-.fab{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:0;background:conic-gradient(from 200deg,#1f6fe0,#7b3fe4,#e3266b,#1f6fe0)!important;color:#fff;box-shadow:0 10px 30px rgba(91,63,228,.45),inset 0 0 0 2px rgba(255,255,255,.35)!important;transition:transform .45s var(--ease),opacity .35s,bottom .35s;cursor:pointer;overflow:visible}
-.fab span{font-size:11px;font-weight:900;letter-spacing:.5px;line-height:1;margin-top:1px}
-.fab svg{animation:twk 3.2s ease-in-out infinite}
-.fab::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(123,63,228,.5);animation:ring 2.6s ease-out infinite;pointer-events:none}
-.fab:hover{transform:scale(1.07) rotate(-4deg)}
+/* assistant button: Aegean-blue disc, thin gold rim, white speech bubble with a star */
+.fab{display:grid;place-items:center;padding:0;border:0;border-radius:50%;cursor:pointer;background:conic-gradient(from 210deg,#8a6a1f,#f8e3a3,#c9a24a,#fff3cf,#a87f2a,#f3d687,#8a6a1f);box-shadow:0 14px 28px -8px rgba(12,53,130,.7),0 3px 9px rgba(3,14,44,.28);transition:transform .35s var(--ease),opacity .35s,bottom .35s}
+.fab .ob{position:absolute;inset:2.5px;border-radius:50%;background:radial-gradient(110% 100% at 30% 10%,#5fb0ff 0,#2478e0 32%,#1250b0 62%,#0a2a66 100%);box-shadow:inset 0 -6px 12px rgba(3,14,44,.35),inset 0 1px 1px rgba(255,255,255,.45)}
+.fab svg{position:relative;width:56%;height:56%;grid-area:1/1;filter:drop-shadow(0 1.5px 2px rgba(3,14,44,.4));transition:transform .3s,opacity .2s}.fab .ob{grid-area:1/1}
+.fab .st{transform-origin:18px 16.800px;animation:twk 4s ease-in-out infinite}
+.fab .fbx{opacity:0;transform:rotate(-90deg)}.fab.open .fbx{opacity:1;transform:none}.fab.open svg:not(.fbx){opacity:0;transform:scale(.5)}
+button.fab::before{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid rgba(201,162,74,.65);animation:ring 3.4s ease-out infinite;pointer-events:none}button.fab.open::before{display:none}
+button.fab:hover{transform:scale(1.06)}
 .fab.hide{transform:translateY(160%) scale(.5);opacity:0;pointer-events:none}
-@keyframes ring{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.45);opacity:0}}
-@keyframes twk{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(18deg) scale(1.12)}}
-@media(prefers-reduced-motion:reduce){.fab::before,.fab svg{animation:none}}
+.fab.av{position:relative;inset:auto;bottom:auto;inset-inline-start:auto;z-index:auto;width:44px;height:44px;flex:none;cursor:default;box-shadow:none}
+@keyframes ring{0%{transform:scale(.94);opacity:.9}70%,100%{transform:scale(1.32);opacity:0}}
+@keyframes twk{0%,70%,100%{transform:none}85%{transform:rotate(45deg) scale(1.1)}}
+@media(max-width:700px){.aip{z-index:75;inset-inline:8px;width:auto;top:calc(var(--vt,0px) + 8px + env(safe-area-inset-top));bottom:auto;height:calc(var(--vh,100dvh) - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));border-radius:20px}body.aion{overflow:hidden}}
+@media(prefers-reduced-motion:reduce){button.fab::before,.fab .st{animation:none}.aip{transition:none}}
 #about{background:var(--alt)}
 .abg{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:start}
 .hero h1 span{white-space:nowrap}.avals{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.acard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 22px;box-shadow:0 10px 30px rgba(11,31,75,.06)}.acard .act{display:block;font-size:18px;margin-bottom:8px;color:var(--gr)}.acard dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 16px}.acard dt{font-weight:800;font-size:14px;color:var(--mut);white-space:nowrap}.acard dd{margin:0;font-size:15px;font-weight:600}.acard dd a{color:var(--gr);text-decoration:none;font-weight:800;direction:ltr;unicode-bidi:isolate}.asrv{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.asrv div{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;animation:popIn .5s var(--ease) both;animation-delay:calc(var(--i)*60ms)}.asrv span{font-size:24px;flex:none}.asrv b{font-size:15px;line-height:1.6}.amotto{margin:14px 0 0;font-weight:900;font-size:17px;color:var(--gr);border-inline-start:4px solid #e0a93a;padding-inline-start:12px}
@@ -1188,17 +1200,6 @@ p.sub{font-size:17px;line-height:1.9}
 <section id="wall"><div class="w"></div></section>
 <section id="guide"><div class="w"></div></section>
 
-<section id="assistant"><div class="w">
- <span class="flag" style="color:var(--tr)" data-t="aF">دستیار هوشمند</span>
- <h2 data-t="aH">هر سؤالی دربارهٔ ما، پروژه‌ها و قوانین دارید بپرسید</h2>
- <p class="sub" data-t="aP">پاسخ‌ها بر اساس اطلاعات پروژه‌های ما و قوانین یونان ارائه می‌شود. برای تصمیم نهایی، گفتگو را با مشاور در واتساپ ادامه دهید.</p>
- <div class="chat">
-  <div class="sugg" id="sugg"></div>
-  <div class="cwin"><div class="msgs" id="msgs" aria-live="polite"></div>
-   <form class="cin" id="cf"><input id="ci" autocomplete="off" data-tp="aIn" placeholder="سؤال خود را بنویسید…"><button data-t="aSend">ارسال</button></form></div>
- </div>
-</div></section>
-
 <section id="support"><div class="w"></div></section>
 <section id="reviews"><div class="w"></div></section>
 <footer id="contact"><div class="w">
@@ -1207,7 +1208,14 @@ p.sub{font-size:17px;line-height:1.9}
  <div><p><b data-t="fWn">واتساپ:</b> <span class="ltr">+90 555 525 67 52</span></p><p class="ltr" style="text-align:start">EuroTurk Capital</p><p><a id="allP" href="p/">فهرست کامل پروژه‌ها</a> · <a id="allQ" href="faq/">سؤال‌ها و جواب‌ها</a><span id="faL"> · <a href="knowledge/">مرکز دانش</a> · <a href="about/">دربارهٔ ما</a> · <a href="contact/">تماس</a></span></p><div class="fsoc"><a href="https://www.instagram.com/euroturkcapital/" target="_blank" rel="noopener" class="sig"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg><span class="ltr">@euroturkcapital</span></a><a href="https://wa.me/905555256752" target="_blank" rel="noopener" class="swa"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg><span class="ltr">+90 555 525 67 52</span></a></div></div>
  <p class="disc" data-t="disc">قیمت‌ها، موجودی واحدها و زمان تحویل بر اساس اطلاعات سازنده‌هاست و ممکن است تغییر کند. تصاویر رندر معماری هستند. شرایط اقامت و شهروندی برای هر خریدار جداگانه بررسی می‌شود.</p>
 </div></footer>
-<button class="fab" id="fab" aria-label="AI assistant"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9zM19 14l.9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9zM5 15l.7 1.8 1.8.7-1.8.7L5 20l-.7-1.8-1.8-.7 1.8-.7z"/></svg><span>AI</span></button>
+<button class="fab" id="fab" type="button" aria-label="AI assistant" aria-haspopup="dialog" aria-expanded="false" aria-controls="aip"><i class="ob"></i><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#fff" d="M18 5.500c7.700 0 13.500 4.900 13.500 11.300S25.700 28.100 18 28.100c-1.300 0-2.500-.1-3.700-.4-1.900 1.500-4.300 2.500-6.900 2.700-.6 0-.9-.6-.5-1.100.9-1.100 1.500-2.400 1.700-3.800C6 23.400 4.500 20.300 4.500 16.800 4.500 10.400 10.300 5.500 18 5.500z"/><path class="st" fill="#1455bd" d="M18 9.200l1.700 4.900c.2.5.5.8 1 1l4.800 1.700-4.800 1.700c-.5.2-.8.5-1 1L18 24.400l-1.700-4.900c-.2-.5-.5-.8-1-1l-4.800-1.700 4.800-1.700c.5-.2.8-.5 1-1z"/><path fill="#e0b04a" d="M25.300 9.300l.6 1.700 1.700.6-1.700.6-.6 1.700-.6-1.700-1.700-.6 1.700-.6z"/></svg><svg class="fbx" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="aip" id="aip" role="dialog" aria-labelledby="aipT" inert>
+ <div class="aih"><span class="fab av"><i class="ob"></i><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#fff" d="M18 5.500c7.700 0 13.500 4.900 13.500 11.300S25.700 28.100 18 28.100c-1.300 0-2.500-.1-3.700-.4-1.900 1.500-4.300 2.500-6.900 2.700-.6 0-.9-.6-.5-1.100.9-1.100 1.500-2.400 1.700-3.800C6 23.400 4.500 20.300 4.500 16.800 4.500 10.400 10.300 5.500 18 5.500z"/><path class="st" fill="#1455bd" d="M18 9.200l1.700 4.900c.2.5.5.8 1 1l4.800 1.700-4.800 1.700c-.5.2-.8.5-1 1L18 24.400l-1.700-4.900c-.2-.5-.5-.8-1-1l-4.800-1.700 4.800-1.700c.5-.2.8-.5 1-1z"/><path fill="#e0b04a" d="M25.300 9.300l.6 1.700 1.700.6-1.700.6-.6 1.700-.6-1.700-1.700-.6 1.700-.6z"/></svg></span><div class="ait"><b id="aipT" data-t="aF">دستیار هوشمند</b><small data-t="aOn">پاسخ فوری، شبانه‌روزی</small></div>
+  <a id="aiW" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.600 15L2 22l5.200-1.400A10 10 0 1 0 12 2zm0 18.200c-1.600 0-3.100-.4-4.400-1.200l-.3-.2-3.100.8.8-3-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.200-.3.200-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.300-.4.700-1.300.1-.2 0-.3 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.300 3 3 0 0 0-.9 2.200c0 1.300.9 2.500 1.100 2.700.1.200 1.900 2.900 4.600 4 1.700.7 2.400.8 3.200.7.500-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200l-.6-.3z"/></svg></a><button id="aiX" type="button" aria-label="Close">✕</button></div>
+ <div class="msgs" id="msgs" aria-live="polite"></div>
+ <div class="sugg" id="sugg"></div>
+ <form class="cin" id="cf"><input id="ci" autocomplete="off" maxlength="600" enterkeyhint="send" data-tp="aIn" placeholder="سؤال خود را بنویسید…"><button aria-label="Send"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3.400 20.400 21.500 12.700c.6-.3.600-1.200 0-1.400L3.400 3.600c-.5-.2-1 .2-.9.7l1.700 6.200L14 12l-9.800 1.500-1.700 6.200c-.1.500.4.900.9.700z"/></svg></button></form>
+</div>
 <div class="drw" id="drw" hidden><div class="drwbg" data-close></div><aside class="drwp" role="dialog" aria-modal="true" aria-labelledby="drwT"><button class="drwx" data-close aria-label="close">✕</button><div id="drwC"></div></aside></div>
 
 <div class="pm" id="pm" hidden><div class="pmbg" data-pmclose></div><div class="pmp" role="dialog" aria-modal="true" aria-labelledby="pmT"><button class="pmx" data-pmclose aria-label="close">✕</button><div id="pmC" style="display:contents"></div></div></div>
@@ -1224,10 +1232,10 @@ p.sub{font-size:17px;line-height:1.9}
 <script src="js/db.js?v=0e0a9ff44e"></script>
 <script src="js/sec.js?v=14c21c59da"></script>
 <script src="js/en.js?v=1261c49930"></script>
-<script src="js/ai-kb.js?v=073d0850fc" defer></script>
-<script src="js/ai.js?v=459a31d805" defer></script>
+<script src="js/ai-kb.js?v=1df0715d87" defer></script>
+<script src="js/ai.js?v=ebc7e65c6f" defer></script>
 <script src="js/rates.js?v=8af43e6ceb"></script>
-<script src="js/main.js?v=26ba1170ba"></script>
+<script src="js/main.js?v=c89871a179"></script>
 <script>
 /* installable app: service worker + install guide */
 (function(){if("serviceWorker" in navigator&&location.protocol==="https:"&&!/claude/.test(location.hostname)){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}

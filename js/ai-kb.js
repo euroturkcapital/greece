@@ -249,7 +249,7 @@ window.ETCAI_KB=[
 {id:"nomad",k:["دیجیتال نومد","نومد","ریموت","دورکاری","فریلنس","digital nomad","nomad","remote work","freelance","fip"],
  t:["ویزای دیجیتال نومد و دورکاری","Digital-nomad visa and remote work"],
  sum:["یونان ویزای دیجیتال نومد دارد برای کسانی که از راه دور برای شرکت یا مشتری خارج از یونان کار می‌کنند و درآمد ماهانهٔ کافی دارند.","Greece has a digital-nomad visa for people who work remotely for employers or clients outside Greece and have enough monthly income."],
- pts:[["برای کار از راه دور برای کارفرما یا مشتری خارج از یونان است.","It's for remote work for employers or clients outside Greece."],
+ pts:[["برای کار از راه دور برای کارفرما یا مشتری خارج از یونان است و درخواست آن پیش از سفر در کنسولگری یونان ثبت می‌شود.","It's for remote work for employers or clients outside Greece, and you apply at a Greek consulate before travelling."],
   ["حداقل درآمد ماهانه لازم است (حدود ۳٬۵۰۰ یورو خالص، با افزایش برای خانواده).","A minimum monthly income is required (about €3,500 net, more with family)."],
   ["مسیری جدا از گلدن ویزاست و ملک خریدن لازم ندارد.","It's separate from the Golden Visa and doesn't need a property."],
   ["مبلغ و شرایط ممکن است تغییر کند؛ کارشناس اقامت تأیید کند.","Amounts and rules may change; the residency advisor confirms."]],
@@ -288,7 +288,7 @@ window.ETCAI_KB=[
 
 {id:"sell",k:["فروش","بفروشم","فروختن","فروش ملک","ارث","وراثت","طلاق","sell","selling","resell","inheritance","divorce","exit"],
  t:["فروش ملک و سرنوشت اقامت","Selling the property and your residency"],
- sum:["فروش ملک معمولاً اقامت گلدن ویزا را تمام می‌کند، مگر اینکه به سرمایه‌گذار دیگری فروخته شود که پرونده را منتقل کند یا سرمایه‌گذاری واجد شرایط جدیدی انجام دهید.","Selling usually ends the Golden Visa, unless you sell to another investor who takes it over or make a new qualifying investment."],
+ sum:["فروش ملک معمولاً اقامت گلدن ویزا را تمام می‌کند، مگر اینکه پیش از فروش، ملک واجد شرایط دیگری بخرید و به ادارهٔ مهاجرت اطلاع دهید.","Selling usually ends the Golden Visa. To keep it, buy a qualifying replacement first, notify the migration office, then sell the old property."],
  pts:[["فروش ملک = پایان اعتبار گلدن ویزا (در حالت عادی).","Selling = end of the Golden Visa (normally)."],
   ["خرید ملک جایگزین واجد شرایط می‌تواند اقامت را حفظ کند.","Buying a qualifying replacement can keep the residency."],
   ["در فروش، مالیات بر سود سرمایه و هزینه‌ها را در نظر بگیرید.","Consider capital-gains tax and costs when selling."],
