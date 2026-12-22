@@ -1,13 +1,23 @@
 {
- "v": "20261222.153509",
- "t": "2026-12-22T15:35:09+00:00",
+ "v": "20261222.154344",
+ "t": "2026-12-22T15:43:44+00:00",
  "fa": [
-  "فرم پشتیبانی فقط یک راه دارد: ثبت مستقیم روی سایت"
+  "شعار و متن تازهٔ صفحهٔ اول: قدم‌به‌قدم همراه شما، از اولین مشاوره تا خرید ملک"
  ],
  "en": [
-  "The support form has one way only: send it on the site"
+  "New home page slogan and text: with you step by step, from first consultation to purchase"
  ],
  "log": [
+  {
+   "v": "20261222.154344",
+   "t": "2026-12-22T15:43:44+00:00",
+   "fa": [
+    "شعار و متن تازهٔ صفحهٔ اول: قدم‌به‌قدم همراه شما، از اولین مشاوره تا خرید ملک"
+   ],
+   "en": [
+    "New home page slogan and text: with you step by step, from first consultation to purchase"
+   ]
+  },
   {
    "v": "20261222.153509",
    "t": "2026-12-22T15:35:09+00:00",
@@ -106,18 +116,6 @@
     "Lighter site: opens easily on weak phones, old computers and slow connections",
     "Project list photos are smaller with the same quality",
     "The first visit no longer builds the page twice"
-   ]
-  },
-  {
-   "v": "20261222.030057",
-   "t": "2026-12-22T03:00:57+00:00",
-   "fa": [
-    "هوش مصنوعی یونان: فهمیدن کلمه‌های چسبیده، غلط املایی و فینگلیش",
-    "گپ خودمونی و جواب به پیام‌های کوتاه"
-   ],
-   "en": [
-    "AI assistant understands joined words, typos and Finglish",
-    "Better answers to short, casual messages"
    ]
   }
  ]

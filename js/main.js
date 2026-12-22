@@ -6,8 +6,8 @@ const WA=String(SITE.wa||"").replace(/\D/g,"")||"905555256752";
 /* L = which built-in text to use (fa or en). Turkish, Chinese and Arabic start from the English text: TR() looks it up (js/i18n.js). */
 let L=ETCI.base;const TR=x=>ETCI.tr(x),LO=()=>ETCI.loc;
 const T={en:{nGr:"Projects",nHm:"Home",nCmp:"Compare",nPf:"Portfolio",nTl:"Calculators",xF:"Calculators",xH:"Real costs and real returns, no guesswork",xP:"See every purchase cost in euros, dollars and tomans, and compare rental income and price growth with keeping the same money in tomans.",xT1:"True cost of buying",xT2:"Investment return",nAi:"AI assistant",nAi2:"Assistant",nCt:"Contact us",nAb:"About us",nSv:"Services",hc4:"Our services",hc5:"AI assistant",
-h1a:"Greece,",h1b:"a safe, lifelong",h1c:"gateway to",h1d:"Europe",
-hp:"Browse 100+ Athens and Greece projects by area, budget and Golden Visa route, compare up to four, work out costs and returns, and ask our AI assistant which one fits you best.",
+h1a:"From the first consultation",h1b:"to buying property in Greece,",h1c:"step by step,",h1d:"we're with you.",
+hp:"We review your situation and budget, introduce and compare suitable projects, and take the purchase and residency process forward with you, so you know from the start what the next step is and which costs and documents lie ahead.",
 kick:"Persian-speaking advice · Athens",hc3:"See all projects",s4:"Golden Visa threshold in Athens",hc1:"Compare projects",hc2:"Ask the assistant",s1:"projects in Athens & Greece",s2:"units available now",s3:"lowest Greek residency route",hcap:"Athens",
 grF:"Greece · EU Golden Visa",grH:"A 5-year EU residence permit through property in Greece",grP:"Renewable residency for the whole family, free movement in Schengen and no minimum stay. The investment threshold depends on the region.",
 g1:"Attica (Athens), Thessaloniki, Mykonos, Santorini; at least 120 m²",g2:"Rest of Greece; at least 120 m²",g3:"Commercial-to-residential conversion or listed-building restoration",g4:"Transfer tax for non-EU buyers rises from 3% to 15%",
