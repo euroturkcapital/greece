@@ -58,7 +58,7 @@ const NAV=[["dash",'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" 
 /* ---------- per-admin permissions ---------- */
 const PERMS=[["پنل مدیریت",[["stats","دیدن داشبورد، آمار و بازدیدها (با IP)"],["stats_del","پاک کردن همهٔ بازدیدها"],["users","دیدن کاربران و اطلاعاتشان"],["users_del","حذف کاربران"],
  ["leads","دیدن درخواست‌ها، تیکت‌ها و سؤال‌های AI"],["leads_edit","تغییر وضعیت، یادداشت و پاسخ به تیکت‌ها"],["leads_del","حذف درخواست‌ها و تیکت‌ها"],
- ["rev","دیدن نظرهای در انتظار تأیید"],["rev_ok","تأیید یا لغو انتشار نظرها"],["rev_del","حذف نظرها"],
+ ["rev","دیدن نظرها"],["rev_ok","پنهان کردن یا انتشار نظرها"],["rev_del","حذف نظرها"],
  ["proj","افزودن و ویرایش پروژه‌ها و عکس‌هایشان"],["proj_del","حذف یا بازگرداندن پروژه‌ها"],["texts","ویرایش نوشته‌های سایت"],["settings","تنظیمات: شمارهٔ واتساپ و نوار اعلان"],["media","عوض کردن عکس‌های صفحهٔ اول"]]],
  ["داخل خود سایت",[["site_edit","دکمهٔ «ویرایش سایت» (ویرایش مستقیم روی صفحه، طبق دسترسی‌های بالا)"]]]];
 const ALLP=PERMS.flatMap(g=>g[1].map(x=>x[0])),PL=Object.fromEntries(PERMS.flatMap(g=>g[1]));
@@ -77,11 +77,11 @@ const NCOL={dash:"#f3c24f",visits:"#40c4e0",users:"#a77bff",projects:"#3b7bff",l
 function navInd(){const n=document.getElementById("nav"),i=document.getElementById("nind"),b=n&&n.querySelector("button.on");if(!i||!b)return;const y=b.offsetTop;
  if(NAVY!=null&&NAVY!==y){i.style.transition="none";i.style.transform=`translateY(${NAVY}px)`;void i.offsetWidth;i.style.transition=""}
  i.style.height=b.offsetHeight+"px";i.style.setProperty("--c",b.style.getPropertyValue("--c"));requestAnimationFrame(()=>{i.style.transform=`translateY(${y}px)`;i.style.opacity=1});NAVY=y}
-function shell(){const nNew=DATA.leads.filter(l=>l.st==="new"&&l.src!=="aiq").length,nC=DATA.comments.filter(c=>!c.approved).length,cur=NAVX().find(n=>n[0]===VIEW)||NAVX()[0];
+function shell(){const nNew=DATA.leads.filter(l=>l.st==="new"&&l.src!=="aiq").length,cur=NAVX().find(n=>n[0]===VIEW)||NAVX()[0];
  root.innerHTML=`<div class="mtop"><button class="hbg" id="hbg" aria-label="منو" aria-expanded="false"><span></span><span></span><span></span></button><b>${cur[1]}${cur[2]}</b><a class="btn s" href="${HOME}">سایت</a></div>
  <div class="scrim" id="scrim"></div>
  <div class="app"><aside class="side" id="side"><div class="brand"><span class="ring"></span><img src="img/logo.jpg" alt=""><div><b>EuroTurk<span>Capital</span></b><small>پنل مدیریت</small></div></div>
- <nav class="nav" id="nav"><i class="nind" id="nind"></i>${NAVX().map(([k,i,l],j)=>`<button data-v="${k}" class="${VIEW===k?"on":""}" style="--c:${NCOL[k]||"#f3c24f"};--i:${j}"><span class="ni">${i}</span>${l}${k==="leads"&&nNew?`<span class="n">${nf(nNew)}</span>`:""}${k==="comments"&&nC?`<span class="n">${nf(nC)}</span>`:""}</button>`).join("")}</nav>
+ <nav class="nav" id="nav"><i class="nind" id="nind"></i>${NAVX().map(([k,i,l],j)=>`<button data-v="${k}" class="${VIEW===k?"on":""}" style="--c:${NCOL[k]||"#f3c24f"};--i:${j}"><span class="ni">${i}</span>${l}${k==="leads"&&nNew?`<span class="n">${nf(nNew)}</span>`:""}</button>`).join("")}</nav>
  <div class="foot"><a class="btn" href="${HOME}">↩ بازگشت به سایت</a><button class="btn r" id="lo">خروج از پنل</button></div></aside>
  <main id="main"></main></div>`;
  const side=document.getElementById("side"),sc=document.getElementById("scrim"),hb=document.getElementById("hbg");
@@ -139,7 +139,7 @@ V.dash=m=>{const v=DATA.visits,now=new Date(),today=dayKey(now);
  const h=now.getHours(),hi=h<12?"صبح بخیر":h<18?"روز بخیر":"عصر بخیر";
  const K=(ic,col,label,val,sub,sp)=>`<div class="kpi" style="--c:${col}"><div class="kh"><span class="ki">${svgI(ic)}</span><small>${label}</small></div><b>${val}</b><i>${sub}</i>${sp||""}</div>`;
  m.innerHTML=`<section class="hero"><div><small>${now.toLocaleDateString("fa-IR",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</small><h2>${hi}، به پنل EuroTurk Capital خوش آمدید</h2>
- <p>${ld?`${nf(ld)} درخواست جدید منتظر پیگیری است.`:"درخواست جدیدی منتظر نیست."} ${cw?`${nf(cw)} نظر منتظر تأیید.`:""}</p>
+ <p>${ld?`${nf(ld)} درخواست جدید منتظر پیگیری است.`:"درخواست جدیدی منتظر نیست."}</p>
  <div class="qa"><button data-go="projects" data-add>${svgI("plus",18)}افزودن پروژه</button><button data-go="leads">${svgI("msg",18)}درخواست‌ها</button><button data-go="content">${svgI("pen",18)}ویرایش متن‌ها</button><button data-go="media">${svgI("img",18)}عکس‌های صفحهٔ اول</button></div></div>
  <img src="img/logo.jpg" alt=""></section>
  <div class="mode ${DB.cloud?"c":"l"}">${DB.cloud?"● متصل به دیتابیس آنلاین؛ داده‌ها مربوط به همهٔ بازدیدکننده‌ها است.":"حالت پیش‌نمایش: داده‌ها فقط مربوط به همین دستگاه است."}<button class="btn s" data-reload>${svgI("ref",16)}بروزرسانی</button></div>
@@ -148,7 +148,7 @@ V.dash=m=>{const v=DATA.visits,now=new Date(),today=dayKey(now);
  ${K("up","#2fbf71","بازدید ۷ روز اخیر",nf(w1),gr==null?"—":`<em class="${gr>=0?"up":"dn"}">${gr>=0?"▲":"▼"} ${nf(Math.abs(gr))}٪</em> نسبت به هفتهٔ قبل`,spark(days.map(d=>byDay[d]||0),"#2fbf71"))}
  ${K("usr","#3b7bff","کاربران ثبت‌نامی",nf(DATA.profiles.length),`${nf(DATA.profiles.filter(p=>p.last_seen&&Date.now()-new Date(p.last_seen)<7*864e5).length)} فعال در ۷ روز`)}
  ${K("msg","#ff5a7a","درخواست‌های جدید",nf(ld),`از ${nf(DATA.leads.length)} درخواست`,spark(ldDays,"#ff5a7a"))}
- ${K("star","#a77bff","نظرات منتظر تأیید",nf(cw),`${nf(DATA.comments.length)} نظر کل`)}
+ ${K("star","#a77bff","نظرات",nf(DATA.comments.length),cw?`${nf(cw)} نظر منتشرنشده`:"همه منتشر شده")}
  ${K("bld","#40c4e0","پروژه‌های فعال",nf(P.length),`${nf(av)} واحد موجود`)}</div>
  <div class="g2a"><div class="box"><h3>رشد سایت <small>بازدید ۱۴ روز اخیر</small></h3>${area(days,byDay)}</div><div class="box"><h3>دستگاه بازدیدکننده‌ها</h3>${donut(cnt(v,x=>x.dev),DEV)}</div></div>
  <div class="grid2"><div class="box"><h3>مرورگر</h3>${hbars(cnt(v,x=>x.br))}</div><div class="box"><h3>سیستم‌عامل</h3>${hbars(cnt(v,x=>x.os))}</div>
@@ -181,7 +181,7 @@ V.users=m=>{const q=(Q.u||"").toLowerCase();const rows=DATA.profiles.filter(u=>!
   return `<tr><td class="ltr">${E(u.username||"")}</td><td>${E(u.name||(d.user&&d.user.name)||"—")}</td><td>${({m:"آقا",f:"خانم"})[(d.user||{}).g]||"—"}</td><td class="ltr">${E(u.phone||(d.user&&d.user.phone)||"—")}</td><td>${dt(u.created_at)}</td><td>${last?dt(last):"—"}</td><td class="ltr">${E(ip||"—")}</td><td>${E(v.country?CN(v.country):"—")}</td><td>${E(DEV[dev]||dev||"—")}</td><td class="ltr">${E(bo||"—")}</td><td>${nf(NV[k]||0)}</td><td>${nf((d.fav||[]).length)}</td><td>${nf((d.cmp||[]).length)}</td><td title="${E((d.ss||[]).map(x=>(x.lab||{}).fa||"").join(" | "))}">${nf((d.ss||[]).length)}</td>
  <td><button class="btn s" data-ud="${E(u.id)}">جزئیات</button> <button class="btn s r" data-ux="${E(u.id)}">حذف</button></td></tr>`}).join("")||`<tr><td colspan="15" class="empty">کاربری ثبت‌نام نکرده</td></tr>`}</tbody></table></div>`;
  m.querySelector("#uq").onchange=e=>{Q.u=e.target.value;V.users(m);bindReload(m)};
- m.querySelectorAll("[data-ux]").forEach(b=>b.onclick=()=>ask("اطلاعات این کاربر حذف شود؟",async()=>{try{await DB.remove("profiles",b.dataset.ux);DATA.profiles=DATA.profiles.filter(u=>u.id!==b.dataset.ux);render()}catch(e){toast(e.message)}}));
+ m.querySelectorAll("[data-ux]").forEach(b=>b.onclick=()=>ask("اطلاعات این کاربر حذف شود؟ نظرهایش روی سایت می‌ماند.",async()=>{try{await DB.remove("profiles",b.dataset.ux);DATA.profiles=DATA.profiles.filter(u=>u.id!==b.dataset.ux);render()}catch(e){toast(e.message)}}));
  m.querySelectorAll("[data-ud]").forEach(b=>b.onclick=()=>{const u=DATA.profiles.find(x=>x.id===b.dataset.ud),d=u.data||{},us=d.user||{};
   openM(`<h3>کاربر ${E(u.username)}</h3><div class="fg"><div><small>نام</small><p>${E(u.name||us.name||"—")}</p></div><div><small>تلفن</small><p class="ltr">${E(u.phone||us.phone||"—")}</p></div><div><small>بودجه</small><p>${us.bud?eur(us.bud):"—"}</p></div><div><small>اهداف</small><p>${E((us.goals||[]).join("، ")||"—")}</p></div></div>
   <div><small>پروژه‌های لایک‌شده</small><p>${E((d.fav||[]).join("، ")||"—")}</p><small>در مقایسه</small><p>${E((d.cmp||[]).join("، ")||"—")}</p><small>🔔 هشدارهای جست‌وجو (دنبال چه پروژه‌ای است)</small><p>${(d.ss||[]).length?(d.ss||[]).map(x=>E((x.lab||{}).fa||"")).join("<br>"):"—"}</p></div><button class="btn" data-close>بستن</button>`)})};
@@ -235,10 +235,10 @@ V.leads=m=>{const f=Q.l||"",tab=Q.lt||"req";
   try{await DB.update("leads",isNaN(+id)?id:+id,{note:rep,st:"done"});l.note=rep;l.st="done";V.leads(m);bindReload(m)}catch(e){}});
  m.querySelectorAll("[data-lx]").forEach(x=>x.onclick=()=>ask("این مورد حذف شود؟",async()=>{const id=+x.dataset.lx||x.dataset.lx;await DB.remove("leads",id);DATA.leads=DATA.leads.filter(l=>String(l.id)!==String(id));render()}))};
 V.comments=m=>{const rows=DATA.comments;
- m.innerHTML=head("نظرات")+`<p style="color:var(--mut)">نظرها فقط بعد از تأیید شما در بخش «نظرات مشتریان» سایت نمایش داده می‌شوند.</p>
+ m.innerHTML=head("نظرات")+`<p style="color:var(--mut)">هر نظر همان لحظه در بخش «نظرات مشتریان» سایت منتشر می‌شود. از این‌جا می‌توانید آن را پنهان یا حذف کنید.</p>
  <div class="scroll"><table><thead><tr><th>زمان</th><th>وضعیت</th><th>نام</th><th>متن</th><th>پروژه</th><th>IP</th><th></th></tr></thead><tbody>
- ${rows.map(c=>`<tr><td>${dt(c.t)}</td><td>${c.approved?`<span class="pill ok">منتشرشده</span>`:`<span class="pill wait">منتظر تأیید</span>`}</td><td>${E(c.name||"—")}</td><td class="w">${E(c.text||"")}</td><td>${E(c.project||"")}</td><td class="ltr">${E(c.ip||"—")}</td>
- <td><button class="btn s ${c.approved?"":"g"}" data-ca="${c.id}">${c.approved?"عدم انتشار":"تأیید و انتشار"}</button> <button class="btn s r" data-cx="${c.id}">حذف</button></td></tr>`).join("")||`<tr><td colspan="7" class="empty">نظری ثبت نشده</td></tr>`}</tbody></table></div>`;
+ ${rows.map(c=>`<tr><td>${dt(c.t)}</td><td>${c.approved?`<span class="pill ok">منتشرشده</span>`:`<span class="pill wait">منتشرنشده</span>`}</td><td>${E(c.name||"—")}</td><td class="w">${E(c.text||"")}</td><td>${E(c.project||"")}</td><td class="ltr">${E(c.ip||"—")}</td>
+ <td><button class="btn s ${c.approved?"":"g"}" data-ca="${c.id}">${c.approved?"پنهان کردن":"انتشار"}</button> <button class="btn s r" data-cx="${c.id}">حذف</button></td></tr>`).join("")||`<tr><td colspan="7" class="empty">نظری ثبت نشده</td></tr>`}</tbody></table></div>`;
  m.querySelectorAll("[data-ca]").forEach(b=>b.onclick=async()=>{const c=DATA.comments.find(c=>String(c.id)===b.dataset.ca);try{await DB.update("comments",c.id,{approved:!c.approved});c.approved=!c.approved;render()}catch(e){toast(e.message)}});
  m.querySelectorAll("[data-cx]").forEach(b=>b.onclick=()=>ask("این نظر حذف شود؟",async()=>{const c=DATA.comments.find(c=>String(c.id)===b.dataset.cx);await DB.remove("comments",c.id);DATA.comments=DATA.comments.filter(x=>x!==c);render()}))};
 

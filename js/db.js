@@ -191,7 +191,7 @@ async function myTickets(){if(!cloud||!sess("usr"))return null;try{const r=await
 /* admin bell: what is new (only the parts this admin may see) */
 async function adminFeed(){if(!cloud||!sess("adm"))return null;const o={},wk=new Date(Date.now()-7*864e5).toISOString(),g=async(k,q)=>{try{o[k]=await req(q,{kind:"adm"})||[]}catch(e){o[k]=[]}};
  await Promise.all([can("leads")&&g("ld","/rest/v1/leads?select=id,t,src,text&st=eq.new&src=neq.aiq&order=t.desc&limit=50"),
-  can("rev")&&g("rv","/rest/v1/comments?select=id,t,name,text&approved=eq.false&order=t.desc&limit=50"),
+  can("rev")&&g("rv","/rest/v1/comments?select=id,t,name,text&t=gte."+encodeURIComponent(wk)+"&order=t.desc&limit=50"),
   can("users")&&g("us","/rest/v1/profiles?select=id,username,created_at&created_at=gte."+encodeURIComponent(wk)+"&order=created_at.desc&limit=50")].filter(Boolean));
  const ld=o.ld||[];return {tk:ld.filter(l=>l.src==="ticket"),cb:ld.filter(l=>l.src==="call"),rq:ld.filter(l=>l.src!=="ticket"&&l.src!=="call"),rv:o.rv||[],us:o.us||[]}}
 function currentRole(){
