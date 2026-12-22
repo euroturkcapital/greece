@@ -58,7 +58,11 @@ async function addLead(p){if(cloud){try{await rpc("add_lead",p,sess("usr")?"usr"
 async function addComment(p){if(cloud){await rpc("add_comment",p,sess("usr")?"usr":undefined)}else push("etc_comments",{id:++nid,t:new Date().toISOString(),...p,approved:false,ip:""},500)}
 async function myComments(){if(!cloud)return null;if(!sess("usr"))return {err:"nosess"};try{const r=await rpc("my_comments",{},"usr");return Array.isArray(r)?r:{err:"bad"}}catch(e){console.warn("my_comments",e);return {err:e.status===401||e.status===403?"auth":"rpc",msg:e.message}}}
 async function deleteMyComment(id){if(!cloud||!sess("usr"))return false;try{return !!(await rpc("delete_my_comment",{id},"usr"))}catch(e){return false}}
-async function approvedComments(){if(cloud){try{return await req("/rest/v1/comments?select=id,t,name,text,project&approved=eq.true&order=t.desc&limit=30")}catch(e){return[]}}return LS.get("etc_comments",[]).filter(c=>c.approved).reverse()}
+/* stars (1-5, or empty) need reviews-stars.sql in the database. Until it is run, the "stars" column is missing (400):
+   reviews are then read without it and the form hides its star picker, so no rating is taken and lost. */
+let starsOk=!cloud;const reviewStars=()=>starsOk;
+async function approvedComments(){if(cloud){const get=c=>req(`/rest/v1/comments?select=id,t,name,text,project${c}&approved=eq.true&order=t.desc&limit=30`);
+ try{const r=await get(",stars");starsOk=true;return r}catch(e){if(e.status!==400)return[];starsOk=false;try{return await get("")}catch(e2){return[]}}}return LS.get("etc_comments",[]).filter(c=>c.approved).reverse()}
 
 /* ---------- admin ---------- */
 const LOC={visits:"etc_log",leads:"etc_leads",comments:"etc_comments"};
@@ -202,6 +206,6 @@ function can(p){if(!cloud)return true;const o=currentRole();return !!o&&(o.owner
 function isOwner(){return !cloud||currentRole()?.owner===true}
 async function removeAdmin(uid){return req("/rest/v1/rpc/remove_admin",{method:"POST",kind:"adm",body:{p_uid:uid}})}
 async function adminPassword(pw){if(!cloud)return {err:"local"};try{await req("/auth/v1/user",{method:"PUT",kind:"adm",body:{password:pw}});return {ok:true}}catch(e){return {err:e.message}}}
-window.ETCDB={ipBlocks,unblockIp,myTickets,adminFeed,myPerms,can,isOwner,setAdminPerms,adminEmail:()=>SS.get("etc_admmail",""),cloud,adminPassword,admins,addAdmin,removeAdmin,inClaude,kvCache,kvRefresh,kvSame,kvSet,logVisit,addLead,addComment,approvedComments,myComments,deleteMyComment,adminLogin,adminLogout,list,update,remove,clear,upload,delMedia,
+window.ETCDB={ipBlocks,unblockIp,myTickets,adminFeed,myPerms,can,isOwner,setAdminPerms,adminEmail:()=>SS.get("etc_admmail",""),cloud,adminPassword,admins,addAdmin,removeAdmin,inClaude,kvCache,kvRefresh,kvSame,kvSet,logVisit,addLead,addComment,approvedComments,reviewStars,myComments,deleteMyComment,adminLogin,adminLogout,list,update,remove,clear,upload,delMedia,
  userSignup,userLogin,userSave,userTouch,userDelete,userLogout,hasUserSess:()=>!!sess("usr")};
 })();
