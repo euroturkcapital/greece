@@ -1,13 +1,23 @@
 {
- "v": "20261222.154417",
- "t": "2026-12-22T15:44:17+00:00",
+ "v": "20261222.154852",
+ "t": "2026-12-22T15:48:52+00:00",
  "fa": [
-  "شعار و متن تازهٔ صفحهٔ اول: قدم‌به‌قدم همراه شما، از اولین مشاوره تا خرید ملک"
+  "کادر آخر هر صفحه با پایین سایت فاصله دارد، حتی در مرورگرهایی که افزونه‌شان فاصله‌ها را پاک می‌کند"
  ],
  "en": [
-  "New home page slogan and text: with you step by step, from first consultation to purchase"
+  "The last box on every page keeps its space above the footer, even when a browser add-on removes spacing"
  ],
  "log": [
+  {
+   "v": "20261222.154852",
+   "t": "2026-12-22T15:48:52+00:00",
+   "fa": [
+    "کادر آخر هر صفحه با پایین سایت فاصله دارد، حتی در مرورگرهایی که افزونه‌شان فاصله‌ها را پاک می‌کند"
+   ],
+   "en": [
+    "The last box on every page keeps its space above the footer, even when a browser add-on removes spacing"
+   ]
+  },
   {
    "v": "20261222.154417",
    "t": "2026-12-22T15:44:17+00:00",
@@ -100,20 +110,6 @@
    ],
    "en": [
     "Persian text keeps its right-to-left layout and font weights in every browser"
-   ]
-  },
-  {
-   "v": "20261222.121226",
-   "t": "2026-12-22T12:12:26+00:00",
-   "fa": [
-    "سایت سبک‌تر شد: روی گوشی و کامپیوتر ضعیف و اینترنت کند هم راحت باز می‌شود",
-    "عکس‌های فهرست پروژه‌ها کم‌حجم‌تر، با همان کیفیت",
-    "بار اول، صفحه دیگر دوبار ساخته نمی‌شود"
-   ],
-   "en": [
-    "Lighter site: opens easily on weak phones, old computers and slow connections",
-    "Project list photos are smaller with the same quality",
-    "The first visit no longer builds the page twice"
    ]
   }
  ]
