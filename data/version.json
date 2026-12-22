@@ -1,21 +1,25 @@
 {
- "v": "20261222.154106",
- "t": "2026-12-22T15:41:06+00:00",
+ "v": "20261222.154134",
+ "t": "2026-12-22T15:41:34+00:00",
  "fa": [
-  "باکس «با مشاور صحبت کنید» فقط دکمهٔ واتساپ دارد"
+  "باکس «با مشاور صحبت کنید» فقط دکمهٔ واتساپ دارد",
+  "لینک‌های پایین صفحه هرکدام در یک سطر هستند و خواناتر شده‌اند"
  ],
  "en": [
-  "The «Talk to an advisor» box has only the WhatsApp button"
+  "The «Talk to an advisor» box has only the WhatsApp button",
+  "Footer links are one per line and easier to read"
  ],
  "log": [
   {
-   "v": "20261222.154106",
-   "t": "2026-12-22T15:41:06+00:00",
+   "v": "20261222.154134",
+   "t": "2026-12-22T15:41:34+00:00",
    "fa": [
-    "باکس «با مشاور صحبت کنید» فقط دکمهٔ واتساپ دارد"
+    "باکس «با مشاور صحبت کنید» فقط دکمهٔ واتساپ دارد",
+    "لینک‌های پایین صفحه هرکدام در یک سطر هستند و خواناتر شده‌اند"
    ],
    "en": [
-    "The «Talk to an advisor» box has only the WhatsApp button"
+    "The «Talk to an advisor» box has only the WhatsApp button",
+    "Footer links are one per line and easier to read"
    ]
   },
   {
