@@ -1,0 +1,7 @@
+# domains|name|url        (official home of the rule; the date shown is CHECKED in tools/build-ai.js)
+gv conv own time sell fam kid par cust jobs sch ren file card trk bio resfee ins|وزارت مهاجرت یونان|https://migration.gov.gr/en/gold/
+alt work edu cit rej|وزارت مهاجرت یونان|https://migration.gov.gr/en/
+iran trip docs poa|وزارت خارجهٔ یونان|https://www.mfa.gr/en/
+afm taxp tax buycost|سازمان مالیاتی یونان (AADE)|https://www.aade.gr/en
+cad|کاداستر یونان|https://www.ktimatologio.gr/en
+life home car emer|درگاه دولت یونان|https://www.gov.gr/en/sdg
