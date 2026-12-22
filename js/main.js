@@ -458,13 +458,29 @@ const KB=()=>JSON.stringify({facts:FACTS,visitor:{goal:LEAD.goal,budget:LEAD.bud
   units:(p.units||[]).filter(u=>u[4]==="av"||u[4]==="inq").filter(u=>u[3]).sort((a,b)=>a[3]-b[3]).slice(0,4).map(u=>[u[0],u[1],u[2],u[3],u[4]==="av"?"available":"inquiry",u[5]])}))});
 const TH={fa:["در حال بررسی سؤال شما","جستجو در پروژه‌ها و قوانین گلدن ویزا","در حال آماده‌سازی پاسخ"],en:["Reading your question","Searching projects and Golden Visa rules","Preparing your answer"]};
 function aiLog(q,a){try{if(!window.ETCDB||(window.ETCSEC&&ETCSEC.adminOn()))return;let u="";try{u=localStorage.getItem("etc_sess")||""}catch(e){}ETCDB.addLead({src:"aiq",vid:window.ETCVID||"",dev:window.ETCDEV||"",usr:u,text:JSON.stringify({q:String(q).slice(0,300),a:String(a).slice(0,620)})})}catch(e){}}
-function think(lg){const d=document.createElement("div");d.className="msg a think pop";d.innerHTML='<span class="th-orb"></span><span class="th-tx"></span><span class="th-dt"><i></i><i></i><i></i></span>';const tx=d.querySelector(".th-tx"),ph=(TH[lg||L]||TH.fa).map(TR);let i=0;tx.textContent=ph[0];d._iv=setInterval(()=>{i=Math.min(i+1,ph.length-1);tx.style.opacity=0;setTimeout(()=>{tx.textContent=ph[i];tx.style.opacity=.85},250)},1100);msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
-function unthink(d){clearInterval(d._iv);d._iv=0;d.className="msg a pop";d.innerHTML="";return d}
+function think(lg){const d=document.createElement("div");d.className="msg a think pop";d.innerHTML='<span class="th-orb"></span><span class="th-tx"></span><span class="th-dt"><i></i><i></i><i></i></span>';const tx=d.querySelector(".th-tx"),ph=(TH[lg||L]||TH.fa).map(TR);let i=0;tx.textContent=ph[0];d._iv=setInterval(()=>{i=Math.min(i+1,ph.length-1);tx.style.opacity=0;setTimeout(()=>{tx.textContent=ph[i];tx.style.opacity=.85},250)},1100);msgs.appendChild(d);glide(msgs,()=>msgs.scrollHeight,350);return d}
+function unthink(d){clearInterval(d._iv);d._iv=0;d._h=d.offsetHeight;d.className="msg a";d.innerHTML="";return d}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-async function typeOut(d,text){d.classList.add("typ");const parts=text.split(/(\s+)/);let out="";const sp=parts.length>320?5:parts.length>160?10:parts.length>80?18:30;
- for(let k=0;k<parts.length;k++){out+=parts[k];if(/\S/.test(parts[k])){d.textContent=out;msgs.scrollTop=msgs.scrollHeight;await wait(sp+Math.random()*sp*.8+(/[.؟?!،,:\n]$/.test(parts[k])?90:0))}}
- d.textContent=text;d.classList.remove("typ")}
-function add(role,text){const d=document.createElement("div");d.className="msg "+(role==="user"?"u":"a");d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
+/* a new answer arrives softly: the bubble opens while its words fade in one after another, and the list glides along.
+   Scrolling, touching or dragging the list stops the glide; a weak device fades whole rows; reduced motion shows it at once. */
+let softEnd=null,glEnd=null;
+function glide(w,get,ms){const s0=w.scrollTop,t0=performance.now();let off=false;if(glEnd)glEnd();const stop=()=>{off=true};glEnd=stop;const ev=["wheel","touchstart","pointerdown"];ev.forEach(e=>w.addEventListener(e,stop,{passive:true}));
+ const step=t=>{if(!off){const k=Math.min(1,Math.max(0,(t-t0)/ms)),e=1-Math.pow(1-k,3);w.scrollTop=s0+(get()-s0)*e;if(k<1)return requestAnimationFrame(step)}ev.forEach(e=>w.removeEventListener(e,stop))};requestAnimationFrame(step);return stop}
+function softIn(d,w,h0,rows){if(softEnd)softEnd();const u=d.previousElementSibling,H=d.offsetHeight,to=()=>H>w.clientHeight-70&&u?u.offsetTop-w.offsetTop-10:w.scrollHeight;
+ if(!d.animate||matchMedia("(prefers-reduced-motion:reduce)").matches){w.scrollTop=to();return Promise.resolve()}
+ const lite=rows||document.documentElement.classList.contains("lite"),bits=[],spans=[];
+ if(lite)d.querySelectorAll("p,li,tr,a,h4").forEach(e=>{if(!e.parentElement.closest("p,li,tr,a,h4"))bits.push(e)});
+ else{const tw=document.createTreeWalker(d,NodeFilter.SHOW_TEXT),ts=[];while(tw.nextNode())if(/\S/.test(tw.currentNode.data))ts.push(tw.currentNode);
+  const n=ts.reduce((a,t)=>a+t.data.trim().split(/\s+/).length,0),g=Math.max(1,Math.ceil(n/90));
+  ts.forEach(t=>{const b=t.parentElement.closest(".ai-act a,button");if(b){if(!bits.includes(b))bits.push(b);return}
+   const f=document.createDocumentFragment(),ps=t.data.match(/\s*\S+\s*/g);for(let i=0;i<ps.length;i+=g){const s=document.createElement("span");s.textContent=ps.slice(i,i+g).join("");f.appendChild(s);bits.push(s);spans.push(s)}t.replaceWith(f)})}
+ if(!bits.length)bits.push(d);
+ const all=Math.min(d.querySelector(".ai-urg")?500:2200,300+bits.length*38),gap=all/bits.length,an=bits.map((b,i)=>b.animate([{opacity:0},{opacity:1}],{duration:420,delay:i*gap,easing:"ease-out",fill:"backwards"}));
+ d.style.overflow="hidden";d.style.flexShrink=0;const cs=getComputedStyle(d),bx=cs.boxSizing==="border-box"?0:d.offsetHeight-parseFloat(cs.height);
+ an.push(d.animate([{height:Math.min(h0||44,H)-bx+"px"},{height:H-bx+"px"}],{duration:all+150,easing:"cubic-bezier(.3,.6,.4,1)"}));
+ const stop=glide(w,to,all+150);
+ return new Promise(ok=>{const end=()=>{if(softEnd!==end)return;softEnd=null;clearTimeout(tm);stop();an.forEach(a=>a.cancel());spans.forEach(s=>{const p=s.parentNode;if(p)s.replaceWith(...s.childNodes)});d.normalize();d.style.overflow=d.style.flexShrink="";ok()},tm=setTimeout(end,all+500);softEnd=end})}
+function add(role,text){const d=document.createElement("div");d.className="msg "+(role==="user"?"u":"a");d.textContent=text;msgs.appendChild(d);glide(msgs,()=>msgs.scrollHeight,350);return d}
 function waSum(q){const fa=L==="fa",b=[];if(LEAD.goal)b.push((fa?"هدف: ":TR("Goal: "))+LEAD.goal);if(LEAD.budget)b.push((fa?"بودجه: ":TR("Budget: "))+LEAD.budget);if(CURP)b.push((fa?"پروژه: ":TR("Project: "))+CURP);b.push((fa?"سؤال: ":TR("Question: "))+q);return b.join(" | ")}
 function aChips(list){const w=document.getElementById("sugg");w.textContent="";(list||[]).slice(0,5).forEach(c=>{const [lab,qq]=Array.isArray(c)?c:[c,c],b=document.createElement("button");b.type="button";b.textContent=lab;b.onclick=()=>ask(qq);w.appendChild(b)});w.scrollLeft=0;w.classList.toggle("mv",w.scrollWidth>w.clientWidth+2)}
 const LIVECH=()=>L==="fa"?[["خلاصهٔ مدیریتی","خلاصهٔ مدیریتی همین موضوع را ارائه دهید"],["شرح کامل","همین موضوع را با جزئیات کامل توضیح دهید"],["نمونهٔ عددی","برای همین موضوع یک نمونهٔ واقعی با اعداد ارائه دهید"],["مزایا و محدودیت‌ها","مزایا و محدودیت‌های همین موضوع را ارزیابی کنید"]]:[[TR("Executive summary"),TR("Give me an executive summary of that")],[TR("Full detail"),TR("Explain that in full detail")],[TR("Worked example"),TR("Give a real example with numbers")],[TR("Pros and cons"),TR("Assess the advantages and limitations of that")]];
@@ -501,7 +517,7 @@ function aiFaLoad(){if(!aiFP){
  aiFP=aiJs("data").then(()=>aiJs("engine")).then(()=>{AIF=window.ETCFA_MAKE({esc,P,R:RATES,wa:q=>waLink(waSum(AIF.mask(q))),name:()=>USER&&USER.name||"",cur:()=>PM&&!document.getElementById("pm").hidden?PM.code:CURP})}).catch(e=>{aiFP=null;console.warn("ai-fa",e)})}return aiFP}
 async function askFa(q,d,t0){await aiFaLoad();if(!AIF)return false;let r;try{r=AIF.reply(q)}catch(e){console.warn("ai-fa",e);return false}
  await wait(Math.max(0,650-(Date.now()-t0)));unthink(d);d.classList.add("h");d.dir="rtl";d.innerHTML=r.h;aChips(r.chips);
- const u=d.previousElementSibling;msgs.scrollTop=d.offsetHeight>msgs.clientHeight-70&&u?u.offsetTop-msgs.offsetTop-10:msgs.scrollHeight;
+ softIn(d,msgs,d._h);
  aiLog((r.miss?"❓ بی‌پاسخ: ":"")+AIF.mask(q),d.textContent);return true}
 /* drag a list with the mouse, sideways or up and down; touch already scrolls it. The click that ends a drag is ignored. */
 function grab(w){let x0=0,y0=0,s0=0,t0=0,on=false,moved=false;
@@ -526,7 +542,7 @@ function aiPanel(on,focus){const a=document.getElementById("aip"),f=document.get
 async function ask(q){if(!q.trim()||busy)return;busy=true;add("user",q);{const b=budgetOf(ETCI.q(q));if(b)LEAD.budget=money(b,"EUR")}
  const q0=q.replace(/GR\s?-?\s?[\d۰-۹]{1,3}/gi,"");let qL=/[\u0600-\u06FF]/.test(q0)&&(ETCI.lg!=="ar"||/[پچژگ]/.test(q0))?"fa":/[a-z]/i.test(q0)?"en":L;/* Persian typed in Latin letters */if(L==="fa"&&qL==="en"){await aiFaLoad();if(AIF&&AIF.latin(q))qL="fa"}const t0=Date.now(),d=think(qL);let sample=null;if(qL==="fa"&&await askFa(q,d,t0)){busy=false;return}try{sample=await Promise.race([getS(),new Promise(r=>setTimeout(()=>r(null),8000))])}catch(e){}
  if(!window.ETCAI)await aiEnLoad();
- if(!sample){let ans;const L0=L;if(ETCI.LANGS[ETCI.lg].d)await ETCI.load(ETCI.lg,true).catch(()=>{});L=qL;try{ans=local(qL==="fa"?q:ETCI.q(q))}finally{L=L0}await wait(Math.max(0,1300+Math.min(1500,ans.length*4)+Math.random()*500-(Date.now()-t0)));unthink(d);await typeOut(d,ans);waBtn(d,q);aiLog(q,ans);busy=false;aChips(LCHIPS);return}
+ if(!sample){let ans;const L0=L;if(ETCI.LANGS[ETCI.lg].d)await ETCI.load(ETCI.lg,true).catch(()=>{});L=qL;try{ans=local(qL==="fa"?q:ETCI.q(q))}finally{L=L0}await wait(Math.max(0,1300+Math.min(1500,ans.length*4)+Math.random()*500-(Date.now()-t0)));unthink(d);d.textContent=ans;waBtn(d,q);await softIn(d,msgs,d._h);aiLog(q,ans);busy=false;aChips(LCHIPS);return}
  const sys=`${RULES}\n\nKNOWLEDGE (verified facts and our live project database; use ONLY this for facts and projects):\n${KB()}${window.ETCAI?"\n\nGUIDE (general topic notes, Dec 2026; estimates are labelled as such):\n"+ETCAI.guide():""}`;
  hist.push({role:"user",content:q});
  const conv=[{role:"user",content:sys+"\n\nVisitor: "+hist[0].content},...hist.slice(1)];
