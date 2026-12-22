@@ -1269,6 +1269,9 @@ function setAppearance(mode){
  b.title=dark?F("حالت روشن","Light mode"):F("حالت تاریک","Dark mode");b.setAttribute("aria-label",b.title)
 }
 elx("etcMode").onclick=()=>{const mode=document.documentElement.dataset.theme==="dark"?"light":"dark";setAppearance(mode);try{localStorage.setItem("gr_theme",mode)}catch{}};
+/* the choice may have changed on a static page (/p/, /faq/ …): follow it in other tabs and after the Back button */
+const followTheme=()=>{let m;try{m=localStorage.getItem("gr_theme")}catch{}if(m&&m!==document.documentElement.dataset.theme)setAppearance(m==="light"?"light":"dark")};
+addEventListener("pageshow",e=>{if(e.persisted)followTheme()});addEventListener("storage",e=>{if(e.key==="gr_theme")followTheme()});
 function previewLabels(){
  setAppearance(document.documentElement.dataset.theme);
  tour.setAttribute("aria-label",F("ریلز پروژه‌ها","Project reels"));
