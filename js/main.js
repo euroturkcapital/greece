@@ -678,8 +678,11 @@ function guide(){document.querySelector("#guide .w").innerHTML=`<div class="gbox
   document.getElementById("gform").innerHTML=`<div class="ok">✓ ${F("درخواست شما ثبت شد. راهنما را همین حالا دانلود کنید:","Request sent. Download the guide now:")}<br><a href="guide/golden-visa-guide-fa.pdf" target="_blank" rel="noopener">⬇ ${F("دانلود PDF راهنما","Download the PDF guide")}</a></div>`}}
 
 /* team & trust */
-(()=>{const p=document.getElementById("pre");if(!p)return;const t0=performance.now();let done=false;
- const hide=()=>{if(done)return;done=true;const w=Math.max(0,1300-(performance.now()-t0));setTimeout(()=>{p.classList.add("out");setTimeout(()=>p.remove(),700)},w)};
+(()=>{const p=document.getElementById("pre");if(!p)return;const t0=performance.now()-(window.PRE_EL||0);let done=false;
+ const min=matchMedia("(prefers-reduced-motion:reduce)").matches?600:2000;
+ const out=()=>{p.classList.add("out");setTimeout(()=>p.remove(),700)};
+ const hide=()=>{if(done)return;done=true;setTimeout(out,Math.max(0,min-(performance.now()-t0)))};
+ p.addEventListener("click",out);
  if(document.readyState==="complete")hide();else addEventListener("load",hide);setTimeout(hide,3500)})();
 function about(){const el=document.querySelector("#about .w");if(!el)return;
  const V=[["🔎",F("شفافیت","Transparency"),F("قیمت، هزینه‌ها و شرایط هر پروژه را پیش از تصمیم، کامل و مکتوب می‌بینید.","You see every price, cost and condition in full and in writing before you decide.")],
