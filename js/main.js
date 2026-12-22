@@ -5,7 +5,7 @@ const KV=window.ETCDB?ETCDB.kvCache():{};const SITE=KV.site||{};const ESC=x=>Str
 const WA=String(SITE.wa||"").replace(/\D/g,"")||"905555256752";
 /* L = which built-in text to use (fa or en). Turkish, Chinese and Arabic start from the English text: TR() looks it up (js/i18n.js). */
 let L=ETCI.base;const TR=x=>ETCI.tr(x),LO=()=>ETCI.loc;
-const T={en:{nGr:"Projects",nHm:"Home",nCmp:"Compare",nPf:"Portfolio",nTl:"Calculators",xF:"Calculators",xH:"Real costs and real returns, no guesswork",xP:"See every purchase cost in euros, dollars and tomans, and compare rental income and price growth with keeping the same money in tomans.",xT1:"True cost of buying",xT2:"Investment return",nAi:"AI assistant",nAi2:"Assistant",nCt:"Contact us",nAb:"About us",
+const T={en:{nGr:"Projects",nHm:"Home",nCmp:"Compare",nPf:"Portfolio",nTl:"Calculators",xF:"Calculators",xH:"Real costs and real returns, no guesswork",xP:"See every purchase cost in euros, dollars and tomans, and compare rental income and price growth with keeping the same money in tomans.",xT1:"True cost of buying",xT2:"Investment return",nAi:"AI assistant",nAi2:"Assistant",nCt:"Contact us",nAb:"About us",nSv:"Services",
 h1a:"Greece,",h1b:"a safe, lifelong",h1c:"gateway to",h1d:"Europe",
 hp:"Browse 100+ Athens and Greece projects by area, budget and Golden Visa route, compare up to four, work out costs and returns, and ask our AI assistant which one fits you best.",
 kick:"Persian-speaking advice · Athens",hc3:"See all projects",s4:"Golden Visa threshold in Athens",hc1:"Compare projects",hc2:"Ask the assistant",s1:"projects in Athens & Greece",s2:"units available now",s3:"lowest Greek residency route",hcap:"Athens",
@@ -698,6 +698,28 @@ function guide(){document.querySelector("#guide .w").innerHTML=`<div class="gbox
  const hide=()=>{if(done)return;done=true;setTimeout(out,Math.max(0,min-(performance.now()-t0)))};
  p.addEventListener("click",out);
  if(document.readyState==="complete")hide();else addEventListener("load",hide);setTimeout(hide,3500)})();
+/* services page (#services). Links to the Persian articles show only in Persian */
+function services(){const el=document.querySelector("#services .w");if(!el)return;
+ const G=[
+  ["#3b82f6",F("سرمایه‌گذاری، ملک و اقامت","Investment, property and residency"),[
+   ["<path d=\"M4 20V10M10 20V4M16 20v-7M21 20H3\"/>",F("مشاوره سرمایه‌گذاری در یونان","Investment advice in Greece"),F("هدف، بودجه و شرایط خانواده‌تان را بررسی می‌کنیم و مسیری را پیشنهاد می‌دهیم که با آن‌ها هماهنگ باشد.","We look at your goal, budget and family situation and suggest the route that fits them."),["#tools",F("محاسبهٔ هزینه و سود","Work out cost and return")]],
+   ["<path d=\"M3 21V8l9-5 9 5v13\"/><path d=\"M9 21v-6h6v6\"/>",F("خرید و فروش ملک و معرفی پروژه‌ها","Buying and selling property, and project selection"),F("پروژه‌های آتن و سراسر یونان را با عکس، قیمت و واحدهای موجود معرفی می‌کنیم و در خرید یا فروش ملک همراهتان هستیم.","We introduce projects in Athens and across Greece with photos, prices and available units, and help you buy or sell."),["#greece",F("دیدن پروژه‌ها","See projects")]],
+   ["<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"2\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/><path d=\"M9 17h6\"/>",F("گلدن‌ویزای یونان و اقامت از طریق تمکن مالی","Greek Golden Visa and residency through financial means"),F("شرایط هر دو مسیر را برای خانوادهٔ شما بررسی می‌کنیم و در آماده کردن مدارک و پیگیری پرونده کنارتان هستیم.","We check both routes for your family and help you prepare the documents and follow the application."),L==="fa"?["golden-visa/","شرایط گلدن‌ویزا"]:null]]],
+  ["#d3a238",F("شرکت، بانک و انتقال پول","Company, banking and money transfer"),[
+   ["<path d=\"M3 21h18M5 21V4h9v17M14 9h5v12\"/><path d=\"M8 8h3M8 12h3M8 16h3\"/>",F("ثبت شرکت در یونان","Company registration in Greece"),F("از انتخاب نوع شرکت تا آماده کردن مدارک و ثبت، مراحل را قدم‌به‌قدم با شما پیش می‌بریم.","From choosing the company type to the paperwork and registration, we go through it with you step by step."),null],
+   ["<path d=\"M3 10l9-6 9 6H3zM5 10v8M10 10v8M14 10v8M19 10v8M3 21h18\"/>",F("افتتاح حساب بانکی و امور مالیاتی","Bank account opening and tax matters"),F("برای گرفتن کد مالیاتی یونان (AFM)، آماده کردن مدارک حساب بانکی و کارهای مالیاتی ملک راهنمایی‌تان می‌کنیم.","We guide you through getting a Greek tax number (AFM), the documents for a bank account and your property taxes."),L==="fa"?["knowledge/property-tax/","مالیات ملک در یونان"]:null],
+   ["<path d=\"M4 8h14l-4-4M20 16H6l4 4\"/>",F("تبدیل ارز و انتقال وجه از طریق صرافی‌های مجاز","Currency exchange and money transfer through licensed exchange offices"),F("پیش از هر پرداخت، مسیر انتقال و مدارک لازم را با شما مرور می‌کنیم تا رسید و سابقهٔ آن در پرونده‌تان بماند.","Before any payment we go over the transfer route and the documents needed, so the receipts stay in your file."),null]]],
+  ["#1faa59",F("امور حقوقی و بعد از خرید","Legal work and after your purchase"),[
+   ["<path d=\"M12 3v18M7 21h10M5 7h14\"/><path d=\"M5 7l-3 7h6zM19 7l-3 7h6z\"/>",F("خدمات حقوقی و اداری خرید ملک و اقامت","Legal and administrative services for purchase and residency"),F("بررسی سند، قرارداد، ثبت ملک و پروندهٔ اقامت را با وکیل پیش می‌بریم و هماهنگی‌های اداری را دنبال می‌کنیم.","Title checks, contracts, registration and the residency file are handled with a lawyer, and we follow up the paperwork."),L==="fa"?["knowledge/title-check/","بررسی سند پیش از خرید"]:null],
+   ["<circle cx=\"8\" cy=\"15\" r=\"4\"/><path d=\"M11 12l9-9M16 7l3 3\"/>",F("مدیریت، اجاره و نگهداری ملک","Property management, rental and maintenance"),F("وقتی در یونان نیستید، کارهای اجاره، نگهداری و رسیدگی به ملکتان را دنبال می‌کنیم.","While you are away from Greece, we look after the rental, upkeep and day-to-day needs of your property."),null],
+   ["<path d=\"M12 20s-8-4.700-8-10.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8 2.500C20 15.300 12 20 12 20z\"/>",F("همراهی پس از خرید ملک","Support after you buy"),F("بعد از تحویل کلید هم برای تمدید اقامت، کارهای اداری و سؤال‌هایتان در کنار شما هستیم.","After you get the keys we are still here for permit renewals, paperwork and your questions."),null]]]];
+ const wa=waLink(F("سلام، می‌خواهم با یک مشاور EuroTurk Capital صحبت کنم.","Hi, I'd like to talk to a EuroTurk Capital advisor."));
+ const btns=`<div class="cta"><a class="btn bwa" target="_blank" rel="noopener" href="${wa}">${F("گفتگو با مشاور","Talk to an advisor")}</a><button class="btn bcall" type="button" data-call="">📞 ${F("درخواست تماس","Request a call")}</button></div>`;
+ const ask=n=>waLink(L==="fa"?`سلام، دربارهٔ «${n}» سؤال دارم.`:TR(`Hi, I have a question about this service: ${n}`));
+ el.innerHTML=`<div class="svhero"><img src="img/h/GR-061_0.webp" alt="" loading="lazy" decoding="async"><span class="flag">${F("خدمات ما","Our services")}</span>
+ <h2>${F("از اولین مشاوره تا بعد از تحویل کلید، کنار شما هستیم","By your side from the first consultation to long after you get the keys")}</h2><p>${F("هر آنچه برای سرمایه‌گذاری، خرید ملک و اقامت یونان لازم دارید، با همراهی یک تیم.","Everything you need for investment, property and residency in Greece, with one team.")}</p>${btns}</div>
+ ${G.map(([c,t,it])=>`<div style="--hc:${c}"><h3 class="svg-h">${t}</h3><div class="svgrid">${it.map(([ic,n,d,l],i)=>`<article class="svc" style="--i:${i}"><span class="hi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg></span><h4>${n}</h4><p>${d}</p><div class="sva"><a href="${ask(n)}" target="_blank" rel="noopener">${F("پرسش در واتساپ","Ask on WhatsApp")}</a>${l?`<a href="${l[0]}">${l[1]}</a>`:""}</div></article>`).join("")}</div></div>`).join("")}
+ <div class="svend"><div><h3>${F("نمی‌دانید از کدام شروع کنید؟","Not sure where to start?")}</h3><p>${F("شرایطتان را بگویید تا قدم اول را با هم مشخص کنیم.","Tell us your situation and we will work out the first step together.")}</p></div>${btns}</div>`}
 function about(){const el=document.querySelector("#about .w");if(!el)return;
  const V=[["🔎",F("شفافیت","Transparency"),F("قیمت، هزینه‌ها و شرایط هر پروژه را پیش از تصمیم، کامل و مکتوب می‌بینید.","You see every price, cost and condition in full and in writing before you decide.")],
   ["🤝",F("صداقت","Honesty"),F("آنچه را هست می‌گوییم، نه آنچه شنیدنش خوشایند است.","We tell you how things are, not what is nice to hear.")],
@@ -732,6 +754,7 @@ function about(){const el=document.querySelector("#about .w");if(!el)return;
  <div class="acard"><b class="act">${F("مشخصات شرکت","Company profile")}</b><dl>${CI.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join("")}</dl></div></div>
  <h3 class="ah">${F("خدمات ما","Our services")}</h3>
  <div class="asrv">${SV.map((v,i)=>`<div style="--i:${i}"><span>${v[0]}</span><b>${v[1]}</b></div>`).join("")}</div>
+ <a class="abmore" href="#services">${F("همهٔ خدمات ما را ببینید","See all our services")} ${ETCI.rtl?"←":"→"}</a>
  <h3 class="ah">${F("ارزش‌های ما","Our values")}</h3>
  <div class="avals">${V.map((v,i)=>`<div style="--i:${i}"><span>${v[0]}</span><b>${v[1]}</b><p>${v[2]}</p></div>`).join("")}</div>
  <h3 class="ah">${F("چطور کار می‌کنیم","How we work")}</h3>
@@ -756,7 +779,7 @@ function trust(){document.querySelector("#trust .w").innerHTML=`<span class="fla
 function build(){}
 
 /* live bar: rates */
-function ext(){about();reviews();annBar();costCalc();roiCalc();caseUI();wall();guide();trust();favbar();build();
+function ext(){services();about();reviews();annBar();costCalc();roiCalc();caseUI();wall();guide();trust();favbar();build();
 }
 function rates(){const t=RATES.live?` title="${F("نرخ زنده بازار آزاد، هر ۲ دقیقه به‌روز می‌شود","Live free-market rate, updated every 2 minutes")}"`:"",d=RATES.live?'<i class="rdot"></i>':"";return `<span class="rates"${t}>€1 = <b>$${RATES.eurusd.toFixed(2)}</b></span><span class="rates"${t}>${d}€1 ≈ <b>${L==="fa"?nf(RATES.eurirt):RATES.eurirt.toLocaleString("en-US")}</b> ${L==="fa"?"تومان":TR("toman")}</span>`}
 
@@ -766,7 +789,7 @@ function replay(el,cls){if(!el||RM)return;el.classList.remove(cls);void el.offse
 document.addEventListener("pointerdown",e=>{if(RM)return;const b=e.target.closest(".tabs button,.ttabs button,.chip,.cats button,.ptab2 button,.ptab,.btn");if(!b)return;const r=b.getBoundingClientRect(),d=document.createElement("span");d.className="rip";d.style.left=(e.clientX-r.left)+"px";d.style.top=(e.clientY-r.top)+"px";if(getComputedStyle(b).position==="static")b.style.position="relative";b.style.overflow="hidden";b.appendChild(d);setTimeout(()=>d.remove(),650)});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-fav],[data-save]");if(!b)return;setTimeout(()=>{const id=b.dataset.fav||b.dataset.save,k=b.dataset.fav?"fav":"save";document.querySelectorAll(`[data-${k}="${id}"]`).forEach(x=>replay(x,"pop"))},0)});
 new MutationObserver(()=>replay(document.getElementById("drwC"),"swap")).observe(document.getElementById("drwC"),{childList:true});
-(()=>{const ids=["top","greece","compare","tools","about","contact"],links=[...document.querySelectorAll("nav.m a,.mnav a")];
+(()=>{const ids=["top","greece","compare","tools","services","about","contact"],links=[...document.querySelectorAll("nav.m a,.mnav a")];
  const io2=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in-view");const id=en.target.id;}})},{rootMargin:"-40% 0px -55% 0px"});
  document.querySelectorAll("section[id],footer#contact").forEach(s=>io2.observe(s));})();
 
@@ -1195,8 +1218,8 @@ function welcome(kind){document.querySelectorAll(".wlc").forEach(x=>x.remove());
  let tm=setTimeout(bye,MO()?3500:5200);const cc=d.querySelector(".wlc-c");cc.addEventListener("pointerenter",e=>{if(e.pointerType!=="mouse")return;clearTimeout(tm);d.classList.add("hold")});cc.addEventListener("pointerleave",e=>{if(e.pointerType!=="mouse")return;clearTimeout(tm);tm=setTimeout(bye,2500)});
  if(!MO())burst()}
 /* ===== multi-page router (hash) ===== */
-const PG={home:["top","hub","process","guide","reviews"],greece:["greece"],compare:["compare"],view360:["view360"],tools:["tools"],support:["support"],about:["about","trust","wall","reviews"]};
-const PGN={greece:["پروژه‌ها","Projects"],compare:["مقایسه","Compare"],view360:["نمای ۳۶۰ درجه","360° view"],tools:["ماشین‌حساب","Calculators"],support:["پشتیبانی","Support"],about:["درباره ما","About us"]};
+const PG={home:["top","hub","process","guide","reviews"],greece:["greece"],compare:["compare"],view360:["view360"],tools:["tools"],support:["support"],services:["services"],about:["about","trust","wall","reviews"]};
+const PGN={greece:["پروژه‌ها","Projects"],compare:["مقایسه","Compare"],view360:["نمای ۳۶۰ درجه","360° view"],tools:["ماشین‌حساب","Calculators"],support:["پشتیبانی","Support"],services:["خدمات ما","Services"],about:["درباره ما","About us"]};
 const SECS=[...document.querySelectorAll("body>section[id]")];
 let CURPG=null,ONCT=false;/* ONCT: the visitor picked «تماس با ما», so the desktop menu highlights it while the footer is on screen */
 function pageOf(id){if(!id||id==="top")return"home";if(PG[id])return id;for(const k in PG)if(PG[k].includes(id))return k;return null}
