@@ -1,16 +1,6 @@
 /* Turkish texts, keyed by the English text. Read js/i18n.js first. */
 ETCI.add("tr",{
 s:{
-"The comments below are samples that only show how this section looks. They are not from real clients.":"Aşağıdaki yorumlar yalnızca bu bölümün görünümünü gösteren örneklerdir; gerçek müşterilere ait değildir.",
-"Sample":"Örnek",
-"Client name":"Müşteri adı",
-"The explanations were simple and clear. They answered every question patiently and never rushed me to decide.":"Açıklamalar sade ve netti. Her sorumu sabırla yanıtladılar ve karar vermem için acele ettirmediler.",
-"The document list was tidy and I knew exactly where to start.":"Belge listesi düzenliydi, nereden başlayacağımı tam olarak anladım.",
-"Project selection":"Proje tanıtımı",
-"Being able to see the projects side by side helped me a lot.":"Projeleri yan yana görebilmek bana çok yardımcı oldu.",
-"Cost calculator":"Maliyet hesaplayıcı",
-"I saw all the costs in one place without asking around. I wish I had found it sooner.":"Tüm masrafları tek yerde gördüm, kimseye sormam gerekmedi. Keşke daha önce bulsaydım.",
-"Responsive, organised and friendly.":"İlgili, düzenli, güler yüzlü.",
 "Services":"Hizmetler",
 "Work out cost and return":"Maliyet ve getiriyi hesapla",
 "Investment advice in Greece":"Yunanistan'da yatırım danışmanlığı",
