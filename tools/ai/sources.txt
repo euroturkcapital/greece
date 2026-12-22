@@ -1,5 +1,7 @@
 # domains|name|url        (official home of the rule; the date shown is CHECKED in tools/build-ai.js)
-gv conv own time sell fam kid par cust jobs sch ren file card trk bio resfee ins|وزارت مهاجرت یونان|https://migration.gov.gr/en/gold/
+gv own|وزارت مهاجرت یونان، بخشنامهٔ گلدن ویزا|https://migration.gov.gr/wp-content/uploads/2024/10/9%CE%95%CE%B3%CE%BA%CF%8D%CE%BA%CE%BB%CE%B9%CE%BF%CF%82-Golden-24.9.2024-FINAL.pdf
+conv|سامانهٔ خدمات دولتی یونان (Mitos)|https://en.mitos.gov.gr/index.php/%CE%94%CE%94:Permanent_golden_visa_(change_of_use)_%E2%80%93_Initial_issuance
+time sell fam kid par cust jobs sch ren file card trk bio resfee ins|وزارت مهاجرت یونان|https://migration.gov.gr/en/gold/
 alt work edu cit rej|وزارت مهاجرت یونان|https://migration.gov.gr/en/
 iran trip docs poa|وزارت خارجهٔ یونان|https://www.mfa.gr/en/
 afm taxp tax buycost|سازمان مالیاتی یونان (AADE)|https://www.aade.gr/en

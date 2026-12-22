@@ -1,13 +1,35 @@
 {
- "v": "20261222.154852",
- "t": "2026-12-22T15:48:52+00:00",
+ "v": "20261222.155716",
+ "t": "2026-12-22T15:57:16+00:00",
  "fa": [
-  "کادر آخر هر صفحه با پایین سایت فاصله دارد، حتی در مرورگرهایی که افزونه‌شان فاصله‌ها را پاک می‌کند"
+  "گلدن ویزا از ۲۵۰ هزار یورو در آتن و شرط ۱۲۰ متر روشن‌تر شد",
+  "زمان تقریبی کارت اقامت: ۳ تا ۶ ماه",
+  "ماشین‌حساب هزینه از ۲۵۰ هزار یورو شروع می‌شود",
+  "راهنمای PDF به‌روز شد"
  ],
  "en": [
-  "The last box on every page keeps its space above the footer, even when a browser add-on removes spacing"
+  "The €250k route in Athens and the 120 m² rule are explained more clearly",
+  "Approximate residence card time: 3–6 months",
+  "Cost calculator starts at €250,000",
+  "PDF guide updated"
  ],
  "log": [
+  {
+   "v": "20261222.155716",
+   "t": "2026-12-22T15:57:16+00:00",
+   "fa": [
+    "گلدن ویزا از ۲۵۰ هزار یورو در آتن و شرط ۱۲۰ متر روشن‌تر شد",
+    "زمان تقریبی کارت اقامت: ۳ تا ۶ ماه",
+    "ماشین‌حساب هزینه از ۲۵۰ هزار یورو شروع می‌شود",
+    "راهنمای PDF به‌روز شد"
+   ],
+   "en": [
+    "The €250k route in Athens and the 120 m² rule are explained more clearly",
+    "Approximate residence card time: 3–6 months",
+    "Cost calculator starts at €250,000",
+    "PDF guide updated"
+   ]
+  },
   {
    "v": "20261222.154852",
    "t": "2026-12-22T15:48:52+00:00",
@@ -100,16 +122,6 @@
    ],
    "en": [
     "New Services page in the top menu"
-   ]
-  },
-  {
-   "v": "20261222.130637",
-   "t": "2026-12-22T13:06:37+00:00",
-   "fa": [
-    "متن فارسی روی همهٔ مرورگرها راست‌به‌چپ و با وزن درست فونت نشان داده می‌شود"
-   ],
-   "en": [
-    "Persian text keeps its right-to-left layout and font weights in every browser"
    ]
   }
  ]

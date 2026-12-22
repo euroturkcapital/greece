@@ -8,9 +8,9 @@ let L=ETCI.base;const TR=x=>ETCI.tr(x),LO=()=>ETCI.loc;
 const T={en:{nGr:"Projects",nHm:"Home",nCmp:"Compare",nPf:"Portfolio",nTl:"Calculators",xF:"Calculators",xH:"Real costs and real returns, no guesswork",xP:"See every purchase cost in euros, dollars and tomans, and compare rental income and price growth with keeping the same money in tomans.",xT1:"True cost of buying",xT2:"Investment return",nAi:"AI assistant",nAi2:"Assistant",nCt:"Contact us",nAb:"About us",nSv:"Services",hc4:"Our services",hc5:"AI assistant",
 h1a:"From the first consultation",h1b:"to buying property in Greece,",h1c:"step by step,",h1d:"we're with you.",
 hp:"We review your situation and budget, introduce and compare suitable projects, and take the purchase and residency process forward with you, so you know from the start what the next step is and which costs and documents lie ahead.",
-kick:"Persian-speaking advice · Athens",hc3:"See all projects",s4:"Golden Visa threshold in Athens",hc1:"Compare projects",hc2:"Ask the assistant",s1:"projects in Athens & Greece",s2:"units available now",s3:"lowest Greek residency route",hcap:"Athens",
+kick:"Persian-speaking advice · Athens",hc3:"See all projects",s4:"Residency with an ordinary property in Athens",hc1:"Compare projects",hc2:"Ask the assistant",s1:"projects in Athens & Greece",s2:"units available now",s3:"Residency with a converted property, in Athens too",hcap:"Athens",
 grF:"Greece · EU Golden Visa",grH:"A 5-year EU residence permit through property in Greece",grP:"Renewable residency for the whole family, free movement in Schengen and no minimum stay. The investment threshold depends on the region.",
-g1:"Attica (Athens), Thessaloniki, Mykonos, Santorini; at least 120 m²",g2:"Rest of Greece; at least 120 m²",g3:"Commercial-to-residential conversion or listed-building restoration",g4:"Transfer tax for non-EU buyers rises from 3% to 15%",
+g1:"Attica (Athens), Thessaloniki, Mykonos, Santorini; at least 120 m²",g2:"Rest of Greece; at least 120 m²",g3:"All of Greece, Athens included, any size; only converted or listed buildings",g4:"Transfer tax for non-EU buyers rises from 3% to 15%",
 cF:"Comparison tool",cH:"See projects side by side",cP:"Pick 2 to 4 projects yourself from any group (ready to move in, Golden Visa, by the sea…). Then see price, total buying cost, sizes, availability, delivery and Golden Visa side by side, grouped, with the best value in each row and a plain summary.",
 tb1:"Compare properties",tb3:"Which route fits me?",rate:"Exchange rate for comparison:",rate2:"(editable)",
 cmpN:"A green cell marked “Best” is the best value in that row. Prices come from the latest lists we received; confirm availability with an advisor.",
@@ -354,8 +354,8 @@ function finder(){
  const fa=L==="fa";let h,w,list;
  if(FD.goal==="eu"){
   h=fa?(b>=800000?"مسیر ۸۰۰ هزار یورو در آتن":b>=400000?"مسیر ۴۰۰ هزار یورو خارج از آتیکا":"مسیر ۲۵۰ هزار یورو (تبدیل کاربری)"):(b>=800000?TR("The €800k Athens route"):b>=400000?TR("The €400k route outside Attica"):TR("The €250k conversion route"));
-  w=(fa?(b>=800000?"بودجهٔ شما به حد گلدن ویزا در آتن می‌رسد؛ یک ملک واحد با حداقل ۱۲۰ متر.":b>=400000?"خارج از آتیکا و تسالونیکی، یک ملک ۱۲۰ متری از ۴۰۰ هزار یورو؛ یا در آتن، ملک تبدیل کاربری از ۲۵۰ هزار.":"با این بودجه، ملک تبدیل کاربری تجاری به مسکونی یا مرمت بنای ثبت‌شده از ۲۵۰ هزار یورو گزینهٔ شماست.")+(FD.par==="y"?" والدین هر دو همسر هم اقامت می‌گیرند.":"")+" خرید پیش از جولای ۲۰۲۷ از مالیات ۱۵٪ جلوگیری می‌کند.":
-   (b>=800000?TR("Your budget reaches the Athens Golden Visa threshold: one property of at least 120 m²."):b>=400000?TR("Outside Attica and Thessaloniki, a 120 m² property from €400k; or in Athens, a conversion property from €250k."):TR("With this budget, a commercial-to-residential conversion or listed-building restoration from €250k fits you."))+(FD.par==="y"?TR(" Both spouses' parents are covered too."):"")+TR(" Buying before July 2027 avoids the 15% transfer tax."));
+  w=(fa?(b>=800000?"بودجهٔ شما به حد ۸۰۰ هزار یورویی ملک عادی در آتن می‌رسد؛ یک ملک واحد با حداقل ۱۲۰ متر. ملک تبدیل کاربری از ۲۵۰ هزار یورو، با هر متراژی، هم ممکن است.":b>=400000?"در آتن، ملک تبدیل کاربری از ۲۵۰ هزار یورو با هر متراژی؛ یا خارج از مناطق ۸۰۰ هزار یورویی، یک ملک عادیِ دست‌کم ۱۲۰ متری از ۴۰۰ هزار یورو.":"با این بودجه، ملک تبدیل کاربری تجاری به مسکونی یا مرمت بنای ثبت‌شده از ۲۵۰ هزار یورو گزینهٔ شماست؛ در آتن هم ممکن است و حداقل متراژ ندارد.")+(FD.par==="y"?" والدین هر دو همسر هم اقامت می‌گیرند.":"")+" خرید پیش از جولای ۲۰۲۷ از مالیات ۱۵٪ جلوگیری می‌کند.":
+   (b>=800000?TR("Your budget reaches the €800k threshold for an ordinary property in Athens: one property of at least 120 m². A conversion property from €250k, at any size, is open to you too."):b>=400000?TR("In Athens, a conversion property of any size from €250k; or an ordinary property of at least 120 m² from €400k in areas outside the €800k zone."):TR("With this budget, a commercial-to-residential conversion or a listed building from €250k fits you, in Athens too and with no minimum size."))+(FD.par==="y"?TR(" Both spouses' parents are covered too."):"")+TR(" Buying before July 2027 avoids the 15% transfer tax."));
   list=P.filter(p=>p.min&&p.min<=b&&p.gvMin&&p.res!=="dev"&&p.gvMin<=b).sort((x,y)=>y.nAv-x.nAv||x.min-y.min).slice(0,8)}
  else{h=fa?"سرمایه‌گذاری و اجاره در آتن":TR("Investment and rent in Athens");w=fa?"پروژه‌های نوساز آتن با قیمت ورودی پایین‌تر برای اجارهٔ بلندمدت مناسب‌اند. این واحدها به‌تنهایی گلدن ویزا نمی‌دهند. سود را در بخش ماشین‌حساب ببینید.":TR("New-build Athens projects with lower entry prices suit long-term rental. On their own they do not qualify for the Golden Visa. Check returns in the Calculators section.");list=P.filter(p=>p.min&&p.min<=b&&p.nAv).sort((x,y)=>(x.ppm||9e9)-(y.ppm||9e9)).slice(0,8)}
  document.getElementById("fRec").innerHTML=`<small>${fa?"پیشنهاد ما":TR("Our suggestion")}</small><b class="big">${h}</b><p>${w}</p>${list.length?`<div class="tags">${list.map(p=>`<button class="tag" style="border:0;min-height:36px" data-cmp="${p.id}">${p.code} · ${tx(p.name)}</button>`).join("")}</div><p class="note">${fa?"روی هر پروژه بزنید تا به مقایسه اضافه شود.":TR("Tap a project to add it to the comparison.")}</p>`:""}`+fam(b);
@@ -412,7 +412,7 @@ setInterval(clock,30000);
 const msgs=document.getElementById("msgs"),hist=[];var CURP=null;const LEAD={goal:null,budget:null};
 const FACTS={asOf:"December 2026 (verify with official Greek sources before signing)",
  goldenVisa:"Greek Golden Visa = 5-year renewable residence permit through real-estate investment. No minimum stay required to keep it. Family on the same file: spouse or registered partner, children under 21, and parents of both spouses. Children turning 21 need their own permit route (refer to residency advisor).",
- thresholds:"€800,000 in Attica (Athens), Thessaloniki, Mykonos, Santorini and islands over 3,100 residents; €400,000 in the rest of Greece. Both: ONE property of at least 120 m². €250,000 only for converting a commercial building to residential use or restoring a listed building. The FULL price must be paid; a down payment alone never qualifies.",
+ thresholds:"€800,000 in Attica (Athens), Thessaloniki, Mykonos, Santorini and islands over 3,100 residents; €400,000 in the rest of Greece. Both: ONE property of at least 120 m². €250,000 anywhere in Greece, Athens included, with NO minimum size, only for a property converted from commercial to residential use or a listed building. Never apply the 120 m² rule to the €250,000 route. The FULL price must be paid; a down payment alone never qualifies.",
  rentRule:"Golden Visa properties may not be used for short-term rental (Airbnb-type); long-term rental is allowed.",
  travel:"Greek residence permit allows visa-free short stays in the Schengen area (90 days in any 180). It does NOT give the right to live or work in other EU countries.",
  work:"The Golden Visa alone is not an ordinary work permit; holders may invest, own companies and be shareholders. Employment or running a business needs the right legal route (refer).",
@@ -480,7 +480,7 @@ function local0(q){const x=q.toLowerCase(),fa=L==="fa";
  if(/(\+|00)?\d[\d\s-]{8,}/.test(fa2en(q)))return fa?"شمارهٔ شما در این گفتگو ذخیره نمی‌شود. لطفاً با دکمهٔ «ادامه در واتساپ» زیر همین پیام برای کارشناس بفرستید.":TR("Your number is not stored in this chat. Please send it to an advisor with the WhatsApp button below.");
  {const m=q.toUpperCase().match(/GR-?\s?(\d{3})/);if(m){const p=P.find(x=>x.code==="GR-"+m[1]);if(p)return line(p)+` · ${fa?"تحویل":TR("delivery")} ${tx(p.del)} · ${fa?"واحد موجود":TR("available")} ${nf(p.nAv)}`}}
  const b=budgetOf(q);if(b){LEAD.budget=money(b,"EUR");const c=P.filter(p=>p.min&&p.nAv&&p.min<=b).sort((a,z)=>z.min-a.min).slice(0,3);
-  const gv=fa?(b>=800000?"این بودجه به حد گلدن ویزای آتن (۸۰۰ هزار یورو، یک ملک حداقل ۱۲۰ متر) می‌رسد.":b>=400000?"با این بودجه گلدن ویزا خارج از آتیکا/تسالونیکی (۴۰۰ هزار یورو) یا مسیر تبدیل کاربری ۲۵۰ هزار یورو ممکن است.":b>=250000?"با این بودجه گلدن ویزا فقط از مسیر تبدیل کاربری ۲۵۰ هزار یورو ممکن است؛ خرید ملک و گلدن ویزا دو موضوع جدا هستند.":"این بودجه به حداقل گلدن ویزا نمی‌رسد، اما خرید ملک ممکن است؛ خرید ملک و گلدن ویزا دو موضوع جدا هستند."):(b>=800000?TR("This budget reaches the Athens Golden Visa level (€800k, one property of 120 m²+)."):b>=250000?TR("Golden Visa may be possible via the €250k conversion route or €400k outside Attica."):TR("This is below the Golden Visa minimum, but buying property is still possible."));
+  const gv=fa?(b>=800000?"این بودجه به حد ملک عادی در آتن (۸۰۰ هزار یورو، یک ملک حداقل ۱۲۰ متر) می‌رسد؛ مسیر تبدیل کاربری ۲۵۰ هزار یورویی هم باز است و حداقل متراژ ندارد.":b>=400000?"با این بودجه در آتن هم گلدن ویزا ممکن است، با ملک تبدیل کاربری از ۲۵۰ هزار یورو و هر متراژی؛ یا خارج از مناطق ۸۰۰ هزار یورویی، با ملک عادیِ دست‌کم ۱۲۰ متری از ۴۰۰ هزار یورو.":b>=250000?"با این بودجه گلدن ویزا در آتن هم ممکن است، با هر متراژی، ولی فقط با ملک تبدیل کاربری یا بنای تاریخی؛ خرید ملک و گلدن ویزا دو موضوع جدا هستند.":"این بودجه به حداقل گلدن ویزا نمی‌رسد، اما خرید ملک ممکن است؛ خرید ملک و گلدن ویزا دو موضوع جدا هستند."):(b>=800000?TR("This budget reaches the level for an ordinary property in Athens (€800k, one property of 120 m²+); the €250k conversion route has no minimum size and is open too."):b>=250000?TR("Golden Visa may be possible via the €250k conversion route, in Athens too and at any size. From €400k, an ordinary property of at least 120 m² outside the €800k zone also works."):TR("This is below the Golden Visa minimum, but buying property is still possible."));
   return gv+"\n"+(c.length?(fa?"گزینه‌های داخل بودجه:\n":TR("Options within budget:\n"))+c.map(line).join("\n"):(fa?"پروژهٔ موجودی در این بودجه پیدا نشد؛ کارشناس گزینه‌های جدید را بررسی می‌کند.":TR("No listed project fits; an advisor can check new options.")))}
  if(has("ارزان","cheap","کمترین","lowest")){const c=[...P].filter(p=>p.min&&p.nAv).sort((a,b)=>a.min-b.min).slice(0,3);return (fa?"ارزان‌ترین پروژه‌های دارای واحد موجود:\n":TR("Cheapest projects with available units:\n"))+c.map(line).join("\n")}
  if(has("مالیات","tax","۲۰۲۷","2027"))return fa?"طبق قانون ۵۳۵۵/۲۰۲۶ یونان، از ۱ جولای ۲۰۲۷ مالیات انتقال ملک برای خریداران مقیم خارج از اتحادیه اروپا به ۱۵٪ می‌رسد. محاسبهٔ دقیق مالیات شما با متخصص مالیاتی است.":TR("Under Greek Law 5355/2026, from 1 July 2027 the transfer tax for buyers resident outside the EU rises to 15%. Your exact tax is checked by a tax specialist.");
@@ -489,7 +489,7 @@ function local0(q){const x=q.toLowerCase(),fa=L==="fa";
  if(has("قسط","اقساط","instal","پیش","down"))return fa?"شرایط پرداخت مرحله‌ای به پروژه بستگی دارد و کارشناس فروش آن را تأیید می‌کند. توجه کنید برای گلدن ویزا پرداخت کامل قیمت لازم است و پیش‌پرداخت به‌تنهایی کافی نیست.":TR("Payment plans depend on the project and are confirmed by the sales advisor. For the Golden Visa the full price must be paid; a down payment alone is not enough.");
  if(has("تضمین","guarantee"))return fa?"تصمیم نهایی صدور اقامت با مراجع رسمی یونان است. کارشناسان ما پیش از خرید، شرایط پرونده و ملک را بررسی می‌کنند.":TR("The final residency decision is made by the Greek authorities. Our advisors check your file and the property before you buy.");
  if(has("مقایسه","compare","فرق","difference"))return fa?"در بخش «مقایسه» تا ۴ پروژه را کنار هم ببینید: قیمت، متراژ، قیمت هر متر، تحویل و وضعیت گلدن ویزا.":TR("In the Compare section you can put up to 4 projects side by side.");
- return fa?"گلدن ویزای یونان: ۸۰۰ هزار یورو در آتن/تسالونیکی و جزایر بزرگ، ۴۰۰ هزار یورو در سایر مناطق (یک ملک حداقل ۱۲۰ متر)، یا ۲۵۰ هزار یورو برای تبدیل کاربری. اقامت ۵ ساله برای همسر، فرزندان زیر ۲۱ سال و والدین. هدف شما بیشتر اقامت است، سرمایه‌گذاری یا هر دو؟":TR("Greek Golden Visa: €800k in Athens/Thessaloniki and big islands, €400k elsewhere (one property, 120 m²+), or €250k for conversions. A 5-year permit for spouse, children under 21 and parents. Is your goal residency, investment or both?")}
+ return fa?"گلدن ویزای یونان: از ۲۵۰ هزار یورو در همهٔ یونان، از جمله آتن، برای ملک تبدیل کاربری یا بنای تاریخی با هر متراژی. برای ملک عادی، ۸۰۰ هزار یورو در آتن/تسالونیکی و جزایر بزرگ یا ۴۰۰ هزار یورو در سایر مناطق (یک ملک حداقل ۱۲۰ متر). اقامت ۵ ساله برای همسر، فرزندان زیر ۲۱ سال و والدین. هدف شما بیشتر اقامت است، سرمایه‌گذاری یا هر دو؟":TR("Greek Golden Visa: from €250k anywhere in Greece, Athens included, for a converted or listed building of any size. For an ordinary property, €800k in Athens/Thessaloniki and big islands or €400k elsewhere (one property, 120 m²+). A 5-year permit for spouse, children under 21 and parents. Is your goal residency, investment or both?")}
 let sampleP=null;const getS=()=>{if(!sampleP){try{sampleP=window.claude&&window.claude.use?window.claude.use("sample"):Promise.resolve(null)}catch(e){sampleP=Promise.resolve(null)}}return sampleP};
 setTimeout(getS,0);
 let busy=false;
@@ -576,7 +576,7 @@ function fam(b){
  const msg=F(`سلام، از ابزار «کدام مسیر برای من؟» سایت پیام می‌دهم.\nهدف: ${s("g_"+FD.goal)}\nبودجه: €${(+fB.value).toLocaleString("en-US")}\nخانواده: ${rows.map(r=>r[0]).join("، ")}\nتعداد افراد پرونده: ${tot}`,`Hi, I'm writing from the "Which route fits me?" tool.\nGoal: ${s("g_"+FD.goal)}\nBudget: €${(+fB.value).toLocaleString("en-US")}\nFamily: ${rows.map(r=>r[0]).join(", ")}\nPeople on the file: ${tot}`);
  return `<div class="fam"><b>${F(`گلدن ویزای یونان برای ${nf(tot)} نفر از خانوادهٔ شما`,`Greek Golden Visa for ${tot} people in your family`)}</b>
  <table>${rows.map(r=>`<tr><td>${r[0]}</td><td class="y">✓ ${F("کارت اقامت ۵ ساله","5-year residence card")}</td></tr>`).join("")}</table>
- <div class="tl"><div style="--c:var(--gr)"><span>${F("زمان","Timing")}</span><span><i style="width:100%"></i><small>${F("ثبت پرونده ۱ تا ۳ ماه پس از خرید؛ کارت اقامت معمولاً ۶ تا ۱۲ ماه","File 1–3 months after purchase; card usually 6–12 months")}</small></span></div></div>
+ <div class="tl"><div style="--c:var(--gr)"><span>${F("زمان","Timing")}</span><span><i style="width:100%"></i><small>${F("ثبت پرونده ۱ تا ۳ ماه پس از خرید؛ کارت اقامت معمولاً ۳ تا ۶ ماه","File 1–3 months after purchase; card usually 3–6 months")}</small></span></div></div>
  <p class="note">${F("زمان‌ها تقریبی‌اند و به ادارهٔ مهاجرت بستگی دارند. فرزندان تا ۲۱ سال و والدین هر دو همسر پوشش داده می‌شوند.","Times are approximate. Children up to 21 and both spouses' parents are covered.")}</p>
  <a class="btn bwa" target="_blank" rel="noopener" href="${waLink(msg)}">${F("ارسال این نتیجه در واتساپ","Send this result on WhatsApp")}</a></div>`}
 ["fK1","fK2"].forEach(id=>document.getElementById(id).addEventListener("input",()=>finder()));
@@ -589,9 +589,9 @@ function favbar(){const el=document.getElementById("favbar");if(!el)return;const
 
 /* calculators */
 document.querySelectorAll(".ttabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".ttabs button").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".tpane").forEach(p=>p.classList.toggle("on",p.id===b.dataset.tp2))});
-const CS={c:"gr",price:357000,fam:3,after:false};
+const CS={c:"gr",price:250000,fam:3,after:false};
 const fmt3=(eurV)=>`<td class="n">€${Math.round(eurV).toLocaleString("en-US")}</td><td class="n">$${Math.round(eurV*RATES.eurusd).toLocaleString("en-US")}</td><td class="n">${tmn(eurV*RATES.eurirt)}</td>`;
-function costCalc(){
+function costCalc(live){
  const el=document.getElementById("tCost"),gr=CS.c==="gr",p=CS.price,pe=gr?p:p/RATES.eurusd,n=Math.max(1,CS.fam);
  const items=gr?[
   [F("قیمت ملک","Property price"),pe,""],
@@ -610,22 +610,25 @@ function costCalc(){
   [F(`هزینه‌های شهروندی و پاسپورت (${nf(n)} نفر)`,`Citizenship & passport fees (${n} people)`),(800+n*350)/RATES.eurusd,F("تقریبی؛ با تعرفهٔ سال جاری چک شود","Approximate; check this year's tariff")]
  ];
  const tot=items.reduce((a,i)=>a+i[1],0),extra=tot-pe;
- el.innerHTML=`<div class="calc"><div class="box">
+ const html=`<div class="calc"><div class="box">
   
   <label>${F("قیمت ملک","Property price")} (${gr?"€":"$"})<input id="cP" type="number" step="1000" min="50000" value="${p}" inputmode="numeric"></label>
   <label>${F("تعداد اعضای خانواده در پرونده","People on the application")}<input id="cN" type="number" min="1" max="12" value="${n}" inputmode="numeric"></label>
   ${gr?`<label style="display:flex;gap:10px;align-items:center"><input id="cA" type="checkbox" style="width:22px;min-height:22px" ${CS.after?"checked":""}> ${F("خرید بعد از ۱ جولای ۲۰۲۷ (مالیات ۱۵٪)","Buying after 1 July 2027 (15% tax)")}</label>`:""}
-  <div class="kpis" style="grid-template-columns:1fr 1fr"><div><small>${F("هزینه‌های جانبی","Extra costs")}</small><b>€${Math.round(extra).toLocaleString("en-US")}</b></div><div><small>${F("درصد از قیمت","Share of price")}</small><b>${(extra/pe*100).toFixed(1)}%</b></div></div>
+  <div class="kpis" style="grid-template-columns:1fr 1fr"><div><small>${F("هزینه‌های جانبی","Extra costs")}</small><b>€${Math.round(extra).toLocaleString("en-US")}</b></div><div><small>${F("درصد از قیمت","Share of price")}</small><b>${(pe?extra/pe*100:0).toFixed(1)}%</b></div></div>
   <p class="note">${F("نرخ‌ها","Rates")}: <span class="ltr">€1 = $${RATES.eurusd} · €1 ≈ ${nf(RATES.eurirt)} ${F("تومان","toman")}</span> ${F("(نرخ تقریبی)","(approx.)")}</p></div>
   <div class="box" style="overflow-x:auto"><table class="ctab"><tr><th>${F("قلم هزینه","Item")}</th><th>€</th><th>$</th><th>${F("تومان","Toman")}</th></tr>
   ${items.map(i=>`<tr><td>${i[0]}${i[2]?`<small>${i[2]}</small>`:""}</td>${fmt3(i[1])}</tr>`).join("")}
   <tr class="tot"><td>${F("جمع کل","Total")}</td>${fmt3(tot)}</tr></table>
   <p class="note">${F("همهٔ ارقام تخمینی‌اند؛ پیش از خرید، فاکتور دقیق را از وکیل و مشاور بگیرید.","All figures are estimates; get an exact quote from the lawyer before buying.")}</p></div></div>`;
- document.getElementById("cP").onchange=e=>{CS.price=Math.max(0,+e.target.value||0);costCalc()};
- document.getElementById("cN").onchange=e=>{CS.fam=Math.max(1,+e.target.value||1);costCalc()};
+ /* while typing, only the results are replaced, so the field keeps its focus and cursor */
+ if(live){const t=document.createElement("div");t.innerHTML=html;const q=".kpis b,.ctab td",n2=t.querySelectorAll(q);el.querySelectorAll(q).forEach((x,i)=>x.innerHTML=n2[i].innerHTML);return}
+ el.innerHTML=html;
+ document.getElementById("cP").oninput=e=>{CS.price=Math.max(0,+e.target.value||0);costCalc(true)};
+ document.getElementById("cN").oninput=e=>{CS.fam=Math.min(12,Math.max(1,+e.target.value||1));costCalc(true)};
  const a=document.getElementById("cA");if(a)a.onchange=e=>{CS.after=e.target.checked;costCalc()};
 }
-const RS={price:276000,rent:1100,cost:25,grow:5,dev:30,yrs:5};
+const RS={price:250000,rent:1000,cost:25,grow:5,dev:30,yrs:5};
 function roiCalc(){
  const el=document.getElementById("tRoi"),r=RS;
  const gross=r.rent*12/r.price*100,netY=r.rent*12*(1-r.cost/100),net=netY/r.price*100;
@@ -654,7 +657,7 @@ function roiCalc(){
 }
 
 /* process durations + my case */
-const STD=[["۱ روز","1 day"],["۱ تا ۳ هفته","1–3 weeks"],["۱ هفته","1 week"],["۲ تا ۴ هفته","2–4 weeks"],["۶ تا ۱۲ ماه","6–12 months"]];
+const STD=[["۱ روز","1 day"],["۱ تا ۳ هفته","1–3 weeks"],["۱ هفته","1 week"],["۲ تا ۴ هفته","2–4 weeks"],["۳ تا ۶ ماه","3–6 months"]];
 const DEMO={code:"ETC-1024",step:3};
 /* «پروندهٔ من» is switched off for now (Kian, 21 Dec); the code stays. Set MYCASE_ON=true to bring it back. */
 const MYCASE_ON=false;
@@ -683,7 +686,7 @@ function guide(){document.querySelector("#guide .w").innerHTML=`<div class="gbox
  <span class="flag" style="color:#8cbcff">${F("راهنمای رایگان","Free guide")}</span>
  <h2>${F("راهنمای کامل گلدن ویزای یونان ۲۰۲۷","The complete 2027 Greek Golden Visa guide")}</h2>
  <p class="sub">${F("همه‌چیز در یک فایل PDF فارسی:","Everything in one Persian PDF:")}</p>
- <ul><li>${F("حدهای ۲۵۰، ۴۰۰ و ۸۰۰ هزار یورو و شرط ۱۲۰ متر","The €250k, €400k and €800k thresholds and the 120 m² rule")}</li><li>${F("مالیات ۱۵٪ از جولای ۲۰۲۷ و راه جلوگیری از آن","The 15% tax from July 2027 and how to avoid it")}</li><li>${F("هزینه‌های جانبی، مدارک و زمان هر مرحله","Extra costs, documents and timing")}</li><li>${F("چک‌لیست قدم‌به‌قدم خرید در آتن","A step-by-step checklist for buying in Athens")}</li></ul></div>
+ <ul><li>${F("مسیر ۲۵۰ هزار یورویی بدون حداقل متراژ، و شرط ۱۲۰ متر در مسیرهای ۴۰۰ و ۸۰۰ هزار یورویی","The €250k route with no minimum size, and the 120 m² rule on the €400k and €800k routes")}</li><li>${F("مالیات ۱۵٪ از جولای ۲۰۲۷ و راه جلوگیری از آن","The 15% tax from July 2027 and how to avoid it")}</li><li>${F("هزینه‌های جانبی، مدارک و زمان هر مرحله","Extra costs, documents and timing")}</li><li>${F("چک‌لیست قدم‌به‌قدم خرید در آتن","A step-by-step checklist for buying in Athens")}</li></ul></div>
  <div><div class="gform" id="gform">${meChip()}<label ${UN()?"hidden":""}>${F("نام","Name")}<input id="gn" autocomplete="name" value="${esc(UN())}"></label><label ${UP()?"hidden":""}>${F("شمارهٔ واتساپ","WhatsApp number")}<input id="gp" type="tel" class="ltr" placeholder="+98 912 …" autocomplete="tel" value="${esc(UP())}"></label>
  <button class="btn bwa" id="gb">${F("دریافت راهنما","Get the guide")}</button><p class="note" style="color:#c9d8f2;margin:0">${F("شمارهٔ شما فقط برای ارسال راهنما و مشاوره استفاده می‌شود.","Your number is only used to send the guide and advice.")}</p></div></div></div>`;
  document.getElementById("gb").onclick=()=>{const n=document.getElementById("gn").value.trim(),p=document.getElementById("gp").value.trim();
