@@ -1,13 +1,23 @@
 {
- "v": "20261222.161808",
- "t": "2026-12-22T16:18:08+00:00",
+ "v": "20261222.163807",
+ "t": "2026-12-22T16:38:07+00:00",
  "fa": [
-  "حالت کامپیوتری (Desktop site) روی گوشی هم کار می‌کند"
+  "آدرس دفتر تهران و آتن در پایین سایت و صفحهٔ تماس"
  ],
  "en": [
-  "Desktop site mode now works on phones too"
+  "Tehran and Athens office addresses in the footer and on the contact page"
  ],
  "log": [
+  {
+   "v": "20261222.163807",
+   "t": "2026-12-22T16:38:07+00:00",
+   "fa": [
+    "آدرس دفتر تهران و آتن در پایین سایت و صفحهٔ تماس"
+   ],
+   "en": [
+    "Tehran and Athens office addresses in the footer and on the contact page"
+   ]
+  },
   {
    "v": "20261222.161808",
    "t": "2026-12-22T16:18:08+00:00",
@@ -108,18 +118,6 @@
    ],
    "en": [
     "New home page slogan and text: with you step by step, from first consultation to purchase"
-   ]
-  },
-  {
-   "v": "20261222.154134",
-   "t": "2026-12-22T15:41:34+00:00",
-   "fa": [
-    "باکس «با مشاور صحبت کنید» فقط دکمهٔ واتساپ دارد",
-    "لینک‌های پایین صفحه هرکدام در یک سطر هستند و خواناتر شده‌اند"
-   ],
-   "en": [
-    "The «Talk to an advisor» box has only the WhatsApp button",
-    "Footer links are one per line and easier to read"
    ]
   }
  ]

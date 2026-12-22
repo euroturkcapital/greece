@@ -101,6 +101,8 @@ s:{
 "Send":"Gönder",
 "Talk to an advisor":"Bir danışmanla görüşün",
 "Persian-speaking advice on Athens property and the Greek Golden Visa.":"Atina'da gayrimenkul ve Yunanistan Golden Visa için danışmanlık.",
+"Tehran office":"Tahran ofisi",
+"Athens office":"Atina ofisi",
 "Chat on WhatsApp":"WhatsApp'tan yazın",
 "Request a call":"Beni arayın",
 "Prices, availability and delivery dates come from developers and may change. Images are architectural renders. Residency eligibility is reviewed for each buyer.":"Fiyatlar, müsaitlik ve teslim tarihleri geliştiricilerden alınır ve değişebilir. Görseller mimari çizimdir. Oturum uygunluğu her alıcı için ayrıca incelenir.",

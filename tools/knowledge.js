@@ -84,7 +84,8 @@ const faDate=d=>new Intl.DateTimeFormat("fa-IR-u-ca-gregory",{day:"numeric",mont
 const FILL={count:()=>fa(P.length),regions:()=>"| منطقه | تعداد پروژه | ارزان‌ترین شروع قیمت | میانهٔ شروع قیمت\n"+RO.map(r=>{const l=P.filter(p=>regOf(p)===r),m=l.map(p=>p.min).filter(Boolean).sort((a,b)=>a-b);
   const e=n=>fa(Math.round(n).toLocaleString("en-US")).replace(/,/g,"٬")+" یورو",mid=m.length%2?m[m.length>>1]:(m[m.length/2-1]+m[m.length/2])/2;return m.length?`| ${RG[r][0]} | ${fa(l.length)} | ${e(m[0])} | ${e(mid)}`:""}).filter(Boolean).join("\n")};
 const fill=s=>s.replace(/\{\{(\w+)\}\}/g,(x,k)=>FILL[k]());
-const inl=(s,up)=>esc(s).replace(/\[([^\]]+)\]\(([^)]+)\)/g,(x,t,u)=>{if(!u.startsWith("/"))return `<a href="${u}" target="_blank" rel="noopener"><span dir="ltr">${t}</span></a>`;
+/* {{text}}: Latin text that must read left to right inside a Persian line */
+const inl=(s,up)=>esc(s).replace(/\{\{(.+?)\}\}/g,'<span dir="ltr">$1</span>').replace(/\[([^\]]+)\]\(([^)]+)\)/g,(x,t,u)=>{if(!u.startsWith("/"))return `<a href="${u}" target="_blank" rel="noopener"><span dir="ltr">${t}</span></a>`;
   const s=u.slice(1).replace(/#.*/,"").replace(/\/$/,"");if(s&&s!=="p"&&s!=="faq"&&s!=="knowledge"&&!bySlug[s])throw Error("unknown link "+u);return `<a href="${up+u.slice(1)}">${t}</a>`});
 /* lines -> paragraphs, lists and tables */
 function text(s,up){const out=[];let kind="",buf=[];const flush=()=>{if(!buf.length)return;
