@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl" data-theme="dark">
+<html lang="fa" dir="rtl" data-theme="light">
 <head>
-<meta name="etc-build" content="20261222.164329">
+<meta name="etc-build" content="20261222.183256">
 <meta charset="utf-8">
 <script>/* weak phone/computer or very slow line → html.lite: the same page, without blurs and endless motion (rules at "lite" in the CSS).
    Known at once from the device, otherwise measured during the first scroll and remembered for a week. ?lite=1 / ?lite=0 to test. */
@@ -15,7 +15,7 @@ addEventListener("load",function(){setTimeout(function(){addEventListener("scrol
   if(t-t0<2000)return requestAnimationFrame(f);
   if(n<50||bad>5){D.classList.add("lite");try{localStorage.setItem(K,JSON.stringify({t:Date.now()}))}catch(e){}}})
 },{passive:true,once:true})},3000)})})();</script>
-<script>try{if(localStorage.getItem("gr_theme")==="light")document.documentElement.dataset.theme="light"}catch{}
+<script>/* day mode unless the visitor picked night with the button */try{if(localStorage.getItem("gr_theme")==="dark")document.documentElement.dataset.theme="dark"}catch{}
 /* site photos are served as WebP (smaller); if a .webp is missing the photo falls back to its .jpg */
 window.ETCW=u=>typeof u==="string"&&/^img\/(?:p\/|h\/|hm\/|h-)[\w.-]+\.jpe?g$/i.test(u)?u.replace(/\.jpe?g$/i,".webp"):u;
 /* lists show small copies: srcset for a project photo drawn about `w` CSS px wide (img/w4 = 400 px, img/w7 = 720 px, made by webp.py) */

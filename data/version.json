@@ -1,13 +1,23 @@
 {
- "v": "20261222.164329",
- "t": "2026-12-22T16:43:29+00:00",
+ "v": "20261222.183256",
+ "t": "2026-12-22T18:32:56+00:00",
  "fa": [
-  "دستیار هوشمند نشانی دفتر تهران و آتن را می‌گوید"
+  "سایت به‌صورت پیش‌فرض در حالت روز باز می‌شود"
  ],
  "en": [
-  "The assistant now gives the Tehran and Athens office addresses"
+  "The site opens in day mode by default"
  ],
  "log": [
+  {
+   "v": "20261222.183256",
+   "t": "2026-12-22T18:32:56+00:00",
+   "fa": [
+    "سایت به‌صورت پیش‌فرض در حالت روز باز می‌شود"
+   ],
+   "en": [
+    "The site opens in day mode by default"
+   ]
+  },
   {
    "v": "20261222.164329",
    "t": "2026-12-22T16:43:29+00:00",
@@ -108,16 +118,6 @@
     "Approximate residence card time: 3–6 months",
     "Cost calculator starts at €250,000",
     "PDF guide updated"
-   ]
-  },
-  {
-   "v": "20261222.154852",
-   "t": "2026-12-22T15:48:52+00:00",
-   "fa": [
-    "کادر آخر هر صفحه با پایین سایت فاصله دارد، حتی در مرورگرهایی که افزونه‌شان فاصله‌ها را پاک می‌کند"
-   ],
-   "en": [
-    "The last box on every page keeps its space above the footer, even when a browser add-on removes spacing"
    ]
   }
  ]
