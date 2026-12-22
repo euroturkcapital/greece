@@ -78,7 +78,7 @@ ${pt("price")}
 
 
 /* ---------- Persian information pages ---------- */
-const CSS=`<style>.a{max-width:800px}.a .lead{font-size:18px;color:#d6e2f5}.a li{margin:4px 0}.a main a,.a p a,.a li a{color:#8fbcff}.a table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:15px}.a td,.a th{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}.a th{background:var(--card)}.tw{overflow-x:auto}</style>`;
+const CSS=`<style>.a{max-width:800px}.a .lead{font-size:18px;color:var(--txt)}.a li{margin:4px 0}.a main a,.a p a,.a li a{color:var(--lnk)!important}.a table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:15px}.a td,.a th{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}.a th{background:var(--card)}.tw{overflow-x:auto}</style>`;
 const bySlug=Object.fromEntries(ART.map(a=>[a.slug,a]));
 const faDate=d=>new Intl.DateTimeFormat("fa-IR-u-ca-gregory",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(d));
 const FILL={count:()=>fa(P.length),regions:()=>"| منطقه | تعداد پروژه | ارزان‌ترین شروع قیمت | میانهٔ شروع قیمت\n"+RO.map(r=>{const l=P.filter(p=>regOf(p)===r),m=l.map(p=>p.min).filter(Boolean).sort((a,b)=>a-b);
