@@ -1,15 +1,23 @@
 {
- "v": "20261222.161255",
- "t": "2026-12-22T16:12:55+00:00",
+ "v": "20261222.161432",
+ "t": "2026-12-22T16:14:32+00:00",
  "fa": [
-  "فیلتر و مقایسهٔ پروژه‌ها داخل همان صفحهٔ «همهٔ پروژه‌ها» انجام می‌شود",
-  "دکمهٔ «بازگشت به پروژه‌ها» در صفحهٔ هر پروژه"
+  "جواب‌های دستیار هوشمند نرم و روان ظاهر می‌شوند"
  ],
  "en": [
-  "Filter and compare projects on the all-projects page itself",
-  "A «Back to projects» button on every project page"
+  "Assistant answers now appear smoothly"
  ],
  "log": [
+  {
+   "v": "20261222.161432",
+   "t": "2026-12-22T16:14:32+00:00",
+   "fa": [
+    "جواب‌های دستیار هوشمند نرم و روان ظاهر می‌شوند"
+   ],
+   "en": [
+    "Assistant answers now appear smoothly"
+   ]
+  },
   {
    "v": "20261222.161255",
    "t": "2026-12-22T16:12:55+00:00",
@@ -112,18 +120,6 @@
    ],
    "en": [
     "The support form has one way only: send it on the site"
-   ]
-  },
-  {
-   "v": "20261222.153343",
-   "t": "2026-12-22T15:33:43+00:00",
-   "fa": [
-    "نظرها همان لحظه منتشر می‌شوند و دیگر منتظر تأیید نمی‌مانند",
-    "با حذف حساب کاربر، نظرهایش روی سایت می‌ماند"
-   ],
-   "en": [
-    "Reviews go live right away, without waiting for approval",
-    "Reviews stay on the site when a user account is deleted"
    ]
   }
  ]
