@@ -1,17 +1,23 @@
 {
- "v": "20261222.121226",
- "t": "2026-12-22T12:12:26+00:00",
+ "v": "20261222.130637",
+ "t": "2026-12-22T13:06:37+00:00",
  "fa": [
-  "سایت سبک‌تر شد: روی گوشی و کامپیوتر ضعیف و اینترنت کند هم راحت باز می‌شود",
-  "عکس‌های فهرست پروژه‌ها کم‌حجم‌تر، با همان کیفیت",
-  "بار اول، صفحه دیگر دوبار ساخته نمی‌شود"
+  "متن فارسی روی همهٔ مرورگرها راست‌به‌چپ و با وزن درست فونت نشان داده می‌شود"
  ],
  "en": [
-  "Lighter site: opens easily on weak phones, old computers and slow connections",
-  "Project list photos are smaller with the same quality",
-  "The first visit no longer builds the page twice"
+  "Persian text keeps its right-to-left layout and font weights in every browser"
  ],
  "log": [
+  {
+   "v": "20261222.130637",
+   "t": "2026-12-22T13:06:37+00:00",
+   "fa": [
+    "متن فارسی روی همهٔ مرورگرها راست‌به‌چپ و با وزن درست فونت نشان داده می‌شود"
+   ],
+   "en": [
+    "Persian text keeps its right-to-left layout and font weights in every browser"
+   ]
+  },
   {
    "v": "20261222.121226",
    "t": "2026-12-22T12:12:26+00:00",
@@ -112,18 +118,6 @@
    ],
    "en": [
     "The assistant's messages can be dragged up and down with the mouse"
-   ]
-  },
-  {
-   "v": "20261222.010713",
-   "t": "2026-12-22T01:07:13+00:00",
-   "fa": [
-    "دکمهٔ واتساپ از بالای سایت به گوشهٔ صفحه، بالای دکمهٔ هوش مصنوعی آمد",
-    "سؤال‌های پیشنهادی هوش مصنوعی با کشیدن موس یا چرخ موس جابه‌جا می‌شوند"
-   ],
-   "en": [
-    "The WhatsApp button moved from the header to the corner, above the assistant button",
-    "The assistant's suggested questions can be dragged with the mouse or scrolled with the wheel"
    ]
   }
  ]
