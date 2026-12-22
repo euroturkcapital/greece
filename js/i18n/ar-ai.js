@@ -532,7 +532,7 @@ s:{
 "Our offices:":"مكاتبنا:",
 "Please arrange opening hours and your visit with support before you come.":"يرجى تنسيق ساعات العمل وموعد زيارتكم مع فريق الدعم قبل الحضور.",
 "We have two offices: Tehran and Athens. For the exact addresses, ask for the office address.":"لدينا مكتبان: في طهران وأثينا. لمعرفة العنوان الدقيق اسألوا عن عنوان المكتب.",
-"Contact: WhatsApp +90 555 525 67 52 and Instagram @euroturkcapital.":"التواصل: واتساب ‎+90 555 525 67 52 وإنستغرام @euroturkcapital.",
+"Contact: WhatsApp +90 555 525 67 52 and Instagram @euroturkcapital.":"التواصل: واتساب ‎+90 555 525 67 52 وإنستغرام ‎@euroturkcapital.",
 "To start, tap \"Continue on WhatsApp\".":"للبدء اضغط «المتابعة على واتساب».",
 "Consultation fees":"رسوم الاستشارة",
 "The first consultation is free; our advisor explains any service fees for the purchase and file clearly and in writing.":"الاستشارة الأولى مجانية؛ ويشرح مستشارنا أي رسوم خدمة للشراء والملف بوضوح وكتابةً.",
