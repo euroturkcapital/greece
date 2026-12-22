@@ -1,6 +1,16 @@
 /* Chinese (simplified) texts, keyed by the English text. Read js/i18n.js first. */
 ETCI.add("zh",{
 s:{
+"The comments below are samples that only show how this section looks. They are not from real clients.":"以下评论仅为展示本版块样式的示例，并非真实客户的评价。",
+"Sample":"示例",
+"Client name":"客户姓名",
+"The explanations were simple and clear. They answered every question patiently and never rushed me to decide.":"讲解简单清楚，耐心回答了我的每个问题，从不催促我做决定。",
+"The document list was tidy and I knew exactly where to start.":"材料清单条理清晰，我清楚知道该从哪里开始。",
+"Project selection":"项目推荐",
+"Being able to see the projects side by side helped me a lot.":"能把项目放在一起对比，对我帮助很大。",
+"Cost calculator":"费用计算器",
+"I saw all the costs in one place without asking around. I wish I had found it sooner.":"所有费用一目了然，不用到处打听，真希望早点发现。",
+"Responsive, organised and friendly.":"负责、有条理、态度友善。",
 "Services":"服务",
 "Work out cost and return":"计算费用与收益",
 "Investment advice in Greece":"希腊投资咨询",
