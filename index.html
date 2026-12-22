@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl" data-theme="dark">
 <head>
-<meta name="etc-build" content="20261222.010930">
+<meta name="etc-build" content="20261222.011409">
 <meta charset="utf-8">
 <script>try{if(localStorage.getItem("gr_theme")==="light")document.documentElement.dataset.theme="light"}catch{}
 /* site photos are served as WebP (smaller); if a .webp is missing the photo falls back to its .jpg */
@@ -861,11 +861,14 @@ button.fab::before{content:"";position:absolute;inset:-5px;border-radius:50%;bor
 button.fab:hover{transform:scale(1.06)}
 .fab.hide{transform:translateY(160%) scale(.5);opacity:0;pointer-events:none}
 /* WhatsApp button, right above the assistant button */
-.wfab{position:fixed;z-index:44;inset-inline-start:26px;bottom:98px;width:56px;height:56px;display:grid;place-items:center;border-radius:50%;color:#fff;background:radial-gradient(110% 100% at 30% 10%,#5fe39a 0,#25c264 38%,#0f8f47 100%);box-shadow:0 0 0 2px #fff,0 12px 24px -8px rgba(10,95,48,.7),0 3px 9px rgba(3,14,44,.25);transition:transform .35s var(--ease),opacity .35s,bottom .35s}
+.wfab{position:fixed;z-index:44;inset-inline-start:26px;bottom:22px;width:56px;height:56px;display:grid;place-items:center;border-radius:50%;color:#fff;background:radial-gradient(110% 100% at 30% 10%,#5fe39a 0,#25c264 38%,#0f8f47 100%);box-shadow:0 0 0 2px #fff,0 12px 24px -8px rgba(10,95,48,.7),0 3px 9px rgba(3,14,44,.25);transition:transform .35s var(--ease),opacity .35s,bottom .35s}
 .wfab svg{width:30px;height:30px}.wfab:hover{transform:scale(1.06)}
 .fab.hide~.wfab{transform:translateY(220%) scale(.5);opacity:0;pointer-events:none}.fab.open~.wfab{opacity:0;visibility:hidden}
-@media(max-width:900px){.wfab{inset-inline-start:17px;bottom:calc(162px + env(safe-area-inset-bottom));width:52px;height:52px}.wfab svg{width:28px;height:28px}body.has-tray .wfab{bottom:calc(228px + env(safe-area-inset-bottom))}}
-@media(min-width:901px){body.has-tray .wfab{bottom:172px}}
+@media(max-width:900px){.wfab{inset-inline-start:17px;bottom:calc(92px + env(safe-area-inset-bottom));width:52px;height:52px}.wfab svg{width:28px;height:28px}body.has-tray .wfab{bottom:calc(158px + env(safe-area-inset-bottom))}}
+@media(min-width:901px){body.has-tray .wfab{bottom:96px}}
+/* AI button on top, WhatsApp under it; while the panel is open the AI button drops to the corner and closes it */
+button.fab:not(.open){bottom:90px}body.has-tray button.fab:not(.open){bottom:164px}
+@media(max-width:900px){button.fab:not(.open){bottom:calc(156px + env(safe-area-inset-bottom))}body.has-tray button.fab:not(.open){bottom:calc(222px + env(safe-area-inset-bottom))}}
 .fab.av{position:relative;inset:auto;bottom:auto;inset-inline-start:auto;z-index:auto;width:44px;height:44px;flex:none;cursor:default;box-shadow:none}
 @keyframes ring{0%{transform:scale(.94);opacity:.9}70%,100%{transform:scale(1.32);opacity:0}}
 @keyframes twk{0%,70%,100%{transform:none}85%{transform:rotate(45deg) scale(1.1)}}
