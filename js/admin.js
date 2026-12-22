@@ -236,9 +236,9 @@ V.leads=m=>{const f=Q.l||"",tab=Q.lt||"req";
  m.querySelectorAll("[data-lx]").forEach(x=>x.onclick=()=>ask("این مورد حذف شود؟",async()=>{const id=+x.dataset.lx||x.dataset.lx;await DB.remove("leads",id);DATA.leads=DATA.leads.filter(l=>String(l.id)!==String(id));render()}))};
 V.comments=m=>{const rows=DATA.comments;
  m.innerHTML=head("نظرات")+`<p style="color:var(--mut)">هر نظر همان لحظه در بخش «نظرات مشتریان» سایت منتشر می‌شود. از این‌جا می‌توانید آن را پنهان یا حذف کنید.</p>
- <div class="scroll"><table><thead><tr><th>زمان</th><th>وضعیت</th><th>نام</th><th>متن</th><th>پروژه</th><th>IP</th><th></th></tr></thead><tbody>
- ${rows.map(c=>`<tr><td>${dt(c.t)}</td><td>${c.approved?`<span class="pill ok">منتشرشده</span>`:`<span class="pill wait">منتشرنشده</span>`}</td><td>${E(c.name||"—")}</td><td class="w">${E(c.text||"")}</td><td>${E(c.project||"")}</td><td class="ltr">${E(c.ip||"—")}</td>
- <td><button class="btn s ${c.approved?"":"g"}" data-ca="${c.id}">${c.approved?"پنهان کردن":"انتشار"}</button> <button class="btn s r" data-cx="${c.id}">حذف</button></td></tr>`).join("")||`<tr><td colspan="7" class="empty">نظری ثبت نشده</td></tr>`}</tbody></table></div>`;
+ <div class="scroll"><table><thead><tr><th>زمان</th><th>وضعیت</th><th>نام</th><th>امتیاز</th><th>متن</th><th>پروژه</th><th>IP</th><th></th></tr></thead><tbody>
+ ${rows.map(c=>`<tr><td>${dt(c.t)}</td><td>${c.approved?`<span class="pill ok">منتشرشده</span>`:`<span class="pill wait">منتشرنشده</span>`}</td><td>${E(c.name||"—")}</td><td style="white-space:nowrap">${c.stars>=1&&c.stars<=5?`${nf(c.stars)} ★`:"—"}</td><td class="w">${E(c.text||"")}</td><td>${E(c.project||"")}</td><td class="ltr">${E(c.ip||"—")}</td>
+ <td><button class="btn s ${c.approved?"":"g"}" data-ca="${c.id}">${c.approved?"پنهان کردن":"انتشار"}</button> <button class="btn s r" data-cx="${c.id}">حذف</button></td></tr>`).join("")||`<tr><td colspan="8" class="empty">نظری ثبت نشده</td></tr>`}</tbody></table></div>`;
  m.querySelectorAll("[data-ca]").forEach(b=>b.onclick=async()=>{const c=DATA.comments.find(c=>String(c.id)===b.dataset.ca);try{await DB.update("comments",c.id,{approved:!c.approved});c.approved=!c.approved;render()}catch(e){toast(e.message)}});
  m.querySelectorAll("[data-cx]").forEach(b=>b.onclick=()=>ask("این نظر حذف شود؟",async()=>{const c=DATA.comments.find(c=>String(c.id)===b.dataset.cx);await DB.remove("comments",c.id);DATA.comments=DATA.comments.filter(x=>x!==c);render()}))};
 

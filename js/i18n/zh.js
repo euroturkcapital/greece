@@ -675,6 +675,8 @@ s:{
 "No reviews published yet. Be the first.":"暂无评价，欢迎您第一个留言。",
 "Your name":"您的姓名",
 "Write your experience or opinion…":"写下您的体验或意见…",
+"Your rating (optional)":"您的评分（可选）",
+"{0} of 5 stars":"{0} 星（满分 5 星）",
 "Send review":"提交评价",
 "Your review is live ✓":"您的评价已发布 ✓",
 "Your review was sent ✓":"您的评价已提交 ✓",

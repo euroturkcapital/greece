@@ -679,6 +679,8 @@ s:{
 "No reviews published yet. Be the first.":"لا توجد آراء منشورة بعد. كن الأول.",
 "Your name":"اسمك",
 "Write your experience or opinion…":"اكتب تجربتك أو رأيك…",
+"Your rating (optional)":"تقييمك (اختياري)",
+"{0} of 5 stars":"{0} من 5 نجوم",
 "Send review":"أرسل الرأي",
 "Your review is live ✓":"رأيك منشور الآن ✓",
 "Your review was sent ✓":"تم إرسال رأيك ✓",

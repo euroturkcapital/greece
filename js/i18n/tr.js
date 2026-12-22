@@ -674,6 +674,8 @@ s:{
 "No reviews published yet. Be the first.":"Henüz yayımlanan yorum yok. İlk siz yazın.",
 "Your name":"Adınız",
 "Write your experience or opinion…":"Deneyiminizi veya görüşünüzü yazın…",
+"Your rating (optional)":"Puanınız (isteğe bağlı)",
+"{0} of 5 stars":"5 üzerinden {0} yıldız",
 "Send review":"Yorumu gönder",
 "Your review is live ✓":"Yorumunuz yayında ✓",
 "Your review was sent ✓":"Yorumunuz gönderildi ✓",

@@ -1,15 +1,23 @@
 {
- "v": "20261222.193845",
- "t": "2026-12-22T19:38:45+00:00",
+ "v": "20261222.201843",
+ "t": "2026-12-22T20:18:43+00:00",
  "fa": [
-  "نقشهٔ واقعی: خیابون‌ها با اسم، ساختمون‌ها (سه‌بعدی)، پارک و دریا، آکروپولیس و جاهای معروف، شب و روز",
-  "همهٔ داده‌ها روی خود سایت، بدون سرویس خارجی"
+  "ستاره ۱ تا ۵ برای نظرهای مشتریان"
  ],
  "en": [
-  "Real street map: named streets, buildings (3D), parks and sea, Acropolis and landmarks, day and night",
-  "All map data served from our own site, no outside map service"
+  "1 to 5 star ratings on client reviews"
  ],
  "log": [
+  {
+   "v": "20261222.201843",
+   "t": "2026-12-22T20:18:43+00:00",
+   "fa": [
+    "ستاره ۱ تا ۵ برای نظرهای مشتریان"
+   ],
+   "en": [
+    "1 to 5 star ratings on client reviews"
+   ]
+  },
   {
    "v": "20261222.193845",
    "t": "2026-12-22T19:38:45+00:00",
@@ -105,18 +113,6 @@
    ],
    "en": [
     "Assistant answers now appear smoothly"
-   ]
-  },
-  {
-   "v": "20261222.161255",
-   "t": "2026-12-22T16:12:55+00:00",
-   "fa": [
-    "فیلتر و مقایسهٔ پروژه‌ها داخل همان صفحهٔ «همهٔ پروژه‌ها» انجام می‌شود",
-    "دکمهٔ «بازگشت به پروژه‌ها» در صفحهٔ هر پروژه"
-   ],
-   "en": [
-    "Filter and compare projects on the all-projects page itself",
-    "A «Back to projects» button on every project page"
    ]
   }
  ]
