@@ -1,13 +1,23 @@
 {
- "v": "20261222.011623",
- "t": "2026-12-22T01:16:23+00:00",
+ "v": "20261222.012114",
+ "t": "2026-12-22T01:21:14+00:00",
  "fa": [
-  "صفحهٔ لودینگ تازه: معبد یونانی، جزیره‌ها و دریا کشیده می‌شوند و لوگو مثل خورشید بالا می‌آید"
+  "صفحهٔ لودینگ کمی طولانی‌تر شد"
  ],
  "en": [
-  "New loading screen: a Greek temple, islands and sea draw themselves while the logo rises like the sun"
+  "The loading screen stays a little longer"
  ],
  "log": [
+  {
+   "v": "20261222.012114",
+   "t": "2026-12-22T01:21:14+00:00",
+   "fa": [
+    "صفحهٔ لودینگ کمی طولانی‌تر شد"
+   ],
+   "en": [
+    "The loading screen stays a little longer"
+   ]
+  },
   {
    "v": "20261222.011623",
    "t": "2026-12-22T01:16:23+00:00",
@@ -102,20 +112,6 @@
    ],
    "en": [
     "Top menu: About us now sits next to Contact us"
-   ]
-  },
-  {
-   "v": "20261221.223624",
-   "t": "2026-12-21T22:36:24+00:00",
-   "fa": [
-    "مرکز دانش یونان: راهنماهای فارسی با منبع",
-    "صفحهٔ سؤال و جواب به ۵ زبان",
-    "ChatGPT و بقیهٔ هوش مصنوعی‌ها راحت‌تر سایت را می‌خوانند"
-   ],
-   "en": [
-    "Greece knowledge centre: guides in Persian with sources",
-    "Questions and answers page in 5 languages",
-    "ChatGPT and other AI assistants can read the site more easily"
    ]
   }
  ]

@@ -679,7 +679,7 @@ function guide(){document.querySelector("#guide .w").innerHTML=`<div class="gbox
 
 /* team & trust */
 (()=>{const p=document.getElementById("pre");if(!p)return;const t0=performance.now()-(window.PRE_EL||0);let done=false;
- const min=matchMedia("(prefers-reduced-motion:reduce)").matches?600:2000;
+ const min=matchMedia("(prefers-reduced-motion:reduce)").matches?600:2200;
  const out=()=>{p.classList.add("out");setTimeout(()=>p.remove(),700)};
  const hide=()=>{if(done)return;done=true;setTimeout(out,Math.max(0,min-(performance.now()-t0)))};
  p.addEventListener("click",out);
