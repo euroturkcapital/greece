@@ -1,13 +1,23 @@
 {
- "v": "20261222.010930",
- "t": "2026-12-22T01:09:30+00:00",
+ "v": "20261222.011409",
+ "t": "2026-12-22T01:14:09+00:00",
  "fa": [
-  "پیام‌های هوش مصنوعی را می‌شود با موس بالا و پایین کشید"
+  "دکمه‌ی هوش مصنوعی بالا رفت و واتساپ زیر آن قرار گرفت"
  ],
  "en": [
-  "The assistant's messages can be dragged up and down with the mouse"
+  "The AI button is now on top, with WhatsApp under it"
  ],
  "log": [
+  {
+   "v": "20261222.011409",
+   "t": "2026-12-22T01:14:09+00:00",
+   "fa": [
+    "دکمه‌ی هوش مصنوعی بالا رفت و واتساپ زیر آن قرار گرفت"
+   ],
+   "en": [
+    "The AI button is now on top, with WhatsApp under it"
+   ]
+  },
   {
    "v": "20261222.010930",
    "t": "2026-12-22T01:09:30+00:00",
@@ -108,18 +118,6 @@
    "en": [
     "The AI assistant now speaks in a formal, investor-level tone",
     "New \"Executive summary\" button"
-   ]
-  },
-  {
-   "v": "20261221.220343",
-   "t": "2026-12-21T22:03:43+00:00",
-   "fa": [
-    "نمای ۳۶۰ حالا تمام‌صفحه و طبیعی است: داخل عکس می‌چرخی، جلو می‌روی و از یک اتاق به بعدی می‌روی",
-    "بخش جدای «نمای ۳۶۰ درجه» برای ۲۵ پروژه‌ای که عکس داخلی مناسب دارند؛ بقیه دکمهٔ ۳۶۰ ندارند"
-   ],
-   "en": [
-    "The 360° view is now full screen and natural: look around inside the photo, step forward, go from room to room",
-    "A separate 360° section for the 25 projects with suitable inside photos; the others have no 360° button"
    ]
   }
  ]
