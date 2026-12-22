@@ -77,11 +77,11 @@ const NCOL={dash:"#f3c24f",visits:"#40c4e0",users:"#a77bff",projects:"#3b7bff",l
 function navInd(){const n=document.getElementById("nav"),i=document.getElementById("nind"),b=n&&n.querySelector("button.on");if(!i||!b)return;const y=b.offsetTop;
  if(NAVY!=null&&NAVY!==y){i.style.transition="none";i.style.transform=`translateY(${NAVY}px)`;void i.offsetWidth;i.style.transition=""}
  i.style.height=b.offsetHeight+"px";i.style.setProperty("--c",b.style.getPropertyValue("--c"));requestAnimationFrame(()=>{i.style.transform=`translateY(${y}px)`;i.style.opacity=1});NAVY=y}
-function shell(){const nNew=DATA.leads.filter(l=>l.st==="new"&&l.src!=="aiq").length,cur=NAVX().find(n=>n[0]===VIEW)||NAVX()[0];
+function shell(){const nNew=DATA.leads.filter(l=>l.st==="new"&&l.src!=="aiq").length,nRev=DATA.comments.filter(c=>!c.approved).length,cur=NAVX().find(n=>n[0]===VIEW)||NAVX()[0];
  root.innerHTML=`<div class="mtop"><button class="hbg" id="hbg" aria-label="منو" aria-expanded="false"><span></span><span></span><span></span></button><b>${cur[1]}${cur[2]}</b><a class="btn s" href="${HOME}">سایت</a></div>
  <div class="scrim" id="scrim"></div>
  <div class="app"><aside class="side" id="side"><div class="brand"><span class="ring"></span><img src="img/logo.jpg" alt=""><div><b>EuroTurk<span>Capital</span></b><small>پنل مدیریت</small></div></div>
- <nav class="nav" id="nav"><i class="nind" id="nind"></i>${NAVX().map(([k,i,l],j)=>`<button data-v="${k}" class="${VIEW===k?"on":""}" style="--c:${NCOL[k]||"#f3c24f"};--i:${j}"><span class="ni">${i}</span>${l}${k==="leads"&&nNew?`<span class="n">${nf(nNew)}</span>`:""}</button>`).join("")}</nav>
+ <nav class="nav" id="nav"><i class="nind" id="nind"></i>${NAVX().map(([k,i,l],j)=>`<button data-v="${k}" class="${VIEW===k?"on":""}" style="--c:${NCOL[k]||"#f3c24f"};--i:${j}"><span class="ni">${i}</span>${l}${k==="leads"&&nNew?`<span class="n">${nf(nNew)}</span>`:""}${k==="comments"&&nRev?`<span class="n">${nf(nRev)}</span>`:""}</button>`).join("")}</nav>
  <div class="foot"><a class="btn" href="${HOME}">↩ بازگشت به سایت</a><button class="btn r" id="lo">خروج از پنل</button></div></aside>
  <main id="main"></main></div>`;
  const side=document.getElementById("side"),sc=document.getElementById("scrim"),hb=document.getElementById("hbg");
@@ -148,7 +148,7 @@ V.dash=m=>{const v=DATA.visits,now=new Date(),today=dayKey(now);
  ${K("up","#2fbf71","بازدید ۷ روز اخیر",nf(w1),gr==null?"—":`<em class="${gr>=0?"up":"dn"}">${gr>=0?"▲":"▼"} ${nf(Math.abs(gr))}٪</em> نسبت به هفتهٔ قبل`,spark(days.map(d=>byDay[d]||0),"#2fbf71"))}
  ${K("usr","#3b7bff","کاربران ثبت‌نامی",nf(DATA.profiles.length),`${nf(DATA.profiles.filter(p=>p.last_seen&&Date.now()-new Date(p.last_seen)<7*864e5).length)} فعال در ۷ روز`)}
  ${K("msg","#ff5a7a","درخواست‌های جدید",nf(ld),`از ${nf(DATA.leads.length)} درخواست`,spark(ldDays,"#ff5a7a"))}
- ${K("star","#a77bff","نظرات",nf(DATA.comments.length),cw?`${nf(cw)} نظر منتشرنشده`:"همه منتشر شده")}
+ ${K("star","#a77bff","نظرات",nf(DATA.comments.length),cw?`${nf(cw)} نظر منتظر تأیید`:"همه منتشر شده")}
  ${K("bld","#40c4e0","پروژه‌های فعال",nf(P.length),`${nf(av)} واحد موجود`)}</div>
  <div class="g2a"><div class="box"><h3>رشد سایت <small>بازدید ۱۴ روز اخیر</small></h3>${area(days,byDay)}</div><div class="box"><h3>دستگاه بازدیدکننده‌ها</h3>${donut(cnt(v,x=>x.dev),DEV)}</div></div>
  <div class="grid2"><div class="box"><h3>مرورگر</h3>${hbars(cnt(v,x=>x.br))}</div><div class="box"><h3>سیستم‌عامل</h3>${hbars(cnt(v,x=>x.os))}</div>
@@ -234,11 +234,11 @@ V.leads=m=>{const f=Q.l||"",tab=Q.lt||"req";
   const nm=String(o.n||"").trim(),sal=nm?(o.g==="m"?"جناب آقای "+nm+"،":o.g==="f"?"سرکار خانم "+nm+"،":nm+" گرامی،"):"همراه گرامی،",msg=`سلام و وقت بخیر\n${sal}\n\nاز اینکه با EuroTurk Capital در ارتباط هستید صمیمانه سپاسگزاریم.\nدر پاسخ به تیکت شما${o.sub?" دربارهٔ «"+o.sub+"»":""}${o.tid?" با شمارهٔ پیگیری #"+o.tid:""}:\n\n${rep}\n\nاگر پرسش دیگری داشتید، با کمال میل در خدمتتان هستیم.\n\nبا احترام،\nتیم مشاوران EuroTurk Capital`;window.open("https://wa.me/"+ph+"?text="+encodeURIComponent(msg),"_blank","noopener");
   try{await DB.update("leads",isNaN(+id)?id:+id,{note:rep,st:"done"});l.note=rep;l.st="done";V.leads(m);bindReload(m)}catch(e){}});
  m.querySelectorAll("[data-lx]").forEach(x=>x.onclick=()=>ask("این مورد حذف شود؟",async()=>{const id=+x.dataset.lx||x.dataset.lx;await DB.remove("leads",id);DATA.leads=DATA.leads.filter(l=>String(l.id)!==String(id));render()}))};
-V.comments=m=>{const rows=DATA.comments;
- m.innerHTML=head("نظرات")+`<p style="color:var(--mut)">هر نظر همان لحظه در بخش «نظرات مشتریان» سایت منتشر می‌شود. از این‌جا می‌توانید آن را پنهان یا حذف کنید.</p>
+V.comments=m=>{const rows=[...DATA.comments].sort((a,b)=>!!a.approved-!!b.approved),nw=rows.filter(c=>!c.approved).length; /* waiting first */
+ m.innerHTML=head("نظرات")+`<p style="color:var(--mut)">نظر جدید تا وقتی «تأیید و انتشار» را نزنید در سایت دیده نمی‌شود. ${nw?`<b style="color:#ffd77a">${nf(nw)} نظر منتظر تأیید شماست.</b>`:"الان نظری منتظر نیست."}</p>
  <div class="scroll"><table><thead><tr><th>زمان</th><th>وضعیت</th><th>نام</th><th>امتیاز</th><th>متن</th><th>پروژه</th><th>IP</th><th></th></tr></thead><tbody>
- ${rows.map(c=>`<tr><td>${dt(c.t)}</td><td>${c.approved?`<span class="pill ok">منتشرشده</span>`:`<span class="pill wait">منتشرنشده</span>`}</td><td>${E(c.name||"—")}</td><td style="white-space:nowrap">${c.stars>=1&&c.stars<=5?`${nf(c.stars)} ★`:"—"}</td><td class="w">${E(c.text||"")}</td><td>${E(c.project||"")}</td><td class="ltr">${E(c.ip||"—")}</td>
- <td><button class="btn s ${c.approved?"":"g"}" data-ca="${c.id}">${c.approved?"پنهان کردن":"انتشار"}</button> <button class="btn s r" data-cx="${c.id}">حذف</button></td></tr>`).join("")||`<tr><td colspan="8" class="empty">نظری ثبت نشده</td></tr>`}</tbody></table></div>`;
+ ${rows.map(c=>`<tr><td>${dt(c.t)}</td><td>${c.approved?`<span class="pill ok">منتشرشده</span>`:`<span class="pill wait">منتظر تأیید</span>`}</td><td>${E(c.name||"—")}</td><td style="white-space:nowrap">${c.stars>=1&&c.stars<=5?`${nf(c.stars)} ★`:"—"}</td><td class="w">${E(c.text||"")}</td><td>${E(c.project||"")}</td><td class="ltr">${E(c.ip||"—")}</td>
+ <td><button class="btn s ${c.approved?"":"g"}" data-ca="${c.id}">${c.approved?"پنهان کردن":"تأیید و انتشار"}</button> <button class="btn s r" data-cx="${c.id}">حذف</button></td></tr>`).join("")||`<tr><td colspan="8" class="empty">نظری ثبت نشده</td></tr>`}</tbody></table></div>`;
  m.querySelectorAll("[data-ca]").forEach(b=>b.onclick=async()=>{const c=DATA.comments.find(c=>String(c.id)===b.dataset.ca);try{await DB.update("comments",c.id,{approved:!c.approved});c.approved=!c.approved;render()}catch(e){toast(e.message)}});
  m.querySelectorAll("[data-cx]").forEach(b=>b.onclick=()=>ask("این نظر حذف شود؟",async()=>{const c=DATA.comments.find(c=>String(c.id)===b.dataset.cx);await DB.remove("comments",c.id);DATA.comments=DATA.comments.filter(x=>x!==c);render()}))};
 

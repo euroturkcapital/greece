@@ -1,13 +1,23 @@
 {
- "v": "20261222.210756",
- "t": "2026-12-22T21:07:56+00:00",
+ "v": "20261222.215838",
+ "t": "2026-12-22T21:58:38+00:00",
  "fa": [
-  "ثبت نظر فقط برای کاربران ثبت‌نام‌شده"
+  "بهتر شدن بخش نظرها"
  ],
  "en": [
-  "Only registered users can post reviews"
+  "Improvements to the reviews section"
  ],
  "log": [
+  {
+   "v": "20261222.215838",
+   "t": "2026-12-22T21:58:38+00:00",
+   "fa": [
+    "بهتر شدن بخش نظرها"
+   ],
+   "en": [
+    "Improvements to the reviews section"
+   ]
+  },
   {
    "v": "20261222.210756",
    "t": "2026-12-22T21:07:56+00:00",
@@ -103,16 +113,6 @@
    ],
    "en": [
     "Tehran and Athens office addresses in the footer and on the contact page"
-   ]
-  },
-  {
-   "v": "20261222.161808",
-   "t": "2026-12-22T16:18:08+00:00",
-   "fa": [
-    "حالت کامپیوتری (Desktop site) روی گوشی هم کار می‌کند"
-   ],
-   "en": [
-    "Desktop site mode now works on phones too"
    ]
   }
  ]

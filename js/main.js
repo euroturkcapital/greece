@@ -988,7 +988,7 @@ async function setLang(nx,quick){if(!ETCI.LANGS[nx]||nx===ETCI.lg)return;
  m.onclick=e=>{const x=e.target.closest("[data-lg]");if(x){shut();setLang(x.dataset.lg)}};
  m.onkeydown=e=>{const l=[...m.children],k=l.indexOf(document.activeElement);if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();l[(k+(e.key==="ArrowDown"?1:-1)+l.length)%l.length].focus()}};
  document.addEventListener("click",e=>{if(!m.contains(e.target)&&!b.contains(e.target))shut()});addEventListener("scroll",shut,{passive:true});addEventListener("resize",shut);document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!m.hidden){shut();b.focus()}})})();
-/* reviews: a sent review is published right away; admins can hide or delete it in the panel */
+/* reviews: a sent review waits until an admin publishes it in the panel. The page does not mention the wait (Ayda, 22 Dec) */
 let REV=[];
 let MYREV=null,MYREVU="";
 let MYERR="";function loadMyRev(force){MYREV=null;MYERR="";return;/* users do not manage their own reviews (Ayda, 13 Dec) */const u=(window.ETCDB&&ETCDB.cloud&&USER)?SU():"";if(!u){MYREV=null;MYREVU="";MYERR="";return}if(!force&&u===MYREVU)return;MYREVU=u;ETCDB.myComments().then(r=>{if(Array.isArray(r)){MYREV=r;MYERR=""}else{MYREV=null;MYERR=r&&r.err||""}reviews(true)})}
@@ -1011,10 +1011,8 @@ function reviews(noFetch){const el=document.querySelector("#reviews .w");if(!el)
  document.getElementById("revF").onsubmit=async e=>{e.preventDefault();const n=((document.getElementById("rvN")||{}).value||"").trim(),x=document.getElementById("rvT").value.trim();if(x.length<3)return;
   const nm=(n.replace(/@/g,"").trim()||(UN()||"")).slice(0,38),su=UN()?SU():"",st=starN((document.querySelector("#rvS input:checked")||{}).value);
   if(!rvUser()){rvGate({msg:x,st});return}
-  const was=new Set(REV.map(r=>String(r.id)));
-  try{await ETCDB.addComment({...(st?{stars:st}:{}),name:su?(nm+" @"+su).slice(0,60):nm,text:x,project:CURP||""});document.getElementById("rvT").value="";loadMyRev(true);
-   const now=await ETCDB.approvedComments(),live=now.some(r=>!was.has(String(r.id)));if(now.length){REV=now;reviews(true)}
-   toast(live?F("نظر شما منتشر شد ✓","Your review is live ✓"):F("نظر شما ثبت شد ✓","Your review was sent ✓"))}catch(er){if(er&&(er.status===401||er.status===403)){rvGate({msg:x,st});return}toast(F("ارسال نشد، دوباره امتحان کنید.","Couldn't send, please try again."))}}}
+  try{await ETCDB.addComment({...(st?{stars:st}:{}),name:su?(nm+" @"+su).slice(0,60):nm,text:x,project:CURP||""});reviews(true);
+   toast(F("ممنون، نظر شما ثبت شد ✓","Thank you, your review was sent ✓"))}catch(er){if(er&&(er.status===401||er.status===403)){rvGate({msg:x,st});return}toast(F("ارسال نشد، دوباره امتحان کنید.","Couldn't send, please try again."))}}}
 function annBar(){let b=document.getElementById("ann");const a=SITE.ann&&(SITE.ann[ETCI.lg]||SITE.ann[L]);if(!a){b&&b.remove();return}
  if(!b){b=document.createElement("div");b.id="ann";b.className="ann";document.body.insertBefore(b,document.body.firstChild.nextSibling)}b.textContent=a}
 (function(){if(!(SITE.heroAuto&&SITE.heroAuto.on)&&Array.isArray(SITE.hero)){const sl=document.querySelectorAll("#slides>div");SITE.hero.forEach((u,i)=>{if(u&&sl[i]&&/^(https?:|data:|img\/)/.test(u))HB(i,u)})}})();
@@ -1120,7 +1118,7 @@ function ntItems(){const it=[],adm=isAdm();
   if(a.tk&&a.tk.length)it.push({id:"a:tk:"+a.tk[0].id,sec:"adm",ic:"🎫",c:"r",t:F(`${nf(a.tk.length)} تیکت جدید`,`${a.tk.length} new ticket${a.tk.length>1?"s":""}`),x:a.tk.slice(0,2).map(l=>{const o=LJ2(l.text)||{};return `${o.n||F("بازدیدکننده","Visitor")}: ${o.sub||""}`}).join(" · "),at:a.tk[0].t,go:"admin.html#leads",gl:F("پاسخ به تیکت‌ها","Answer tickets")});
   if(a.cb&&a.cb.length)it.push({id:"a:cb:"+a.cb[0].id,sec:"adm",ic:"📞",c:"g",t:F(`${nf(a.cb.length)} درخواست تماس جدید`,`${a.cb.length} new call request${a.cb.length>1?"s":""}`),x:a.cb.slice(0,2).map(l=>{const o=LJ2(l.text)||{};return `${o.n||F("کاربر","User")}: ${o.m!=="tel"?F("پیام واتساپ","WhatsApp"):o.when==="asap"?F("تماس در اسرع وقت","call ASAP"):F("تماس ","call ")+(o.when||"")}`}).join(" · "),at:a.cb[0].t,go:"admin.html#leads",gl:F("دیدن درخواست‌های تماس","View call requests")});
   if(a.rq&&a.rq.length)it.push({id:"a:rq:"+a.rq[0].id,sec:"adm",ic:"💬",c:"b",t:F(`${nf(a.rq.length)} درخواست جدید`,`${a.rq.length} new request${a.rq.length>1?"s":""}`),x:String(a.rq[0].text||"").replace(/\n?⟦ph:[^⟧]*⟧/,"").slice(0,90),at:a.rq[0].t,go:"admin.html#leads",gl:F("دیدن درخواست‌ها","View requests")});
-  if(a.rv&&a.rv.length)it.push({id:"a:rv:"+a.rv[0].id,sec:"adm",ic:"⭐",c:"y",t:F(`${nf(a.rv.length)} نظر جدید`,`${a.rv.length} new review${a.rv.length>1?"s":""}`),x:String(a.rv[0].text||"").slice(0,90),at:a.rv[0].t,go:"admin.html#comments",gl:F("بررسی نظرها","Review now")});
+  if(a.rv&&a.rv.length)it.push({id:"a:rv:"+a.rv[0].id,sec:"adm",ic:"⭐",c:"y",t:F(`${nf(a.rv.length)} نظر منتظر تأیید شما`,`Reviews waiting for your approval: ${a.rv.length}`),x:String(a.rv[0].text||"").slice(0,90),at:a.rv[0].t,go:"admin.html#comments",gl:F("بررسی نظرها","Review now")});
   if(a.us&&a.us.length)it.push({id:"a:us:"+a.us[0].id,sec:"adm",ic:"🧑",c:"g",t:F(`${nf(a.us.length)} کاربر تازه در ۷ روز اخیر`,`${a.us.length} new user${a.us.length>1?"s":""} this week`),x:a.us.slice(0,3).map(u=>"@"+u.username).join("، "),at:a.us[0].created_at,go:"admin.html#users",gl:F("دیدن کاربران","View users")});
  }
  if(USER){const pc=profPct();if(pc<100)it.push({id:"prof:"+pc,sec:"me",ic:"👤",c:"y",t:F("پروفایل خود را تکمیل کنید","Complete your profile"),x:F(`پروفایل شما ${nf(pc)}٪ کامل است. با تکمیل آن، پیشنهادها و پاسخ مشاوران دقیق‌تر و شخصی‌تر می‌شود.`,`Your profile is ${pc}% complete. Finishing it gives you more accurate suggestions and personal replies.`),pb:pc,act:"prof",gl:F("تکمیل پروفایل","Complete profile")});
