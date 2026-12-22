@@ -457,7 +457,7 @@ async function typeOut(d,text){d.classList.add("typ");const parts=text.split(/(\
  d.textContent=text;d.classList.remove("typ")}
 function add(role,text){const d=document.createElement("div");d.className="msg "+(role==="user"?"u":"a");d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
 function waSum(q){const fa=L==="fa",b=[];if(LEAD.goal)b.push((fa?"هدف: ":TR("Goal: "))+LEAD.goal);if(LEAD.budget)b.push((fa?"بودجه: ":TR("Budget: "))+LEAD.budget);if(CURP)b.push((fa?"پروژه: ":TR("Project: "))+CURP);b.push((fa?"سؤال: ":TR("Question: "))+q);return b.join(" | ")}
-function aChips(list){const w=document.getElementById("sugg");w.textContent="";(list||[]).slice(0,5).forEach(c=>{const [lab,qq]=Array.isArray(c)?c:[c,c],b=document.createElement("button");b.type="button";b.textContent=lab;b.onclick=()=>ask(qq);w.appendChild(b)});w.scrollLeft=0}
+function aChips(list){const w=document.getElementById("sugg");w.textContent="";(list||[]).slice(0,5).forEach(c=>{const [lab,qq]=Array.isArray(c)?c:[c,c],b=document.createElement("button");b.type="button";b.textContent=lab;b.onclick=()=>ask(qq);w.appendChild(b)});w.scrollLeft=0;w.classList.toggle("mv",w.scrollWidth>w.clientWidth+2)}
 const LIVECH=()=>L==="fa"?[["خلاصهٔ مدیریتی","خلاصهٔ مدیریتی همین موضوع را ارائه دهید"],["شرح کامل","همین موضوع را با جزئیات کامل توضیح دهید"],["نمونهٔ عددی","برای همین موضوع یک نمونهٔ واقعی با اعداد ارائه دهید"],["مزایا و محدودیت‌ها","مزایا و محدودیت‌های همین موضوع را ارزیابی کنید"]]:[[TR("Executive summary"),TR("Give me an executive summary of that")],[TR("Full detail"),TR("Explain that in full detail")],[TR("Worked example"),TR("Give a real example with numbers")],[TR("Pros and cons"),TR("Assess the advantages and limitations of that")]];
 function waBtn(d,q){const a=document.createElement("a");a.href=waLink(waSum(q));a.target="_blank";a.rel="noopener";a.textContent="\n→ "+s("waq");d.appendChild(a)}
 const fa2en=x=>x.replace(/[۰-۹]/g,c=>"۰۱۲۳۴۵۶۷۸۹".indexOf(c)).replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c));
@@ -491,6 +491,13 @@ async function askFa(q,d,t0){await aiFaLoad();if(!AIF)return false;let r;try{r=A
  await wait(Math.max(0,650-(Date.now()-t0)));unthink(d);d.classList.add("h");d.dir="rtl";d.innerHTML=r.h;aChips(r.chips);
  const u=d.previousElementSibling;msgs.scrollTop=d.offsetHeight>msgs.clientHeight-70&&u?u.offsetTop-msgs.offsetTop-10:msgs.scrollHeight;
  aiLog((r.miss?"❓ بی‌پاسخ: ":"")+AIF.mask(q),d.textContent);return true}
+/* suggestion row: drag it with the mouse, or turn the wheel over it (touch already scrolls it) */
+{const w=document.getElementById("sugg");let x0=0,s0=0,on=false,moved=false;
+ w.addEventListener("pointerdown",e=>{moved=false;if(e.pointerType!=="mouse"||e.button)return;on=true;x0=e.clientX;s0=w.scrollLeft});
+ addEventListener("pointermove",e=>{if(!on)return;const d=e.clientX-x0;if(!moved&&Math.abs(d)<6)return;moved=true;w.classList.add("drag");w.scrollLeft=s0-d});
+ const end=()=>{on=false;w.classList.remove("drag")};addEventListener("pointerup",end);addEventListener("pointercancel",end);addEventListener("blur",end);
+ w.addEventListener("click",e=>{if(moved){moved=false;e.preventDefault();e.stopPropagation()}},true);
+ w.addEventListener("wheel",e=>{if(Math.abs(e.deltaY)<=Math.abs(e.deltaX)||w.scrollWidth<=w.clientWidth)return;e.preventDefault();w.scrollLeft+=e.deltaY*(getComputedStyle(w).direction==="rtl"?-1:1)},{passive:false})}
 /* the panel: opens over the page the visitor is on */
 let AIBACK=false;
 function aiPanel(on,focus){const a=document.getElementById("aip"),f=document.getElementById("fab");if(on===a.classList.contains("on"))return;a.classList.toggle("on",on);a.inert=!on;f.classList.toggle("open",on);f.classList.remove("hide");f.setAttribute("aria-expanded",on);document.body.classList.toggle("aion",on);
@@ -527,7 +534,7 @@ function apply(){if(PSS&&USER&&ACC.sess()){const f=PSS;PSS=null;FL={...FL,...f};
  lgBtn();
  document.title=L==="fa"?"EuroTurk Capital | اقامت و املاک یونان":TR("EuroTurk Capital | Greek Golden Visa & property");
  {const cn=document.getElementById("canon");if(cn)cn.href="https://euroturkcapital.com/"+(ETCI.query?"?"+ETCI.query:"");const ap=document.getElementById("allP");if(ap){ap.href="p/"+ETCI.path;ap.textContent=L==="en"?TR("All projects (full list)"):"فهرست کامل پروژه‌ها"}const aq=document.getElementById("allQ");if(aq){aq.href="faq/"+ETCI.path;aq.textContent=L==="en"?TR("Questions and answers"):"سؤال‌ها و جواب‌ها"}const fl=document.getElementById("faL");if(fl)fl.hidden=L==="en"}
-  document.getElementById("wa").href=waLink(L==="fa"?"سلام، از سایت EuroTurk Capital پیام می‌دهم.":TR("Hi, I'm writing from the EuroTurk Capital website."));
+  document.getElementById("waF").href=document.getElementById("wa").href=waLink(L==="fa"?"سلام، از سایت EuroTurk Capital پیام می‌دهم.":TR("Hi, I'm writing from the EuroTurk Capital website."));
  fbar();lists();compare();chipset("fGoal",["eu","inv"],"goal");chipset("fPar",["n","y"],"par");chipset("fSp",["y","n"],"sp");finder();fbar();csearch();clock();sugg();admBtn();slide(si);reveal();ext();acctBtn();if(!document.getElementById("drw").hidden)acct();
  if(!msgs.children.length||msgs.children.length===1){msgs.innerHTML="";add("a",s("hello"))}
 if(typeof hub==="function")hub();if(typeof support==="function")support();
