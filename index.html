@@ -1,12 +1,26 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl" data-theme="dark">
 <head>
-<meta name="etc-build" content="20261222.030057">
+<meta name="etc-build" content="20261222.121226">
 <meta charset="utf-8">
+<script>/* weak phone/computer or very slow line → html.lite: the same page, without blurs and endless motion (rules at "lite" in the CSS).
+   Known at once from the device, otherwise measured during the first scroll and remembered for a week. ?lite=1 / ?lite=0 to test. */
+(function(){var D=document.documentElement,N=navigator,C=N.connection||{},K="etc_lite",v=null,q=/[?&]lite=([01])/.exec(location.search);
+try{v=JSON.parse(localStorage.getItem(K));if(!(v&&Date.now()-v.t<6048e5))v=null}catch(e){v=null}
+if(q?q[1]==="1":v||N.deviceMemory<=2||N.hardwareConcurrency<=2||C.saveData||/2g/.test(C.effectiveType||""))return D.classList.add("lite");
+if(q)return;
+addEventListener("load",function(){setTimeout(function(){addEventListener("scroll",function(){
+ var n=0,bad=0,t0=performance.now(),last=t0;
+ requestAnimationFrame(function f(t){if(document.hidden)return;if(n++&&t-last>70)bad++;last=t;
+  if(t-t0<2000)return requestAnimationFrame(f);
+  if(n<50||bad>5){D.classList.add("lite");try{localStorage.setItem(K,JSON.stringify({t:Date.now()}))}catch(e){}}})
+},{passive:true,once:true})},3000)})})();</script>
 <script>try{if(localStorage.getItem("gr_theme")==="light")document.documentElement.dataset.theme="light"}catch{}
 /* site photos are served as WebP (smaller); if a .webp is missing the photo falls back to its .jpg */
 window.ETCW=u=>typeof u==="string"&&/^img\/(?:p\/|h\/|hm\/|h-)[\w.-]+\.jpe?g$/i.test(u)?u.replace(/\.jpe?g$/i,".webp"):u;
-addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"&&!t.dataset.jf&&/\/img\/[\w/.-]+\.webp$/i.test(t.src)){t.dataset.jf=1;t.src=t.src.replace(/\.webp$/i,".jpg")}},true)</script>
+/* lists show small copies: srcset for a project photo drawn about `w` CSS px wide (img/w4 = 400 px, img/w7 = 720 px, made by webp.py) */
+window.ETCS=(u,w,big)=>{const m=/^img\/(p|v)\/([\w.-]+)\.(?:webp|jpe?g)$/i.exec(u);if(!m)return"";const n=(m[1]==="v"?"v-":"")+m[2]+".webp";return` srcset="img/w4/${n} 400w${big?`, img/w7/${n} 720w`:""}, ${u} ${m[1]==="v"?1400:960}w" sizes="${w}px"`};
+addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"&&t.srcset){t.removeAttribute("srcset");return}if(t&&t.tagName==="IMG"&&!t.dataset.jf&&/\/img\/[\w/.-]+\.webp$/i.test(t.src)){t.dataset.jf=1;t.src=t.src.replace(/\.webp$/i,".jpg")}},true)</script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,7 +29,7 @@ addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"&&!t.datase
 <meta property="og:type" content="website"><meta property="og:site_name" content="EuroTurk Capital"><meta property="og:title" content="EuroTurk Capital | اقامت و املاک یونان">
 <meta property="og:description" content="گلدن ویزا و خرید ملک در یونان؛ پروژه‌های بررسی‌شده با قیمت و واحدهای موجود."><meta property="og:url" content="https://euroturkcapital.com/">
 <link rel="canonical" id="canon" href="https://euroturkcapital.com/"><link rel="alternate" hreflang="fa" href="https://euroturkcapital.com/"><link rel="alternate" hreflang="en" href="https://euroturkcapital.com/?lang=en"><link rel="alternate" hreflang="tr" href="https://euroturkcapital.com/?lang=tr"><link rel="alternate" hreflang="zh-Hans" href="https://euroturkcapital.com/?lang=zh"><link rel="alternate" hreflang="ar" href="https://euroturkcapital.com/?lang=ar">
-<link data-ai="data" href="js/ai-fa-data.js?v=721f046404"><link data-ai="engine" href="js/ai-fa.js?v=b91f923072"><link data-i18n="tr" href="js/i18n/tr.js?v=9d83bd5952"><link data-i18n="tr-ai" href="js/i18n/tr-ai.js?v=457b7035bf"><link data-i18n="zh" href="js/i18n/zh.js?v=8a39235ff6"><link data-i18n="zh-ai" href="js/i18n/zh-ai.js?v=8f0888455a"><link data-i18n="ar" href="js/i18n/ar.js?v=dff11ee042"><link data-i18n="ar-ai" href="js/i18n/ar-ai.js?v=e4fde00e74"><link rel="alternate" hreflang="x-default" href="https://euroturkcapital.com/">
+<link rel="preload" as="script" data-js="main" href="js/main.js?v=e53a527f6a"><link data-js="edit" href="js/edit.js?v=f040809c43"><link data-ai="kb" href="js/ai-kb.js?v=1df0715d87"><link data-ai="en" href="js/ai.js?v=ebc7e65c6f"><link data-ai="data" href="js/ai-fa-data.js?v=721f046404"><link data-ai="engine" href="js/ai-fa.js?v=b91f923072"><link data-i18n="tr" href="js/i18n/tr.js?v=9d83bd5952"><link data-i18n="tr-ai" href="js/i18n/tr-ai.js?v=457b7035bf"><link data-i18n="zh" href="js/i18n/zh.js?v=8a39235ff6"><link data-i18n="zh-ai" href="js/i18n/zh-ai.js?v=8f0888455a"><link data-i18n="ar" href="js/i18n/ar.js?v=dff11ee042"><link data-i18n="ar-ai" href="js/i18n/ar-ai.js?v=e4fde00e74"><link rel="alternate" hreflang="x-default" href="https://euroturkcapital.com/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "RealEstateAgent", "@id": "https://euroturkcapital.com/#org", "name": "EuroTurk Capital", "alternateName": ["EuroTurkCapital", "Euro Turk Capital", "یوروتورک کپیتال", "یوروترک کپیتال", "یورو ترک کپیتال", "یورو تورک کپیتال"], "url": "https://euroturkcapital.com/", "logo": "https://euroturkcapital.com/img/app512.png", "image": "https://euroturkcapital.com/img/app512.png", "telephone": "+905555256752", "description": "Persian-speaking advisors for buying property in Greece and the Greek Golden Visa: project selection and comparison, purchase coordination, the residence file with partner lawyers and after-sales follow-up.", "knowsAbout": ["Greek Golden Visa", "Property in Athens", "Buying property in Greece", "گلدن ویزای یونان", "خرید ملک در یونان"], "areaServed": ["Athens", "Greece"], "knowsLanguage": ["fa", "en", "tr", "zh", "ar"], "sameAs": ["https://www.instagram.com/euroturkcapital/"]}, {"@type": "WebSite", "@id": "https://euroturkcapital.com/#site", "name": "EuroTurk Capital", "alternateName": ["EuroTurkCapital", "Euro Turk Capital", "یوروتورک کپیتال", "یوروترک کپیتال", "یورو ترک کپیتال", "یورو تورک کپیتال"], "url": "https://euroturkcapital.com/", "inLanguage": ["fa", "en", "tr", "zh-Hans", "ar"], "publisher": {"@id": "https://euroturkcapital.com/#org"}}]}</script>
 <meta property="og:image" content="https://euroturkcapital.com/img/app512.png"><meta name="twitter:card" content="summary">
 
@@ -49,7 +63,7 @@ section{padding:72px 0}
 .clock{background:var(--navy2);color:#c9d8f2;font-size:13px}
 .clock .w{display:flex;gap:18px;justify-content:center;padding-block:6px;flex-wrap:wrap}
 .clock b{color:#fff;font-weight:700}
-header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--navy) 94%,transparent);backdrop-filter:blur(10px);color:#fff}
+header{position:sticky;top:0;z-index:30;background:var(--navy);color:#fff}
 header .w{display:flex;align-items:center;gap:14px;height:62px}
 .logo{font-weight:900;font-size:20px;white-space:nowrap;text-decoration:none;direction:ltr}
 .logo .le{color:#3b7bff;font-weight:900}.logo i{font-style:normal;color:#ff2d3a}.logo u{text-decoration:none;color:#fff;font-weight:700;letter-spacing:.3px}
@@ -68,15 +82,15 @@ nav.m a:hover{background:rgba(255,255,255,.1);color:#fff}
 .kick{display:inline-block;font-weight:700;font-size:14px;color:#cfe0ff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:5px 14px;border-radius:999px;margin-bottom:16px;backdrop-filter:blur(6px)}
 .slides div{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.07);transition:opacity 1.6s ease,transform 9s ease}
 .slides div.on{opacity:1;transform:scale(1)}
-/* hero photos: big wide file for computers, tall crop (-m) for phones; slides 2-4 wait for .ld (set by HLOAD in main.js) */
+/* hero photos: big wide file for computers, tall crop (-m) for phones; slides 2-4 wait for .ld (each gets it in main.js just before its turn) */
 .slides .s1{background-image:url(img/hero/GR-057.webp)}
-.slides.ld .s2{background-image:url(img/hero/GR-113.webp)}
-.slides.ld .s3{background-image:url(img/hero/GR-069.webp)}
-.slides.ld .s4{background-image:url(img/hero/GR-051.webp)}
+.slides .s2.ld{background-image:url(img/hero/GR-113.webp)}
+.slides .s3.ld{background-image:url(img/hero/GR-069.webp)}
+.slides .s4.ld{background-image:url(img/hero/GR-051.webp)}
 @media(max-width:500px){.slides .s1{background-image:url(img/hero/GR-057-m.webp)}
-.slides.ld .s2{background-image:url(img/hero/GR-113-m.webp)}
-.slides.ld .s3{background-image:url(img/hero/GR-069-m.webp)}
-.slides.ld .s4{background-image:url(img/hero/GR-051-m.webp)}}
+.slides .s2.ld{background-image:url(img/hero/GR-113-m.webp)}
+.slides .s3.ld{background-image:url(img/hero/GR-069-m.webp)}
+.slides .s4.ld{background-image:url(img/hero/GR-051-m.webp)}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,22,50,.97) 0%,rgba(6,22,50,.72) 42%,rgba(6,22,50,.18) 78%,rgba(6,22,50,.35) 100%)}
 .hin{position:relative;z-index:2;padding-block:120px 34px;width:100%}
 .hbar{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-top:34px;padding-top:20px;border-top:1px solid rgba(255,255,255,.18)}
@@ -301,7 +315,7 @@ footer .disc{grid-column:1/-1;font-size:13px;border-top:1px solid rgba(255,255,2
 @keyframes swap{0%{opacity:0;transform:translateX(30px) scale(.98);filter:blur(5px)}100%{opacity:1;transform:none;filter:none}}
 @keyframes swapR{0%{opacity:0;transform:translateX(-30px) scale(.98);filter:blur(5px)}100%{opacity:1;transform:none;filter:none}}
 /* header polish */
-header{background:linear-gradient(180deg,rgba(7,28,64,.96),rgba(11,42,91,.92));backdrop-filter:blur(14px) saturate(1.3);border-bottom:1px solid rgba(243,194,79,.18);transition:box-shadow .3s,background .3s}
+header{background:linear-gradient(180deg,rgba(7,28,64,.98),rgba(11,42,91,.97));border-bottom:1px solid rgba(243,194,79,.18);transition:box-shadow .3s,background .3s}
 header::after{content:"";position:absolute;inset-inline:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(243,194,79,.7),transparent);opacity:.6}
 header.scr{box-shadow:0 10px 30px -12px rgba(3,12,30,.6)}
 .logo{transition:transform .3s}.logo:hover{transform:scale(1.03)}.logo .lgi{transition:transform .6s}.logo:hover .lgi{transform:rotate(-8deg) scale(1.08)}
@@ -315,7 +329,7 @@ nav.m a::after{display:none!important}nav.m a.cur,nav.m a.cur:hover{color:#0b1f4
 @media(max-width:1279px){header .soc{display:none}}header .soc,header .soc a,.ntb,.acct,.lang,.logo{flex:none}header .soc a{width:38px;height:38px;aspect-ratio:1;border-radius:50%}@media(min-width:901px){nav.m a{padding:8px 8px;gap:5px;font-size:14px}nav.m a svg{width:16px;height:16px}header .w{gap:10px}}@media(max-width:1180px) and (min-width:901px){nav.m a svg{display:none}}@media(max-width:380px){.logo{font-size:16.5px}.logo .lgi{width:30px;height:30px}header .w{gap:6px}}
 nav.m a,nav.m a span,nav.m a svg{flex:none;min-width:auto}nav.m a span{white-space:nowrap}
 .nind::before{content:"";position:absolute;inset:0 0 50% 0;border-radius:11px 11px 50% 50%/11px 11px 6px 6px;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0))}
-.nind{position:absolute;z-index:0;top:4px;bottom:4px;left:0;width:0;border-radius:11px;background:linear-gradient(160deg,rgba(255,236,170,.95),rgba(240,190,80,.88) 55%,rgba(222,164,52,.92));-webkit-backdrop-filter:blur(8px) saturate(1.4);backdrop-filter:blur(8px) saturate(1.4);border:1px solid rgba(255,244,205,.7);box-shadow:0 6px 18px -6px rgba(243,194,79,.75),inset 0 1px 0 rgba(255,255,255,.75),inset 0 -6px 12px -6px rgba(160,100,10,.35);overflow:hidden;transition:transform .45s cubic-bezier(.3,1.3,.5,1),width .45s cubic-bezier(.3,1.3,.5,1),opacity .3s;pointer-events:none}
+.nind{position:absolute;z-index:0;top:4px;bottom:4px;left:0;width:0;border-radius:11px;background:linear-gradient(160deg,rgba(255,236,170,.95),rgba(240,190,80,.88) 55%,rgba(222,164,52,.92));border:1px solid rgba(255,244,205,.7);box-shadow:0 6px 18px -6px rgba(243,194,79,.75),inset 0 1px 0 rgba(255,255,255,.75),inset 0 -6px 12px -6px rgba(160,100,10,.35);overflow:hidden;transition:transform .45s cubic-bezier(.3,1.3,.5,1),width .45s cubic-bezier(.3,1.3,.5,1),opacity .3s;pointer-events:none}
 .acct,.lang,.ntb{transition:background .25s,border-color .25s,transform .25s,box-shadow .25s}
 .acct:hover,.lang:hover{background:rgba(255,255,255,.1);transform:translateY(-1px)}
 .acct.guest{background:linear-gradient(135deg,#f6d376,#e0a93a);color:#0b1f4b;border-color:transparent;box-shadow:0 8px 20px -8px rgba(243,194,79,.9)}
@@ -339,9 +353,12 @@ nav.m a,nav.m a span,nav.m a svg{flex:none;min-width:auto}nav.m a span{white-spa
 .btn:hover::after{left:130%}
 .card{transition:transform .35s cubic-bezier(.2,.8,.3,1),box-shadow .35s,border-color .35s}
 .card:hover{transform:translateY(-8px);box-shadow:0 26px 50px -20px rgba(10,31,68,.45);border-color:color-mix(in srgb,#e0a93a 45%,var(--line))}
-.flag{position:relative;padding-inline-start:14px}.flag::before{content:"";position:absolute;inset-inline-start:0;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px color-mix(in srgb,currentColor 20%,transparent);animation:flagp 2.4s ease-in-out infinite}
-@keyframes flagp{50%{box-shadow:0 0 0 8px color-mix(in srgb,currentColor 0%,transparent)}}
-@media(prefers-reduced-motion:reduce){.btn::after,.flag::before{animation:none;transition:none}}
+.flag{position:relative;padding-inline-start:14px}.flag::before{content:"";position:absolute;inset-inline-start:0;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px color-mix(in srgb,currentColor 20%,transparent)}
+/* halo: only transform/opacity move, so the graphics chip does it without redrawing the page; .zz = section off screen (main.js) */
+.flag::after{content:"";position:absolute;inset-inline-start:0;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:currentColor;opacity:.2;animation:flagp 2.4s ease-in-out infinite}
+@keyframes flagp{from,to{transform:scale(2);opacity:.2}50%{transform:scale(3);opacity:0}}
+.zz .flag::after{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.btn::after,.flag::after{animation:none;transition:none}}
 /* account edit view (matches the notifications look) */
 .eph{display:flex;align-items:center;gap:14px;margin:-22px -20px 0;padding:26px 20px 20px;padding-inline-end:70px;background:linear-gradient(135deg,rgba(243,194,79,.22),rgba(243,194,79,.04) 60%,transparent);border-bottom:1px solid var(--line);animation:ntit .35s ease both}
 .eph h3{margin:0!important}.eph small{color:var(--mut);font-size:13px}
@@ -741,7 +758,7 @@ section.in-view .sub{animation:popIn .7s var(--ease) .08s both}
 .pbar{height:12px;border-radius:99px;background:var(--alt);overflow:hidden}.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gr),#8cbcff)}
 .clock .grp{display:inline-flex;gap:14px;white-space:nowrap;align-items:center}
 @media(max-width:600px){.clock{font-size:12px}.clock .w{gap:4px 12px}.clock .grp{gap:10px}}
-.rates{opacity:.9}.rates b{color:#ffd76a}.rdot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#3ddc84;margin-inline-end:5px;vertical-align:middle;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:rdot 2s infinite}@keyframes rdot{70%{box-shadow:0 0 0 6px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}@media (prefers-reduced-motion:reduce){.rdot{animation:none}}
+.rates{opacity:.9}.rates b{color:#ffd76a}.rdot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#3ddc84;margin-inline-end:5px;vertical-align:middle;position:relative}.rdot::after{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(61,220,132,.6);animation:rdot 2s infinite}@keyframes rdot{70%,to{transform:scale(3);opacity:0}}@media (prefers-reduced-motion:reduce){.rdot::after{animation:none}}
 /* ===== v8: listing filters, like+compare icons, compare tray, compare table, project sheet ===== */
 .fbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 8px}
 .fbar select,.fbar .fq{min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:14px;padding:0 12px}
@@ -855,7 +872,7 @@ body.cmp-in .ctray{opacity:0;pointer-events:none;transform:translateY(20px)}.ctr
 .fab{display:grid;place-items:center;padding:0;border:0;border-radius:50%;cursor:pointer;background:conic-gradient(from 210deg,#8a6a1f,#f8e3a3,#c9a24a,#fff3cf,#a87f2a,#f3d687,#8a6a1f);box-shadow:0 14px 28px -8px rgba(12,53,130,.7),0 3px 9px rgba(3,14,44,.28);transition:transform .35s var(--ease),opacity .35s,bottom .35s}
 .fab .ob{position:absolute;inset:2.5px;border-radius:50%;background:radial-gradient(110% 100% at 30% 10%,#5fb0ff 0,#2478e0 32%,#1250b0 62%,#0a2a66 100%);box-shadow:inset 0 -6px 12px rgba(3,14,44,.35),inset 0 1px 1px rgba(255,255,255,.45)}
 .fab svg{position:relative;width:56%;height:56%;grid-area:1/1;filter:drop-shadow(0 1.5px 2px rgba(3,14,44,.4));transition:transform .3s,opacity .2s}.fab .ob{grid-area:1/1}
-.fab .st{transform-origin:18px 16.800px;animation:twk 4s ease-in-out infinite}
+.fab .st{transform-origin:18px 16.800px;animation:twk 4s ease-in-out 4}
 .fab .fbx{opacity:0;transform:rotate(-90deg)}.fab.open .fbx{opacity:1;transform:none}.fab.open svg:not(.fbx){opacity:0;transform:scale(.5)}
 button.fab::before{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid rgba(201,162,74,.65);animation:ring 3.4s ease-out infinite;pointer-events:none}button.fab.open::before{display:none}
 button.fab:hover{transform:scale(1.06)}
@@ -1096,6 +1113,16 @@ p.sub{font-size:17px;line-height:1.9}
  .pc .chd .cx{width:22px;height:22px;font-size:11px;top:3px}.pc .chd .cimg .cmn{top:3px;width:20px;height:20px;font-size:11px}
  .cact .cvv{display:flex;gap:6px}.cact .cbtn{margin:0;font-size:13px;padding:0 8px}
 }
+/* ===== lite: weak devices (html.lite, set in <head>). Same content and colours; no blur, no endless motion ===== */
+.lite *,.lite *::before,.lite *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.lite .flag::after,.lite .rdot::after,.lite .fab::before,.lite .fab .st,.lite .ssnew,.lite .pray,.lite .pstars i,.lite .wlc-c::before,.lite .wlc-lg .wr{animation:none!important}
+.lite .slides div{transform:none;transition:opacity .6s linear}
+.lite .pmbg{background:rgba(6,22,47,.78)}.lite .pthx{background:rgba(3,12,30,.7)}
+.lite .rv{transform:none;transition:opacity .3s}.lite .card,.lite .cov img{transition:none}.lite .grid .card{animation:none}
+.lite .fab svg{filter:none}
+.lite .pm:not([hidden]):not(.out) .pmp,.lite .pane.on,.lite .tpane.on,.lite .swap,.lite .edx>div,.lite .pgin{animation:liteIn .2s both}
+.lite .pm.out .pmp,.lite .edx.out>div,.lite .wlc.out .wlc-c{animation:liteOut .2s both}
+@keyframes liteIn{from{opacity:0}}@keyframes liteOut{to{opacity:0}}
 </style>
 
 <link data-t360 href="js/tour360.js?v=088fabe008"><link rel="stylesheet" href="discovery.css?v=8586491b6b">
@@ -1245,17 +1272,19 @@ p.sub{font-size:17px;line-height:1.9}
 <div class="rail"><button id="tourPrev" aria-label="پروژه قبلی"><svg width="23" height="23" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
 <button id="tourNext" aria-label="پروژه بعدی"><svg width="23" height="23" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div></dialog>
 <script src="js/i18n.js?v=b6b9c4de7b"></script>
-<script>/* saved language: get its dictionary before the page draws */(function(){var l=window.ETCI&&ETCI.lg;if(l&&ETCI.LANGS[l].d){document.write('<script src="'+ETCI.url(l)+'"><\/script>');addEventListener("load",function(){ETCI.load(l,true).then(function(){window.ETCX&&ETCX.lg()===l&&ETCX.sugg()}).catch(function(){})})}})()</script>
+<script>/* saved language: get its dictionary before the page draws */(function(){var l=window.ETCI&&ETCI.lg;if(l&&ETCI.LANGS[l].d){document.write('<script src="'+ETCI.url(l)+'"><\/script>');}})()</script>
 <script src="data/projects.js?v=0108075ee4"></script>
 <script src="data/view360.js?v=193a2223fb"></script>
 <script src="js/cfg.js?v=51b84bc5a4"></script>
-<script src="js/db.js?v=0e0a9ff44e"></script>
+<script src="js/db.js?v=42ec03a717"></script>
 <script src="js/sec.js?v=14c21c59da"></script>
 <script src="js/en.js?v=1261c49930"></script>
-<script src="js/ai-kb.js?v=1df0715d87" defer></script>
-<script src="js/ai.js?v=ebc7e65c6f" defer></script>
 <script src="js/rates.js?v=8af43e6ceb"></script>
-<script src="js/main.js?v=46325bcfd8"></script>
+<script>/* the page code (main.js, edit.js; the links are in <head>). Very first visit: the texts and settings saved in the panel are fetched first
+   (at most 1.8 s, behind the loading screen), so the page is built once instead of being built, reloaded and built again. */
+(function(){var on=0,B=document.body;function go(){if(on++)return;["main","edit"].forEach(function(k){var s=document.createElement("script");s.src=document.querySelector('link[data-js="'+k+'"]').getAttribute("href");s.async=false;B.appendChild(s)})}
+var first=false;try{first=window.ETCDB&&ETCDB.cloud&&!localStorage.getItem("etc_kv")}catch(e){}
+if(!first)return go();window.ETCKVP=ETCDB.kvRefresh();ETCKVP.then(go,go);setTimeout(go,1800)})()</script>
 <script>
 /* installable app: service worker + install guide */
 (function(){if("serviceWorker" in navigator&&location.protocol==="https:"&&!/claude/.test(location.hostname)){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
@@ -1273,6 +1302,5 @@ p.sub{font-size:17px;line-height:1.9}
  else if(ios)setTimeout(()=>show(fa()?"<b>نصب اپلیکیشن روی آیفون</b><small>این صفحه را در Safari باز کنید و از دکمهٔ اشتراک‌گذاری «Add to Home Screen» را بزنید.</small>":`<b>${TR("Install on iPhone")}</b><small>${TR("Open this page in Safari, then Share → Add to Home Screen.")}</small>`,false),6000);
 })();
 </script>
-<script src="js/edit.js?v=f040809c43"></script>
 </body>
 </html>

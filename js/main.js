@@ -106,7 +106,7 @@ const has360=p=>!!(p.panos.length||p.tour||p.rooms.length);
 const b360=p=>has360(p)?`<button class="b360" data-v360="${p.id}" aria-label="${F("نمای ۳۶۰ درجه","360° view")} ${p.code}">${I360}<span class="ltr">360°</span></button>`:"";
 /* the places as a card: big photo of the inside, names of the places */
 function card360(p,i=0){const pl=p.panos.length?p.panos.map(nm360):p.rooms.map(nm360),im=p.rooms.length?p.rooms[0].u:p.img;
- return `<article class="c360" style="--i:${i%12}"><button data-v360="${p.id}" class="c360b"><img src="${im}" alt="${esc(tx(p.name)+" · "+p.code)}" loading="lazy"><span class="c360g">${I360} ${F("داخل خانه را ببینید","Step inside")}</span></button>
+ return `<article class="c360" style="--i:${i%12}"><button data-v360="${p.id}" class="c360b"><img src="${im}"${ETCS(im,270,1)} alt="${esc(tx(p.name)+" · "+p.code)}" loading="lazy" decoding="async"><span class="c360g">${I360} ${F("داخل خانه را ببینید","Step inside")}</span></button>
  <div class="c360t"><div><b>${esc(tx(p.name))}</b><small>${p.code} · ${esc(tx(p.loc))}</small></div><div class="pr ltr">${price(p)}</div><small class="c360p">${pl.map(esc).join(" · ")}</small><button class="cbtn" data-open="${p.id}">${F("عکس‌ها و جزئیات","Photos & details")}</button></div></article>`}
 const NM360={"Living room":"سالن","Kitchen":"آشپزخانه","Bedroom":"اتاق خواب","Bathroom":"حمام","Roof terrace":"تراس","Pool":"استخر","Living room, another view":"سالن، نمای دیگر","Bedroom, another view":"اتاق خواب، نمای دیگر"};
 const nm360=x=>L==="fa"?x.n||NM360[x.e]||x.e:x.e?TR(x.e):x.n;
@@ -118,7 +118,7 @@ function load360(){return L360||(L360=new Promise((ok,no)=>{const x=document.cre
 async function open360(id){const p=P.find(x=>x.id===id);if(!p)return;try{await load360()}catch(e){toast(F("نمای ۳۶۰ باز نشد. اینترنت را چک کنید و دوباره بزنید.","The 360° view did not open. Check your connection and try again."));return}
  ETC360.open({code:p.code,title:tx(p.name),sub:p.code+" · "+tx(p.loc),rooms:p.rooms,panos:p.panos,tour:p.tour,F,wa:waP(p),name:nm360})}
 function card(p,i=0){const on=sel.includes(p.id),fv=FAV.includes(p.id);
- return `<article class="card" style="--c:var(--gr);--i:${i%12}"><div class="cov" data-open="${p.id}" role="button" tabindex="0" aria-label="${esc(tx(p.name))}"><img src="${p.img}" alt="${esc(tx(p.name)+" · "+tx(p.loc)+" · "+p.code)}" loading="lazy"><span class="code">${p.code}</span>
+ return `<article class="card" style="--c:var(--gr);--i:${i%12}"><div class="cov" data-open="${p.id}" role="button" tabindex="0" aria-label="${esc(tx(p.name))}"><img src="${p.img}"${ETCS(p.img,270,1)} alt="${esc(tx(p.name)+" · "+tx(p.loc)+" · "+p.code)}" loading="lazy" decoding="async"><span class="code">${p.code}</span>
  <div class="cico"><button class="heart ${fv?"on":""}" data-fav="${p.id}" aria-label="${F("لایک","Like")}" aria-pressed="${fv}" title="${F("لایک","Like")}">${fv?"♥":"♡"}</button><button class="cmpb ${on?"on":""}" data-cmp="${p.id}" aria-label="${F("مقایسه","Compare")}" aria-pressed="${on}" title="${on?F("حذف از مقایسه","Remove from compare"):F("افزودن به مقایسه","Add to compare")}">${SCALE}</button></div>
  ${p.imgs.length>1?`<span class="nimg">${nf(p.imgs.length)} ${F("عکس","photos")}</span>`:""}${b360(p)}${SSNEW.has(p.code)?`<span class="ssnew">${F("جدید","New")}</span>`:""}${USER&&score(p)>=5?`<span class="foru">${F("مناسب شما","For you")}</span>`:""}</div>
  <div class="cb"><h3>${window.SHLW&&SHLW.has(p.code)?`<a href="p/${p.code}/${ETCI.path}" data-open="${p.id}" class="cnm">${esc(tx(p.name))}</a>`:esc(tx(p.name))}</h3><div class="loc">${esc(tx(p.loc))}</div>
@@ -222,7 +222,7 @@ function picker(){const el=document.getElementById("pk");if(!el)return;
  const x=document.getElementById("pkX");if(x)x.onclick=()=>{PK.open=false;picker()}}
 function pkGrid(){const el=document.getElementById("pkL");if(!el)return;const m=pkList(),full=sel.length>=MAXC;
  el.innerHTML=`<div class="pkm">${F(`${nf(m.length)} پروژه پیدا شد`,`${m.length} projects found`)}${full?` · <b>${F("۴ تا انتخاب کردی؛ برای عوض کردن یکی رو بردار","You have 4; remove one to swap")}</b>`:""}</div>
- <div class="pkg${full?" full":""}">${m.length?m.slice(0,PK.n).map(p=>{const on=sel.includes(p.id);return `<div class="pkp${on?" on":""}"><div class="pki" data-open="${p.id}"><img src="${p.img}" alt="" loading="lazy">${p.stage==="ready"?`<span class="pkr">${F("آماده","Ready")}</span>`:""}</div><div class="pkb"><b>${p.code}</b><span>${esc(tx(p.loc))}</span><small class="ltr">${p.min?money(p.min,"EUR"):s("ask")}${p.ppm?` · ${money(Math.round(p.ppm),"EUR")}/m²`:""}</small><small>${p.res!=="dev"?"✓ "+F("گلدن ویزا","Golden Visa"):F("گلدن ویزا: در حال بررسی","GV: under review")} · ${F(`${nf(p.nAv)} واحد موجود`,`${p.nAv} available`)}</small></div><button type="button" class="pka ${on?"on":""}" data-cmp="${p.id}" aria-pressed="${on}"><span class="a1">+ ${F("انتخاب","Pick")}</span><span class="a2">✓ ${F("انتخاب شد","Picked")}</span></button></div>`}).join(""):`<p class="note">${PK.col==="fav"&&!FAV.length?F("هنوز پروژه‌ای رو لایک نکردی. روی ♡ هر پروژه بزن.","You haven't liked any project yet. Tap ♡ on a project."):F("با این فیلترها پروژه‌ای پیدا نشد.","No projects match these filters.")}</p>`}</div>
+ <div class="pkg${full?" full":""}">${m.length?m.slice(0,PK.n).map(p=>{const on=sel.includes(p.id);return `<div class="pkp${on?" on":""}"><div class="pki" data-open="${p.id}"><img src="${p.img}"${ETCS(p.img,180,1)} alt="" loading="lazy" decoding="async">${p.stage==="ready"?`<span class="pkr">${F("آماده","Ready")}</span>`:""}</div><div class="pkb"><b>${p.code}</b><span>${esc(tx(p.loc))}</span><small class="ltr">${p.min?money(p.min,"EUR"):s("ask")}${p.ppm?` · ${money(Math.round(p.ppm),"EUR")}/m²`:""}</small><small>${p.res!=="dev"?"✓ "+F("گلدن ویزا","Golden Visa"):F("گلدن ویزا: در حال بررسی","GV: under review")} · ${F(`${nf(p.nAv)} واحد موجود`,`${p.nAv} available`)}</small></div><button type="button" class="pka ${on?"on":""}" data-cmp="${p.id}" aria-pressed="${on}"><span class="a1">+ ${F("انتخاب","Pick")}</span><span class="a2">✓ ${F("انتخاب شد","Picked")}</span></button></div>`}).join(""):`<p class="note">${PK.col==="fav"&&!FAV.length?F("هنوز پروژه‌ای رو لایک نکردی. روی ♡ هر پروژه بزن.","You haven't liked any project yet. Tap ♡ on a project."):F("با این فیلترها پروژه‌ای پیدا نشد.","No projects match these filters.")}</p>`}</div>
  ${m.length>PK.n?`<button type="button" class="pkmore" id="pkM">${F(`نمایش بیشتر (${nf(m.length-PK.n)} پروژهٔ دیگه)`,`Show more (${m.length-PK.n} more)`)}</button>`:""}`;
  const mo=document.getElementById("pkM");if(mo)mo.onclick=()=>{PK.n+=12;pkGrid()}}
 function cSug(){picker()}
@@ -287,7 +287,7 @@ function compare(){
   <ul>${sc[i].win.slice(0,4).map(w=>`<li class="pro">✓ ${w}</li>`).join("")}${cons(p).map(w=>`<li class="con">! ${w}</li>`).join("")}${!sc[i].win.length&&!cons(p).length?`<li>${F("تو هیچ ردیفی بهترین نیست","Not the best in any row")}</li>`:""}</ul></div>`).join("")}</div>
  <p class="note">${F("امتیاز یعنی هر پروژه در ردیف‌های قابل مقایسه چقدر نزدیک بهترین مقداره؛ با عوض کردن «چی برات مهم‌تره؟» وزن ردیف‌ها عوض می‌شه. تصمیم نهایی رو با مشاور بگیر.","The score shows how close each project is to the best value across comparable rows; “What matters most?” changes the weights. Make the final call with an advisor.")}</p>
  <div class="ctab" role="table">
- <div class="crow chd" role="row"><div class="clab" role="columnheader">${F(`${nf(C.length)} پروژه`,`${C.length} projects`)}</div><div class="cvs">${C.map((p,i)=>`<div class="ccell" role="columnheader" style="--pc:${CMC[i]}"><div class="cimg" data-open="${p.id}"><img src="${p.img}" alt=""><i class="cmn">${nf(i+1)}</i><button data-cmp="${p.id}" class="cx" aria-label="${F("حذف","Remove")}">✕</button></div><b class="ltr">${p.code}</b><small>${esc(tx(p.name))}</small></div>`).join("")}</div></div>
+ <div class="crow chd" role="row"><div class="clab" role="columnheader">${F(`${nf(C.length)} پروژه`,`${C.length} projects`)}</div><div class="cvs">${C.map((p,i)=>`<div class="ccell" role="columnheader" style="--pc:${CMC[i]}"><div class="cimg" data-open="${p.id}"><img src="${p.img}"${ETCS(p.img,180,1)} alt="" decoding="async"><i class="cmn">${nf(i+1)}</i><button data-cmp="${p.id}" class="cx" aria-label="${F("حذف","Remove")}">✕</button></div><b class="ltr">${p.code}</b><small>${esc(tx(p.name))}</small></div>`).join("")}</div></div>
  ${groups.map(([g,rs])=>`<div class="cgrp" role="row"><span>${CGR[g][0]}</span> ${CGR[g][1]}</div>${rs.map(r=>`<div class="crow" role="row"><div class="clab" role="rowheader">${r.l}</div><div class="cvs">${C.map((p,i)=>`<div class="ccell${r.best[i]?" best":""}" role="cell" style="--pc:${CMC[i]}"><i class="cmn sm">${nf(i+1)}</i><div class="cvv">${r.r(p)}${r.best[i]?`<em class="cbst">${F("بهترین","Best")}</em>`:""}</div></div>`).join("")}</div></div>`).join("")}`).join("")}
  <div class="crow cact" role="row"><div class="clab" role="rowheader"></div><div class="cvs">${C.map((p,i)=>`<div class="ccell" role="cell" style="--pc:${CMC[i]}"><i class="cmn sm">${nf(i+1)}</i><div class="cvv"><button class="cbtn" data-open="${p.id}">${F("جزئیات و عکس‌ها","Details & photos")}</button><a class="cbtn wa" target="_blank" rel="noopener" href="${waP(p)}">${F("واتساپ","WhatsApp")}</a></div></div>`).join("")}</div></div></div>
  ${CUR!=="EUR"?`<p class="note">${F(`تبدیل با نرخ مرجع: €۱ = $${RATES.eurusd} و حدود ${nf(RATES.eurirt)} تومان. مبالغ تقریبی‌اند.`,`Converted at reference rates: €1 = $${RATES.eurusd}, about ${RATES.eurirt.toLocaleString("en-US")} toman. Approximate.`)}</p>`:""}
@@ -297,7 +297,8 @@ if("IntersectionObserver" in window)new IntersectionObserver(es=>es.forEach(e=>d
 function cmpMsg(C){return F("سلام، می‌خواهم این پروژه‌ها را با هم مقایسه کنم:\n","Hi, I'd like to compare these projects:\n")+C.map(p=>`${p.code} · ${tx(p.name)} · ${p.min?money(p.min,"EUR"):s("ask")}`).join("\n")}
 /* project details sheet */
 let PM=null,PMI=0,PMF="all";
-const MO=()=>window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* no extra motion: the visitor asked for it, or the device is weak (html.lite) */
+const MO=()=>document.documentElement.classList.contains("lite")||window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 let LXY=[innerWidth/2,innerHeight/2];document.addEventListener("pointerdown",e=>{LXY=[e.clientX,e.clientY]},true);
 function burst(){if(MO())return;const[x,y]=LXY;["","b2"].forEach(c=>{const b=document.createElement("i");b.className="burst "+c;b.style.setProperty("--bx",x+"px");b.style.setProperty("--by",y+"px");document.body.appendChild(b);setTimeout(()=>b.remove(),950)})}
 function shut(el,ms,cb){if(!el||el.hidden||el.classList.contains("out"))return;if(MO()){el.hidden=true;cb&&cb();return}el.classList.add("out");setTimeout(()=>{el.hidden=true;el.classList.remove("out");cb&&cb()},ms||420)}
@@ -318,7 +319,7 @@ function closeP(){pUrl("");if(AIBACK){AIBACK=false;setTimeout(()=>aiPanel(true,f
 function pmRender(){const p=PM;if(!p)return;const fv=FAV.includes(p.id),on=sel.includes(p.id);
  const us=p.units.filter(u=>PMF==="all"||u[4]===PMF);
  document.getElementById("pmC").innerHTML=`<div class="pmg"><div class="pmm"><img src="${p.imgs[PMI]}" alt="${esc(tx(p.name))}">${p.imgs.length>1?`<button class="pmn prev" data-pi="${(PMI-1+p.imgs.length)%p.imgs.length}" aria-label="prev">‹</button><button class="pmn next" data-pi="${(PMI+1)%p.imgs.length}" aria-label="next">›</button><span class="pmc ltr">${PMI+1} / ${p.imgs.length}</span>`:""}${b360(p)}</div>
- ${p.imgs.length>1?`<div class="pmt">${p.imgs.map((x,i)=>`<button data-pi="${i}" class="${i===PMI?"on":""}"><img src="${x}" alt="${esc(tx(p.name)+" · "+p.code+" ("+(i+1)+")")}"></button>`).join("")}</div>`:""}</div>
+ ${p.imgs.length>1?`<div class="pmt">${p.imgs.map((x,i)=>`<button data-pi="${i}" class="${i===PMI?"on":""}"><img src="${x}"${ETCS(x,100)} alt="${esc(tx(p.name)+" · "+p.code+" ("+(i+1)+")")}" decoding="async"></button>`).join("")}</div>`:""}</div>
  <div class="pmb"><span class="code ltr">${p.code}</span><h3 id="pmT">${esc(tx(p.name))}</h3><div class="loc">${esc(tx(p.loc))}</div>
  <div class="pr ltr" style="text-align:start">${price(p)}</div>
  <div class="tags">${resTag(p)}${stTag(p)}<span class="tag">${esc(tx(p.del))}</span>${p.nAv?`<span class="tag avt">${nf(p.nAv)} ${F("واحد موجود از","available of")} ${nf(p.nU)}</span>`:""}</div>
@@ -365,11 +366,17 @@ document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.que
 
 /* hero slideshow */
 const SL=[...document.querySelectorAll("#slides div")],HC=[["GR-057 · لافت‌های لوکس گلیفادا","GR-057 · Luxury lofts, Glyfada"],["GR-113 · مزونت باغ‌دار و آپارتمان‌های دریادید گلیفادا","GR-113 · Garden maisonettes & sea-view flats, Glyfada"],["GR-069 · مجموعهٔ لوکس وولا","GR-069 · Luxury residence, Voula"],["GR-051 · ویلاهای لوکس نئا اریتریا","GR-051 · Luxury villas, Nea Erythraia"]];
-/* slide 1 paints at once; slides 2-4 get their photo after the page has loaded (or when shown), so they don't slow the first view */
-let HREADY=false;const HSET=(d,u)=>{d.style.backgroundImage=`url("${String(u).replace(/"/g,"%22")}")`;delete d.dataset.bg};
-const HB=(i,u)=>{const d=SL[i];if(!d)return;u=ETCW(u);if(i===0||HREADY)HSET(d,u);else{d.style.backgroundImage="";d.dataset.bg=u}};
-const HLOAD=()=>{if(HREADY)return;HREADY=true;SL.forEach(d=>{if(d.dataset.bg)HSET(d,d.dataset.bg)});document.getElementById("slides").classList.add("ld")};
-if(document.readyState==="complete")setTimeout(HLOAD,300);else addEventListener("load",()=>setTimeout(HLOAD,300));setTimeout(HLOAD,5000);
+/* slide 1 paints at once; each other slide gets its photo only when the slide before it is showing, so nobody downloads photos they may never see */
+const HON=[true],HIM=[],HSET=(d,u)=>{d.style.backgroundImage=`url("${String(u).replace(/"/g,"%22")}")`;delete d.dataset.bg};
+const HB=(i,u)=>{const d=SL[i];if(!d)return;u=ETCW(u);if(HON[i]){HSET(d,u);HIM[i]=null}else{d.style.backgroundImage="";d.dataset.bg=u}};
+/* give slide i its photo; HIM[i] tells when it has arrived */
+function HLOAD(i){const d=SL[i];if(!d)return;if(!HON[i]){HON[i]=true;d.classList.add("ld");if(d.dataset.bg)HSET(d,d.dataset.bg)}
+ if(!HIM[i]){const u=/url\("?(.*?)"?\)/.exec(getComputedStyle(d).backgroundImage),m=HIM[i]=new Image();if(u)m.src=u[1]}}
+let HNEXT=0;const HPRE=()=>{clearTimeout(HNEXT);HNEXT=setTimeout(()=>HLOAD((si+1)%SL.length),1500)};
+if(document.readyState==="complete")HPRE();else addEventListener("load",HPRE);
+/* the slideshow moves on only while it can be seen and the next photo is here (up to 3 turns of waiting on a slow line) */
+let HSEE=true,HW=0;if("IntersectionObserver" in window)new IntersectionObserver(([e])=>{HSEE=e.isIntersecting}).observe(document.getElementById("top"));
+function heroTick(){if(document.hidden||!HSEE)return;const n=(si+1)%SL.length;HLOAD(n);if(!HIM[n].complete&&HW++<3)return;HW=0;slide(n)}
 /* auto-rotating hero photos (panel → عکس‌ها): every N days, 4 attractive visible projects, same choice for every visitor that day */
 const HAUTO=SITE.heroAuto&&SITE.heroAuto.on;
 /* phone (narrow or portrait screen) gets tall photos from GRD_HERO_M, computer gets wide ones from GRD_HERO; re-picked if the screen turns */
@@ -384,14 +391,17 @@ function heroPick(){try{const days=Math.max(1,+SITE.heroAuto.days||2),seed=Math.
  if(pool.length<SL.length)pool=one(pool.concat(shuf(mk(window.GRD_HERO,"img/h/"))));
  pool.slice(0,SL.length).forEach((p,i)=>{HB(i,p.img);HC[i]=[`${p.code} · ${p.name.fa}`,`${p.code} · ${p.name.en}`]})}catch(e){}}
 if(HAUTO){heroPick();const hre=()=>{heroPick();slide(si)};HMQ.addEventListener?HMQ.addEventListener("change",hre):HMQ.addListener&&HMQ.addListener(hre)}
-let si=0;function slide(n){si=(n+SL.length)%SL.length;if(si)HLOAD();SL.forEach((d,k)=>d.classList.toggle("on",k===si));document.getElementById("hcap").textContent=TR(HC[si][L==="fa"?0:1]);
+let si=0;function slide(n){si=(n+SL.length)%SL.length;if(si){HLOAD(si);HPRE()}SL.forEach((d,k)=>d.classList.toggle("on",k===si));document.getElementById("hcap").textContent=TR(HC[si][L==="fa"?0:1]);
  document.getElementById("dots").innerHTML=SL.map((_,k)=>`<button class="${k===si?"on":""}" data-s="${k}" aria-label="${k+1}"></button>`).join("")}
-document.getElementById("dots").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b){slide(+b.dataset.s);clearInterval(st);st=setInterval(()=>slide(si+1),6500)}});
-let st=matchMedia("(prefers-reduced-motion: reduce)").matches?0:setInterval(()=>slide(si+1),6500);
+document.getElementById("dots").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b){slide(+b.dataset.s);clearInterval(st);st=setInterval(heroTick,6500)}});
+let st=matchMedia("(prefers-reduced-motion: reduce)").matches?0:setInterval(heroTick,6500);
 
 /* reveal */
 const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -40px 0px"}):null;
 function reveal(){if(!io)return;document.querySelectorAll(".card,.prog>div,.steps>div,.chead,.vs,.box").forEach(e=>{if(!e.classList.contains("rv")){e.classList.add("rv");io.observe(e)}})}
+
+/* sections off screen: their small endless animations wait (.zz in the CSS) */
+if("IntersectionObserver" in window){const zo=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("zz",!e.isIntersecting)),{rootMargin:"80px"});document.querySelectorAll("section[id],footer").forEach(s=>zo.observe(s))}
 
 /* clock */
 function clock(){const z=[["تهران","Tehran","Asia/Tehran"],["آتن","Athens","Europe/Athens"]];
@@ -484,9 +494,12 @@ let sampleP=null;const getS=()=>{if(!sampleP){try{sampleP=window.claude&&window.
 setTimeout(getS,0);
 let busy=false;
 /* Persian: js/ai-fa.js + js/ai-fa-data.js, loaded the first time the panel is opened. Other languages (and any failure here) use js/ai.js. */
-let AIF=null,aiFP=null;
-function aiFaLoad(){if(!aiFP){const js=k=>new Promise((ok,no)=>{const l=document.querySelector(`link[data-ai="${k}"]`),e=document.createElement("script");e.src=l.getAttribute("href");e.onload=ok;e.onerror=no;document.head.appendChild(e)});
- aiFP=js("data").then(()=>js("engine")).then(()=>{AIF=window.ETCFA_MAKE({esc,P,R:RATES,wa:q=>waLink(waSum(AIF.mask(q))),name:()=>USER&&USER.name||"",cur:()=>PM&&!document.getElementById("pm").hidden?PM.code:CURP})}).catch(e=>{aiFP=null;console.warn("ai-fa",e)})}return aiFP}
+let AIF=null,aiFP=null,aiEP=null;
+const aiJs=k=>new Promise((ok,no)=>{const l=document.querySelector(`link[data-ai="${k}"]`),e=document.createElement("script");e.src=l.getAttribute("href");e.onload=ok;e.onerror=no;document.head.appendChild(e)});
+/* js/ai-kb.js + js/ai.js (and the assistant's words in Turkish, Chinese, Arabic) */
+function aiEnLoad(){return aiEP||(aiEP=Promise.all([aiJs("kb").then(()=>aiJs("en")),ETCI.LANGS[ETCI.lg].d?ETCI.load(ETCI.lg,true):0]).catch(e=>{aiEP=null;console.warn("ai",e)}))}
+function aiFaLoad(){if(!aiFP){
+ aiFP=aiJs("data").then(()=>aiJs("engine")).then(()=>{AIF=window.ETCFA_MAKE({esc,P,R:RATES,wa:q=>waLink(waSum(AIF.mask(q))),name:()=>USER&&USER.name||"",cur:()=>PM&&!document.getElementById("pm").hidden?PM.code:CURP})}).catch(e=>{aiFP=null;console.warn("ai-fa",e)})}return aiFP}
 async function askFa(q,d,t0){await aiFaLoad();if(!AIF)return false;let r;try{r=AIF.reply(q)}catch(e){console.warn("ai-fa",e);return false}
  await wait(Math.max(0,650-(Date.now()-t0)));unthink(d);d.classList.add("h");d.dir="rtl";d.innerHTML=r.h;aChips(r.chips);
  const u=d.previousElementSibling;msgs.scrollTop=d.offsetHeight>msgs.clientHeight-70&&u?u.offsetTop-msgs.offsetTop-10:msgs.scrollHeight;
@@ -504,7 +517,7 @@ function wheelX(w){w.addEventListener("wheel",e=>{if(Math.abs(e.deltaY)<=Math.ab
 /* the panel: opens over the page the visitor is on */
 let AIBACK=false;
 function aiPanel(on,focus){const a=document.getElementById("aip"),f=document.getElementById("fab");if(on===a.classList.contains("on"))return;a.classList.toggle("on",on);a.inert=!on;f.classList.toggle("open",on);f.classList.remove("hide");f.setAttribute("aria-expanded",on);document.body.classList.toggle("aion",on);
- if(on){if(L==="fa")aiFaLoad();document.getElementById("aiW").href=waLink((L==="fa"?"سلام، از سایت EuroTurk Capital پیام می‌دهم.":TR("Hi, I'm writing from the EuroTurk Capital website."))+(CURP?" "+CURP:""));if(focus!==false&&matchMedia("(hover:hover)").matches)setTimeout(()=>document.getElementById("ci").focus(),200)}
+ if(on){if(L==="fa")aiFaLoad();else aiEnLoad().then(()=>sugg());document.getElementById("aiW").href=waLink((L==="fa"?"سلام، از سایت EuroTurk Capital پیام می‌دهم.":TR("Hi, I'm writing from the EuroTurk Capital website."))+(CURP?" "+CURP:""));if(focus!==false&&matchMedia("(hover:hover)").matches)setTimeout(()=>document.getElementById("ci").focus(),200)}
  else if(a.contains(document.activeElement)||document.activeElement===document.body)f.focus({preventScroll:true})}
 {const a=document.getElementById("aip"),v=window.visualViewport,fit=()=>{a.style.setProperty("--vh",v.height+"px");a.style.setProperty("--vt",v.offsetTop+"px")};if(v){v.addEventListener("resize",fit);v.addEventListener("scroll",fit);fit()}
  document.getElementById("aiX").onclick=()=>aiPanel(false);
@@ -513,6 +526,7 @@ function aiPanel(on,focus){const a=document.getElementById("aip"),f=document.get
  document.addEventListener("click",e=>{const l=e.target.closest('a[href="#assistant"]');if(l){e.preventDefault();aiPanel(true)}})}
 async function ask(q){if(!q.trim()||busy)return;busy=true;add("user",q);{const b=budgetOf(ETCI.q(q));if(b)LEAD.budget=money(b,"EUR")}
  const q0=q.replace(/GR\s?-?\s?[\d۰-۹]{1,3}/gi,"");let qL=/[\u0600-\u06FF]/.test(q0)&&(ETCI.lg!=="ar"||/[پچژگ]/.test(q0))?"fa":/[a-z]/i.test(q0)?"en":L;/* Persian typed in Latin letters */if(L==="fa"&&qL==="en"){await aiFaLoad();if(AIF&&AIF.latin(q))qL="fa"}const t0=Date.now(),d=think(qL);let sample=null;if(qL==="fa"&&await askFa(q,d,t0)){busy=false;return}try{sample=await Promise.race([getS(),new Promise(r=>setTimeout(()=>r(null),8000))])}catch(e){}
+ if(!window.ETCAI)await aiEnLoad();
  if(!sample){let ans;const L0=L;if(ETCI.LANGS[ETCI.lg].d)await ETCI.load(ETCI.lg,true).catch(()=>{});L=qL;try{ans=local(qL==="fa"?q:ETCI.q(q))}finally{L=L0}await wait(Math.max(0,1300+Math.min(1500,ans.length*4)+Math.random()*500-(Date.now()-t0)));unthink(d);await typeOut(d,ans);waBtn(d,q);aiLog(q,ans);busy=false;aChips(LCHIPS);return}
  const sys=`${RULES}\n\nKNOWLEDGE (verified facts and our live project database; use ONLY this for facts and projects):\n${KB()}${window.ETCAI?"\n\nGUIDE (general topic notes, Dec 2026; estimates are labelled as such):\n"+ETCAI.guide():""}`;
  hist.push({role:"user",content:q});
@@ -924,7 +938,7 @@ document.addEventListener("click",e=>{if(e.target.closest("[data-fav]")&&!docume
 function lgBtn(){const b=document.getElementById("lang"),l=ETCI.LANGS[ETCI.lg];b.innerHTML=`<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><b>${l.s}</b>`;
  b.setAttribute("aria-label","Language: "+l.n);b.title=l.n}
 async function setLang(nx,quick){if(!ETCI.LANGS[nx]||nx===ETCI.lg)return;
- const doIt=()=>{ETCI.set(nx);L=ETCI.base;apply();if(ETCI.LANGS[nx].d)ETCI.load(nx,true).then(()=>{if(ETCI.lg===nx)apply()}).catch(()=>{})};
+ const doIt=()=>{ETCI.set(nx);L=ETCI.base;apply();if(window.ETCAI&&ETCI.LANGS[nx].d)ETCI.load(nx,true).then(()=>{if(ETCI.lg===nx)sugg()}).catch(()=>{})};
  const rd=ETCI.load(nx);
  if(quick||MO()||document.querySelector(".lgw")){try{await rd;doIt()}catch(e){toast(F("زبان بارگذاری نشد؛ دوباره امتحان کنید.","Couldn't load the language, please try again."))}return}
  const o=ETCI.LANGS[nx],w=document.createElement("div");w.className="lgw "+(o.rtl?"toFa":"toEn");w.innerHTML=`<i class="lgp1"></i><i class="lgp2"></i><div class="lgc"><img src="img/logo.jpg" alt=""><b>${o.n}</b><small>${o.sw}</small></div>`;document.body.appendChild(w);
@@ -958,7 +972,7 @@ function annBar(){let b=document.getElementById("ann");const a=SITE.ann&&(SITE.a
  if(!b){b=document.createElement("div");b.id="ann";b.className="ann";document.body.insertBefore(b,document.body.firstChild.nextSibling)}b.textContent=a}
 (function(){if(!(SITE.heroAuto&&SITE.heroAuto.on)&&Array.isArray(SITE.hero)){const sl=document.querySelectorAll("#slides>div");SITE.hero.forEach((u,i)=>{if(u&&sl[i]&&/^(https?:|data:|img\/)/.test(u))HB(i,u)})}})();
 if(window.ETCDB){ETCDB.approvedComments().then(r=>{REV=r||[];reviews()});
- if(ETCDB.cloud){ETCDB.kvRefresh().then(o=>{if(JSON.stringify(o)!==JSON.stringify(KV)){try{if(!sessionStorage.getItem("etc_kvr")){sessionStorage.setItem("etc_kvr","1");location.reload()}}catch(e){}}}).catch(()=>{});
+ if(ETCDB.cloud){(window.ETCKVP||ETCDB.kvRefresh()).then(o=>{if(!ETCDB.kvSame(o,KV)){try{if(!sessionStorage.getItem("etc_kvr")){sessionStorage.setItem("etc_kvr","1");location.reload()}}catch(e){}}}).catch(()=>{});
   if(ETCDB.hasUserSess())ETCDB.userTouch(window.ETCDEV||"")}}
 
 
@@ -1297,7 +1311,7 @@ function nearMatches(p){
 }
 function similarPanel(p){
  const items=nearMatches(p);
- return items.length?`<div class="nearby"><strong>${F("پروژه‌های مشابه","Similar projects")}</strong>${items.map(({x,reasons})=>`<button type="button" data-open="${esc(x.id)}"><img src="${esc(safeProjectPhoto(x.img))}" loading="lazy" alt=""><span><b>${esc(tx(x.name))}</b><small>${reasons.slice(0,2).join(" · ")} · <bdi>${esc(x.code)}</bdi></small><em>${x.rp?F("از ","From ")+"<bdi dir=ltr>"+money(x.rp,"EUR")+"</bdi>":s("ask")}</em></span></button>`).join("")}</div>`:""
+ return items.length?`<div class="nearby"><strong>${F("پروژه‌های مشابه","Similar projects")}</strong>${items.map(({x,reasons})=>`<button type="button" data-open="${esc(x.id)}"><img src="${esc(safeProjectPhoto(x.img))}"${ETCS(x.img,100)} loading="lazy" alt=""><span><b>${esc(tx(x.name))}</b><small>${reasons.slice(0,2).join(" · ")} · <bdi>${esc(x.code)}</bdi></small><em>${x.rp?F("از ","From ")+"<bdi dir=ltr>"+money(x.rp,"EUR")+"</bdi>":s("ask")}</em></span></button>`).join("")}</div>`:""
 }
 const tour=elx("tour"),stream=tour.querySelector(".stream");
 const REEL_LITE=()=>matchMedia("(max-width:900px),(pointer:coarse)").matches;
@@ -1335,7 +1349,7 @@ function viewFrame(i){
  frames()[idx]?.classList.remove("active");idx=i;
  for(const j of [i-1,i,i+1]){
   const f=frames()[j],p=deck[j];if(!p||f.firstChild)continue;
-  f.innerHTML=`<img src="${esc(safeProjectPhoto(p.img))}" alt="" decoding="async"><div class="brief"><div class="thumbs">${p.imgs.slice(0,6).map((src,k)=>`<button data-photo="${k}" aria-label="${F("عکس","Photo")} ${k+1}"><img src="${esc(safeProjectPhoto(src))}" alt="" decoding="async"></button>`).join("")}</div>
+  f.innerHTML=`<img src="${esc(safeProjectPhoto(p.img))}" alt="" decoding="async"><div class="brief"><div class="thumbs">${p.imgs.slice(0,6).map((src,k)=>`<button data-photo="${k}" aria-label="${F("عکس","Photo")} ${k+1}"><img src="${esc(safeProjectPhoto(src))}"${ETCS(src,60)} alt="" decoding="async"></button>`).join("")}</div>
   ${reelTop.has(p.id)?`<span class="why">${esc(reelReason(p,reelProfile()))}</span>`:""}
   <small><bdi>${esc(p.code)}</bdi> · ${esc(tx(p.loc))}</small><h2>${esc(tx(p.name))}</h2>
   <div class="amount"><b>${p.rp?F("از ","From ")+"<bdi dir=ltr>"+money(p.rp,"EUR")+"</bdi>":s("ask")}</b> · ${esc(tx(p.size))}

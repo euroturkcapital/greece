@@ -1,15 +1,45 @@
 {
- "v": "20261222.030057",
- "t": "2026-12-22T03:00:57+00:00",
+ "v": "20261222.121226",
+ "t": "2026-12-22T12:12:26+00:00",
  "fa": [
-  "هوش مصنوعی یونان: فهمیدن کلمه‌های چسبیده، غلط املایی و فینگلیش",
-  "گپ خودمونی و جواب به پیام‌های کوتاه"
+  "سایت سبک‌تر شد: روی گوشی و کامپیوتر ضعیف و اینترنت کند هم راحت باز می‌شود",
+  "عکس‌های فهرست پروژه‌ها کم‌حجم‌تر، با همان کیفیت",
+  "بار اول، صفحه دیگر دوبار ساخته نمی‌شود"
  ],
  "en": [
-  "AI assistant understands joined words, typos and Finglish",
-  "Better answers to short, casual messages"
+  "Lighter site: opens easily on weak phones, old computers and slow connections",
+  "Project list photos are smaller with the same quality",
+  "The first visit no longer builds the page twice"
  ],
  "log": [
+  {
+   "v": "20261222.121226",
+   "t": "2026-12-22T12:12:26+00:00",
+   "fa": [
+    "سایت سبک‌تر شد: روی گوشی و کامپیوتر ضعیف و اینترنت کند هم راحت باز می‌شود",
+    "عکس‌های فهرست پروژه‌ها کم‌حجم‌تر، با همان کیفیت",
+    "بار اول، صفحه دیگر دوبار ساخته نمی‌شود"
+   ],
+   "en": [
+    "Lighter site: opens easily on weak phones, old computers and slow connections",
+    "Project list photos are smaller with the same quality",
+    "The first visit no longer builds the page twice"
+   ]
+  },
+  {
+   "v": "20261222.120208",
+   "t": "2026-12-22T12:02:08+00:00",
+   "fa": [
+    "سایت سبک‌تر شد: روی گوشی و کامپیوتر ضعیف و اینترنت کند هم راحت باز می‌شود",
+    "عکس‌های فهرست پروژه‌ها کم‌حجم‌تر، با همان کیفیت",
+    "بار اول، صفحه دیگر دوبار ساخته نمی‌شود"
+   ],
+   "en": [
+    "Lighter site: opens easily on weak phones, old computers and slow connections",
+    "Project list photos are smaller with the same quality",
+    "The first visit no longer builds the page twice"
+   ]
+  },
   {
    "v": "20261222.030057",
    "t": "2026-12-22T03:00:57+00:00",
@@ -94,30 +124,6 @@
    "en": [
     "The WhatsApp button moved from the header to the corner, above the assistant button",
     "The assistant's suggested questions can be dragged with the mouse or scrolled with the wheel"
-   ]
-  },
-  {
-   "v": "20261222.004858",
-   "t": "2026-12-22T00:48:58+00:00",
-   "fa": [
-    "هوش مصنوعی سایت از نو ساخته شد و سؤال‌های کوتاه و محاوره‌ای را هم می‌فهمد",
-    "گفتگو در پنجره‌ای داخل همان صفحه باز می‌شود",
-    "دکمهٔ گرد هوش مصنوعی طراحی تازه دارد"
-   ],
-   "en": [
-    "The site assistant was rebuilt for Persian and understands short, everyday questions",
-    "The chat opens in a panel on the same page",
-    "New design for the round assistant button"
-   ]
-  },
-  {
-   "v": "20261221.234902",
-   "t": "2026-12-21T23:49:02+00:00",
-   "fa": [
-    "دستیار هوشمند از منو برداشته شد؛ از دکمهٔ گوشهٔ سایت در دسترس است"
-   ],
-   "en": [
-    "AI assistant removed from the menu; open it from the corner button"
    ]
   }
  ]
