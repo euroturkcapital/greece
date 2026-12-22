@@ -236,13 +236,12 @@ const MON={january:1,february:2,march:3,april:4,may:5,june:6,july:7,august:8,sep
 function delV(p){if(p.stage==="ready")return 0;const t=String(p.del.en||"").toLowerCase(),y=t.match(/20\d\d/);if(!y)return null;let mo=6;for(const k in MON)if(t.includes(k)){mo=MON[k];break}const q=t.match(/q([1-4])/);if(q)mo=+q[1]*3;if(/end|late/.test(t))mo=12;if(/early/.test(t))mo=3;if(/mid/.test(t))mo=6;return (+y[0])*12+mo}
 const ENR=e=>{if(!e)return null;const m=String(e).toUpperCase().match(/([A-G])(\+*)/);return m?(7-"ABCDEFG".indexOf(m[1]))*3+m[2].length:null};
 function cheapU(p){return p.units.filter(u=>u[4]==="av"&&u[3]).sort((a,b)=>a[3]-b[3])[0]||null}
-const BUYK=.0584; /* transfer tax 3% + lawyer 1.24% + notary 1% + registry 0.6% (same as the cost calculator) */
 function cmpRows(C){
  const cu=p=>{const u=cheapU(p);return u?u[3]:null};
  return [
  {g:"price",k:"min",l:F("قیمت شروع","Starting price"),v:p=>p.min||null,b:"low",r:p=>p.min?`<b class="ltr">${money(p.min,"EUR",CUR)}</b>`:s("ask"),w:F("ارزان‌ترین قیمت شروع","Lowest starting price")},
  {g:"price",k:"cu",l:F("ارزان‌ترین واحد موجود","Cheapest available unit"),v:cu,b:"low",r:p=>{const u=cheapU(p);return u?`<b class="ltr">${money(u[3],"EUR",CUR)}</b><small>${esc(TL(u[0])||"—")}${u[1]!=null&&!(u[1]===0&&/استودیو|studio/i.test(TL(u[0])||""))?" · "+(u[1]?nf(u[1])+" "+s("bed"):F("استودیو","studio")):""}${u[2]?" · "+nf(u[2])+" "+s("m2"):""}</small>`:`<span class="cmno">${F("واحد موجود با قیمت نیست","No priced unit available")}</span>`},w:F("ارزان‌ترین واحد موجود","Cheapest available unit")},
- {g:"price",k:"tot",l:F("هزینهٔ کل خرید همین واحد (تقریبی)","Total cost to buy it (approx.)"),v:p=>{const x=cu(p)||p.min;return x?Math.round(x*(1+BUYK)):null},b:null,r:p=>{const x=cu(p)||p.min;return x?`<span class="ltr">${money(Math.round(x*(1+BUYK)),"EUR",CUR)}</span><small>${F("با مالیات ۳٪، وکیل، محضر و ثبت","incl. 3% tax, lawyer, notary, registry")}</small>`:"—"}},
+ {g:"price",k:"tot",l:F("هزینهٔ کل خرید همین واحد (تقریبی)","Total cost to buy it (approx.)"),v:p=>{const x=cu(p)||p.min;return x?Math.round(x+ETCCOST.buy(x)):null},b:null,r:p=>{const x=cu(p)||p.min;return x?`<span class="ltr">${money(Math.round(x+ETCCOST.buy(x)),"EUR",CUR)}</span><small>${F("با مالیات، وکیل، مشاور، دفترخانه و ثبت؛ بدون گلدن ویزا","incl. tax, lawyer, agent, notary and registry; without Golden Visa costs")}</small>`:"—"}},
  {g:"price",k:"ppm",l:F("قیمت هر متر","Price per m²"),v:p=>p.ppm?Math.round(p.ppm):null,b:"low",r:p=>p.ppm?`<b class="ltr">${money(Math.round(p.ppm),"EUR",CUR)}</b>`:"—",w:F("ارزان‌ترین قیمت هر متر","Lowest price per m²")},
  {g:"price",k:"max",l:F("گران‌ترین واحد","Top price"),v:p=>p.max||null,b:null,r:p=>p.max?`<span class="ltr">${money(p.max,"EUR",CUR)}</span>`:"—"},
  {g:"home",k:"loc",l:F("منطقه","Area"),v:p=>p.reg+p.loc.fa,b:null,r:p=>`${esc(tx(p.loc))}<small>${RG[p.reg]?TR(RG[p.reg][L==="fa"?0:1]):""}</small>`},
@@ -418,7 +417,7 @@ const FACTS={asOf:"December 2026 (verify with official Greek sources before sign
  work:"The Golden Visa alone is not an ordinary work permit; holders may invest, own companies and be shareholders. Employment or running a business needs the right legal route (refer).",
  citizenship:"Citizenship is separate: generally after 7 years of legal residence WITH actual physical residence in Greece, plus Greek language/culture exam. Golden Visa years without living in Greece do not automatically count. Never promise a passport.",
  sellKeep:"Selling the property normally ends the permit unless a qualifying replacement property is bought first and the migration office is notified (refer to lawyer).",
- taxes:"Purchase costs (estimates, depend on property): transfer tax ~3.09% of taxable value (or 24% VAT on some new builds where applicable), notary ~1%, lawyer ~1%, land registry ~0.5–0.6%, plus Golden Visa government application fee (around €2,000 main applicant) and card fees. Law 5355/2026: from 1 July 2027 the property transfer tax for buyers who are tax residents outside the EU rises to 15%. Annual: ENFIA property tax, rental income tax. Exact amounts = tax specialist.",
+ taxes:"Purchase costs (estimates, depend on property): transfer tax ~3.09% of taxable value (or 24% VAT on some new builds where applicable), notary ~1.5%, lawyer 1% + 24% VAT, estate agent 2% + 24% VAT, cadastre ~0.7%, tax number €200; about 9% in total. Golden Visa file for the main applicant and spouse: about €5,600 (state fees €2,000 + €150, cards €16 each, health insurance ~€120 each, lawyer €1,500 + €500 plus VAT, document certification €150, power of attorney €150, bank account €400). Example €250,000: 22,725 + 5,602 = about €278,327 in total. Law 5355/2026: from 1 July 2027 the property transfer tax for buyers who are tax residents outside the EU rises to 15%. Annual: ENFIA property tax, rental income tax. Exact amounts = tax specialist.",
  money:"Transfers from Iran depend on banking rules, sanctions and proof of source of funds; never suggest workarounds — refer to the banking specialist.",
  get rates(){return `${RATES.live?"Live free-market rates (refreshed every 2 minutes)":"Reference rates on this site (not live)"}: €1 ≈ $${RATES.eurusd} ≈ ${RATES.eurirt.toLocaleString("en-US")} toman. Always say they are approximate; the real transfer rate comes from the exchange.`},
  company:"EuroTurk Capital: Persian-speaking advisors for Greek property and the Golden Visa (Turkey is a separate company website). Services: project selection, comparison, purchase coordination, Golden Visa file with partner lawyers, after-sales follow-up. Contact: WhatsApp +90 555 525 67 52, Instagram @euroturkcapital. No CRM is connected to this chat: contact details are only received if the visitor sends them on WhatsApp."};
@@ -589,19 +588,12 @@ function favbar(){const el=document.getElementById("favbar");if(!el)return;const
 
 /* calculators */
 document.querySelectorAll(".ttabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".ttabs button").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".tpane").forEach(p=>p.classList.toggle("on",p.id===b.dataset.tp2))});
-const CS={c:"gr",price:250000,fam:3,after:false};
+const CS={c:"gr",price:250000,fam:2,after:false};
 const fmt3=(eurV)=>`<td class="n">€${Math.round(eurV).toLocaleString("en-US")}</td><td class="n">$${Math.round(eurV*RATES.eurusd).toLocaleString("en-US")}</td><td class="n">${tmn(eurV*RATES.eurirt)}</td>`;
 function costCalc(live){
  const el=document.getElementById("tCost"),gr=CS.c==="gr",p=CS.price,pe=gr?p:p/RATES.eurusd,n=Math.max(1,CS.fam);
- const items=gr?[
-  [F("قیمت ملک","Property price"),pe,""],
-  [F(CS.after?"مالیات انتقال (۱۵٪ برای غیر اروپایی‌ها از جولای ۲۰۲۷)":"مالیات انتقال ۳٪","Transfer tax "+(CS.after?"15% (non-EU, from July 2027)":"3%")),pe*(CS.after?.15:.03),F("ملک نوساز ممکن است به‌جای آن مشمول مالیات بر ارزش افزوده باشد؛ با وکیل چک شود","New builds may carry VAT instead; check with the lawyer")],
-  [F("وکیل (حدود ۱٪ + مالیات)","Lawyer (about 1% + VAT)"),pe*.0124,""],
-  [F("محضر (حدود ۱٪)","Notary (about 1%)"),pe*.01,""],
-  [F("ثبت سند (حدود ۰٫۶٪)","Land registry (about 0.6%)"),pe*.006,""],
-  [F(`هزینهٔ دولتی گلدن ویزا (${nf(n)} نفر)`,`Golden Visa state fees (${n} people)`),2000+(n-1)*150,F("۲٬۰۰۰ یورو متقاضی اصلی + حدود ۱۵۰ یورو کارت هر عضو","€2,000 main applicant + about €150 card per member")],
-  [F("ترجمه، تأیید مدارک و کد مالیاتی","Translations, apostilles, tax number"),600+n*100,""]
- ]:[
+ const grows=gr?ETCCOST.rows(pe,n,CS.after):[];
+ const items=gr?[[F("قیمت ملک","Property price"),pe,""],...grows.map(r=>[F(r.fa,r.en),r.v,r.nfa?F(r.nfa,r.nen):"",r.g])]:[
   [F("قیمت ملک","Property price"),pe,""],
   [F("هزینهٔ سند (تاپو) ۴٪","Title deed fee 4%"),pe*.04,F("معمولاً خریدار خارجی کل آن را می‌پردازد","Foreign buyers usually pay all of it")],
   [F("گزارش ارزیابی رسمی","Official valuation report"),450/RATES.eurusd,""],
@@ -610,6 +602,8 @@ function costCalc(live){
   [F(`هزینه‌های شهروندی و پاسپورت (${nf(n)} نفر)`,`Citizenship & passport fees (${n} people)`),(800+n*350)/RATES.eurusd,F("تقریبی؛ با تعرفهٔ سال جاری چک شود","Approximate; check this year's tariff")]
  ];
  const tot=items.reduce((a,i)=>a+i[1],0),extra=tot-pe;
+ const line=i=>`<tr><td>${i[0]}${i[2]?`<small>${i[2]}</small>`:""}</td>${fmt3(i[1])}</tr>`,of=g=>items.filter(i=>i[3]===g).map(line).join(""),sub=(t,g)=>`<tr class="sub"><td>${t}</td>${fmt3(ETCCOST.sum(grows,g))}</tr>`;
+ const body=!gr?items.map(line).join(""):line(items[0])+of("buy")+sub(F("جمع هزینه‌های خرید و انتقال","Purchase and transfer total"),"buy")+(grows.some(r=>r.g==="gv")?of("gv")+sub(F("جمع هزینه‌های گلدن ویزا","Golden Visa total"),"gv"):"");
  const html=`<div class="calc"><div class="box">
   
   <label>${F("قیمت ملک","Property price")} (${gr?"€":"$"})<input id="cP" type="number" step="1000" min="50000" value="${p}" inputmode="numeric"></label>
@@ -618,11 +612,11 @@ function costCalc(live){
   <div class="kpis" style="grid-template-columns:1fr 1fr"><div><small>${F("هزینه‌های جانبی","Extra costs")}</small><b>€${Math.round(extra).toLocaleString("en-US")}</b></div><div><small>${F("درصد از قیمت","Share of price")}</small><b>${(pe?extra/pe*100:0).toFixed(1)}%</b></div></div>
   <p class="note">${F("نرخ‌ها","Rates")}: <span class="ltr">€1 = $${RATES.eurusd} · €1 ≈ ${nf(RATES.eurirt)} ${F("تومان","toman")}</span> ${F("(نرخ تقریبی)","(approx.)")}</p></div>
   <div class="box" style="overflow-x:auto"><table class="ctab"><tr><th>${F("قلم هزینه","Item")}</th><th>€</th><th>$</th><th>${F("تومان","Toman")}</th></tr>
-  ${items.map(i=>`<tr><td>${i[0]}${i[2]?`<small>${i[2]}</small>`:""}</td>${fmt3(i[1])}</tr>`).join("")}
+  ${body}
   <tr class="tot"><td>${F("جمع کل","Total")}</td>${fmt3(tot)}</tr></table>
-  <p class="note">${F("همهٔ ارقام تخمینی‌اند؛ پیش از خرید، فاکتور دقیق را از وکیل و مشاور بگیرید.","All figures are estimates; get an exact quote from the lawyer before buying.")}</p></div></div>`;
+  <p class="note">${F("همهٔ ارقام تخمینی‌اند؛ پیش از خرید، فاکتور دقیق را از وکیل و مشاور بگیرید.","All figures are estimates; get an exact quote from the lawyer before buying.")}${gr?" "+F("مالیات انتقال بر اساس ارزش مالیاتی ملک حساب می‌شود. هزینهٔ خانوادهٔ بیش از دو نفر جداگانه و دقیق محاسبه می‌شود. زیر ۲۵۰ هزار یورو، گلدن ویزا ممکن نیست و هزینهٔ آن حساب نشده است.","Transfer tax is based on the property's taxable value. For families of more than two, the exact cost is worked out separately. Below €250,000 there is no Golden Visa, so its costs are left out."):""}</p></div></div>`;
  /* while typing, only the results are replaced, so the field keeps its focus and cursor */
- if(live){const t=document.createElement("div");t.innerHTML=html;const q=".kpis b,.ctab td",n2=t.querySelectorAll(q);el.querySelectorAll(q).forEach((x,i)=>x.innerHTML=n2[i].innerHTML);return}
+ if(live){const t=document.createElement("div");t.innerHTML=html;const q=".kpis b,.ctab td",n2=t.querySelectorAll(q);if(el.querySelectorAll(q).length!==n2.length){el.querySelector(".ctab").replaceWith(t.querySelector(".ctab"));el.querySelectorAll(".kpis b").forEach((x,i)=>x.innerHTML=t.querySelectorAll(".kpis b")[i].innerHTML);return}el.querySelectorAll(q).forEach((x,i)=>x.innerHTML=n2[i].innerHTML);return}
  el.innerHTML=html;
  document.getElementById("cP").oninput=e=>{CS.price=Math.max(0,+e.target.value||0);costCalc(true)};
  document.getElementById("cN").oninput=e=>{CS.fam=Math.min(12,Math.max(1,+e.target.value||1));costCalc(true)};
