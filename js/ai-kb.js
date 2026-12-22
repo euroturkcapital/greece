@@ -462,7 +462,8 @@ window.ETCAI_KB=[
   ["انتخاب و مقایسهٔ پروژه‌ها با اطلاعات به‌روز.","Selecting and comparing projects with up-to-date data."],
   ["هماهنگی خرید و پروندهٔ گلدن ویزا با وکلای همکار.","Coordinating the purchase and Golden Visa file with partner lawyers."],
   ["پیگیری بعد از خرید: اجاره، تمدید، مدیریت ملک.","After-sales: rental, renewal, property management."],
-  ["تماس: واتساپ ‎+90 555 525 67 52 و اینستاگرام ‎@euroturkcapital.","Contact: WhatsApp +90 555 525 67 52 and Instagram @euroturkcapital."]],
+  ["تماس: واتساپ ‎+90 555 525 67 52 و اینستاگرام ‎@euroturkcapital.","Contact: WhatsApp +90 555 525 67 52 and Instagram @euroturkcapital."],
+  ["دو دفتر داریم: تهران و آتن. برای نشانی دقیق بنویسید «آدرس دفتر».","We have two offices: Tehran and Athens. For the exact addresses, ask for the office address."]],
  next:["برای شروع، دکمهٔ «ادامه در واتساپ» را انتخاب کنید.","To start, tap \"Continue on WhatsApp\"."],
  rel:["steps","visitp"]},
 
