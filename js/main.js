@@ -36,7 +36,7 @@ const S={fa:{more:"جزئیات و گفتگو",cmp:"مقایسه",cmpd:"در م�
  err:"I couldn't answer just now. Please try again or ask on WhatsApp.",waq:"Continue on WhatsApp"}};
 const s=k=>TR(S[L][k]);
 const nf=n=>Number(n).toLocaleString(L==="fa"?"fa-IR":"en-US");
-const money=(n,c,d)=>{n=Number(n);if(d==="USD")return "$"+Math.round(n*RATES.eurusd).toLocaleString("en-US");if(d==="IRT"){const v=n*RATES.eurirt;return L==="fa"?(v>=1e9?nf((v/1e9).toFixed(1))+" میلیارد تومان":nf(Math.round(v/1e6))+" میلیون تومان"):ETCI.lg==="zh"&&v>=1e8?Math.round(v/1e8)+" 亿土曼":(v>=1e9?(v/1e9).toFixed(1)+TR("bn toman"):Math.round(v/1e6)+TR("m toman"))}return "€"+Math.round(n).toLocaleString("en-US")};
+const money=(n,c,d)=>{n=Number(n);if(d==="USD")return "$"+Math.round(n*RATES.eurusd).toLocaleString("en-US");if(d==="IRT"){const v=n*RATES.eurirt;return (ETCI.rtl?"\u200f":"")+(L==="fa"?(v>=1e9?nf((v/1e9).toFixed(1))+" میلیارد تومان":nf(Math.round(v/1e6))+" میلیون تومان"):ETCI.lg==="zh"&&v>=1e8?Math.round(v/1e8)+" 亿土曼":(v>=1e9?(v/1e9).toFixed(1)+TR("bn toman"):Math.round(v/1e6)+TR("m toman")))}return "€"+Math.round(n).toLocaleString("en-US")};
 const intro=x=>{if(!USER||!USER.name)return x;const n=USER.name.trim(),fa=L==="fa"&&/[\u0600-\u06FF]/.test(x);
  let un="";try{un=localStorage.getItem("etc_sess")||""}catch(e){}const tag=un?(fa?` (نام کاربری: ${un})`:TR(` (username: ${un})`)):"";
  const head=fa?`سلام، ${n} هستم${tag}.`:TR(`Hi, this is ${n}.`)+tag;
@@ -122,7 +122,7 @@ function card(p,i=0){const on=sel.includes(p.id),fv=FAV.includes(p.id);
  <div class="cico"><button class="heart ${fv?"on":""}" data-fav="${p.id}" aria-label="${F("لایک","Like")}" aria-pressed="${fv}" title="${F("لایک","Like")}">${fv?"♥":"♡"}</button><button class="cmpb ${on?"on":""}" data-cmp="${p.id}" aria-label="${F("مقایسه","Compare")}" aria-pressed="${on}" title="${on?F("حذف از مقایسه","Remove from compare"):F("افزودن به مقایسه","Add to compare")}">${SCALE}</button></div>
  ${p.imgs.length>1?`<span class="nimg">${nf(p.imgs.length)} ${F("عکس","photos")}</span>`:""}${b360(p)}${SSNEW.has(p.code)?`<span class="ssnew">${F("جدید","New")}</span>`:""}${USER&&score(p)>=5?`<span class="foru">${F("مناسب شما","For you")}</span>`:""}</div>
  <div class="cb"><h3>${window.SHLW&&SHLW.has(p.code)?`<a href="p/${p.code}/${ETCI.path}" data-open="${p.id}" class="cnm">${esc(tx(p.name))}</a>`:esc(tx(p.name))}</h3><div class="loc">${esc(tx(p.loc))}</div>
- <div class="pr ltr" style="text-align:start">${price(p)}</div>
+ <div class="pr ltr">${price(p)}</div>
  <div class="tags">${resTag(p)}<span class="tag">${esc(tx(p.del))}</span>${p.nAv?`<span class="tag avt">${nf(p.nAv)} ${F("واحد موجود","available")}</span>`:""}</div>
  <div class="cacts"><button data-open="${p.id}">${F("عکس‌ها و جزئیات","Photos & details")}</button><a href="${waP(p)}" target="_blank" rel="noopener" class="cwa">${F("واتساپ","WhatsApp")}</a></div></div></article>`}
 function matchP(p,f=FL,cat=CAT){const q=f.q.trim().toLowerCase();
@@ -289,7 +289,7 @@ function compare(){
  <div class="crow chd" role="row"><div class="clab" role="columnheader">${F(`${nf(C.length)} پروژه`,`${C.length} projects`)}</div><div class="cvs">${C.map((p,i)=>`<div class="ccell" role="columnheader" style="--pc:${CMC[i]}"><div class="cimg" data-open="${p.id}"><img src="${p.img}"${ETCS(p.img,180,1)} alt="" decoding="async"><i class="cmn">${nf(i+1)}</i><button data-cmp="${p.id}" class="cx" aria-label="${F("حذف","Remove")}">✕</button></div><b class="ltr">${p.code}</b><small>${esc(tx(p.name))}</small></div>`).join("")}</div></div>
  ${groups.map(([g,rs])=>`<div class="cgrp" role="row"><span>${CGR[g][0]}</span> ${CGR[g][1]}</div>${rs.map(r=>`<div class="crow" role="row"><div class="clab" role="rowheader">${r.l}</div><div class="cvs">${C.map((p,i)=>`<div class="ccell${r.best[i]?" best":""}" role="cell" style="--pc:${CMC[i]}"><i class="cmn sm">${nf(i+1)}</i><div class="cvv">${r.r(p)}${r.best[i]?`<em class="cbst">${F("بهترین","Best")}</em>`:""}</div></div>`).join("")}</div></div>`).join("")}`).join("")}
  <div class="crow cact" role="row"><div class="clab" role="rowheader"></div><div class="cvs">${C.map((p,i)=>`<div class="ccell" role="cell" style="--pc:${CMC[i]}"><i class="cmn sm">${nf(i+1)}</i><div class="cvv"><button class="cbtn" data-open="${p.id}">${F("جزئیات و عکس‌ها","Details & photos")}</button><a class="cbtn wa" target="_blank" rel="noopener" href="${waP(p)}">${F("واتساپ","WhatsApp")}</a></div></div>`).join("")}</div></div></div>
- ${CUR!=="EUR"?`<p class="note">${F(`تبدیل با نرخ مرجع: €۱ = $${RATES.eurusd} و حدود ${nf(RATES.eurirt)} تومان. مبالغ تقریبی‌اند.`,`Converted at reference rates: €1 = $${RATES.eurusd}, about ${RATES.eurirt.toLocaleString("en-US")} toman. Approximate.`)}</p>`:""}
+ ${CUR!=="EUR"?`<p class="note">${F(`تبدیل با نرخ مرجع: €1 = $${RATES.eurusd} و حدود ${nf(RATES.eurirt)} تومان. مبالغ تقریبی‌اند.`,`Converted at reference rates: €1 = $${RATES.eurusd}, about ${RATES.eurirt.toLocaleString("en-US")} toman. Approximate.`)}</p>`:""}
  <p class="note">${F("هزینهٔ کل خرید با همان درصدهای ماشین‌حساب «هزینهٔ واقعی خرید» حساب شده (قبل از جولای ۲۰۲۷). ملک نوساز ممکن است به‌جای مالیات انتقال مشمول مالیات بر ارزش افزوده باشد؛ با وکیل چک شود.","Total cost uses the same percentages as the “True cost of buying” calculator (before July 2027). New builds may carry VAT instead of transfer tax; check with the lawyer.")}</p></div>`;
 }
 if("IntersectionObserver" in window)new IntersectionObserver(es=>es.forEach(e=>document.body.classList.toggle("cmp-in",e.isIntersecting)),{threshold:0}).observe(document.getElementById("pc"));
@@ -320,7 +320,7 @@ function pmRender(){const p=PM;if(!p)return;const fv=FAV.includes(p.id),on=sel.i
  document.getElementById("pmC").innerHTML=`<div class="pmg"><div class="pmm"><img src="${p.imgs[PMI]}" alt="${esc(tx(p.name))}">${p.imgs.length>1?`<button class="pmn prev" data-pi="${(PMI-1+p.imgs.length)%p.imgs.length}" aria-label="prev">‹</button><button class="pmn next" data-pi="${(PMI+1)%p.imgs.length}" aria-label="next">›</button><span class="pmc ltr">${PMI+1} / ${p.imgs.length}</span>`:""}${b360(p)}</div>
  ${p.imgs.length>1?`<div class="pmt">${p.imgs.map((x,i)=>`<button data-pi="${i}" class="${i===PMI?"on":""}"><img src="${x}"${ETCS(x,100)} alt="${esc(tx(p.name)+" · "+p.code+" ("+(i+1)+")")}" decoding="async"></button>`).join("")}</div>`:""}</div>
  <div class="pmb"><span class="code ltr">${p.code}</span><h3 id="pmT">${esc(tx(p.name))}</h3><div class="loc">${esc(tx(p.loc))} <a href="#map" class="pmmap" data-mapfor="${p.code}">📍 ${F("روی نقشه","On the map")}</a></div>
- <div class="pr ltr" style="text-align:start">${price(p)}</div>
+ <div class="pr ltr">${price(p)}</div>
  <div class="tags">${resTag(p)}${stTag(p)}<span class="tag">${esc(tx(p.del))}</span>${p.nAv?`<span class="tag avt">${nf(p.nAv)} ${F("واحد موجود از","available of")} ${nf(p.nU)}</span>`:""}</div>
  <div class="pmacts">${has360(p)?`<button class="v360b" data-v360="${p.id}">${I360} ${F("نمای ۳۶۰ درجه","360° view")}</button>`:""}<button class="heart2 ${fv?"on":""}" data-fav="${p.id}">${fv?"♥":"♡"} ${F("لایک","Like")}</button><button class="cmp2 ${on?"on":""}" data-cmp="${p.id}">${SCALE} ${on?F("در مقایسه","In comparison"):F("مقایسه","Compare")}</button><a class="btn bwa" target="_blank" rel="noopener" href="${waP(p)}">${F("درخواست اطلاعات کامل","Request full details")}</a><button class="btn askai" data-askai>✦ ${F("از دستیار بپرس","Ask the AI")}</button><button class="shr2" data-call="${p.code}">📞 ${F("درخواست تماس","Request a call")}</button><button class="shr2" data-share="${p.code}">🔗 ${F("اشتراک‌گذاری","Share")}</button></div>
  ${similarPanel(p)}
@@ -480,11 +480,11 @@ function softIn(d,w,h0,rows){if(softEnd)softEnd();const u=d.previousElementSibli
  an.push(d.animate([{height:Math.min(h0||44,H)-bx+"px"},{height:H-bx+"px"}],{duration:all+150,easing:"cubic-bezier(.3,.6,.4,1)"}));
  const stop=glide(w,to,all+150);
  return new Promise(ok=>{const end=()=>{if(softEnd!==end)return;softEnd=null;clearTimeout(tm);stop();an.forEach(a=>a.cancel());spans.forEach(s=>{const p=s.parentNode;if(p)s.replaceWith(...s.childNodes)});d.normalize();d.style.overflow=d.style.flexShrink="";ok()},tm=setTimeout(end,all+500);softEnd=end})}
-function add(role,text){const d=document.createElement("div");d.className="msg "+(role==="user"?"u":"a");d.textContent=text;msgs.appendChild(d);glide(msgs,()=>msgs.scrollHeight,350);return d}
+function add(role,text){const d=document.createElement("div");d.className="msg "+(role==="user"?"u":"a");if(role==="user")d.dir="auto";d.textContent=text;msgs.appendChild(d);glide(msgs,()=>msgs.scrollHeight,350);return d}
 function waSum(q){const fa=L==="fa",b=[];if(LEAD.goal)b.push((fa?"هدف: ":TR("Goal: "))+LEAD.goal);if(LEAD.budget)b.push((fa?"بودجه: ":TR("Budget: "))+LEAD.budget);if(CURP)b.push((fa?"پروژه: ":TR("Project: "))+CURP);b.push((fa?"سؤال: ":TR("Question: "))+q);return b.join(" | ")}
 function aChips(list){const w=document.getElementById("sugg");w.textContent="";(list||[]).slice(0,5).forEach(c=>{const [lab,qq]=Array.isArray(c)?c:[c,c],b=document.createElement("button");b.type="button";b.textContent=lab;b.onclick=()=>ask(qq);w.appendChild(b)});w.scrollLeft=0;w.classList.toggle("mv",w.scrollWidth>w.clientWidth+2)}
 const LIVECH=()=>L==="fa"?[["خلاصهٔ مدیریتی","خلاصهٔ مدیریتی همین موضوع را ارائه دهید"],["شرح کامل","همین موضوع را با جزئیات کامل توضیح دهید"],["نمونهٔ عددی","برای همین موضوع یک نمونهٔ واقعی با اعداد ارائه دهید"],["مزایا و محدودیت‌ها","مزایا و محدودیت‌های همین موضوع را ارزیابی کنید"]]:[[TR("Executive summary"),TR("Give me an executive summary of that")],[TR("Full detail"),TR("Explain that in full detail")],[TR("Worked example"),TR("Give a real example with numbers")],[TR("Pros and cons"),TR("Assess the advantages and limitations of that")]];
-function waBtn(d,q){const a=document.createElement("a");a.href=waLink(waSum(q));a.target="_blank";a.rel="noopener";a.textContent="\n→ "+s("waq");d.appendChild(a)}
+function waBtn(d,q){const a=document.createElement("a");a.href=waLink(waSum(q));a.target="_blank";a.rel="noopener";a.textContent=(ETCI.rtl?"\n← ":"\n→ ")+s("waq");d.appendChild(a)}
 const fa2en=x=>x.replace(/[۰-۹]/g,c=>"۰۱۲۳۴۵۶۷۸۹".indexOf(c)).replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c));
 function budgetOf(q){const x=fa2en(q).toLowerCase().replace(/,/g,"");const m=x.match(/(\d{2,4})(\s*(k|هزار|تا|یورو|€))/)||x.match(/€\s*(\d{2,4})/);if(!m)return null;let n=+m[1];if(n<2000)n*=1000;return n>=30000&&n<=5e6?n:null}
 let LCHIPS=[];
@@ -542,12 +542,12 @@ function aiPanel(on,focus){const a=document.getElementById("aip"),f=document.get
 async function ask(q){if(!q.trim()||busy)return;busy=true;add("user",q);{const b=budgetOf(ETCI.q(q));if(b)LEAD.budget=money(b,"EUR")}
  const q0=q.replace(/GR\s?-?\s?[\d۰-۹]{1,3}/gi,"");let qL=/[\u0600-\u06FF]/.test(q0)&&(ETCI.lg!=="ar"||/[پچژگ]/.test(q0))?"fa":/[a-z]/i.test(q0)?"en":L;/* Persian typed in Latin letters */if(L==="fa"&&qL==="en"){await aiFaLoad();if(AIF&&AIF.latin(q))qL="fa"}const t0=Date.now(),d=think(qL);let sample=null;if(qL==="fa"&&await askFa(q,d,t0)){busy=false;return}try{sample=await Promise.race([getS(),new Promise(r=>setTimeout(()=>r(null),8000))])}catch(e){}
  if(!window.ETCAI)await aiEnLoad();
- if(!sample){let ans;const L0=L;if(ETCI.LANGS[ETCI.lg].d)await ETCI.load(ETCI.lg,true).catch(()=>{});L=qL;try{ans=local(qL==="fa"?q:ETCI.q(q))}finally{L=L0}await wait(Math.max(0,1300+Math.min(1500,ans.length*4)+Math.random()*500-(Date.now()-t0)));unthink(d);d.textContent=ans;waBtn(d,q);await softIn(d,msgs,d._h);aiLog(q,ans);busy=false;aChips(LCHIPS);return}
+ if(!sample){let ans;const L0=L;if(ETCI.LANGS[ETCI.lg].d)await ETCI.load(ETCI.lg,true).catch(()=>{});L=qL;try{ans=local(qL==="fa"?q:ETCI.q(q))}finally{L=L0}await wait(Math.max(0,1300+Math.min(1500,ans.length*4)+Math.random()*500-(Date.now()-t0)));unthink(d);if(qL==="en"&&ETCI.rtl&&!/[\u0600-\u06FF]/.test(ans))d.dir="ltr";d.textContent=ETCI.bd(ans);waBtn(d,q);await softIn(d,msgs,d._h);aiLog(q,ans);busy=false;aChips(LCHIPS);return}
  const sys=`${RULES}\n\nKNOWLEDGE (verified facts and our live project database; use ONLY this for facts and projects):\n${KB()}${window.ETCAI?"\n\nGUIDE (general topic notes, Dec 2026; estimates are labelled as such):\n"+ETCAI.guide():""}`;
  hist.push({role:"user",content:q});
  const conv=[{role:"user",content:sys+"\n\nVisitor: "+hist[0].content},...hist.slice(1)];
  try{const r=await sample(conv,{cache:false,modelTier:"quick",onText:({text})=>{if(d._iv){unthink(d);d.classList.add("typ")}d.textContent=text;msgs.scrollTop=msgs.scrollHeight}});
-  if(d._iv)unthink(d);d.classList.remove("typ");d.textContent=r.text;hist.push({role:"assistant",content:r.text});waBtn(d,q);aiLog(q,r.text);busy=false;aChips(LIVECH())}
+  if(d._iv)unthink(d);d.classList.remove("typ");d.textContent=ETCI.bd(r.text);hist.push({role:"assistant",content:r.text});waBtn(d,q);aiLog(q,r.text);busy=false;aChips(LIVECH())}
  catch(e){hist.pop();if(d._iv)unthink(d);d.textContent=e&&e.code==="not_granted"?s("offline")+"\n\n"+local(q):s("err");waBtn(d,q);busy=false;if(e&&e.code==="not_granted")aChips(LCHIPS)}
  busy=false}
 document.getElementById("cf").addEventListener("submit",e=>{e.preventDefault();const i=document.getElementById("ci");const q=i.value;i.value="";ask(q)});
@@ -574,12 +574,12 @@ if(typeof hub==="function")hub();if(typeof support==="function")support();
 }
 
 /* ===== round 3: family finder, calculators, wall, case tracker, guide, trust, build progress, favorites, rates ===== */
-const F=(a,b)=>{const o=SITE.t&&SITE.t.F&&SITE.t.F[a];if(o){const v=o[ETCI.lg];if(v)return ESC(v)}return L==="fa"?a:TR(b)};
+const F=(a,b)=>{const o=SITE.t&&SITE.t.F&&SITE.t.F[a];if(o){const v=o[ETCI.lg];if(v)return ESC(v)}return ETCI.bd(L==="fa"?a:TR(b))};
 const RATES={eurusd:1.10,eurtry:55.17,usdirt:288000,eurirt:316200};
 try{const r=SITE.rates||{};if(+r.eurirt>=10000)RATES.eurirt=+r.eurirt;if(+r.eurusd>0.5&&+r.eurusd<3)RATES.eurusd=+r.eurusd;RATES.usdirt=Math.round(RATES.eurirt/RATES.eurusd)}catch(e){}
 /* live rates every 2 minutes (js/rates.js); off only if the panel switch is off */
 try{if(window.ETCRATES&&!(SITE.rates&&SITE.rates.live===false))ETCRATES.start(RATES,()=>{try{clock()}catch(e){}try{if(CUR!=="EUR")compare()}catch(e){}})}catch(e){}
-const tmn=n=>{const bn=n>=1e9,v=Math.round(n/(bn?1e9:1e6)*10)/10;return L==="fa"?nf(v)+(bn?" میلیارد تومان":" میلیون تومان"):v.toLocaleString("en-US")+(bn?TR("bn toman"):TR("M toman"))};
+const tmn=n=>{const bn=n>=1e9,v=Math.round(n/(bn?1e9:1e6)*10)/10;return (ETCI.rtl?"\u200f":"")+(L==="fa"?nf(v)+(bn?" میلیارد تومان":" میلیون تومان"):v.toLocaleString("en-US")+(bn?TR("bn toman"):TR("M toman")))};
 function fam(b){
  const k1=Math.max(0,+document.getElementById("fK1").value||0),k2=Math.max(0,+document.getElementById("fK2").value||0),sp=FD.sp==="y",pa=FD.par==="y";
  const rows=[[F("متقاضی اصلی","Main applicant"),1]];
@@ -626,8 +626,8 @@ function costCalc(live){
   <label>${F("تعداد اعضای خانواده در پرونده","People on the application")}<input id="cN" type="number" min="1" max="12" value="${n}" inputmode="numeric"></label>
   ${gr?`<label style="display:flex;gap:10px;align-items:center"><input id="cA" type="checkbox" style="width:22px;min-height:22px" ${CS.after?"checked":""}> ${F("خرید بعد از ۱ جولای ۲۰۲۷ (مالیات ۱۵٪)","Buying after 1 July 2027 (15% tax)")}</label>`:""}
   <div class="kpis" style="grid-template-columns:1fr 1fr"><div><small>${F("هزینه‌های جانبی","Extra costs")}</small><b>€${Math.round(extra).toLocaleString("en-US")}</b></div><div><small>${F("درصد از قیمت","Share of price")}</small><b>${(pe?extra/pe*100:0).toFixed(1)}%</b></div></div>
-  <p class="note">${F("نرخ‌ها","Rates")}: <span class="ltr">€1 = $${RATES.eurusd} · €1 ≈ ${nf(RATES.eurirt)} ${F("تومان","toman")}</span> ${F("(نرخ تقریبی)","(approx.)")}</p></div>
-  <div class="box" style="overflow-x:auto"><table class="ctab"><tr><th>${F("قلم هزینه","Item")}</th><th>€</th><th>$</th><th>${F("تومان","Toman")}</th></tr>
+  <p class="note">${F("نرخ‌ها","Rates")}: <span class="ltr">€1 = $${RATES.eurusd}</span> · <span class="ltr">€1</span> ≈ ${nf(RATES.eurirt)} ${F("تومان","toman")} ${F("(نرخ تقریبی)","(approx.)")}</p></div>
+  <div class="box" style="overflow-x:auto"><table class="ctab"><tr><th>${F("قلم هزینه","Item")}</th><th class="n">€</th><th class="n">$</th><th class="n">${F("تومان","Toman")}</th></tr>
   ${body}
   <tr class="tot"><td>${F("جمع کل","Total")}</td>${fmt3(tot)}</tr></table>
   <p class="note">${F("همهٔ ارقام تخمینی‌اند؛ پیش از خرید، فاکتور دقیق را از وکیل و مشاور بگیرید.","All figures are estimates; get an exact quote from the lawyer before buying.")}${gr?" "+F("مالیات انتقال بر اساس ارزش مالیاتی ملک حساب می‌شود. هزینهٔ خانوادهٔ بیش از دو نفر جداگانه و دقیق محاسبه می‌شود. زیر ۲۵۰ هزار یورو، گلدن ویزا ممکن نیست و هزینهٔ آن حساب نشده است.","Transfer tax is based on the property's taxable value. For families of more than two, the exact cost is worked out separately. Below €250,000 there is no Golden Visa, so its costs are left out."):""}</p></div></div>`;
@@ -1234,7 +1234,7 @@ function pgNav(){document.querySelectorAll("nav.m a,.mnav a").forEach(a=>{const 
 function setCt(on){if(ONCT!==on){ONCT=on;pgNav()}}
 function navInd(){const n=document.querySelector("nav.m"),i=n&&n.querySelector(".nind"),a=n&&n.querySelector("a.cur");if(!i)return;if(!a){i.style.opacity=0;return}i.style.opacity=1;const nr=n.getBoundingClientRect(),ar=a.getBoundingClientRect();i.style.width=ar.width+"px";i.style.transform=`translateX(${ar.left-nr.left-n.clientLeft+n.scrollLeft}px)`}
 addEventListener("resize",()=>navInd());try{document.fonts&&document.fonts.ready.then(()=>navInd())}catch(e){}setTimeout(()=>navInd(),1200);setTimeout(()=>navInd(),3000);addEventListener("scroll",()=>document.querySelector("header").classList.toggle("scr",scrollY>8),{passive:true});
-function pgCrumb(){document.querySelectorAll(".pghead").forEach(e=>e.remove());if(CURPG==="home")return;const s=document.getElementById(PG[CURPG][0]);if(!s)return;const w=s.querySelector(".w");if(!w)return;const d=document.createElement("div");d.className="pghead";d.innerHTML=`<a href="#top">${F("خانه","Home")}</a><span>${ETCI.rtl?"‹":"›"}</span><span>${F(...PGN[CURPG])}</span>`;w.prepend(d)}
+function pgCrumb(){document.querySelectorAll(".pghead").forEach(e=>e.remove());if(CURPG==="home")return;const s=document.getElementById(PG[CURPG][0]);if(!s)return;const w=s.querySelector(".w");if(!w)return;const d=document.createElement("div");d.className="pghead";d.innerHTML=`<a href="#top">${F("خانه","Home")}</a><span>›</span><span>${F(...PGN[CURPG])}</span>`;w.prepend(d)}
 /* ===== projects map: map.css + js/map.js download only when the map page opens (our own drawn map, no map service) ===== */
 let MAPQ=null;
 function mapLoad(){
