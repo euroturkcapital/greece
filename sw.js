@@ -1,7 +1,7 @@
 /* Only public files within this app's scope belong in the offline cache.
    V = the site's code (bump it when the shell changes). Photos and the font live in their own
    cache (IMGC) that survives a new version, so returning visitors don't download every photo again. */
-const V="etc-v32",IMGC="etc-img-1",SHELL=["./","index.html","img/logo.jpg","img/icon64.png","img/app192.png"];
+const V="etc-v33",IMGC="etc-img-1",SHELL=["./","index.html","img/logo.jpg","img/icon64.png","img/app192.png"];
 self.addEventListener("install",e=>{
  e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).catch(()=>{}));
  self.skipWaiting()
