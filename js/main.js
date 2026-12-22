@@ -5,7 +5,7 @@ const KV=window.ETCDB?ETCDB.kvCache():{};const SITE=KV.site||{};const ESC=x=>Str
 const WA=String(SITE.wa||"").replace(/\D/g,"")||"905555256752";
 /* L = which built-in text to use (fa or en). Turkish, Chinese and Arabic start from the English text: TR() looks it up (js/i18n.js). */
 let L=ETCI.base;const TR=x=>ETCI.tr(x),LO=()=>ETCI.loc;
-const T={en:{nGr:"Projects",nHm:"Home",nCmp:"Compare",nPf:"Portfolio",nTl:"Calculators",xF:"Calculators",xH:"Real costs and real returns, no guesswork",xP:"See every purchase cost in euros, dollars and tomans, and compare rental income and price growth with keeping the same money in tomans.",xT1:"True cost of buying",xT2:"Investment return",nAi:"AI assistant",nAi2:"Assistant",nCt:"Contact us",nAb:"About us",nSv:"Services",hc4:"Our services",hc5:"AI assistant",
+const T={en:{nMap:"Map",mapGo:"Projects on the map",nGr:"Projects",nHm:"Home",nCmp:"Compare",nPf:"Portfolio",nTl:"Calculators",xF:"Calculators",xH:"Real costs and real returns, no guesswork",xP:"See every purchase cost in euros, dollars and tomans, and compare rental income and price growth with keeping the same money in tomans.",xT1:"True cost of buying",xT2:"Investment return",nAi:"AI assistant",nAi2:"Assistant",nCt:"Contact us",nAb:"About us",nSv:"Services",hc4:"Our services",hc5:"AI assistant",
 h1a:"From the first consultation",h1b:"to buying property in Greece,",h1c:"step by step,",h1d:"we're with you.",
 hp:"We review your situation and budget, introduce and compare suitable projects, and take the purchase and residency process forward with you, so you know from the start what the next step is and which costs and documents lie ahead.",
 kick:"Persian-speaking advice · Athens",hc3:"See all projects",s4:"Residency with an ordinary property in Athens",hc1:"Compare projects",hc2:"Ask the assistant",s1:"projects in Athens & Greece",s2:"units available now",s3:"Residency with a converted property, in Athens too",hcap:"Athens",
@@ -319,7 +319,7 @@ function pmRender(){const p=PM;if(!p)return;const fv=FAV.includes(p.id),on=sel.i
  const us=p.units.filter(u=>PMF==="all"||u[4]===PMF);
  document.getElementById("pmC").innerHTML=`<div class="pmg"><div class="pmm"><img src="${p.imgs[PMI]}" alt="${esc(tx(p.name))}">${p.imgs.length>1?`<button class="pmn prev" data-pi="${(PMI-1+p.imgs.length)%p.imgs.length}" aria-label="prev">‹</button><button class="pmn next" data-pi="${(PMI+1)%p.imgs.length}" aria-label="next">›</button><span class="pmc ltr">${PMI+1} / ${p.imgs.length}</span>`:""}${b360(p)}</div>
  ${p.imgs.length>1?`<div class="pmt">${p.imgs.map((x,i)=>`<button data-pi="${i}" class="${i===PMI?"on":""}"><img src="${x}"${ETCS(x,100)} alt="${esc(tx(p.name)+" · "+p.code+" ("+(i+1)+")")}" decoding="async"></button>`).join("")}</div>`:""}</div>
- <div class="pmb"><span class="code ltr">${p.code}</span><h3 id="pmT">${esc(tx(p.name))}</h3><div class="loc">${esc(tx(p.loc))}</div>
+ <div class="pmb"><span class="code ltr">${p.code}</span><h3 id="pmT">${esc(tx(p.name))}</h3><div class="loc">${esc(tx(p.loc))} <a href="#map" class="pmmap" data-mapfor="${p.code}">📍 ${F("روی نقشه","On the map")}</a></div>
  <div class="pr ltr" style="text-align:start">${price(p)}</div>
  <div class="tags">${resTag(p)}${stTag(p)}<span class="tag">${esc(tx(p.del))}</span>${p.nAv?`<span class="tag avt">${nf(p.nAv)} ${F("واحد موجود از","available of")} ${nf(p.nU)}</span>`:""}</div>
  <div class="pmacts">${has360(p)?`<button class="v360b" data-v360="${p.id}">${I360} ${F("نمای ۳۶۰ درجه","360° view")}</button>`:""}<button class="heart2 ${fv?"on":""}" data-fav="${p.id}">${fv?"♥":"♡"} ${F("لایک","Like")}</button><button class="cmp2 ${on?"on":""}" data-cmp="${p.id}">${SCALE} ${on?F("در مقایسه","In comparison"):F("مقایسه","Compare")}</button><a class="btn bwa" target="_blank" rel="noopener" href="${waP(p)}">${F("درخواست اطلاعات کامل","Request full details")}</a><button class="btn askai" data-askai>✦ ${F("از دستیار بپرس","Ask the AI")}</button><button class="shr2" data-call="${p.code}">📞 ${F("درخواست تماس","Request a call")}</button><button class="shr2" data-share="${p.code}">🔗 ${F("اشتراک‌گذاری","Share")}</button></div>
@@ -567,7 +567,7 @@ function apply(){if(PSS&&USER&&ACC.sess()){const f=PSS;PSS=null;FL={...FL,...f};
  document.title=L==="fa"?"EuroTurk Capital | اقامت و املاک یونان":TR("EuroTurk Capital | Greek Golden Visa & property");
  {const cn=document.getElementById("canon");if(cn)cn.href="https://euroturkcapital.com/"+(ETCI.query?"?"+ETCI.query:"");const ap=document.getElementById("allP");if(ap){ap.href="p/"+ETCI.path;ap.textContent=L==="en"?TR("All projects (full list)"):"فهرست کامل پروژه‌ها"}const aq=document.getElementById("allQ");if(aq){aq.href="faq/"+ETCI.path;aq.textContent=L==="en"?TR("Questions and answers"):"سؤال‌ها و جواب‌ها"}const fl=document.getElementById("faL");if(fl)fl.hidden=L==="en"}
   document.getElementById("waF").href=document.getElementById("wa").href=waLink(L==="fa"?"سلام، از سایت EuroTurk Capital پیام می‌دهم.":TR("Hi, I'm writing from the EuroTurk Capital website."));
- fbar();lists();compare();chipset("fGoal",["eu","inv"],"goal");chipset("fPar",["n","y"],"par");chipset("fSp",["y","n"],"sp");finder();fbar();csearch();clock();sugg();admBtn();slide(si);reveal();ext();acctBtn();if(!document.getElementById("drw").hidden)acct();
+ try{window.ETC_MAP&&ETC_MAP.redraw()}catch(e){}fbar();lists();compare();chipset("fGoal",["eu","inv"],"goal");chipset("fPar",["n","y"],"par");chipset("fSp",["y","n"],"sp");finder();fbar();csearch();clock();sugg();admBtn();slide(si);reveal();ext();acctBtn();if(!document.getElementById("drw").hidden)acct();
  if(!msgs.children.length||msgs.children.length===1){msgs.innerHTML="";add("a",s("hello"))}
 if(typeof hub==="function")hub();if(typeof support==="function")support();
  try{cSug()}catch(e){}
@@ -1225,8 +1225,8 @@ function welcome(kind){document.querySelectorAll(".wlc").forEach(x=>x.remove());
  let tm=setTimeout(bye,MO()?3500:5200);const cc=d.querySelector(".wlc-c");cc.addEventListener("pointerenter",e=>{if(e.pointerType!=="mouse")return;clearTimeout(tm);d.classList.add("hold")});cc.addEventListener("pointerleave",e=>{if(e.pointerType!=="mouse")return;clearTimeout(tm);tm=setTimeout(bye,2500)});
  if(!MO())burst()}
 /* ===== multi-page router (hash) ===== */
-const PG={home:["top","hub","process","guide","reviews"],greece:["greece"],compare:["compare"],view360:["view360"],tools:["tools"],support:["support"],services:["services"],about:["about","trust","wall","reviews"]};
-const PGN={greece:["پروژه‌ها","Projects"],compare:["مقایسه","Compare"],view360:["نمای ۳۶۰ درجه","360° view"],tools:["ماشین‌حساب","Calculators"],support:["پشتیبانی","Support"],services:["خدمات ما","Services"],about:["درباره ما","About us"]};
+const PG={home:["top","hub","process","guide","reviews"],greece:["greece"],map:["map"],compare:["compare"],view360:["view360"],tools:["tools"],support:["support"],services:["services"],about:["about","trust","wall","reviews"]};
+const PGN={greece:["پروژه‌ها","Projects"],map:["نقشهٔ پروژه‌ها","Projects map"],compare:["مقایسه","Compare"],view360:["نمای ۳۶۰ درجه","360° view"],tools:["ماشین‌حساب","Calculators"],support:["پشتیبانی","Support"],services:["خدمات ما","Services"],about:["درباره ما","About us"]};
 const SECS=[...document.querySelectorAll("body>section[id]")];
 let CURPG=null,ONCT=false;/* ONCT: the visitor picked «تماس با ما», so the desktop menu highlights it while the footer is on screen */
 function pageOf(id){if(!id||id==="top")return"home";if(PG[id])return id;for(const k in PG)if(PG[k].includes(id))return k;return null}
@@ -1235,6 +1235,16 @@ function setCt(on){if(ONCT!==on){ONCT=on;pgNav()}}
 function navInd(){const n=document.querySelector("nav.m"),i=n&&n.querySelector(".nind"),a=n&&n.querySelector("a.cur");if(!i)return;if(!a){i.style.opacity=0;return}i.style.opacity=1;const nr=n.getBoundingClientRect(),ar=a.getBoundingClientRect();i.style.width=ar.width+"px";i.style.transform=`translateX(${ar.left-nr.left-n.clientLeft+n.scrollLeft}px)`}
 addEventListener("resize",()=>navInd());try{document.fonts&&document.fonts.ready.then(()=>navInd())}catch(e){}setTimeout(()=>navInd(),1200);setTimeout(()=>navInd(),3000);addEventListener("scroll",()=>document.querySelector("header").classList.toggle("scr",scrollY>8),{passive:true});
 function pgCrumb(){document.querySelectorAll(".pghead").forEach(e=>e.remove());if(CURPG==="home")return;const s=document.getElementById(PG[CURPG][0]);if(!s)return;const w=s.querySelector(".w");if(!w)return;const d=document.createElement("div");d.className="pghead";d.innerHTML=`<a href="#top">${F("خانه","Home")}</a><span>${ETCI.rtl?"‹":"›"}</span><span>${F(...PGN[CURPG])}</span>`;w.prepend(d)}
+/* ===== projects map: map.css + js/map.js download only when the map page opens (our own drawn map, no map service) ===== */
+let MAPQ=null;
+function mapLoad(){
+ const go=()=>{try{ETC_MAP.init({P,RG,F,TR,esc,tx,nf,money:(n,c)=>money(n,c),lg:()=>ETCI.lg,rtl:()=>ETCI.rtl,openP:id=>openP(id),mo:()=>MO(),narrow:()=>matchMedia("(max-width:900px)").matches});pgCrumb()}catch(e){console.warn("map",e)}};
+ if(window.ETC_MAP)return go();
+ if(!MAPQ){const hr=s=>{const e=document.querySelector(s);return e?e.getAttribute("href"):""},add=(t,a)=>new Promise((ok,no)=>{const e=document.createElement(t);Object.assign(e,a);e.onload=ok;e.onerror=no;document.head.appendChild(e)});
+  MAPQ=Promise.all([add("link",{rel:"stylesheet",href:hr("link[data-mapcss]")}),add("script",{src:hr("link[data-mapjs]")})]).catch(e=>{MAPQ=null;const w=document.querySelector("#map .w");if(w)w.innerHTML=`<p class="sub">${F("نقشه باز نشد. اینترنت را چک کنید و صفحه را دوباره باز کنید.","The map did not open. Check your connection and open the page again.")}</p>`})}
+ MAPQ.then(()=>{if(window.ETC_MAP)go()})}
+function mapFor(code){location.hash="map";const f=()=>window.ETC_MAP&&ETC_MAP.focusCode(code);setTimeout(()=>{if(window.ETC_MAP)f();else if(MAPQ)MAPQ.then(()=>setTimeout(f,60))},120)}
+document.addEventListener("click",e=>{const a=e.target.closest("[data-mapfor]");if(!a)return;e.preventDefault();try{closeP()}catch(_){}mapFor(a.dataset.mapfor)});
 function route(first){let id=decodeURIComponent(location.hash.slice(1));
  if(id==="assistant"){history.replaceState(null,"",location.pathname+location.search+(CURPG&&CURPG!=="home"?"#"+PG[CURPG][0]:""));setTimeout(()=>aiPanel(true),first?900:0);if(!first)return;id=""}
  if(id==="contact"&&CURPG){setCt(true);document.getElementById("contact").scrollIntoView({behavior:"smooth"});return}
@@ -1245,7 +1255,7 @@ function route(first){let id=decodeURIComponent(location.hash.slice(1));
  if(changed){CURPG=pg;document.body.dataset.page=pg;
   SECS.forEach(s=>{const on=PG[pg].includes(s.id);s.classList.toggle("pgoff",!on);s.classList.remove("pgin");if(on&&!first&&!MO()){void s.offsetWidth;s.classList.add("pgin")}});
   if(!first&&!MO()){const b=document.createElement("i");b.className="pgbar";document.body.appendChild(b);setTimeout(()=>b.remove(),800)}
-  pgNav();pgCrumb();
+  pgNav();pgCrumb();if(pg==="map")mapLoad();
   document.documentElement.style.scrollBehavior="auto";
   const tgt=id&&id!=="top"&&PG[pg][0]!==id?document.getElementById(id):null;
   if(tgt)setTimeout(()=>tgt.scrollIntoView(),30);else window.scrollTo(0,0);

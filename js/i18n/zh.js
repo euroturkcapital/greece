@@ -1,6 +1,29 @@
 /* Chinese (simplified) texts, keyed by the English text. Read js/i18n.js first. */
 ETCI.add("zh",{
 s:{
+"{0} more projects elsewhere in Greece":"希腊其他城市还有 {0} 个项目",
+"All Greece":"全希腊",
+"Areas":"街区",
+"Athens & Attica":"雅典和阿提卡",
+"Click the map first to zoom with the wheel":"先点击地图，再用滚轮缩放",
+"Locations are approximate, at neighbourhood level, not exact addresses. Each project's full address is given during your consultation.":"位置为大致位置，仅精确到街区，并非准确地址。每个项目的完整地址会在咨询时提供。",
+"Map":"地图",
+"No projects match this filter.":"没有符合此筛选条件的项目。",
+"On the map":"在地图上",
+"Only with available units":"仅显示有可售单元的项目",
+"Projects map":"项目地图",
+"Projects on the map":"在地图上看项目",
+"Reset view":"重置视图",
+"Tap a circle to see the projects in that area. The number shows how many projects it has.":"点击圆圈即可查看该街区的项目。圆圈中的数字是项目数量。",
+"The map did not open. Check your connection and open the page again.":"地图未能打开。请检查网络后重新打开页面。",
+"Use two fingers to move and zoom the map":"用两根手指移动和缩放地图",
+"Which neighbourhoods are our projects in?":"我们的项目位于哪些街区？",
+"Zoom in":"放大",
+"Zoom out":"缩小",
+"areas":"个街区",
+"from ":"起价 ",
+"projects in":"个项目，分布在",
+"projects in this area":"个项目位于此街区",
 "Services":"服务",
 "Work out cost and return":"计算费用与收益",
 "Investment advice in Greece":"希腊投资咨询",
@@ -966,6 +989,7 @@ s:{
 },
 /* project data, word by word */
 w:[
+["Pedion tou Areos","阿雷奥斯公园"],
 ["Athens Historic Center / Syntagma","雅典历史中心 / 宪法广场"],
 ["Athens Central Athens","雅典市中心"],
 ["East Attica Pikermi (Rafina)","东阿提卡，皮克米（拉菲纳）"],

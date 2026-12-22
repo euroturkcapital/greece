@@ -1,6 +1,29 @@
 /* Arabic texts, keyed by the English text. Read js/i18n.js first. */
 ETCI.add("ar",{
 s:{
+"{0} more projects elsewhere in Greece":"{0} مشاريع أخرى في مدن يونانية أخرى",
+"All Greece":"كل اليونان",
+"Areas":"الأحياء",
+"Athens & Attica":"أثينا وأتيكا",
+"Click the map first to zoom with the wheel":"انقر على الخريطة أولاً للتكبير بعجلة الفأرة",
+"Locations are approximate, at neighbourhood level, not exact addresses. Each project's full address is given during your consultation.":"المواقع تقريبية على مستوى الحي، وليست عناوين دقيقة. يُعطى العنوان الكامل لكل مشروع أثناء الاستشارة.",
+"Map":"الخريطة",
+"No projects match this filter.":"لا توجد مشاريع تطابق هذا الفلتر.",
+"On the map":"على الخريطة",
+"Only with available units":"فقط مع وحدات متاحة",
+"Projects map":"خريطة المشاريع",
+"Projects on the map":"المشاريع على الخريطة",
+"Reset view":"العرض الأول",
+"Tap a circle to see the projects in that area. The number shows how many projects it has.":"اضغط على دائرة لرؤية مشاريع ذلك الحي. الرقم يبيّن عدد المشاريع.",
+"The map did not open. Check your connection and open the page again.":"لم تُفتح الخريطة. تحقق من الاتصال وافتح الصفحة مرة أخرى.",
+"Use two fingers to move and zoom the map":"استخدم إصبعين لتحريك الخريطة وتكبيرها",
+"Which neighbourhoods are our projects in?":"في أي أحياء تقع مشاريعنا؟",
+"Zoom in":"تكبير",
+"Zoom out":"تصغير",
+"areas":"أحياء",
+"from ":"من ",
+"projects in":"مشاريع في",
+"projects in this area":"مشاريع في هذا الحي",
 "Services":"خدماتنا",
 "Work out cost and return":"احسب التكلفة والعائد",
 "Investment advice in Greece":"استشارات الاستثمار في اليونان",
@@ -970,6 +993,7 @@ s:{
 },
 /* project data, word by word */
 w:[
+["Pedion tou Areos","بيديون تو أريوس"],
 ["Athens Historic Center / Syntagma","أثينا، المركز التاريخي / سينتاغما"],
 ["Athens Central Athens","وسط أثينا"],
 ["East Attica Pikermi (Rafina)","شرق أتيكا، بيكيرمي (رافينا)"],
