@@ -179,7 +179,7 @@ if("IntersectionObserver" in window)new IntersectionObserver(es=>es.forEach(e=>d
 function cmpMsg(C){return F("سلام، می‌خواهم این پروژه‌ها را با هم مقایسه کنم:\n","Hi, I'd like to compare these projects:\n")+C.map(p=>`${p.code} · ${tx(p.name)} · ${p.min?money(p.min,"EUR"):s("ask")}`).join("\n")}
 const eur=p=>p.rp||p.min||0;
 const F=(a,b)=>{const o=SITE.t&&SITE.t.F&&SITE.t.F[a];if(o){const v=o[ETCI.lg];if(v)return ESC(v)}return ETCI.bd(L==="fa"?a:TR(b))};
-const RATES={eurusd:1.10,eurtry:55.17,usdirt:282455,eurirt:310700};
+const RATES={eurusd:1.07,eurtry:55,usdirt:290370,eurirt:310700};
 try{const r=SITE.rates||{};if(+r.eurirt>=10000)RATES.eurirt=+r.eurirt;if(+r.eurusd>0.5&&+r.eurusd<3)RATES.eurusd=+r.eurusd;RATES.usdirt=Math.round(RATES.eurirt/RATES.eurusd)}catch(e){}
 try{if(window.ETCRATES&&!(SITE.rates&&SITE.rates.live===false))ETCRATES.start(RATES,()=>{try{clock()}catch(e){}try{if(CUR!=="EUR")compare()}catch(e){}})}catch(e){}
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
