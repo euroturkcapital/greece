@@ -1320,7 +1320,10 @@ function setAppearance(mode){
  b.innerHTML=vsym(dark?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/>':'<path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/>');
  b.title=dark?F("حالت روشن","Light mode"):F("حالت تاریک","Dark mode");b.setAttribute("aria-label",b.title)
 }
-elx("etcMode").onclick=()=>{const mode=document.documentElement.dataset.theme==="dark"?"light":"dark";setAppearance(mode);try{localStorage.setItem("gr_theme",mode)}catch{}};
+elx("etcMode").onclick=()=>{
+ const flip=()=>{const mode=document.documentElement.dataset.theme==="dark"?"light":"dark";setAppearance(mode);try{localStorage.setItem("gr_theme",mode)}catch{}};
+ window.ETCFX?ETCFX(flip,document.documentElement.dataset.theme==="dark"):flip()   // the scene is js/theme-fx.js
+};
 /* the choice may have changed on a static page (/p/, /faq/ …): follow it in other tabs and after the Back button */
 const followTheme=()=>{let m;try{m=localStorage.getItem("gr_theme")}catch{}if(m&&m!==document.documentElement.dataset.theme)setAppearance(m==="light"?"light":"dark")};
 addEventListener("pageshow",e=>{if(e.persisted)followTheme()});addEventListener("storage",e=>{if(e.key==="gr_theme")followTheme()});
