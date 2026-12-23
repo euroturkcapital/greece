@@ -1,13 +1,27 @@
 {
- "v": "20261222.215838",
- "t": "2026-12-22T21:58:38+00:00",
+ "v": "20261223.000126",
+ "t": "2026-12-23T00:01:26+00:00",
  "fa": [
-  "بهتر شدن بخش نظرها"
+  "بخش «آموزش سایت» با ویدیو و پنج درس قدم‌به‌قدم روی خود سایت",
+  "دکمهٔ «آموزش سایت» روی همهٔ صفحه‌ها"
  ],
  "en": [
-  "Improvements to the reviews section"
+  "New site guide with a video and five step-by-step lessons",
+  "A “Site guide” button on every page"
  ],
  "log": [
+  {
+   "v": "20261223.000126",
+   "t": "2026-12-23T00:01:26+00:00",
+   "fa": [
+    "بخش «آموزش سایت» با ویدیو و پنج درس قدم‌به‌قدم روی خود سایت",
+    "دکمهٔ «آموزش سایت» روی همهٔ صفحه‌ها"
+   ],
+   "en": [
+    "New site guide with a video and five step-by-step lessons",
+    "A “Site guide” button on every page"
+   ]
+  },
   {
    "v": "20261222.215838",
    "t": "2026-12-22T21:58:38+00:00",
@@ -103,16 +117,6 @@
    ],
    "en": [
     "The assistant now gives the Tehran and Athens office addresses"
-   ]
-  },
-  {
-   "v": "20261222.163807",
-   "t": "2026-12-22T16:38:07+00:00",
-   "fa": [
-    "آدرس دفتر تهران و آتن در پایین سایت و صفحهٔ تماس"
-   ],
-   "en": [
-    "Tehran and Athens office addresses in the footer and on the contact page"
    ]
   }
  ]
