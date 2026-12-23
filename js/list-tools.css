@@ -10,6 +10,10 @@
 }
 .bar{height:8px;border-radius:9px;background:var(--line);margin:2px 16px 8px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--c)}
+.ici{display:inline-block;width:1.55em;height:1.55em;object-fit:contain;vertical-align:-.42em;flex:none}
+.nti .ic .ici,.ssi .ic .ici{width:28px;height:28px;vertical-align:middle}
+.nte b .ici,.ssl0 b .ici{width:56px;height:56px}
+.cbseg .ici{width:28px;height:28px}
 .toast{transition:opacity .35s,transform .5s cubic-bezier(.22,1.4,.36,1)!important;transform:translateY(-24px) scale(.9)!important;box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 0 1px rgba(201,162,74,.5)}
 .toast.on{transform:none!important}
 .ctray:not([hidden]){animation:sheetUp .5s cubic-bezier(.22,1.25,.36,1) backwards}

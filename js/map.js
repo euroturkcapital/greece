@@ -223,7 +223,7 @@ function wire(){
  let rt=0;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{if(V&&EL&&EL.root.isConnected){if(GL){GL.resize();syncV()}V=clampV(V);paint(true)}},120)});
 }
 function skeleton(){const w=document.querySelector("#map .w");if(!w)return false;stopGL();
- w.innerHTML=`<span class="flag" style="color:var(--gr)">${F("نقشهٔ پروژه‌ها","Projects map")}</span><h2>${F("پروژه‌ها در کدام محله‌ها هستند؟","Which neighbourhoods are our projects in?")}</h2>
+ w.innerHTML=`<span class="sic">${ic3("pin")}</span><span class="flag" style="color:var(--gr)">${F("نقشهٔ پروژه‌ها","Projects map")}</span><h2>${F("پروژه‌ها در کدام محله‌ها هستند؟","Which neighbourhoods are our projects in?")}</h2>
  <p class="sub">${F("روی هر دایره بزنید تا پروژه‌های آن محله را ببینید. عدد داخل دایره تعداد پروژه‌هاست.","Tap a circle to see the projects in that area. The number shows how many projects it has.")}</p>
  <div class="mbar"></div>
  <div class="mwrap"><div class="mcardm"><div class="mstage"><div class="mgl"></div><div class="msvgw"></div><div class="mlbls" aria-hidden="true"></div><div class="mpins"></div>

@@ -15,6 +15,7 @@ s:{
 "The video did not open. The guides next to it cover the same things.":"Video açılmadı. Yanındaki rehberler aynı konuları anlatır.",
 "Start the tour":"Tura başlayın",
 "Watch the short video, or open one of the guides and we will walk you through it on the site itself.":"Kısa videoyu izleyin ya da rehberlerden birini açın; sitenin üzerinde adım adım size eşlik edelim.",
+"Show me on the site":"Sitede göster",
 "Get to know the site in a few minutes":"Siteyi birkaç dakikada tanıyın",
 "Site guide":"Site rehberi",
 "What kind of company are we?":"Nasıl bir şirketiz?",
