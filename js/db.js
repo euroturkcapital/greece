@@ -44,10 +44,12 @@ const rpc=(fn,p,kind)=>req("/rest/v1/rpc/"+fn,{method:"POST",body:{p},kind});
 
 /* ---------- key/value site content ---------- */
 const KVK="etc_kv";
-function kvCache(){return LS.get(KVK,{})}
+/* before the first answer from the database: the copy made at the last release (data/kv0.js) */
+function kvCache(){return LS.get(KVK,null)||JSON.parse(JSON.stringify(window.ETCKV0||{}))}
 async function kvRefresh(){if(!cloud)return kvCache();const rows=await req("/rest/v1/site_kv?select=k,v");const o={};(rows||[]).forEach(r=>o[r.k]=r.v);LS.set(KVK,o);return o}
 /* same content? (the database may return the rows in another order, which is not a change) */
-const kvSame=(a,b)=>[...new Set([...Object.keys(a),...Object.keys(b)])].every(k=>JSON.stringify(a[k])===JSON.stringify(b[k]));
+const kvSee=v=>{if(!v||typeof v!=="object"||Array.isArray(v))return v;const{gdrive,updAt,lastScan,...r}=v;return r};/* parts that never show on the page */
+const kvSame=(a,b)=>[...new Set([...Object.keys(a),...Object.keys(b)])].every(k=>JSON.stringify(kvSee(a[k]))===JSON.stringify(kvSee(b[k])));
 async function kvSet(k,v){const o=kvCache();o[k]=v;if(cloud){await req("/rest/v1/site_kv?on_conflict=k",{method:"POST",kind:"adm",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:[{k,v,updated_at:new Date().toISOString()}]})}LS.set(KVK,o);return o}
 
 /* ---------- visitor writes ---------- */

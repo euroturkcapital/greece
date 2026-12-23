@@ -21,7 +21,7 @@ const S={fa:{more:"جزئیات و گفتگو",cmp:"مقایسه",cmpd:"در م�
  typing:"Typing…",offline:"Quick answer from the site's information:",hello:"Hello, and welcome. I'm the AI assistant of the EuroTurk Capital website. Ask me anything about residency, buying property, costs or life in Greece.",
  err:"I couldn't answer just now. Please try again or ask on WhatsApp.",waq:"Continue on WhatsApp"}};
 const s=k=>TR(S[L][k]);
-const nf=n=>Number(n).toLocaleString(L==="fa"?"fa-IR":"en-US");
+const nf=(o=>n=>{const l=L==="fa"?"fa-IR":"en-US";return(o[l]=o[l]||new Intl.NumberFormat(l)).format(Number(n))})({});
 const money=(n,c,d)=>{n=Number(n);if(d==="USD")return "$"+Math.round(n*RATES.eurusd).toLocaleString("en-US");if(d==="IRT"){const v=n*RATES.eurirt;return (ETCI.rtl?"\u200f":"")+(L==="fa"?(v>=1e9?nf((v/1e9).toFixed(1))+" میلیارد تومان":nf(Math.round(v/1e6))+" میلیون تومان"):ETCI.lg==="zh"&&v>=1e8?Math.round(v/1e8)+" 亿土曼":(v>=1e9?(v/1e9).toFixed(1)+TR("bn toman"):Math.round(v/1e6)+TR("m toman")))}return "€"+Math.round(n).toLocaleString("en-US")};
 const intro=x=>{if(!USER||!USER.name)return x;const n=USER.name.trim(),fa=L==="fa"&&/[\u0600-\u06FF]/.test(x);
  let un="";try{un=localStorage.getItem("etc_sess")||""}catch(e){}const tag=un?(fa?` (نام کاربری: ${un})`:TR(` (username: ${un})`)):"";
