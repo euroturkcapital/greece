@@ -1,6 +1,6 @@
 {
- "v": "20261223.003051",
- "t": "2026-12-23T00:30:51+00:00",
+ "v": "20261223.003435",
+ "t": "2026-12-23T00:34:35+00:00",
  "fa": [
   "ویدیوی آموزش سایت از نو ساخته شد: گوشی کامل، زوم نرم، موشن تپ و صدای واقعی به هر ۵ زبان",
   "جدول هزینه‌ها و کارت‌های سود روی گوشی مرتب‌تر شد"
@@ -11,8 +11,8 @@
  ],
  "log": [
   {
-   "v": "20261223.003051",
-   "t": "2026-12-23T00:30:51+00:00",
+   "v": "20261223.003435",
+   "t": "2026-12-23T00:34:35+00:00",
    "fa": [
     "ویدیوی آموزش سایت از نو ساخته شد: گوشی کامل، زوم نرم، موشن تپ و صدای واقعی به هر ۵ زبان",
     "جدول هزینه‌ها و کارت‌های سود روی گوشی مرتب‌تر شد"
@@ -20,6 +20,30 @@
    "en": [
     "New site guide video: whole phone, soft zoom, tap motion and a real voice in all 5 languages",
     "Tidier cost table and return cards on phones"
+   ]
+  },
+  {
+   "v": "20261223.003320",
+   "t": "2026-12-23T00:33:20+00:00",
+   "fa": [
+    "پنل: زمان آخرین قیمت کنار منبع نرخ ارز نوشته می‌شود"
+   ],
+   "en": [
+    "Panel: the rate source shows when its price was last read"
+   ]
+  },
+  {
+   "v": "20261223.003122",
+   "t": "2026-12-23T00:31:22+00:00",
+   "fa": [
+    "نرخ ارزها برای بازدیدکننده‌های خارج از ایران هم خودکار به‌روز می‌شود",
+    "پنل: همهٔ تنظیمات در یک بخش «تنظیمات»",
+    "پنل: بخش جدا و دسته‌بندی‌شده برای دستیار هوشمند"
+   ],
+   "en": [
+    "Exchange rates now also update by themselves for visitors outside Iran",
+    "Panel: every setting in one Settings section",
+    "Panel: a separate, sorted section for the assistant"
    ]
   },
   {
@@ -97,30 +121,6 @@
    ],
    "en": [
     "Every language follows its own direction: Persian and Arabic from the right, English, Turkish and Chinese from the left"
-   ]
-  },
-  {
-   "v": "20261222.185904",
-   "t": "2026-12-22T18:59:04+00:00",
-   "fa": [
-    "نقشهٔ پروژه‌ها برگشت با طراحی تازه: نقشهٔ خودمان، بدون سرویس نقشهٔ خارجی",
-    "پروژه‌ها فقط در حد محله روی نقشه‌اند، با لیست محله‌ها و نمای کل یونان"
-   ],
-   "en": [
-    "Projects map is back with a new design: our own drawn map, no outside map service",
-    "Projects shown at neighbourhood level only, with an area list and an all-Greece view"
-   ]
-  },
-  {
-   "v": "20261222.185858",
-   "t": "2026-12-22T18:58:58+00:00",
-   "fa": [
-    "نقشهٔ پروژه‌ها برگشت با طراحی تازه: نقشهٔ خودمان، بدون سرویس نقشهٔ خارجی",
-    "پروژه‌ها فقط در حد محله روی نقشه‌اند، با لیست محله‌ها و نمای کل یونان"
-   ],
-   "en": [
-    "Projects map is back with a new design: our own drawn map, no outside map service",
-    "Projects shown at neighbourhood level only, with an area list and an all-Greece view"
    ]
   }
  ]
