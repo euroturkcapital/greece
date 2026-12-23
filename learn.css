@@ -12,19 +12,24 @@
 @media(max-width:900px){.lng{grid-template-columns:1fr;gap:20px}.lnv{max-width:460px;width:100%;margin-inline:auto}.lna{justify-self:stretch}.lnc{padding:13px 12px;gap:11px}}
 
 /* the lesson: everything dark but one part, and a card that explains it */
-.lrh{position:fixed;z-index:85;border-radius:14px;box-shadow:0 0 0 200vmax rgba(3,12,30,.7);outline:3px solid #f3c24f;pointer-events:none}
-.lrh.no{left:50%!important;top:-20px!important;width:0!important;height:0!important;outline:0}
-.lrb{position:fixed;z-index:86;left:12px;right:12px;bottom:auto;top:100vh;padding:16px 18px;border-radius:18px;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 18px 44px rgba(3,12,30,.45)}
+.lro{position:fixed;inset:0;z-index:85;pointer-events:none;transition:opacity .25s}.lro.off{opacity:0}
+.lrd1{position:absolute;left:0;top:0;width:100px;height:100px;transform-origin:0 0;background:rgba(3,12,30,.7);will-change:transform}
+.lrh{position:absolute;left:0;top:0;border-radius:7px;box-shadow:0 0 0 3px #f3c24f;will-change:transform}
+.lrv{position:absolute;inset:-100px 0;background:#04102a;opacity:0;transition:opacity .27s}.lrv.on{opacity:1}
+.lrb{position:fixed;z-index:86;left:0;top:0;width:calc(100% - 24px);display:flex;flex-direction:column;padding:16px 18px;border-radius:18px;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 18px 44px rgba(3,12,30,.45);will-change:transform;transition:opacity .25s}
+.lrb.off{opacity:0}
+/* only the words fade between steps; the card, its buttons and the progress line stay */
+.lri,.lrb>*{transition:opacity .17s}.sw .lri,.swa>*{opacity:0}
 .lrb h3{font-size:19px;margin:10px 0 4px}.lrb p{margin:0;font-size:15.5px;line-height:1.8}
 .lrs{display:block;color:var(--mut);font-size:13px;padding-inline-end:40px}
-.lrp{display:block;height:4px;border-radius:4px;background:var(--line);margin-top:8px;overflow:hidden}.lrp i{display:block;height:100%;border-radius:4px;background:var(--gr)}
+.lrp{display:block;height:4px;border-radius:4px;background:var(--line);margin-top:8px;overflow:hidden}.lrp i{display:block;height:100%;border-radius:4px;background:var(--gr);transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.4,0,.2,1)}[dir=rtl] .lrp i{transform-origin:right}
 .lrb .lra{margin-top:8px;font-weight:800;color:light-dark(#8a5a00,#f3c24f)}.lrb .lra.ok{color:light-dark(#0c7a49,#4fd39a)}
-.lrf{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}.lrf .btn{min-height:46px;margin:0}
+.lrf{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:auto;padding-top:14px}.lrf .btn{min-height:46px;margin:0}
 .lrt{border:0;background:none;color:light-dark(#1455bd,#8fbcff);font-weight:800;min-height:44px;padding:0 10px}
 .lrx{position:absolute;top:6px;inset-inline-end:6px;width:44px;height:44px;border:0;background:none;color:var(--mut);font-size:18px}
-.lrb.mid{top:50%!important;left:50%!important;right:auto;transform:translate(-50%,-50%);width:min(430px,calc(100% - 24px));text-align:center;padding:26px 22px}.mid .lrf{justify-content:center}.mid .lrs{padding:0}
-.lrd{display:grid;place-items:center;width:58px;height:58px;margin:0 auto;border-radius:50%;background:var(--ok);color:#fff;font-size:28px;font-weight:900}
-@media(min-width:901px){.lrb{right:auto;width:390px}}
+.lrb.mid{text-align:center;padding:26px 22px}.mid .lrf{justify-content:center}.mid .lrs{padding:0}
+.lrd{flex:none;display:grid;place-items:center;width:58px;height:58px;margin:0 auto;border-radius:50%;background:var(--ok);color:#fff;font-size:28px;font-weight:900}
+@media(min-width:901px){.lrb{width:390px}}
 /* nothing else floats over a lesson */
-.lrn .fab,.lrn .wfab,.lrn .lrnf,.lrn .ctray,.lrn .inst,.lrn .aip{display:none!important}
+.lrn .fab,.lrn .wfab,.lrn .lrnf,.lrn .ctray,.lrn .inst,.lrn .pgbar,.lrn .aip{display:none!important}
 #learn h2{line-height:1.35}

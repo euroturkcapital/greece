@@ -1,24 +1,36 @@
 {
- "v": "20261223.000126",
- "t": "2026-12-23T00:01:26+00:00",
+ "v": "20261223.001148",
+ "t": "2026-12-23T00:11:48+00:00",
  "fa": [
-  "بخش «آموزش سایت» با ویدیو و پنج درس قدم‌به‌قدم روی خود سایت",
-  "دکمهٔ «آموزش سایت» روی همهٔ صفحه‌ها"
+  "حرکت نرم بین قدم‌های آموزش سایت",
+  "نام‌های بهتر برای راهنماها"
  ],
  "en": [
-  "New site guide with a video and five step-by-step lessons",
-  "A “Site guide” button on every page"
+  "Smooth movement between the site guide steps",
+  "Better names for the guides"
  ],
  "log": [
+  {
+   "v": "20261223.001148",
+   "t": "2026-12-23T00:11:48+00:00",
+   "fa": [
+    "حرکت نرم بین قدم‌های آموزش سایت",
+    "نام‌های بهتر برای راهنماها"
+   ],
+   "en": [
+    "Smooth movement between the site guide steps",
+    "Better names for the guides"
+   ]
+  },
   {
    "v": "20261223.000126",
    "t": "2026-12-23T00:01:26+00:00",
    "fa": [
-    "بخش «آموزش سایت» با ویدیو و پنج درس قدم‌به‌قدم روی خود سایت",
+    "بخش «آموزش سایت» با ویدیو و پنج راهنمای قدم‌به‌قدم روی خود سایت",
     "دکمهٔ «آموزش سایت» روی همهٔ صفحه‌ها"
    ],
    "en": [
-    "New site guide with a video and five step-by-step lessons",
+    "New site guide with a video and five step-by-step guides",
     "A “Site guide” button on every page"
    ]
   },
@@ -107,16 +119,6 @@
    ],
    "en": [
     "The site opens in day mode by default"
-   ]
-  },
-  {
-   "v": "20261222.164329",
-   "t": "2026-12-22T16:43:29+00:00",
-   "fa": [
-    "دستیار هوشمند نشانی دفتر تهران و آتن را می‌گوید"
-   ],
-   "en": [
-    "The assistant now gives the Tehran and Athens office addresses"
    ]
   }
  ]
