@@ -1,7 +1,7 @@
 /* Turkish texts of the site assistant, keyed by the English text. Read js/i18n.js first. */
 ETCI.add("tr",{
 s:{
-"Live free-market rate (updated every 2 minutes)":"Canlı serbest piyasa kuru (2 dakikada bir güncellenir)",
+"Free-market rate (updated automatically)":"Canlı serbest piyasa kuru (otomatik güncellenir)",
 "step by step":"adım adım açıkla",
 "Site reference rate (not live)":"Siteye ait referans kur (canlı değil)",
 "Executive summary: ":"Yönetici özeti: ",

@@ -671,7 +671,7 @@ s:{
 "Greek tax authority (AADE)":"Yunan vergi idaresi (AADE)",
 "Disclaimer":"Sorumluluk reddi",
 "EuroTurk Capital is a property advisor and does not give formal legal advice. Prices, availability and delivery dates come from developers' price lists and may change. Residency rules may change; each family's case is reviewed by an independent lawyer before purchase. Calculator figures are estimates, not return forecasts. Images are architectural renders.":"EuroTurk Capital gayrimenkul danışmanıdır, resmî hukuki danışmanlık vermez. Fiyat, müsaitlik ve teslim tarihleri geliştiricilerin listelerinden alınır ve değişebilir. Oturum kuralları değişebilir; her ailenin durumu alımdan önce bağımsız bir avukat tarafından incelenir. Hesaplayıcı rakamları tahminidir, getiri öngörüsü değildir. Görseller mimari çizimdir.",
-"Live free-market rate, updated every 2 minutes":"Canlı serbest piyasa kuru, 2 dakikada bir güncellenir",
+"Free-market rate, updated automatically":"Canlı serbest piyasa kuru, otomatik güncellenir",
 "Living & moving":"Yaşam ve taşınma",
 "Up to €300k":"300 bin €'ya kadar",
 "Up to €600k":"600 bin €'ya kadar",
