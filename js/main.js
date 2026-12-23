@@ -5,7 +5,7 @@ const KV=window.ETCDB?ETCDB.kvCache():{};const SITE=KV.site||{};const ESC=x=>Str
 const WA=String(SITE.wa||"").replace(/\D/g,"")||"905555256752";
 /* L = which built-in text to use (fa or en). Turkish, Chinese and Arabic start from the English text: TR() looks it up (js/i18n.js). */
 let L=ETCI.base;const TR=x=>ETCI.tr(x),LO=()=>ETCI.loc;
-const T={en:{nMap:"Map",mapGo:"Projects on the map",nGr:"Projects",nHm:"Home",nCmp:"Compare",nPf:"Portfolio",nTl:"Calculators",xF:"Calculators",xH:"Real costs and real returns, no guesswork",xP:"See every purchase cost in euros, dollars and tomans, and compare rental income and price growth with keeping the same money in tomans.",xT1:"True cost of buying",xT2:"Investment return",nAi:"AI assistant",nAi2:"Assistant",nCt:"Contact us",nAb:"About us",nSv:"Services",hc4:"Our services",hc5:"AI assistant",
+const T={en:{lrnB:"Site guide",lrnT:"How to use the calculators",nMap:"Map",mapGo:"Projects on the map",nGr:"Projects",nHm:"Home",nCmp:"Compare",nPf:"Portfolio",nTl:"Calculators",xF:"Calculators",xH:"Real costs and real returns, no guesswork",xP:"See every purchase cost in euros, dollars and tomans, and compare rental income and price growth with keeping the same money in tomans.",xT1:"True cost of buying",xT2:"Investment return",nAi:"AI assistant",nAi2:"Assistant",nCt:"Contact us",nAb:"About us",nSv:"Services",hc4:"Our services",hc5:"AI assistant",
 h1a:"From the first consultation",h1b:"to buying property in Greece,",h1c:"step by step,",h1d:"we're with you.",
 hp:"We review your situation and budget, introduce and compare suitable projects, and take the purchase and residency process forward with you, so you know from the start what the next step is and which costs and documents lie ahead.",
 kick:"Persian-speaking advice · Athens",hc3:"See all projects",s4:"Residency with an ordinary property in Athens",hc1:"Compare projects",hc2:"Ask the assistant",s1:"projects in Athens & Greece",s2:"units available now",s3:"Residency with a converted property, in Athens too",hcap:"Athens",
@@ -567,7 +567,7 @@ function apply(){if(PSS&&USER&&ACC.sess()){const f=PSS;PSS=null;FL={...FL,...f};
  document.title=L==="fa"?"EuroTurk Capital | اقامت و املاک یونان":TR("EuroTurk Capital | Greek Golden Visa & property");
  {const cn=document.getElementById("canon");if(cn)cn.href="https://euroturkcapital.com/"+(ETCI.query?"?"+ETCI.query:"");const ap=document.getElementById("allP");if(ap){ap.href="p/"+ETCI.path;ap.textContent=L==="en"?TR("All projects (full list)"):"فهرست کامل پروژه‌ها"}const aq=document.getElementById("allQ");if(aq){aq.href="faq/"+ETCI.path;aq.textContent=L==="en"?TR("Questions and answers"):"سؤال‌ها و جواب‌ها"}const fl=document.getElementById("faL");if(fl)fl.hidden=L==="en"}
   document.getElementById("waF").href=document.getElementById("wa").href=waLink(L==="fa"?"سلام، از سایت EuroTurk Capital پیام می‌دهم.":TR("Hi, I'm writing from the EuroTurk Capital website."));
- try{window.ETC_MAP&&ETC_MAP.redraw()}catch(e){}fbar();lists();compare();chipset("fGoal",["eu","inv"],"goal");chipset("fPar",["n","y"],"par");chipset("fSp",["y","n"],"sp");finder();fbar();csearch();clock();sugg();admBtn();slide(si);reveal();ext();acctBtn();if(!document.getElementById("drw").hidden)acct();
+ try{window.ETC_MAP&&ETC_MAP.redraw();window.ETC_LEARN&&ETC_LEARN.redraw()}catch(e){}fbar();lists();compare();chipset("fGoal",["eu","inv"],"goal");chipset("fPar",["n","y"],"par");chipset("fSp",["y","n"],"sp");finder();fbar();csearch();clock();sugg();admBtn();slide(si);reveal();ext();acctBtn();if(!document.getElementById("drw").hidden)acct();
  if(!msgs.children.length||msgs.children.length===1){msgs.innerHTML="";add("a",s("hello"))}
 if(typeof hub==="function")hub();if(typeof support==="function")support();
  try{cSug()}catch(e){}
@@ -1238,8 +1238,8 @@ function welcome(kind){document.querySelectorAll(".wlc").forEach(x=>x.remove());
  let tm=setTimeout(bye,MO()?3500:5200);const cc=d.querySelector(".wlc-c");cc.addEventListener("pointerenter",e=>{if(e.pointerType!=="mouse")return;clearTimeout(tm);d.classList.add("hold")});cc.addEventListener("pointerleave",e=>{if(e.pointerType!=="mouse")return;clearTimeout(tm);tm=setTimeout(bye,2500)});
  if(!MO())burst()}
 /* ===== multi-page router (hash) ===== */
-const PG={home:["top","hub","process","guide","reviews"],greece:["greece"],map:["map"],compare:["compare"],view360:["view360"],tools:["tools"],support:["support"],services:["services"],about:["about","trust","wall","reviews"]};
-const PGN={greece:["پروژه‌ها","Projects"],map:["نقشهٔ پروژه‌ها","Projects map"],compare:["مقایسه","Compare"],view360:["نمای ۳۶۰ درجه","360° view"],tools:["ماشین‌حساب","Calculators"],support:["پشتیبانی","Support"],services:["خدمات ما","Services"],about:["درباره ما","About us"]};
+const PG={home:["top","hub","process","guide","reviews"],greece:["greece"],map:["map"],compare:["compare"],view360:["view360"],tools:["tools"],support:["support"],learn:["learn"],services:["services"],about:["about","trust","wall","reviews"]};
+const PGN={greece:["پروژه‌ها","Projects"],map:["نقشهٔ پروژه‌ها","Projects map"],compare:["مقایسه","Compare"],view360:["نمای ۳۶۰ درجه","360° view"],tools:["ماشین‌حساب","Calculators"],support:["پشتیبانی","Support"],learn:["آموزش سایت","Site guide"],services:["خدمات ما","Services"],about:["درباره ما","About us"]};
 const SECS=[...document.querySelectorAll("body>section[id]")];
 let CURPG=null,ONCT=false;/* ONCT: the visitor picked «تماس با ما», so the desktop menu highlights it while the footer is on screen */
 function pageOf(id){if(!id||id==="top")return"home";if(PG[id])return id;for(const k in PG)if(PG[k].includes(id))return k;return null}
@@ -1256,9 +1256,20 @@ function mapLoad(){
  if(!MAPQ){const hr=s=>{const e=document.querySelector(s);return e?e.getAttribute("href"):""},add=(t,a)=>new Promise((ok,no)=>{const e=document.createElement(t);Object.assign(e,a);e.onload=ok;e.onerror=no;document.head.appendChild(e)});
   MAPQ=Promise.all([add("link",{rel:"stylesheet",href:hr("link[data-mapcss]")}),add("script",{src:hr("link[data-mapjs]")})]).catch(e=>{MAPQ=null;const w=document.querySelector("#map .w");if(w)w.innerHTML=`<p class="sub">${F("نقشه باز نشد. اینترنت را چک کنید و صفحه را دوباره باز کنید.","The map did not open. Check your connection and open the page again.")}</p>`})}
  MAPQ.then(()=>{if(window.ETC_MAP)go()})}
+/* ===== «آموزش سایت»: learn.css + js/learn.js download only when the learn page or a lesson opens ===== */
+let LRNQ=null;
+function learnLoad(lesson){
+ const go=()=>{try{if(!ETC_LEARN.on){ETC_LEARN.on=true;ETC_LEARN.init({F,nf,lg:()=>ETCI.lg,wa:waLink,go:p=>{if(location.hash!=="#"+p){history.replaceState(null,"",location.pathname+location.search+"#"+p);route()}}})}else ETC_LEARN.redraw();pgCrumb();
+  if(lesson)(function w(){document.getElementById("pre")||document.body.classList.contains("boot")?setTimeout(w,150):ETC_LEARN.start(lesson)})()}catch(e){console.warn("learn",e)}};
+ if(window.ETC_LEARN)return go();
+ if(!LRNQ){const hr=s=>document.querySelector(s).getAttribute("href"),add=(t,a)=>new Promise((ok,no)=>{const e=document.createElement(t);Object.assign(e,a);e.onload=ok;e.onerror=no;document.head.appendChild(e)});
+  LRNQ=Promise.all([add("link",{rel:"stylesheet",href:hr("link[data-learncss]")}),add("script",{src:hr("link[data-learnjs]")})])}
+ LRNQ.then(go,()=>{LRNQ=null;const w=document.querySelector("#learn .w");if(w)w.innerHTML=`<p class="sub">${F("آموزش باز نشد. اینترنت را چک کنید و صفحه را دوباره باز کنید.","The guide did not open. Check your connection and open the page again.")}</p>`})}
 function mapFor(code){location.hash="map";const f=()=>window.ETC_MAP&&ETC_MAP.focusCode(code);setTimeout(()=>{if(window.ETC_MAP)f();else if(MAPQ)MAPQ.then(()=>setTimeout(f,60))},120)}
 document.addEventListener("click",e=>{const a=e.target.closest("[data-mapfor]");if(!a)return;e.preventDefault();try{closeP()}catch(_){}mapFor(a.dataset.mapfor)});
 function route(first){let id=decodeURIComponent(location.hash.slice(1));
+ /* #learn-cost and the like: open the learn page and start that lesson */
+ const les=(id.match(/^learn-([a-z]+)$/)||[])[1];if(les){id="learn";history.replaceState(null,"",location.pathname+location.search+"#learn")}
  if(id==="assistant"){history.replaceState(null,"",location.pathname+location.search+(CURPG&&CURPG!=="home"?"#"+PG[CURPG][0]:""));setTimeout(()=>aiPanel(true),first?900:0);if(!first)return;id=""}
  if(id==="contact"&&CURPG){setCt(true);document.getElementById("contact").scrollIntoView({behavior:"smooth"});return}
  if(!id&&!first)return;
@@ -1268,13 +1279,14 @@ function route(first){let id=decodeURIComponent(location.hash.slice(1));
  if(changed){CURPG=pg;document.body.dataset.page=pg;
   SECS.forEach(s=>{const on=PG[pg].includes(s.id);s.classList.toggle("pgoff",!on);s.classList.remove("pgin");if(on&&!first&&!MO()){void s.offsetWidth;s.classList.add("pgin")}});
   if(!first&&!MO()){const b=document.createElement("i");b.className="pgbar";document.body.appendChild(b);setTimeout(()=>b.remove(),800)}
-  pgNav();pgCrumb();if(pg==="map")mapLoad();
+  pgNav();pgCrumb();if(pg==="map")mapLoad();if(pg==="learn"&&!les)learnLoad();
   document.documentElement.style.scrollBehavior="auto";
   const tgt=id&&id!=="top"&&PG[pg][0]!==id?document.getElementById(id):null;
   if(tgt)setTimeout(()=>tgt.scrollIntoView(),30);else window.scrollTo(0,0);
   setTimeout(()=>{document.documentElement.style.scrollBehavior="";SECS.forEach(s=>s.classList.remove("pgin"))},900);
   if(window.reveal)try{reveal()}catch(e){}
- }else{const tgt=id&&id!=="top"?document.getElementById(id):null;if(tgt&&PG[pg][0]!==id)tgt.scrollIntoView({behavior:"smooth"});else window.scrollTo({top:0,behavior:"smooth"})}
+  if(les)learnLoad(les)
+ }else{if(les)return learnLoad(les);const tgt=id&&id!=="top"?document.getElementById(id):null;if(tgt&&PG[pg][0]!==id)tgt.scrollIntoView({behavior:"smooth"});else window.scrollTo({top:0,behavior:"smooth"})}
 }
 const HI={greece:'<path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-6h6v6"/>',compare:'<path d="M7 4 3 8l4 4"/><path d="M3 8h13"/><path d="m17 12 4 4-4 4"/><path d="M21 16H8"/>',tools:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M16 11v4"/>',assistant:'<path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>',about:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',guide:'<path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M8 8h6M8 12h6"/>'};
 function hub(){const el=document.querySelector("#hub .w");if(!el)return;const ic=k=>`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${HI[k]}</svg>`;
@@ -1287,6 +1299,7 @@ function hub(){const el=document.querySelector("#hub .w");if(!el)return;const ic
  const N={greece:PGN.greece,compare:PGN.compare,tools:PGN.tools,assistant:["دستیار هوشمند","AI assistant"],about:PGN.about,guide:["راهنمای رایگان","Free guide"]};
  const fe=sorted(P.filter(p=>p.nAv&&p.img)).slice(0,4),v3=P360();
  el.innerHTML=`<span class="flag" style="color:var(--gr)">${F("خدمات EuroTurk Capital","EuroTurk Capital services")}</span><h2>${F("اقامت اروپا و سرمایه‌گذاری در یونان، از همین‌جا شروع می‌شود","Your European residency and Greek investment start here")}</h2>
+ <div class="lrs1"><div><b>${F("اولین بار است این‌جا می‌آیید؟","First time here?")}</b><small>${F("با یک ویدیوی کوتاه و راهنمای قدم‌به‌قدم، کار با سایت و ماشین‌حساب را یاد بگیرید.","Learn to use the site and the calculators with a short video and a step-by-step guide.")}</small></div><a class="btn b1" href="#learn">${F("شروع آموزش","Start learning")}</a></div>
  <div class="hubg">${C.map(([k,c,d,g],i)=>`<a class="hubc" href="#${k}" style="--hc:${c};--i:${i}"><span class="hi">${ic(k)}</span><b>${F(...N[k])}</b><small>${d}</small><span class="go">${g} ${ETCI.rtl?"←":"→"}</span></a>`).join("")}</div>
  ${fe.length?`<div class="hubf"><div><span class="flag" style="color:var(--gr)">${F("پیشنهاد ویژه","Featured")}</span><h2>${F("پروژه‌های منتخب با واحد آمادهٔ فروش","Hand-picked projects with units ready to buy")}</h2></div><a class="btn b2" href="#greece" style="background:var(--navy);color:#fff">${F(`دیدن همهٔ ${nf(P.length)} پروژه`,`See all ${P.length} projects`)}</a></div><div class="grid">${fe.map(card).join("")}</div>`:""}
  ${v3.length?`<div class="hubf"><div><span class="flag" style="color:var(--gr)">${F("نمای ۳۶۰ درجه","360° view")}</span><h2>${F("داخل خانه‌ها را از همین‌جا ببینید","See inside the homes from right here")}</h2></div><a class="btn b2" href="#view360" style="background:var(--navy);color:#fff">${F(`همهٔ ${nf(v3.length)} پروژهٔ ۳۶۰ درجه`,`All ${v3.length} projects with 360° view`)}</a></div><div class="g360">${v3.slice(0,3).map(card360).join("")}</div>`:""}`;
