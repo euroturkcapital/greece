@@ -1,7 +1,7 @@
 /* Only public files within this app's scope belong in the offline cache.
    V = the site's code (bump it when the shell changes). Photos and the font live in their own
    cache (IMGC) that survives a new version, so returning visitors don't download every photo again. */
-const V="etc-v47",IMGC="etc-img-1",SHELL=["./","index.html","img/logo.jpg","img/icon64.png","img/app192.png"];
+const V="etc-v48",IMGC="etc-img-1",SHELL=["./","index.html","img/logo.jpg","img/icon64.png","img/app192.png"];
 self.addEventListener("install",e=>{
  e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).catch(()=>{}));
  self.skipWaiting()
@@ -40,9 +40,19 @@ self.addEventListener("fetch",e=>{
   })());
   return
  }
- /* the page itself and unversioned files: network first, saved copy when offline */
+ /* the page itself and unversioned files: network first, saved copy when offline.
+    Slow line: if the page has not started to arrive after 1.5 s, the saved copy is shown and the new one is kept for the next visit. */
  e.respondWith((async()=>{
   const c=await caches.open(V).catch(()=>null);
+  if(shell&&c){
+   const hit=await c.match(r)||await c.match("index.html");
+   if(hit){
+    const net=fetch(r).then(res=>{if(okRes(res)){const copy=res.clone();e.waitUntil(c.put(r,copy).catch(()=>{}))}return res});
+    e.waitUntil(net.catch(()=>{}));
+    const fast=await Promise.race([net.catch(()=>hit),new Promise(ok=>setTimeout(ok,1500))]);
+    return fast||hit
+   }
+  }
   let res;
   try{res=await fetch(r)}catch(err){
    const hit=c&&await c.match(r);

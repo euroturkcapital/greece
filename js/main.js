@@ -35,7 +35,7 @@ const S={fa:{more:"جزئیات و گفتگو",cmp:"مقایسه",cmpd:"در م�
  typing:"Typing…",offline:"Quick answer from the site's information:",hello:"Hello, and welcome. I'm the AI assistant of the EuroTurk Capital website. Ask me anything about residency, buying property, costs or life in Greece.",
  err:"I couldn't answer just now. Please try again or ask on WhatsApp.",waq:"Continue on WhatsApp"}};
 const s=k=>TR(S[L][k]);
-const nf=n=>Number(n).toLocaleString(L==="fa"?"fa-IR":"en-US");
+const nf=(o=>n=>{const l=L==="fa"?"fa-IR":"en-US";return(o[l]=o[l]||new Intl.NumberFormat(l)).format(Number(n))})({});
 const money=(n,c,d)=>{n=Number(n);if(d==="USD")return "$"+Math.round(n*RATES.eurusd).toLocaleString("en-US");if(d==="IRT"){const v=n*RATES.eurirt;return (ETCI.rtl?"\u200f":"")+(L==="fa"?(v>=1e9?nf((v/1e9).toFixed(1))+" میلیارد تومان":nf(Math.round(v/1e6))+" میلیون تومان"):ETCI.lg==="zh"&&v>=1e8?Math.round(v/1e8)+" 亿土曼":(v>=1e9?(v/1e9).toFixed(1)+TR("bn toman"):Math.round(v/1e6)+TR("m toman")))}return "€"+Math.round(n).toLocaleString("en-US")};
 const intro=x=>{if(!USER||!USER.name)return x;const n=USER.name.trim(),fa=L==="fa"&&/[\u0600-\u06FF]/.test(x);
  let un="";try{un=localStorage.getItem("etc_sess")||""}catch(e){}const tag=un?(fa?` (نام کاربری: ${un})`:TR(` (username: ${un})`)):"";
@@ -711,12 +711,6 @@ function guide(){document.querySelector("#guide .w").innerHTML=`<div class="gbox
   document.getElementById("gform").innerHTML=`<div class="ok">✓ ${F("درخواست شما ثبت شد. راهنما را همین حالا دانلود کنید:","Request sent. Download the guide now:")}<br><a href="guide/golden-visa-guide-fa.pdf" target="_blank" rel="noopener">⬇ ${F("دانلود PDF راهنما","Download the PDF guide")}</a></div>`}}
 
 /* team & trust */
-(()=>{const p=document.getElementById("pre");if(!p)return;const t0=performance.now()-(window.PRE_EL||0);let done=false;
- const min=matchMedia("(prefers-reduced-motion:reduce)").matches?600:2200;
- const out=()=>{p.classList.add("out");setTimeout(()=>p.remove(),700)};
- const hide=()=>{if(done)return;done=true;setTimeout(out,Math.max(0,min-(performance.now()-t0)))};
- p.addEventListener("click",out);
- if(document.readyState==="complete")hide();else addEventListener("load",hide);setTimeout(hide,3500)})();
 /* services page (#services). Links to the Persian articles show only in Persian */
 function services(){const el=document.querySelector("#services .w");if(!el)return;
  const G=[
@@ -1023,7 +1017,9 @@ function annBar(){let b=document.getElementById("ann");const a=SITE.ann&&(SITE.a
  if(!b){b=document.createElement("div");b.id="ann";b.className="ann";document.body.insertBefore(b,document.body.firstChild.nextSibling)}b.textContent=a}
 (function(){if(!(SITE.heroAuto&&SITE.heroAuto.on)&&Array.isArray(SITE.hero)){const sl=document.querySelectorAll("#slides>div");SITE.hero.forEach((u,i)=>{if(u&&sl[i]&&/^(https?:|data:|img\/)/.test(u))HB(i,u)})}})();
 if(window.ETCDB){ETCDB.approvedComments().then(r=>{REV=r||[];reviews()});
- if(ETCDB.cloud){(window.ETCKVP||ETCDB.kvRefresh()).then(o=>{if(!ETCDB.kvSame(o,KV)){try{if(!sessionStorage.getItem("etc_kvr")){sessionStorage.setItem("etc_kvr","1");location.reload()}}catch(e){}}}).catch(()=>{});
+ if(ETCDB.cloud){(window.ETCKVP||ETCDB.kvRefresh()).then(o=>{if(o.site&&o.site.gdrive)SITE.gdrive=o.site.gdrive;/* not in kv0.js; must not get lost when the panel saves "site" */
+  /* the panel was changed since: draw the page again, unless the visitor is already reading (then the next page view has it) */
+  if(!ETCDB.kvSame(o,KV)&&!(scrollY>120||document.querySelector("dialog[open],#aip.on")||PM)){try{if(!sessionStorage.getItem("etc_kvr")){sessionStorage.setItem("etc_kvr","1");location.reload()}}catch(e){}}}).catch(()=>{});
   if(ETCDB.hasUserSess())ETCDB.userTouch(window.ETCDEV||"")}}
 
 
@@ -1251,7 +1247,7 @@ let CURPG=null,ONCT=false;/* ONCT: the visitor picked «تماس با ما», so
 function pageOf(id){if(!id||id==="top")return"home";if(PG[id])return id;for(const k in PG)if(PG[k].includes(id))return k;return null}
 function pgNav(){document.querySelectorAll("nav.m a,.mnav a").forEach(a=>{const h=a.getAttribute("href").slice(1);const ct=ONCT&&!!a.closest("nav.m");a.classList.toggle("cur",h==="contact"?ct:!ct&&pageOf(h)===CURPG)});navInd()}
 function setCt(on){if(ONCT!==on){ONCT=on;pgNav()}}
-function navInd(){const n=document.querySelector("nav.m"),i=n&&n.querySelector(".nind"),a=n&&n.querySelector("a.cur");if(!i)return;if(!a){i.style.opacity=0;return}i.style.opacity=1;const nr=n.getBoundingClientRect(),ar=a.getBoundingClientRect();i.style.width=ar.width+"px";i.style.transform=`translateX(${ar.left-nr.left-n.clientLeft+n.scrollLeft}px)`}
+function navInd(){const n=document.querySelector("nav.m"),i=n&&n.querySelector(".nind"),a=n&&n.querySelector("a.cur");if(!i||matchMedia("(max-width:900px)").matches&&!document.documentElement.classList.contains("desk"))return;/* no top menu on phones */if(!a){i.style.opacity=0;return}i.style.opacity=1;const nr=n.getBoundingClientRect(),ar=a.getBoundingClientRect();i.style.width=ar.width+"px";i.style.transform=`translateX(${ar.left-nr.left-n.clientLeft+n.scrollLeft}px)`}
 addEventListener("resize",()=>navInd());try{document.fonts&&document.fonts.ready.then(()=>navInd())}catch(e){}setTimeout(()=>navInd(),1200);setTimeout(()=>navInd(),3000);addEventListener("scroll",()=>document.querySelector("header").classList.toggle("scr",scrollY>8),{passive:true});
 function pgCrumb(){document.querySelectorAll(".pghead").forEach(e=>e.remove());if(CURPG==="home")return;const s=document.getElementById(PG[CURPG][0]);if(!s)return;const w=s.querySelector(".w");if(!w)return;const d=document.createElement("div");d.className="pghead";d.innerHTML=`<a href="#top">${F("خانه","Home")}</a><span>›</span><span>${F(...PGN[CURPG])}</span>`;w.prepend(d)}
 /* ===== projects map: map.css + js/map.js download only when the map page opens (our own drawn map, no map service) ===== */
@@ -1490,6 +1486,6 @@ tour.onclick=e=>{
 tour.onkeydown=e=>{if(e.key==="Escape"&&!MODAL){e.preventDefault();exitTour();return}if(["ArrowDown","ArrowUp","ArrowLeft","ArrowRight"].includes(e.key)){e.preventDefault();e.stopPropagation();if(e.key==="ArrowDown"||e.key==="ArrowUp")stepTour(e.key==="ArrowDown"?1:-1);else displayPhoto(pic+(e.key==="ArrowRight"?1:-1))}};
 document.addEventListener("visibilitychange",()=>{if(tour.hasAttribute("open"))displayPhoto(pic)});
 
-try{apply();route(true)}finally{document.body.classList.remove("boot")}
+try{apply();route(true)}finally{document.body.classList.remove("boot");window.ETCGO&&ETCGO()}
 {const qp=(new URLSearchParams(location.search).get("p")||"").toUpperCase();if(/^GR-\d+$/.test(qp)){const x=P.find(p=>p.code===qp);if(x)setTimeout(()=>openP(x.id),500)}}
 }

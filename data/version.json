@@ -1,15 +1,27 @@
 {
- "v": "20261223.054649",
- "t": "2026-12-23T05:46:49+00:00",
+ "v": "20261223.201611",
+ "t": "2026-12-23T20:16:11+00:00",
  "fa": [
-  "آیکون‌های تازه و واقع‌گرایانه در همهٔ بخش‌های سایت",
-  "آموزش سایت، دسته‌بندی‌شده با قدم‌های تصویری"
+  "سایت سریع‌تر بالا می‌آید، مخصوصاً با گوشی و اینترنت ضعیف",
+  "صفحهٔ شروع دیگر بیشتر از زمان خودش منتظر نمی‌ماند"
  ],
  "en": [
-  "New realistic icons across the site",
-  "Site guide sorted into parts with illustrated steps"
+  "The site opens faster, above all on weak phones and slow lines",
+  "The loading screen no longer waits longer than its own time"
  ],
  "log": [
+  {
+   "v": "20261223.201611",
+   "t": "2026-12-23T20:16:11+00:00",
+   "fa": [
+    "سایت سریع‌تر بالا می‌آید، مخصوصاً با گوشی و اینترنت ضعیف",
+    "صفحهٔ شروع دیگر بیشتر از زمان خودش منتظر نمی‌ماند"
+   ],
+   "en": [
+    "The site opens faster, above all on weak phones and slow lines",
+    "The loading screen no longer waits longer than its own time"
+   ]
+  },
   {
    "v": "20261223.054649",
    "t": "2026-12-23T05:46:49+00:00",
@@ -110,16 +122,6 @@
    ],
    "en": [
     "Only registered users can post reviews"
-   ]
-  },
-  {
-   "v": "20261222.201843",
-   "t": "2026-12-22T20:18:43+00:00",
-   "fa": [
-    "ستاره ۱ تا ۵ برای نظرهای مشتریان"
-   ],
-   "en": [
-    "1 to 5 star ratings on client reviews"
    ]
   }
  ]
