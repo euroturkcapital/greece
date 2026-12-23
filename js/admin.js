@@ -656,7 +656,7 @@ S.gen=(b,m)=>{const st=site(),ha=st.heroAuto||{};
 S.rates=b=>{const r=site().rates||{},fx=(n,d)=>Number(n).toLocaleString("fa-IR",{maximumFractionDigits:d});let now=null;
  b.innerHTML=`<div class="box"><h3>نرخ‌های الان</h3><div class="rt" id="rtN"></div><ul class="src" id="rtS"></ul><button class="btn" id="rtT">آزمایش اتصال</button></div>
  <div class="box"><h3>به‌روزرسانی خودکار</h3><label class="chk"><input type="checkbox" id="sRl" ${r.live===false?"":"checked"}> سایت خودش نرخ‌ها را از اینترنت بگیرد</label>
- <p class="mu" style="margin:0">خود سایت این کار را می‌کند و به هیچ اشتراک یا کلیدی نیاز ندارد. قیمت تومان تا هر ۲ دقیقه از صرافی‌های ایرانی گرفته می‌شود. اگر صرافی‌ها جواب ندهند (مثلاً بازدیدکنندهٔ خارج از ایران یا با VPN)، قیمت بازار آزاد از یک منبع دیگر می‌آید که هر نیم ساعت تازه می‌شود. یورو به دلار و لیر هر یک ساعت بررسی می‌شود.</p></div>
+ <p class="mu" style="margin:0">خود سایت این کار را می‌کند و به هیچ اشتراک یا کلیدی نیاز ندارد. قیمت تومان تا هر ۲ دقیقه از صرافی‌های ایرانی گرفته می‌شود. اگر صرافی‌ها جواب ندهند (مثلاً بازدیدکنندهٔ خارج از ایران یا با VPN)، قیمت بازار آزاد از یک منبع دیگر می‌آید که معمولاً هر نیم ساعت و گاهی با چند ساعت فاصله تازه می‌شود. یورو به دلار و لیر هر یک ساعت بررسی می‌شود.</p></div>
  <div class="box"><h3>عدد پشتیبان</h3><p class="mu">فقط وقتی استفاده می‌شود که به‌روزرسانی خودکار خاموش باشد یا هیچ منبعی جواب ندهد.</p>
  <div class="fg"><label>قیمت یورو (تومان)<input id="sRi" class="ltr" inputmode="numeric" value="${E(r.eurirt||"")}" placeholder="خالی = عدد پیش‌فرض سایت"></label><label>هر یورو چند دلار<input id="sRu" class="ltr" inputmode="decimal" value="${E(r.eurusd||"")}" placeholder="خالی = عدد پیش‌فرض سایت"></label></div>
  <div class="tools"><button class="btn g" id="rtSave">ذخیرهٔ عدد پشتیبان</button><button class="btn" id="rtUse" disabled>گذاشتن نرخ‌های الان</button></div></div>`;
@@ -670,7 +670,7 @@ S.rates=b=>{const r=site().rates||{},fx=(n,d)=>Number(n).toLocaleString("fa-IR",
   const x=await ETCRATES.check();if(!b.isConnected||!N.isConnected)return;T.disabled=false;T.textContent="آزمایش اتصال";now=x;g("#rtUse").disabled=!(x.eurirt&&x.eurusd);
   N.innerHTML=[x.eurirt?card("هر یورو",fx(x.eurirt)+" تومان"):"",x.eurirt&&x.eurusd?card("هر دلار",fx(Math.round(x.eurirt/x.eurusd))+" تومان"):"",x.eurusd?card("هر یورو",fx(x.eurusd,4)+" دلار"):"",x.eurtry?card("هر یورو",fx(x.eurtry,2)+" لیر"):""].join("")||`<div><b>هیچ منبعی جواب نداد</b><small>سایت فعلاً آخرین نرخ گرفته‌شده یا عدد پشتیبان را نشان می‌دهد.</small></div>`;
   const what={usdt:"قیمت تومان از صرافی",eur:"قیمت تومان، پشتیبان خارج از ایران",fx:"یورو به دلار و لیر"};
-  g("#rtS").innerHTML=x.src.map(s=>`<li>${s.v?`<b class="pill ok">وصل</b>`:`<b class="pill wait">جواب نداد</b>`}<div>${E(s.name)} <span>${what[s.kind]}</span></div></li>`).join("")};
+  g("#rtS").innerHTML=x.src.map(s=>`<li>${s.v?`<b class="pill ok">وصل</b>`:`<b class="pill wait">جواب نداد</b>`}<div>${E(s.name)} <span>${what[s.kind]}${s.v&&s.v.at?` · آخرین قیمت: ${dt(s.v.at)}`:""}</span></div></li>`).join("")};
  g("#rtT").onclick=test;test()};
 S.news=b=>{const a=site().ann||{};
  b.innerHTML=`<div class="box"><h3>نوار اعلان بالای سایت</h3><p class="mu">یک جمله که بالای همهٔ صفحه‌ها دیده می‌شود. خالی یعنی نواری نباشد.</p><div class="fg"><label>فارسی<input id="sAf" value="${E(a.fa||"")}"></label><label>English<input id="sAe" class="ltr" value="${E(a.en||"")}"></label></div><button class="btn g" id="anSave">ذخیرهٔ اعلان</button></div>
