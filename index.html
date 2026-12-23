@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl" data-theme="light">
 <head>
-<meta name="etc-build" content="20261223.003611">
+<meta name="etc-build" content="20261223.054649">
 <meta charset="utf-8">
 <script>/* weak phone/computer or very slow line → html.lite: the same page, without blurs and endless motion (rules at "lite" in the CSS).
    Known at once from the device, otherwise measured during the first scroll and remembered for a week. ?lite=1 / ?lite=0 to test. */
@@ -31,7 +31,7 @@ addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"&&t.srcset)
 <meta property="og:type" content="website"><meta property="og:site_name" content="EuroTurk Capital"><meta property="og:title" content="EuroTurk Capital | اقامت و املاک یونان">
 <meta property="og:description" content="گلدن ویزا و خرید ملک در یونان؛ پروژه‌های بررسی‌شده با قیمت و واحدهای موجود."><meta property="og:url" content="https://euroturkcapital.com/">
 <link rel="canonical" id="canon" href="https://euroturkcapital.com/"><link rel="alternate" hreflang="fa" href="https://euroturkcapital.com/"><link rel="alternate" hreflang="en" href="https://euroturkcapital.com/?lang=en"><link rel="alternate" hreflang="tr" href="https://euroturkcapital.com/?lang=tr"><link rel="alternate" hreflang="zh-Hans" href="https://euroturkcapital.com/?lang=zh"><link rel="alternate" hreflang="ar" href="https://euroturkcapital.com/?lang=ar">
-<link rel="preload" as="script" data-js="main" href="js/main.js?v=53608ffb4c"><link data-js="edit" href="js/edit.js?v=f040809c43"><link data-ai="kb" href="js/ai-kb.js?v=36cb08c1c4"><link data-ai="en" href="js/ai.js?v=f72f8c897d"><link data-ai="data" href="js/ai-fa-data.js?v=a14d31e663"><link data-ai="engine" href="js/ai-fa.js?v=882ab81b4b"><link data-i18n="tr" href="js/i18n/tr.js?v=c65d561e49"><link data-i18n="tr-ai" href="js/i18n/tr-ai.js?v=a87dd947eb"><link data-i18n="zh" href="js/i18n/zh.js?v=2585701d68"><link data-i18n="zh-ai" href="js/i18n/zh-ai.js?v=7ccec76b6d"><link data-i18n="ar" href="js/i18n/ar.js?v=c663d2ccdb"><link data-i18n="ar-ai" href="js/i18n/ar-ai.js?v=254bb4cee9"><link rel="alternate" hreflang="x-default" href="https://euroturkcapital.com/">
+<link rel="preload" as="script" data-js="main" href="js/main.js?v=bfe1b95189"><link data-js="edit" href="js/edit.js?v=f040809c43"><link data-ai="kb" href="js/ai-kb.js?v=36cb08c1c4"><link data-ai="en" href="js/ai.js?v=f72f8c897d"><link data-ai="data" href="js/ai-fa-data.js?v=a14d31e663"><link data-ai="engine" href="js/ai-fa.js?v=882ab81b4b"><link data-i18n="tr" href="js/i18n/tr.js?v=d2db80d6d0"><link data-i18n="tr-ai" href="js/i18n/tr-ai.js?v=a87dd947eb"><link data-i18n="zh" href="js/i18n/zh.js?v=d8a1f024bd"><link data-i18n="zh-ai" href="js/i18n/zh-ai.js?v=7ccec76b6d"><link data-i18n="ar" href="js/i18n/ar.js?v=2cd50c60da"><link data-i18n="ar-ai" href="js/i18n/ar-ai.js?v=254bb4cee9"><link rel="alternate" hreflang="x-default" href="https://euroturkcapital.com/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "RealEstateAgent", "@id": "https://euroturkcapital.com/#org", "name": "EuroTurk Capital", "alternateName": ["EuroTurkCapital", "Euro Turk Capital", "یوروتورک کپیتال", "یوروترک کپیتال", "یورو ترک کپیتال", "یورو تورک کپیتال"], "url": "https://euroturkcapital.com/", "logo": "https://euroturkcapital.com/img/app512.png", "image": "https://euroturkcapital.com/img/app512.png", "telephone": "+905555256752", "description": "Persian-speaking advisors for buying property in Greece and the Greek Golden Visa: project selection and comparison, purchase coordination, the residence file with partner lawyers and after-sales follow-up.", "knowsAbout": ["Greek Golden Visa", "Property in Athens", "Buying property in Greece", "گلدن ویزای یونان", "خرید ملک در یونان"], "areaServed": ["Athens", "Greece"], "knowsLanguage": ["fa", "en", "tr", "zh", "ar"], "sameAs": ["https://www.instagram.com/euroturkcapital/"]}, {"@type": "WebSite", "@id": "https://euroturkcapital.com/#site", "name": "EuroTurk Capital", "alternateName": ["EuroTurkCapital", "Euro Turk Capital", "یوروتورک کپیتال", "یوروترک کپیتال", "یورو ترک کپیتال", "یورو تورک کپیتال"], "url": "https://euroturkcapital.com/", "inLanguage": ["fa", "en", "tr", "zh-Hans", "ar"], "publisher": {"@id": "https://euroturkcapital.com/#org"}}]}</script>
 <meta property="og:image" content="https://euroturkcapital.com/img/app512.png"><meta name="twitter:card" content="summary">
 
@@ -539,6 +539,25 @@ body:not([data-page=home]) main>section:first-of-type,body:not([data-page=home])
 .hubf h2{margin:0}
 #hub .grid{margin-top:18px}
 @media(max-width:600px){.hubc{padding:16px 14px}.hubc small{display:none}}
+
+/* realistic pictures (img/ic, made in tools/icons3d) */
+.ic3{display:block;width:100%;height:100%;object-fit:contain;transition:transform .45s cubic-bezier(.22,.61,.36,1)}
+.ici{display:inline-block;width:1.55em;height:1.55em;object-fit:contain;vertical-align:-.42em;flex:none}
+.hubc:hover .ic3,.svc:hover .ic3,.avals div:hover .ic3,.lnt:hover .ic3{transform:translateY(-3px) scale(1.06)}
+.sic{float:inline-start;width:84px;height:84px;margin:-4px 0 6px;margin-inline-end:16px}
+.hubc .hi{width:88px;height:88px;margin:-4px 0 4px;background:none;border-radius:0}
+#services .svc .hi{width:76px;height:76px;margin:-8px 0;background:none;border-radius:0}
+.avals .ic3{width:72px;height:72px}.asrv span .ic3{width:46px;height:46px}.asteps .ic3{width:64px;height:64px;margin:-40px 0 8px;margin-inline-start:auto}
+.steps .ic3{width:92px;height:92px;margin:-34px auto 8px}
+.prog .ic3{width:54px;height:54px;float:inline-end;margin-inline-start:8px}
+.lrs1 .ic3{flex:none;width:72px;height:72px}.lrs1>div{flex:1;min-width:210px}
+.gform>.ic3{width:120px;height:120px;margin:0 auto}
+.tabs button:has(.ic3),.ttabs button:has(.ic3){display:inline-flex;align-items:center;gap:8px}.tabs .ic3,.ttabs .ic3{width:32px;height:32px}
+footer .fad>div{position:relative;padding-inline-start:58px}.fad .ic3{position:absolute;inset-inline-start:0;top:4px;width:46px;height:46px}
+.nti .ic .ici,.ssi .ic .ici{width:28px;height:28px;vertical-align:middle}.nte b .ici,.ssl0 b .ici{width:56px;height:56px}
+.cbseg .ici{width:28px;height:28px}
+@media(max-width:600px){.sic{width:66px;height:66px;margin-inline-end:12px}.hubc .hi{width:72px;height:72px}#services .svc .hi{width:68px;height:68px}}
+@media(prefers-reduced-motion:reduce){.ic3{transition:none}}
 
 /* language menu */
 #lang{display:inline-flex;align-items:center;justify-content:center;gap:6px}#lang b{font-size:13px;line-height:1}
@@ -1169,7 +1188,7 @@ p.sub{font-size:17px;line-height:1.9}
 @keyframes liteIn{from{opacity:0}}@keyframes liteOut{to{opacity:0}}
 </style>
 
-<link data-t360 href="js/tour360.js?v=088fabe008"><link data-mapjs href="js/map.js?v=419c731979"><link data-mapgl href="js/mapgl.js?v=fa0e555c7e"><link data-learnjs href="js/learn.js?v=64eacfd2ae"><link data-learncss href="learn.css?v=1468c3ddd5"><link data-mapcss href="map.css?v=4c41b2a0d7"><link rel="stylesheet" href="discovery.css?v=7e9dcfe1d2">
+<link data-t360 href="js/tour360.js?v=088fabe008"><link data-mapjs href="js/map.js?v=dbb503264d"><link data-mapgl href="js/mapgl.js?v=fa0e555c7e"><link data-learnjs href="js/learn.js?v=dc3a00b61d"><link data-learncss href="learn.css?v=291beb6df9"><link data-mapcss href="map.css?v=4c41b2a0d7"><link rel="stylesheet" href="discovery.css?v=7e9dcfe1d2">
 </head>
 <body class="boot">
 <div class="pre" id="pre" aria-hidden="true"><div class="pstars"><i style="left:34%;top:23%;--d:0.2s"></i><i style="left:54%;top:34%;--d:0.3s"></i><i style="left:12%;top:5%;--d:0.8s"></i><i style="left:41%;top:7%;--d:0.4s"></i><i style="left:72%;top:27%;--d:0.6s"></i><i style="left:26%;top:10%;--d:0.5s"></i><i style="left:7%;top:20%;--d:1.6s"></i><i style="left:28%;top:14%;--d:0.6s"></i><i style="left:84%;top:27%;--d:0.2s"></i><i style="left:81%;top:25%;--d:1.3s"></i><i style="left:68%;top:19%;--d:0.4s"></i><i style="left:64%;top:21%;--d:0.2s"></i><i style="left:74%;top:23%;--d:0.0s"></i><i style="left:41%;top:40%;--d:1.4s"></i><i style="left:43%;top:36%;--d:0.4s"></i><i style="left:58%;top:42%;--d:0.6s"></i></div><div class="prei"><div class="psun"><span class="pray"></span><div class="pmono"><img src="img/logo-s.webp" alt=""></div></div>
@@ -1216,10 +1235,10 @@ p.sub{font-size:17px;line-height:1.9}
  <div class="chead"><div><span class="flag" data-t="grF">یونان · گلدن ویزای اروپا</span><h2 data-t="grH">اقامت ۵ ساله اروپا با خرید ملک در یونان</h2>
  <p class="sub" data-t="grP">اقامت قابل تمدید برای کل خانواده، رفت‌وآمد آزاد در شنگن و بدون الزام سکونت. حد سرمایه‌گذاری به منطقه بستگی دارد.</p></div><a class="mapgo" href="#map"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-t="mapGo">پروژه‌ها روی نقشه</span></a></div>
  <div class="prog">
-  <div><b class="ltr">€800k</b><small data-t="g1">آتیکا (آتن)، تسالونیکی، میکونوس، سانتورینی؛ حداقل ۱۲۰ متر</small></div>
-  <div><b class="ltr">€400k</b><small data-t="g2">سایر مناطق یونان؛ حداقل ۱۲۰ متر</small></div>
-  <div><b class="ltr">€250k</b><small data-t="g3">همهٔ یونان، از جمله آتن، با هر متراژی؛ فقط ملک تبدیل‌شده یا بنای تاریخی</small></div>
-  <div><b class="ltr">1.7.2027</b><small data-t="g4">مالیات انتقال برای خریداران غیراروپایی از ۳٪ به ۱۵٪ می‌رسد</small></div>
+  <div><img class="ic3" src="img/ic/s/temple.webp" width="200" height="200" alt="" loading="lazy" decoding="async"><b class="ltr">€800k</b><small data-t="g1">آتیکا (آتن)، تسالونیکی، میکونوس، سانتورینی؛ حداقل ۱۲۰ متر</small></div>
+  <div><img class="ic3" src="img/ic/s/villa.webp" width="200" height="200" alt="" loading="lazy" decoding="async"><b class="ltr">€400k</b><small data-t="g2">سایر مناطق یونان؛ حداقل ۱۲۰ متر</small></div>
+  <div><img class="ic3" src="img/ic/s/building.webp" width="200" height="200" alt="" loading="lazy" decoding="async"><b class="ltr">€250k</b><small data-t="g3">همهٔ یونان، از جمله آتن، با هر متراژی؛ فقط ملک تبدیل‌شده یا بنای تاریخی</small></div>
+  <div><img class="ic3" src="img/ic/s/receipt.webp" width="200" height="200" alt="" loading="lazy" decoding="async"><b class="ltr">1.7.2027</b><small data-t="g4">مالیات انتقال برای خریداران غیراروپایی از ۳٪ به ۱۵٪ می‌رسد</small></div>
  </div>
  <div class="fbar" id="fbar"></div>
  <div class="cats" id="cats"></div>
@@ -1232,12 +1251,12 @@ p.sub{font-size:17px;line-height:1.9}
 <section id="view360" class="ctry gr"><div class="w"></div></section>
 <section id="map"><div class="w"></div></section>
 <section id="compare"><div class="w">
- <span class="flag" style="color:var(--gr)" data-t="cF">ابزار مقایسه</span>
+ <span class="sic"><img class="ic3" src="img/ic/s/compare.webp" width="200" height="200" alt="" loading="lazy" decoding="async"></span><span class="flag" style="color:var(--gr)" data-t="cF">ابزار مقایسه</span>
  <h2 data-t="cH">پروژه‌ها را کنار هم ببینید</h2>
  <p class="sub" data-t="cP">از هر دسته‌ای که خواستی (آمادهٔ تحویل، گلدن ویزا، کنار دریا…) خودت ۲ تا ۴ پروژه انتخاب کن. بعد قیمت، هزینهٔ کل خرید، متراژ، موجودی، تحویل و گلدن ویزا رو دسته‌بندی‌شده کنار هم می‌بینی، با بهترین مقدار هر ردیف و یه جمع‌بندی ساده.</p>
  <div class="tabs" role="tablist">
-  <button class="on" data-p="pp" data-t="tb1">مقایسه ملک‌ها</button>
-  <button data-p="pf" data-t="tb3">کدام مسیر برای من؟</button>
+  <button class="on" data-p="pp"><img class="ic3" src="img/ic/s/scale.webp" width="200" height="200" alt="" loading="lazy" decoding="async"><span data-t="tb1">مقایسه ملک‌ها</span></button>
+  <button data-p="pf"><img class="ic3" src="img/ic/s/target.webp" width="200" height="200" alt="" loading="lazy" decoding="async"><span data-t="tb3">کدام مسیر برای من؟</span></button>
  </div>
  <div class="pane on" id="pp">
   <div class="cslots" id="cslots"></div>
@@ -1264,11 +1283,11 @@ p.sub{font-size:17px;line-height:1.9}
 </div></section>
 
 <section id="tools"><div class="w">
- <span class="flag" style="color:var(--gr)" data-t="xF">ماشین‌حساب‌ها</span>
+ <span class="sic"><img class="ic3" src="img/ic/s/calc.webp" width="200" height="200" alt="" loading="lazy" decoding="async"></span><span class="flag" style="color:var(--gr)" data-t="xF">ماشین‌حساب‌ها</span>
  <h2 data-t="xH">هزینهٔ واقعی و سود واقعی، بدون حدس</h2>
  <p class="sub" data-t="xP">همهٔ هزینه‌های خرید را به یورو، دلار و تومان ببینید و سود اجاره و رشد قیمت را با نگه داشتن همان پول به تومان مقایسه کنید.</p>
  <a class="abmore" href="#learn-cost" data-t="lrnT">راهنمای ماشین‌حساب</a>
- <div class="ttabs" role="tablist"><button class="on" data-tp2="tCost" data-t="xT1">هزینهٔ واقعی خرید</button><button data-tp2="tRoi" data-t="xT2">سود سرمایه‌گذاری</button></div>
+ <div class="ttabs" role="tablist"><button class="on" data-tp2="tCost"><img class="ic3" src="img/ic/s/receipt.webp" width="200" height="200" alt="" loading="lazy" decoding="async"><span data-t="xT1">هزینهٔ واقعی خرید</span></button><button data-tp2="tRoi"><img class="ic3" src="img/ic/s/chart.webp" width="200" height="200" alt="" loading="lazy" decoding="async"><span data-t="xT2">سود سرمایه‌گذاری</span></button></div>
  <div class="tpane on" id="tCost"></div>
  <div class="tpane" id="tRoi"></div>
 </div></section>
@@ -1277,11 +1296,11 @@ p.sub{font-size:17px;line-height:1.9}
 <section id="process"><div class="w">
  <h2 data-t="stH">از اولین پیام تا کلید</h2>
  <div class="steps">
-  <div><b data-t="st1">مشاوره رایگان</b><small data-t="st1s">هدف، بودجه و خانواده را می‌شنویم</small></div>
-  <div><b data-t="st2">انتخاب ملک</b><small data-t="st2s">مقایسه پروژه‌های آتن</small></div>
-  <div><b data-t="st3">بازدید</b><small data-t="st3s">حضوری یا تماس تصویری</small></div>
-  <div><b data-t="st4">قرارداد و پرداخت</b><small data-t="st4s">با وکیل و حساب بانکی امن</small></div>
-  <div><b data-t="st5">کارت اقامت</b><small data-t="st5s">پیگیری پرونده تا تحویل کارت</small></div>
+  <div><img class="ic3" src="img/ic/s/chat.webp" width="200" height="200" alt="" loading="lazy" decoding="async"><b data-t="st1">مشاوره رایگان</b><small data-t="st1s">هدف، بودجه و خانواده را می‌شنویم</small></div>
+  <div><img class="ic3" src="img/ic/s/search.webp" width="200" height="200" alt="" loading="lazy" decoding="async"><b data-t="st2">انتخاب ملک</b><small data-t="st2s">مقایسه پروژه‌های آتن</small></div>
+  <div><img class="ic3" src="img/ic/s/tablet.webp" width="200" height="200" alt="" loading="lazy" decoding="async"><b data-t="st3">بازدید</b><small data-t="st3s">حضوری یا تماس تصویری</small></div>
+  <div><img class="ic3" src="img/ic/s/contract.webp" width="200" height="200" alt="" loading="lazy" decoding="async"><b data-t="st4">قرارداد و پرداخت</b><small data-t="st4s">با وکیل و حساب بانکی امن</small></div>
+  <div><img class="ic3" src="img/ic/s/card.webp" width="200" height="200" alt="" loading="lazy" decoding="async"><b data-t="st5">کارت اقامت</b><small data-t="st5s">پیگیری پرونده تا تحویل کارت</small></div>
  </div>
  <div class="dur" id="dur"></div>
  <div class="mycase box" id="mycase" style="display:none"></div>
@@ -1300,7 +1319,7 @@ p.sub{font-size:17px;line-height:1.9}
  <div><h2 data-t="fH2">با مشاور صحبت کنید</h2><p data-t="fP">مشاوره فارسی برای خرید ملک در آتن و گلدن ویزای یونان.</p>
   <div class="cta"><a class="btn bwa" id="wa" target="_blank" rel="noopener" data-t="fWa">گفتگو در واتساپ</a></div>
   <!-- the addresses are not data-t: they stay as given in every language, only the labels are translated -->
-  <address class="fad"><div><b data-t="fTeh">دفتر تهران</b><span dir="rtl" lang="fa">شهرک غرب، بلوار فرحزادی، بلوار دریا، بین فرحزادی و پاکنژاد، پلاک ۲۳۲، واحد ۲</span></div><div><b data-t="fAth">دفتر آتن</b><span dir="ltr" lang="en">58 Xanthou Street, Elliniko, Athens, Greece</span></div></address></div>
+  <address class="fad"><div><img class="ic3" src="img/ic/s/pin.webp" width="200" height="200" alt="" loading="lazy" decoding="async"><b data-t="fTeh">دفتر تهران</b><span dir="rtl" lang="fa">شهرک غرب، بلوار فرحزادی، بلوار دریا، بین فرحزادی و پاکنژاد، پلاک ۲۳۲، واحد ۲</span></div><div><img class="ic3" src="img/ic/s/temple.webp" width="200" height="200" alt="" loading="lazy" decoding="async"><b data-t="fAth">دفتر آتن</b><span dir="ltr" lang="en">58 Xanthou Street, Elliniko, Athens, Greece</span></div></address></div>
  <div><p class="flk"><a href="#learn" data-t="lrnB">آموزش سایت</a><a id="allP" href="p/">فهرست کامل پروژه‌ها</a><a id="allQ" href="faq/">سؤال‌ها و جواب‌ها</a><span id="faL"><a href="knowledge/">مرکز دانش</a><a href="about/">دربارهٔ ما</a><a href="contact/">تماس</a></span></p><div class="fsoc"><a href="https://www.instagram.com/euroturkcapital/" target="_blank" rel="noopener" class="sig"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg><span class="ltr">@euroturkcapital</span></a><a href="https://wa.me/905555256752" target="_blank" rel="noopener" class="swa"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg><span class="ltr">+90 555 525 67 52</span></a></div></div>
  <p class="disc" data-t="disc">قیمت‌ها، موجودی واحدها و زمان تحویل بر اساس اطلاعات سازنده‌هاست و ممکن است تغییر کند. تصاویر رندر معماری هستند. شرایط اقامت و شهروندی برای هر خریدار جداگانه بررسی می‌شود.</p>
 </div></footer>

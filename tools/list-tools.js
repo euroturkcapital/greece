@@ -6,11 +6,11 @@ const fs=require("fs"),path=require("path"),vm=require("vm");
 const TAKE=["const KV=","const WA=","let L=","const S=","const s=","const nf=","const money=","const intro=","const waLink=","const tx=","const RG=",
  "(function(){try{const o=KV.pov","const TL=","const PALL=","const P=","const SCALE=","function resTag","function stTag","const MAXC=","let sel=","let USER=","let CAT=","let SSL=","let FAV=","let FL=",
  "function waP","const has360=","function matchP","function sorted","function fbar","function saveSel","function toast","function toggle",'document.addEventListener("click",e=>{const b=e.target.closest("[data-cmp]")',
- "let CBN=","function cBadge","const CMC=","function cSlots","function tray","let CUR=","const MON=","function delV","const ENR=","function cheapU","function cmpRows","const CGR_=","const CPRI=","function compare()",
+ "let CBN=","function cBadge","const CMC=","function cSlots","function tray","let CUR=","const MON=","function delV","const ENR=","function cheapU","function cmpRows","const EMI=","const EMR=","const emi=","const CGR_=","const CPRI=","function compare()",
  'if("IntersectionObserver" in window)new IntersectionObserver(es=>es.forEach(e=>document.body.classList.toggle("cmp-in"',"function cmpMsg","const eur=","const F=","const RATES=","try{const r=SITE.rates","try{if(window.ETCRATES","const RM=","function replay","function score","const esc="];
 /* P = only projects that have a card on this page */
-const SWAP={"const P=":'const P=PALL.filter(p=>document.getElementById(p.code));'};
-const CLS="fbar|fq|fav2|fmore|ctray|tt|tth|toast|curs|cbtn|cempty|pc|cmv|cmh|cms|cmc|cmct|cmsc|cmn|cmno|cbt|cbst|cpri|cgrp|cact|tag|crown|cimg|cx|crow|ccell|cvv|cvs|chd|clab|ctab|bar|ltr|cmp-in";
+const SWAP={"const emi=":'const emi=h=>String(h).replace(EMR,(m,e)=>`<img class="ici" src="/img/ic/s/${EMI[e]}.webp" width="24" height="24" alt="">`);',"const P=":'const P=PALL.filter(p=>document.getElementById(p.code));'};
+const CLS="ici|fbar|fq|fav2|fmore|ctray|tt|tth|toast|curs|cbtn|cempty|pc|cmv|cmh|cms|cmc|cmct|cmsc|cmn|cmno|cbt|cbst|cpri|cgrp|cact|tag|crown|cimg|cx|crow|ccell|cvv|cvs|chd|clab|ctab|bar|ltr|cmp-in";
 function code(src){const L=src.split("\n");
  return TAKE.map(n=>{const at=L.map((l,i)=>l.startsWith(n)?i:-1).filter(i=>i>=0);if(at.length!==1)throw new Error(`list-tools: "${n}" found ${at.length} times in js/main.js`);
   if(SWAP[n])return SWAP[n];

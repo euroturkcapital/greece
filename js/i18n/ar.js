@@ -15,6 +15,7 @@ s:{
 "The video did not open. The guides next to it cover the same things.":"لم يُفتح الفيديو. الأدلة المجاورة تشرح المحتوى نفسه.",
 "Start the tour":"ابدؤوا الجولة",
 "Watch the short video, or open one of the guides and we will walk you through it on the site itself.":"شاهدوا الفيديو القصير أو افتحوا أحد الأدلة لنرافقكم خطوة بخطوة على الموقع نفسه.",
+"Show me on the site":"أرِني على الموقع",
 "Get to know the site in a few minutes":"تعرّفوا على الموقع في بضع دقائق",
 "Site guide":"دليل الموقع",
 "What kind of company are we?":"أي نوع من الشركات نحن؟",

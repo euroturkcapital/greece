@@ -1,13 +1,27 @@
 {
- "v": "20261223.003611",
- "t": "2026-12-23T00:36:11+00:00",
+ "v": "20261223.054649",
+ "t": "2026-12-23T05:46:49+00:00",
  "fa": [
-  "موشن تازهٔ روز و شب: غروب و طلوع پشت معبد یونانی"
+  "آیکون‌های تازه و واقع‌گرایانه در همهٔ بخش‌های سایت",
+  "آموزش سایت، دسته‌بندی‌شده با قدم‌های تصویری"
  ],
  "en": [
-  "New day and night scene: sunset and sunrise behind a Greek temple"
+  "New realistic icons across the site",
+  "Site guide sorted into parts with illustrated steps"
  ],
  "log": [
+  {
+   "v": "20261223.054649",
+   "t": "2026-12-23T05:46:49+00:00",
+   "fa": [
+    "آیکون‌های تازه و واقع‌گرایانه در همهٔ بخش‌های سایت",
+    "آموزش سایت، دسته‌بندی‌شده با قدم‌های تصویری"
+   ],
+   "en": [
+    "New realistic icons across the site",
+    "Site guide sorted into parts with illustrated steps"
+   ]
+  },
   {
    "v": "20261223.003611",
    "t": "2026-12-23T00:36:11+00:00",
@@ -106,18 +120,6 @@
    ],
    "en": [
     "1 to 5 star ratings on client reviews"
-   ]
-  },
-  {
-   "v": "20261222.193845",
-   "t": "2026-12-22T19:38:45+00:00",
-   "fa": [
-    "نقشهٔ واقعی: خیابون‌ها با اسم، ساختمون‌ها (سه‌بعدی)، پارک و دریا، آکروپولیس و جاهای معروف، شب و روز",
-    "همهٔ داده‌ها روی خود سایت، بدون سرویس خارجی"
-   ],
-   "en": [
-    "Real street map: named streets, buildings (3D), parks and sea, Acropolis and landmarks, day and night",
-    "All map data served from our own site, no outside map service"
    ]
   }
  ]

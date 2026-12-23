@@ -15,6 +15,7 @@ s:{
 "The video did not open. The guides next to it cover the same things.":"视频无法打开。旁边的指南包含相同内容。",
 "Start the tour":"开始导览",
 "Watch the short video, or open one of the guides and we will walk you through it on the site itself.":"观看短视频，或打开其中一个指南，我们会在网站上一步步为您介绍。",
+"Show me on the site":"在网站上演示",
 "Get to know the site in a few minutes":"几分钟了解本网站",
 "Site guide":"网站教程",
 "What kind of company are we?":"我们是一家什么样的公司？",
