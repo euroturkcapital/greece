@@ -1,15 +1,31 @@
 {
- "v": "20261223.001148",
- "t": "2026-12-23T00:11:48+00:00",
+ "v": "20261223.003122",
+ "t": "2026-12-23T00:31:22+00:00",
  "fa": [
-  "حرکت نرم بین قدم‌های آموزش سایت",
-  "نام‌های بهتر برای راهنماها"
+  "نرخ ارزها برای بازدیدکننده‌های خارج از ایران هم خودکار به‌روز می‌شود",
+  "پنل: همهٔ تنظیمات در یک بخش «تنظیمات»",
+  "پنل: بخش جدا و دسته‌بندی‌شده برای دستیار هوشمند"
  ],
  "en": [
-  "Smooth movement between the site guide steps",
-  "Better names for the guides"
+  "Exchange rates now also update by themselves for visitors outside Iran",
+  "Panel: every setting in one Settings section",
+  "Panel: a separate, sorted section for the assistant"
  ],
  "log": [
+  {
+   "v": "20261223.003122",
+   "t": "2026-12-23T00:31:22+00:00",
+   "fa": [
+    "نرخ ارزها برای بازدیدکننده‌های خارج از ایران هم خودکار به‌روز می‌شود",
+    "پنل: همهٔ تنظیمات در یک بخش «تنظیمات»",
+    "پنل: بخش جدا و دسته‌بندی‌شده برای دستیار هوشمند"
+   ],
+   "en": [
+    "Exchange rates now also update by themselves for visitors outside Iran",
+    "Panel: every setting in one Settings section",
+    "Panel: a separate, sorted section for the assistant"
+   ]
+  },
   {
    "v": "20261223.001148",
    "t": "2026-12-23T00:11:48+00:00",
@@ -97,28 +113,6 @@
    "en": [
     "Projects map is back with a new design: our own drawn map, no outside map service",
     "Projects shown at neighbourhood level only, with an area list and an all-Greece view"
-   ]
-  },
-  {
-   "v": "20261222.185858",
-   "t": "2026-12-22T18:58:58+00:00",
-   "fa": [
-    "نقشهٔ پروژه‌ها برگشت با طراحی تازه: نقشهٔ خودمان، بدون سرویس نقشهٔ خارجی",
-    "پروژه‌ها فقط در حد محله روی نقشه‌اند، با لیست محله‌ها و نمای کل یونان"
-   ],
-   "en": [
-    "Projects map is back with a new design: our own drawn map, no outside map service",
-    "Projects shown at neighbourhood level only, with an area list and an all-Greece view"
-   ]
-  },
-  {
-   "v": "20261222.183256",
-   "t": "2026-12-22T18:32:56+00:00",
-   "fa": [
-    "سایت به‌صورت پیش‌فرض در حالت روز باز می‌شود"
-   ],
-   "en": [
-    "The site opens in day mode by default"
    ]
   }
  ]

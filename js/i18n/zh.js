@@ -672,7 +672,7 @@ s:{
 "Greek tax authority (AADE)":"希腊税务局（AADE）",
 "Disclaimer":"免责声明",
 "EuroTurk Capital is a property advisor and does not give formal legal advice. Prices, availability and delivery dates come from developers' price lists and may change. Residency rules may change; each family's case is reviewed by an independent lawyer before purchase. Calculator figures are estimates, not return forecasts. Images are architectural renders.":"EuroTurk Capital 是房产顾问，不提供正式法律意见。价格、房源和交付日期来自开发商价目表，可能变动。居留规则可能变化；每个家庭的情况在购房前由独立律师审核。计算器数字为估算，并非回报预测。图片为建筑效果图。",
-"Live free-market rate, updated every 2 minutes":"实时自由市场汇率，每 2 分钟更新",
+"Free-market rate, updated automatically":"实时自由市场汇率，自动更新",
 "Living & moving":"居住与移居",
 "Up to €300k":"30 万欧以内",
 "Up to €600k":"60 万欧以内",
