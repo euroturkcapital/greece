@@ -1,6 +1,6 @@
 /* EuroTurk Capital: live rates, fetched by the visitor's own browser. No key, no account, no server and no scheduled task behind it.
    €/toman, first choice: USDT price in toman on Iranian exchanges × €/$ (every 2 minutes).
-   €/toman, when no exchange answers (visitor outside Iran, VPN, filtering): the open JSON feed github.com/hidevs/tabloo (tgju.org prices, renewed every 30 minutes).
+   €/toman, when no exchange answers (visitor outside Iran, VPN, filtering): the open JSON feed github.com/hidevs/tabloo (tgju.org prices; meant to be renewed every 30 minutes, seen 3.5 hours old at night).
    €/$ and €/lira: public FX feeds; they change once a day, so they are asked once an hour.
    If nothing answers, the last good reading of the past day is kept, and after that the backup number from Panel → تنظیمات → نرخ ارزها. */
 (function(){
