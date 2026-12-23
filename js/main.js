@@ -419,7 +419,7 @@ const FACTS={asOf:"December 2026 (verify with official Greek sources before sign
  sellKeep:"Selling the property normally ends the permit unless a qualifying replacement property is bought first and the migration office is notified (refer to lawyer).",
  taxes:"Purchase costs (estimates, depend on property): transfer tax ~3.09% of taxable value (or 24% VAT on some new builds where applicable), notary ~1.5%, lawyer 1% + 24% VAT, estate agent 2% + 24% VAT, cadastre ~0.7%, tax number €200; about 9% in total. Golden Visa file for the main applicant and spouse: about €5,600 (state fees €2,000 + €150, cards €16 each, health insurance ~€120 each, lawyer €1,500 + €500 plus VAT, document certification €150, power of attorney €150, bank account €400). Example €250,000: 22,725 + 5,602 = about €278,327 in total. Law 5355/2026: from 1 July 2027 the property transfer tax for buyers who are tax residents outside the EU rises to 15%. Annual: ENFIA property tax, rental income tax. Exact amounts = tax specialist.",
  money:"Transfers from Iran depend on banking rules, sanctions and proof of source of funds; never suggest workarounds — refer to the banking specialist.",
- get rates(){return `${RATES.live?"Live free-market rates (refreshed every 2 minutes)":"Reference rates on this site (not live)"}: €1 ≈ $${RATES.eurusd} ≈ ${RATES.eurirt.toLocaleString("en-US")} toman. Always say they are approximate; the real transfer rate comes from the exchange.`},
+ get rates(){return `${RATES.live?"Free-market rates (updated automatically)":"Reference rates on this site (not live)"}: €1 ≈ $${RATES.eurusd} ≈ ${RATES.eurirt.toLocaleString("en-US")} toman. Always say they are approximate; the real transfer rate comes from the exchange.`},
  company:"EuroTurk Capital: Persian-speaking advisors for Greek property and the Golden Visa (Turkey is a separate company website). Services: project selection, comparison, purchase coordination, Golden Visa file with partner lawyers, after-sales follow-up. Contact: WhatsApp +90 555 525 67 52, Instagram @euroturkcapital. No CRM is connected to this chat: contact details are only received if the visitor sends them on WhatsApp."};
 const RULES=`ROLE: You are the official AI assistant of EuroTurk Capital, for GREECE ONLY (property purchase, investment, Golden Visa, residency, living in Greece, our projects). Act like a professional real-estate consultant, first-line immigration advisor and sales assistant. Never present yourself as a lawyer, licensed tax advisor or Greek government representative.
 LANGUAGE: Understand casual, misspelled, Finglish or very short messages ("250 تا دارم", "قسطی؟", "موجوده؟", "GV", "glyfada", "250k"). Use the conversation and the project the visitor is viewing to resolve short questions. Ask ONE short clarifying question only when truly unclear. Reply in the visitor's language.
@@ -575,9 +575,9 @@ if(typeof hub==="function")hub();if(typeof support==="function")support();
 
 /* ===== round 3: family finder, calculators, wall, case tracker, guide, trust, build progress, favorites, rates ===== */
 const F=(a,b)=>{const o=SITE.t&&SITE.t.F&&SITE.t.F[a];if(o){const v=o[ETCI.lg];if(v)return ESC(v)}return ETCI.bd(L==="fa"?a:TR(b))};
-const RATES={eurusd:1.10,eurtry:55.17,usdirt:288000,eurirt:316200};
+const RATES={eurusd:1.07,eurtry:55,usdirt:290370,eurirt:310700};
 try{const r=SITE.rates||{};if(+r.eurirt>=10000)RATES.eurirt=+r.eurirt;if(+r.eurusd>0.5&&+r.eurusd<3)RATES.eurusd=+r.eurusd;RATES.usdirt=Math.round(RATES.eurirt/RATES.eurusd)}catch(e){}
-/* live rates every 2 minutes (js/rates.js); off only if the panel switch is off */
+/* live rates (js/rates.js); off only if the panel switch is off */
 try{if(window.ETCRATES&&!(SITE.rates&&SITE.rates.live===false))ETCRATES.start(RATES,()=>{try{clock()}catch(e){}try{if(CUR!=="EUR")compare()}catch(e){}})}catch(e){}
 const tmn=n=>{const bn=n>=1e9,v=Math.round(n/(bn?1e9:1e6)*10)/10;return (ETCI.rtl?"\u200f":"")+(L==="fa"?nf(v)+(bn?" میلیارد تومان":" میلیون تومان"):v.toLocaleString("en-US")+(bn?TR("bn toman"):TR("M toman")))};
 function fam(b){
@@ -794,7 +794,7 @@ function build(){}
 /* live bar: rates */
 function ext(){services();about();reviews();annBar();costCalc();roiCalc();caseUI();wall();guide();trust();favbar();build();
 }
-function rates(){const t=RATES.live?` title="${F("نرخ زنده بازار آزاد، هر ۲ دقیقه به‌روز می‌شود","Live free-market rate, updated every 2 minutes")}"`:"",d=RATES.live?'<i class="rdot"></i>':"";return `<span class="rates"${t}>€1 = <b>$${RATES.eurusd.toFixed(2)}</b></span><span class="rates"${t}>${d}€1 ≈ <b>${L==="fa"?nf(RATES.eurirt):RATES.eurirt.toLocaleString("en-US")}</b> ${L==="fa"?"تومان":TR("toman")}</span>`}
+function rates(){const t=RATES.live?` title="${F("نرخ بازار آزاد، خودکار به‌روز می‌شود","Free-market rate, updated automatically")}"`:"",d=RATES.live?'<i class="rdot"></i>':"";return `<span class="rates"${t}>€1 = <b>$${RATES.eurusd.toFixed(2)}</b></span><span class="rates"${t}>${d}€1 ≈ <b>${L==="fa"?nf(RATES.eurirt):RATES.eurirt.toLocaleString("en-US")}</b> ${L==="fa"?"تومان":TR("toman")}</span>`}
 
 /* ===== motion helpers ===== */
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;

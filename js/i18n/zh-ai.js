@@ -1,7 +1,7 @@
 /* Chinese (simplified) texts of the site assistant, keyed by the English text. Read js/i18n.js first. */
 ETCI.add("zh",{
 s:{
-"Live free-market rate (updated every 2 minutes)":"实时自由市场汇率（每 2 分钟更新）",
+"Free-market rate (updated automatically)":"实时自由市场汇率（自动更新）",
 "step by step":"请分步说明",
 "Site reference rate (not live)":"网站参考汇率（非实时）",
 "Executive summary: ":"执行摘要： ",

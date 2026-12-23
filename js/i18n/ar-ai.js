@@ -1,7 +1,7 @@
 /* Arabic texts of the site assistant, keyed by the English text. Read js/i18n.js first. */
 ETCI.add("ar",{
 s:{
-"Live free-market rate (updated every 2 minutes)":"سعر السوق الحرة المباشر (يُحدَّث كل دقيقتين)",
+"Free-market rate (updated automatically)":"سعر السوق الحرة المباشر (يُحدَّث تلقائيًا)",
 "step by step":"اشرح خطوة بخطوة",
 "Site reference rate (not live)":"السعر المرجعي للموقع (غير مباشر)",
 "Executive summary: ":"ملخص تنفيذي: ",
