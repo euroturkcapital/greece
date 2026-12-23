@@ -1,7 +1,7 @@
 /* «آموزش سایت»: the page (#learn) and the guided lessons (js/learn.js) */
-.lng{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:28px;margin-top:26px;align-items:start}
+.lng{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;margin-top:26px;align-items:start}
 .lnv{position:relative;border-radius:20px;overflow:hidden;background:#071c40;border:1px solid var(--line)}
-.lnv video{display:block;width:100%;height:auto;aspect-ratio:4/5}
+.lnv video{display:block;width:100%;height:auto;aspect-ratio:9/16}
 .lnv.bad video{visibility:hidden}.lnv.bad::after{content:attr(data-m);position:absolute;inset:0;display:grid;place-items:center;padding:28px;text-align:center;color:#eaf1fb}
 .lnl{display:grid;gap:12px}.lna,.lrf .b1{background:var(--gr);color:#fff}.lna{justify-self:start;min-height:52px}
 .lnc{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;width:100%;padding:15px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-align:start;transition:border-color .25s}
@@ -9,7 +9,7 @@
 .lnc .hi{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--hc) 16%,transparent);color:var(--hc)}
 .lnx b{display:block;font-size:17px;line-height:1.5}.lnx small{color:var(--mut);font-size:14px}
 .lnn{font-size:13px;color:var(--mut);white-space:nowrap}.lnn.ok{color:var(--ok);font-weight:800}
-@media(max-width:900px){.lng{grid-template-columns:1fr;gap:20px}.lnv{max-width:460px;width:100%;margin-inline:auto}.lna{justify-self:stretch}.lnc{padding:13px 12px;gap:11px}}
+@media(max-width:900px){.lng{grid-template-columns:1fr;gap:20px}.lnv{max-width:370px;width:100%;margin-inline:auto}.lna{justify-self:stretch}.lnc{padding:13px 12px;gap:11px}}
 
 /* the lesson: everything dark but one part, and a card that explains it */
 .lro{position:fixed;inset:0;z-index:85;pointer-events:none;transition:opacity .25s}.lro.off{opacity:0}
