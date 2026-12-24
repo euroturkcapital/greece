@@ -13,7 +13,7 @@ const PT={
  "Answers from EuroTurk Capital on the Greek Golden Visa: minimum investment, family, costs, taxes, documents, timing and buying property in Greece.":["EuroTurk Capital'den Yunanistan Golden Visa hakkında cevaplar: asgari yatırım, aile, masraflar, vergiler, belgeler, süre ve Yunanistan'da gayrimenkul alımı.","EuroTurk Capital 解答希腊黄金签证问题：最低投资额、家庭成员、费用、税务、文件、办理时间及在希腊购房。","إجابات EuroTurk Capital عن الإقامة الذهبية في اليونان: الحد الأدنى للاستثمار والعائلة والتكاليف والضرائب والمستندات والمدة وشراء العقارات في اليونان."],
  "Rules as of December 2026; they may change. This is general information, not legal or tax advice.":["Kurallar Aralık 2026 itibarıyladır ve değişebilir. Bu genel bilgidir, hukuki veya vergi danışmanlığı değildir.","规定截至 2026 年 12 月，可能会有变动。本页为一般信息，不构成法律或税务建议。","القواعد حتى ديسمبر 2026 وقد تتغير. هذه معلومات عامة وليست استشارة قانونية أو ضريبية."]};
 /* footer links of all static pages */
-const links=(l,up,T)=>`<a href="${up}faq/${l==="fa"?"":l+"/"}">${l==="fa"?"سؤال‌ها و جواب‌ها":T("Questions and answers")}</a>${l==="fa"?` · <a href="${up}knowledge/">مرکز دانش</a> · <a href="${up}about/">دربارهٔ ما</a> · <a href="${up}contact/">تماس</a>`:""}<br>`;
+const links=(l,up,T)=>`<a href="${up}faq/${l==="fa"?"":l+"/"}">${l==="fa"?"سؤال‌ها و جواب‌ها":T("Questions and answers")}</a>${l==="fa"?` · <a href="${up}knowledge/">مرکز دانش</a> · <a href="${up}about/">دربارهٔ ما</a> · <a href="${up}contact/">تماس</a> · <a href="${up}privacy/">حریم خصوصی</a>`:""}<br>`;
 
 function build({fs,path,vm,site,BASE,w,I,LANGS,P,RG,RO,ORG,T,seg,ql,hl,esc,fa,eur,regOf,imgU,head,top,foot,all,lang}){
 vm.runInNewContext(fs.readFileSync(site+"/js/ai-kb.js","utf8"),{window:w});
@@ -107,7 +107,7 @@ function article(a){const url=BASE+a.slug+"/",up="../".repeat(a.slug.split("/").
  const main=info?{"@type":"Article","@id":url+"#article","headline":a.h1,"description":a.desc,"inLanguage":"fa","mainEntityOfPage":url,"image":imgU(P[0].img[0]),"datePublished":a.published||a.checked,"dateModified":a.checked,"author":{"@id":BASE+"#org"},"publisher":{"@id":BASE+"#org"},"citation":a.src.map(x=>x[1])}
   :{"@type":a.kind,"@id":url+"#page","url":url,"name":a.h1,"description":a.desc,"inLanguage":"fa","mainEntity":{"@id":BASE+"#org"}};
  return shell(a,url,up,crumbs,`${info?`<p class="loc">آخرین بررسی منابع: ${faDate(a.checked)}</p>`:""}
-${a.body.map(b=>`<section><h2>${esc(b[0])}</h2>${text(b[1],up)}</section>`).join("\n")}
+${a.body.map(b=>`<section${b[2]==="en"?' lang="en" dir="ltr"':""}><h2>${esc(b[0])}</h2>${text(b[1],up)}</section>`).join("\n")}
 ${wa(a.h1)}${srcList(a.src,"منابع")}${info?'<p class="loc">این مطلب اطلاعات عمومی است و جای مشاورهٔ حقوقی یا مالیاتی را نمی‌گیرد.</p>':""}
 ${relList(a.rel,up)}`,main)}
 function index(){const l=ART.filter(a=>!a.kind),a={h1:"مرکز دانش ملک و اقامت یونان",title:"مرکز دانش خرید ملک و گلدن ویزای یونان",desc:"راهنماهای فارسی خرید ملک در یونان، گلدن ویزا، هزینه‌ها، مالیات و بررسی حقوقی، همراه با منبع و تاریخ بررسی.",
