@@ -8,13 +8,13 @@ const PK={open:false};let lists=()=>{},picker=()=>{};
 const KV=window.ETCDB?ETCDB.kvCache():{};const SITE=KV.site||{};const ESC=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const WA=String(SITE.wa||"").replace(/\D/g,"")||"905555256752";
 let L=ETCI.base;const TR=x=>ETCI.tr(x),LO=()=>ETCI.loc;
-const S={fa:{more:"جزئیات و گفتگو",cmp:"مقایسه",cmpd:"در مقایسه",from:"از",to:"تا",res_yes:"دارای شرایط (طبق سازنده)",res_dev:"در حال بررسی",res_no:"به‌تنهایی شرایط ندارد",cz_yes:"مناسب شهروندی (طبق سازنده)",
+const S={fa:{more:"جزئیات و گفتگو",cmp:"مقایسه",cmpd:"در مقایسه",from:"از",to:"تا",
  country:"کشور",price:"قیمت واحد مبنا",size:"متراژ",ppm:"قیمت هر متر (یورو)",beds:"خواب",deliv:"تحویل",res:"اقامت / شهروندی",yield:"درآمد اجاره",amen:"امکانات",gr:"یونان",tr:"ترکیه",none:"—",pick:"حداکثر ۳ ملک انتخاب کنید",
  sold:"فروخته شد",avail:"موجود",lvl:"طبقه",m2:"م²",bal:"بالکن",bed:"خواب",pool:"دید استخر",newp:"جدید",unit:"واحد",ask:"استعلام",
  g_cz:"پاسپورت دوم",g_eu:"اقامت اروپا",g_inv:"سرمایه‌گذاری و اجاره",p_y:"بله",p_n:"خیر",
  typing:"در حال نوشتن…",offline:"پاسخ سریع از اطلاعات سایت:",hello:"سلام، خوش آمدید. من هوش مصنوعی سایت یوروتورک کپیتال هستم.\nدربارهٔ اقامت، خرید ملک، هزینه‌ها یا زندگی در یونان هر سؤالی دارید، راحت بپرسید.",
  err:"در حال حاضر امکان پاسخ‌گویی فراهم نشد. لطفاً دوباره تلاش کنید یا از طریق واتساپ با کارشناس ما در ارتباط باشید.",waq:"ادامه در واتساپ"},
- en:{more:"Details & chat",cmp:"Compare",cmpd:"In comparison",from:"from",to:"to",res_yes:"Eligible (per developer)",res_dev:"Under review",res_no:"Not eligible on its own",cz_yes:"Citizenship eligible (per developer)",
+ en:{more:"Details & chat",cmp:"Compare",cmpd:"In comparison",from:"from",to:"to",
  country:"Country",price:"Reference unit price",size:"Size",ppm:"Price per m² (EUR)",beds:"Bedrooms",deliv:"Delivery",res:"Residency / citizenship",yield:"Rental income",amen:"Amenities",gr:"Greece",tr:"Turkey",none:"—",pick:"Pick up to 3 properties",
  sold:"Sold",avail:"Available",lvl:"Level",m2:"m²",bal:"Balcony",bed:"bed",pool:"Pool view",newp:"New",unit:"Unit",ask:"On request",
  g_cz:"Second passport",g_eu:"EU residency",g_inv:"Investment & rent",p_y:"Yes",p_n:"No",
@@ -41,7 +41,8 @@ const PALL=(window.GRD||[]).map(d=>{
  const fct=(k)=>{const f=d.facts.find(f=>f[0].includes(k));return f?f[1]:null};
  const szF=fct("متراژ");
  const reg=RG[d.reg]||RG.other;
- const gm=d.gv.m,res=d.gv.t==="ok"?"yes":d.gv.t==="claim"?"claim":"dev";
+ /* every project is suitable for the Golden Visa unless the panel marks it "no"; old "under review / per developer" labels are not shown */
+ const gm=d.gv.m,res=d.gv.t==="no"?"dev":"yes",gl=/در حال بررسی|طبق اعلام|گفتهٔ سازنده/.test(d.gv.l||"")?"":d.gv.l;
  const IP=x=>/^(https?:|data:)/.test(x)?x:ETCW("img/p/"+x);
  return {id:d.code,c:"gr",code:d.code,img:d.img[0]?IP(d.img[0]):"",imgs:d.img.map(IP),panos:(Array.isArray(d.pano)?d.pano:[]).filter(x=>x&&/^(https:|data:image\/)/.test(x.u)),tour:/^https:\/\//.test(d.tour||"")?d.tour:"",rooms:d.no360?[]:((window.GRD_360||{})[d.code]||[]).map(([n,e])=>({u:`img/v/${d.code}_${n}.webp`,d:`img/v/${d.code}_${n}d.webp`,th:`img/p/${d.code}_${n}.webp`,e})),
   name:{fa:d.fa,en:d.en+" · "+d.areaEn.replace(/^(Athens|East Attica) /,"")},
@@ -50,7 +51,7 @@ const PALL=(window.GRD||[]).map(d=>{
   ppm:ppmL.length?Math.min(...ppmL):null,bedsA:bd,beds:bd.length?(bd[0]===bd[bd.length-1]?String(bd[0]):bd[0]+"–"+bd[bd.length-1]):"—",
   sz,size:{fa:sz?`${sz[0]===sz[1]?nf(sz[0]):nf(sz[0])+" تا "+nf(sz[1])} م²`:(szF||"—"),en:sz?`${sz[0]===sz[1]?sz[0]:sz[0]+"–"+sz[1]} m²`:((szF&&window.ETC_EN&&ETC_EN(szF))||"—")},
   del:{fa:d.del||"در استعلام",en:d.delEn||"TBC"},stage:d.stage,
-  res,gvMin:gm,gvL:{fa:d.gv.l||"گلدن ویزا: در حال بررسی",en:(d.gv.l&&window.ETC_EN&&ETC_EN(d.gv.l))||(res==="yes"?`Golden Visa €${(gm||800000)/1000}k (selected units)`:res==="claim"&&gm?`Golden Visa €${gm/1000}k (per developer)`:"Golden Visa: under review")},
+  res,gvMin:gm,gvL:{fa:gl||(res==="yes"?"مناسب گلدن ویزا":"غیر گلدن ویزا"),en:(gl&&window.ETC_EN&&ETC_EN(gl))||(res==="yes"?"Suitable for the Golden Visa":"Not for the Golden Visa")},
   gvX:d.gv.x||"",gvS:d.gv.s||"",energy:fct("انرژی"),
   nAv:av.length,nU:d.u.length,nRs:d.u.filter(u=>u[4]==="rs").length,facts:d.facts,desc:d.desc,units:d.u,goals:d.goals,yld:null,am:[]}});
 const P=PALL.filter(p=>document.getElementById(p.code));
@@ -135,7 +136,7 @@ function cmpRows(C){
  {g:"stat",k:"av",l:F("واحد موجود","Available units"),v:p=>p.nAv,b:"high",r:p=>`<b>${nf(p.nAv)}</b> ${F("از","of")} ${nf(p.nU)}<div class="bar av"><i style="width:${p.nU?Math.max(4,p.nAv/p.nU*100):0}%"></i></div>`,w:F("بیشترین حق انتخاب واحد","Most units to choose from")},
  {g:"stat",k:"st",l:F("وضعیت ساخت","Stage"),v:p=>p.stage==="ready"?2:p.stage==="build"?1:null,b:"high",r:p=>stTag(p)||"—",w:F("ساختمان آماده‌ست","Building is finished")},
  {g:"stat",k:"del",l:F("زمان تحویل","Delivery"),v:delV,b:"low",r:p=>p.stage==="ready"?F("همین الان","Now"):esc(tx(p.del)),w:F("زودترین تحویل","Soonest delivery")},
- {g:"gv",k:"gv",l:F("گلدن ویزا","Golden Visa"),v:p=>p.res==="yes"?2:p.res==="claim"?1:0,b:"high",r:p=>resTag(p),w:F("گلدن ویزای تأییدشده‌تر","Clearer Golden Visa status")},
+ {g:"gv",k:"gv",l:F("گلدن ویزا","Golden Visa"),v:p=>p.res==="yes"?1:0,b:"high",r:p=>resTag(p),w:F("مناسب گلدن ویزا","Suitable for the Golden Visa")},
  {g:"gv",k:"gvm",l:F("حداقل سرمایه برای اقامت","Minimum for residency"),v:p=>p.res!=="dev"&&p.gvMin?p.gvMin:null,b:"low",r:p=>p.res!=="dev"&&p.gvMin?`<b class="ltr">${money(p.gvMin,"EUR",CUR)}</b>`:"—",w:F("ارزان‌ترین مسیر اقامت","Cheapest residency route")}]}
 const EMI={"👤":"people","🧑":"people","💶":"coins","💳":"coins","🏠":"villa","🏡":"villa","🏖":"villa","🌅":"villa","🏢":"building","🏙":"building","🏗":"helmet","🛂":"card","📍":"pin","📞":"call","💬":"chat","⚡":"clock","⏱":"clock","⏳":"clock","🕒":"calendar","📅":"calendar","🔔":"bell","📣":"bell","🎯":"target","🔐":"lock","🔒":"lock","📊":"chart","📈":"chart","🛋":"keys","🚗":"pin","🎫":"headset","✨":"trophy","🇬🇷":"temple"};
 const EMR=new RegExp("("+Object.keys(EMI).join("|")+")\\uFE0F?","gu");
@@ -160,7 +161,7 @@ function compare(){
  R.forEach(r=>{r.best=C.map(()=>false);if(!r.b)return;const v=C.map(r.v),nums=v.filter(x=>x!=null&&!isNaN(x));if(nums.length<2)return;const lo=Math.min(...nums),hi=Math.max(...nums);if(lo===hi)return;
   const wt=W[r.g]||1;v.forEach((x,i)=>{if(x==null||isNaN(x)){sc[i].w+=wt;return}const n=r.b==="low"?(hi-x)/(hi-lo):(x-lo)/(hi-lo);sc[i].s+=n*wt;sc[i].w+=wt;if(n===1){r.best[i]=true;sc[i].win.push(r.w)}})});
  const pct=sc.map(x=>x.w?Math.round(x.s/x.w*100):0),top=Math.max(...pct),topI=pct.indexOf(top),tie=pct.filter(x=>x===top).length>1;
- const cons=p=>[!p.nAv&&F("فعلاً واحد موجود نداره","No units available right now"),!p.min&&F("قیمت باید استعلام بشه","Price on request"),p.res==="dev"&&F("گلدن ویزا هنوز در حال بررسی","Golden Visa still under review")].filter(Boolean);
+ const cons=p=>[!p.nAv&&F("فعلاً واحد موجود نداره","No units available right now"),!p.min&&F("قیمت باید استعلام بشه","Price on request"),p.res==="dev"&&F("غیر گلدن ویزا","Not for the Golden Visa")].filter(Boolean);
  const rows=R.filter(r=>r.k==="min"||C.some(p=>{const x=r.v(p);return x!=null&&x!==""})).filter(r=>!DIFF||new Set(C.map(p=>String(r.v(p)))).size>1);
  const CGR=CGR_(),groups=Object.keys(CGR).map(g=>[g,rows.filter(r=>r.g===g)]).filter(x=>x[1].length);
  el.style.setProperty("--n",C.length);

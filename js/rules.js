@@ -2,7 +2,7 @@
    Used by: admin panel (js/admin.js), client status page (tools/status-build.js), daily Drive check.
    Change the rules ONLY here, then bump RULES_VERSION. */
 (function(root){
-const VERSION="2026-12-13";
+const VERSION="2026-12-28";
 const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
 /* rule list: id, level (big = مشکل‌دار, small = کم‌اطلاعات), the text shown, and how to fix it */
 const RULES=[
@@ -15,13 +15,12 @@ const RULES=[
  {id:"uprice",lv:"small",t:"قیمت تک‌تک واحدها نیامده", fix:"قیمت هر واحد را در جدول واحدها وارد کنید"},
  {id:"avail", lv:"small",t:"هیچ واحد «موجود» ثبت نشده", fix:"وضعیت واحدها را از سازنده بپرسید و موجودها را «موجود» کنید"},
  {id:"del",   lv:"small",t:"زمان تحویل مشخص نیست", fix:"تاریخ تحویل را از سازنده بپرسید"},
- {id:"stage", lv:"small",t:"وضعیت ساخت (آماده / در حال ساخت) مشخص نیست", fix:"در «ویرایش» آماده یا در حال ساخت را انتخاب کنید"},
- {id:"gv",    lv:"small",t:"گلدن ویزا در حال بررسی با سازنده", fix:"شرایط گلدن ویزا را با سازنده/وکیل تأیید کنید"}
+ {id:"stage", lv:"small",t:"وضعیت ساخت (آماده / در حال ساخت) مشخص نیست", fix:"در «ویرایش» آماده یا در حال ساخت را انتخاب کنید"}
 ];
 const R={};RULES.forEach(r=>R[r.id]=r);
 const DEFINE=[
  ["bad","⛔ مشکل‌دار","حداقل یکی از این‌ها: قیمت ندارد، هیچ عکسی ندارد، یا ادمین مشکلی برایش ثبت کرده (مثل عکس‌های تکراری). این پروژه‌ها روی سایت نمی‌روند."],
- ["mid","⚠ کم‌اطلاعات","قیمت و عکس دارد ولی یکی از این‌ها کم است: فقط ۱ عکس، فهرست واحدها، متراژ واحدها، قیمت تک‌تک واحدها، واحد «موجود»، تاریخ تحویل، وضعیت ساخت، یا گلدن ویزا هنوز در حال بررسی است."],
+ ["mid","⚠ کم‌اطلاعات","قیمت و عکس دارد ولی یکی از این‌ها کم است: فقط ۱ عکس، فهرست واحدها، متراژ واحدها، قیمت تک‌تک واحدها، واحد «موجود»، تاریخ تحویل، یا وضعیت ساخت."],
  ["ok","✓ کامل","هیچ‌کدام از موارد بالا را ندارد."]
 ];
 /* p = a project in the site format (data/projects.js). p._why = admin flag text, if any. */
@@ -39,11 +38,10 @@ function health(p){
  }
  if(!p.del||/استعلام/.test(p.del))add("del");
  if(!p.stage)add("stage");
- if(p.gv&&p.gv.t==="verify")add("gv");
  const good=[],av=U.filter(u=>u[4]==="av").length;
  if(p.min)good.push("قیمت دارد");if(img.length)good.push(fa(img.length)+" عکس");if(av)good.push(fa(av)+" واحد موجود");
  if(U.some(u=>u[2]))good.push("متراژ واحدها");if(p.del&&!/استعلام/.test(p.del))good.push("تاریخ تحویل");
- if(p.stage)good.push(p.stage==="ready"?"آمادهٔ تحویل":"در حال ساخت");if(p.gv&&p.gv.t==="ok")good.push("گلدن ویزا تأییدشده");
+ if(p.stage)good.push(p.stage==="ready"?"آمادهٔ تحویل":"در حال ساخت");if(p.gv&&p.gv.t==="ok")good.push("مناسب گلدن ویزا");
  return {big,small,good,k:big.length?"bad":small.length?"mid":"ok"};
 }
 /* every project known to the site = shown + hidden (data/projects.js) */
