@@ -8,7 +8,7 @@ const dt=t=>{if(!t)return"—";const d=new Date(t);return isNaN(d)?"—":d.toLoc
 const dayKey=d=>{const x=new Date(d);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")};
 const RG={south:"جنوب آتن",center:"مرکز آتن",riviera:"ریویرای آتن",north:"شمال آتن",piraeus:"پیرائوس",west:"غرب آتن",east:"شرق آتیکا",thess:"تسالونیکی",other:"سایر مناطق یونان"};
 const UST={av:"موجود",rs:"رزرو / فروخته",inq:"استعلام",ng:"در حال مذاکره",sn:"به‌زودی"};
-const GVT={ok:"دارای شرایط (تأییدشده)",claim:"به گفتهٔ سازنده",verify:"در حال بررسی"};
+const GVT={ok:"مناسب گلدن ویزا",no:"غیر گلدن ویزا"};
 const DEV={mobile:"موبایل",desktop:"کامپیوتر",tablet:"تبلت"};
 const CNM={IR:"ایران",TR:"ترکیه",GR:"یونان",DE:"آلمان",AE:"امارات",US:"آمریکا",GB:"انگلستان",CA:"کانادا",NL:"هلند",FR:"فرانسه"};const CN=c=>c?(CNM[c]||c):"—";
 const LST={new:"جدید",contacted:"تماس گرفته شد",done:"انجام شد",lost:"منصرف شد"};
@@ -261,7 +261,7 @@ V.projects=m=>{const f=Q.pf||(Q.pf={tab:"site",reg:"all",st:"all",sort:"code",gr
  <div class="hcol ok"><h4>✓ درست است (${nf(h.good.length)})</h4>${h.good.length?`<ul>${h.good.map(g=>`<li><b>✓ ${E(g)}</b></li>`).join("")}</ul>`:`<p class="none">هنوز هیچ موردی کامل نیست</p>`}</div>
  <div class="hact"><button class="btn s g" data-pe="${E(p.code)}">✎ ویرایش و اصلاح ${E(p.code)}</button></div></div></td></tr>`};
  const row=p=>`<tr style="${p._st==="del"||!p._on?"opacity:.6":""}"><td>${p._st==="del"?"":`<input type="checkbox" class="pck" value="${E(p.code)}">`}</td><td>${p._st==="del"?"":`<button class="onsw ${p._on?"on":""}" data-pon="${E(p.code)}" title="${p._on?"روشن؛ برای خاموش کردن بزنید":"خاموش؛ برای روشن کردن بزنید"}"><i></i></button>`}</td><td>${p.img&&p.img[0]?`<img class="th" src="${E(IMG(p.img[0]))}" alt="" loading="lazy">`:`<span class="th"></span>`}</td><td class="ltr"><b>${E(p.code)}</b></td><td>${E(p.fa)}</td><td>${E(RG[p.reg]||p.area||"")}</td><td class="ltr">${p.min?eur(p.min):`<span class="pill new">بدون قیمت</span>`}</td>
- <td>${nf((p.u||[]).filter(u=>u[4]==="av").length)} / ${nf((p.u||[]).length)}</td><td>${p.stage==="ready"?"آماده":"در حال ساخت"}</td><td>${E(GVT[p.gv&&p.gv.t]||"")}</td>
+ <td>${nf((p.u||[]).filter(u=>u[4]==="av").length)} / ${nf((p.u||[]).length)}</td><td>${p.stage==="ready"?"آماده":"در حال ساخت"}</td><td>${E(GVT[p.gv&&p.gv.t]||GVT.ok)}</td>
  <td>${p._st==="del"?`<span class="pill new">حذف‌شده</span>`:p._st==="new"?`<span class="pill ok">جدید</span>`:p._st==="edit"?`<span class="pill wait">ویرایش‌شده</span>`:`<button class="hbtn ${H(p).k}" data-ph="${E(p.code)}">${H(p).k==="ok"?"✓ کامل":H(p).k==="bad"?"⛔ "+nf(H(p).big.length+H(p).small.length)+" مشکل":"⚠ "+nf(H(p).small.length)+" کمبود"}</button>`}</td>
  <td>${p._st==="del"?`<button class="btn s" data-pr="${E(p.code)}">بازگرداندن</button>`:`<button class="btn s g" data-pe="${E(p.code)}">ویرایش</button> <button class="btn s r" data-px="${E(p.code)}">حذف</button>`}</td></tr>`;
  const body=f.grp?regs.concat(["_"]).map(k=>{const g=rows.filter(p=>k==="_"?!RG[p.reg]:p.reg===k);return g.length?`<tr class="grp"><td colspan="12"><b>${k==="_"?"بدون منطقه":RG[k]}</b> · ${nf(g.length)} پروژه</td></tr>`+g.map(p=>row(p)+det(p)).join(""):""}).join(""):rows.map(p=>row(p)+det(p)).join("");
@@ -296,7 +296,7 @@ V.projects=m=>{const f=Q.pf||(Q.pf={tab:"site",reg:"all",st:"all",sort:"code",gr
  m.querySelector("#pq").oninput=e=>{Q.p=e.target.value;clearTimeout(V._t);V._t=setTimeout(()=>{rer();const i=m.querySelector("#pq");i.focus();i.setSelectionRange(i.value.length,i.value.length)},250)};
  bindScan(m);
  m.querySelector("#padd").onclick=()=>{const used=new Set(projects().map(p=>p.code).concat((pov().inbox||[]).map(p=>p.code),pov().ignore||[]));let n=114;while(used.has("GR-"+String(n).padStart(3,"0")))n++;
-  editP({code:"GR-"+String(n).padStart(3,"0"),fa:"",en:"Apartments",area:"",areaEn:"",reg:"south",del:"",delEn:"",stage:"build",gv:{t:"verify",l:"گلدن ویزا: در حال بررسی",x:"",s:"",m:null},facts:[],desc:[],min:0,max:0,beds:[],nAv:0,img:[],u:[],goals:["invest"]},true)};
+  editP({code:"GR-"+String(n).padStart(3,"0"),fa:"",en:"Apartments",area:"",areaEn:"",reg:"south",del:"",delEn:"",stage:"build",gv:{t:"ok",l:"مناسب گلدن ویزا",x:"",s:"",m:null},facts:[],desc:[],min:0,max:0,beds:[],nAv:0,img:[],u:[],goals:["invest","gv"]},true)};
  m.querySelectorAll("[data-pe]").forEach(b=>b.onclick=()=>editP(projects().find(p=>p.code===b.dataset.pe),false));
  m.querySelectorAll("[data-px]").forEach(b=>b.onclick=()=>ask(`پروژهٔ ${b.dataset.px} از سایت حذف شود؟ (بعداً قابل بازگرداندن است)`,async()=>{const o=pov();o.del=[...new Set([...(o.del||[]),b.dataset.px])];await saveKV("pov",o);render()}));
  m.querySelectorAll("[data-pr]").forEach(b=>b.onclick=async()=>{const o=pov();o.del=(o.del||[]).filter(c=>c!==b.dataset.pr);await saveKV("pov",o);render()})};
@@ -380,7 +380,7 @@ const clean=t=>String(t==null?"":t).replace(/https?:\/\/\S+|www\.\S+/gi,"").repl
 function enName(fa){const w=[];[["ویلا","Villas"],["مزونت","Maisonettes"],["پنت‌هاوس","Penthouse"],["لافت","Lofts"],["دوبلکس","Duplexes"],["استودیو","Studios"]].forEach(([k,v])=>{if(fa.includes(k))w.push(v)});if(!w.length||/آپارتمان/.test(fa))w.push("Apartments");return (/لوکس/.test(fa)?"Luxury ":/نوساز/.test(fa)?"New ":"")+w.slice(0,2).join(" & ")}
 function fromApp(p){const gv=p.gv||{},reg=p.region||"other";
  return {code:p.code,fa:clean(p.name)||("پروژهٔ "+p.code),en:enName(p.name||""),area:clean(p.areaFa||p.area||""),areaEn:REN[reg]||"Greece",reg,del:p.delivery||"",delEn:"",stage:p.stage||"",
-  gv:{t:gv.tier||"verify",l:gv.label||"گلدن ویزا: در حال بررسی",x:clean(gv.text),s:clean(gv.small),m:gv.min||null},
+  gv:{t:gv.tier==="no"?"no":"ok",l:gv.label&&!/در حال بررسی|طبق اعلام/.test(gv.label)?gv.label:"مناسب گلدن ویزا",x:clean(gv.text),s:clean(gv.small),m:gv.min||null},
   facts:(p.facts||[]).filter(f=>f&&f.length===2).map(f=>[clean(f[0]),clean(f[1])]),desc:(p.desc||[]).filter(d=>d&&d.length===2).map(d=>[clean(d[0]),clean(d[1])]),
   min:p.min||0,max:p.max||0,beds:p.beds||[],nAv:p.nAv||0,img:(p.img||[]).map(x=>/^https?:/.test(x)?x:APPU()+x),
   u:(p.units||[]).map(u=>[u.type||"",u.beds??null,u.m2??null,u.price??null,u.st||"",u.fl||""]),goals:p.goals||["invest"],_src:"app"}}
@@ -408,7 +408,7 @@ async function scanNew(){const K=knownCodes(),add=[],note=[];let app=null,drive=
  if(GD().key&&GD().client){try{drive=await driveFolders()}catch(e){note.push("Drive: "+e.message)}}else note.push("Drive هنوز وصل نیست؛ فقط دیتای اپ بررسی شد");
  const AP={};((app&&app.projects)||[]).forEach(p=>{if(/^GR-\d{3}$/.test(p.code))AP[p.code]=p});
  const codes=[...new Set([...Object.keys(AP),...Object.keys(drive||{})])].sort();
- for(const c of codes){if(K.has(c))continue;let d=AP[c]?fromApp(AP[c]):{code:c,fa:"پروژهٔ جدید "+c,en:"Apartments",area:"",areaEn:"",reg:"other",del:"",delEn:"",stage:"",gv:{t:"verify",l:"گلدن ویزا: در حال بررسی",x:"",s:"",m:null},facts:[],desc:[],min:0,max:0,beds:[],nAv:0,img:[],u:[],goals:["invest"],_src:"drive",flag:"فقط پوشه در Drive هست؛ اطلاعاتش هنوز در اپ ثبت نشده"};
+ for(const c of codes){if(K.has(c))continue;let d=AP[c]?fromApp(AP[c]):{code:c,fa:"پروژهٔ جدید "+c,en:"Apartments",area:"",areaEn:"",reg:"other",del:"",delEn:"",stage:"",gv:{t:"ok",l:"مناسب گلدن ویزا",x:"",s:"",m:null},facts:[],desc:[],min:0,max:0,beds:[],nAv:0,img:[],u:[],goals:["invest","gv"],_src:"drive",flag:"فقط پوشه در Drive هست؛ اطلاعاتش هنوز در اپ ثبت نشده"};
   if(!d.img.length&&drive&&drive[c]){toast(`دریافت عکس‌های ${c} از Drive…`);try{d.img=await driveImgs(drive[c].id)}catch(e){}}
   add.push(d)}
  const n=await stage(add,"scan");
@@ -422,7 +422,7 @@ async function driveAddFolders(){let docs;try{await gTok()}catch(e){toast(e.mess
    .setCallback(d=>{if(d.action===google.picker.Action.PICKED)res(d.docs||[]);else if(d.action===google.picker.Action.CANCEL)res([])}).build().setVisible(true)});
  if(!docs.length)return;const K=knownCodes(),add=[],skip=[];let app=null;try{const r=await fetch(APPU()+"data.json?t="+Date.now(),{cache:"no-store"});if(r.ok)app=await r.json()}catch(e){}
  for(const f of docs){const m=/GR-?\s*(\d{3})/i.exec(f.name||"");if(!m){skip.push("یک پوشه بدون کد GR");continue}const c="GR-"+m[1];if(K.has(c)){skip.push(c+" (از قبل هست)");continue}
-  const ap=app&&(app.projects||[]).find(p=>p.code===c);const d=ap?fromApp(ap):{code:c,fa:"پروژهٔ جدید "+c,en:"Apartments",area:"",areaEn:"",reg:"other",del:"",delEn:"",stage:"",gv:{t:"verify",l:"گلدن ویزا: در حال بررسی",x:"",s:"",m:null},facts:[],desc:[],min:0,max:0,beds:[],nAv:0,img:[],u:[],goals:["invest"],_src:"drive",flag:"اطلاعاتش هنوز در اپ ثبت نشده"};
+  const ap=app&&(app.projects||[]).find(p=>p.code===c);const d=ap?fromApp(ap):{code:c,fa:"پروژهٔ جدید "+c,en:"Apartments",area:"",areaEn:"",reg:"other",del:"",delEn:"",stage:"",gv:{t:"ok",l:"مناسب گلدن ویزا",x:"",s:"",m:null},facts:[],desc:[],min:0,max:0,beds:[],nAv:0,img:[],u:[],goals:["invest","gv"],_src:"drive",flag:"اطلاعاتش هنوز در اپ ثبت نشده"};
   toast(`دریافت عکس‌های ${c}…`);try{const im=await driveImgs(f.id);if(im.length)d.img=im}catch(e){}add.push(d);K.add(c)}
  const n=await stage(add,"pick");Q.pf=Q.pf||{};Q.pf.tab="inbox";render();toast(`${nf(n)} پروژه به «تازه‌ها» رفت${skip.length?" · رد شد: "+skip.join("، "):""}`)}
 /* ---------- «🔄 آپدیت پروژه‌ها از Drive»: read new/changed brochure PDFs of EXISTING projects,
